@@ -1836,3 +1836,12 @@ kbd,
 .tk-panel > :not(.tk-panel-title) + * {
   margin-top: 12px;
 }
+.tk-row > .tk-select,
+.tk-row > .tk-input:not([type='color']),
+.tk-panel-title .tk-select {
+  width: auto;
+}
+.tk-mono,
+.tk-code {
+  font-variant-ligatures: none;
+}

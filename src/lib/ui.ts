@@ -131,8 +131,11 @@ export function panel(t: any, ...children: Child[]) {
 
 /** Label + control + optional hint. */
 export function field(label: string, control: Child, hint?: string, cls = ''): HTMLElement {
+  // Only wrap native form controls in <label>; wrapping buttons would make label clicks press them.
+  const labelable =
+    control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement;
   return h(
-    'label',
+    labelable ? 'label' : 'div',
     { class: 'tk-field ' + cls },
     h('span', { class: 'tk-label' }, label),
     control,

@@ -683,6 +683,7 @@ function parabolaPlot(a: number, b: number, c: number, roots: number[]): HTMLEle
   const x1 = vx + span;
   const fx = (x: number) => a * x * x + b * x + c;
   const ys = Array.from({ length: 101 }, (_, i) => fx(x0 + ((x1 - x0) * i) / 100));
+  if (!ys.every(Number.isFinite) || !Number.isFinite(x0) || !Number.isFinite(x1)) return h('div', { class: 'tk-hint' }, 'Graph not available for values this large.');
   let y0 = Math.min(0, ...ys);
   let y1 = Math.max(0, ...ys);
   if (y1 - y0 < 1e-9) {

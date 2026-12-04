@@ -140,7 +140,6 @@ export default defineTools('pdf', [
     "accepts": [
       "pdf"
     ],
-    "popular": true,
     "featured": true,
     "description": "Edit PDFs in your browser: add text, images, shapes, signatures, whiteout and highlights, and manage pages.",
     "keywords": [
@@ -175,7 +174,6 @@ export default defineTools('pdf', [
       "images"
     ],
     "popular": true,
-    "featured": true,
     "description": "Convert PDF pages to PNG, JPG or WebP images at the resolution you choose. Download one page or all as a ZIP.",
     "keywords": [
       "pdf to image",
@@ -208,7 +206,6 @@ export default defineTools('pdf', [
       "images"
     ],
     "popular": true,
-    "featured": true,
     "description": "Turn JPG, PNG, WebP and other images into one PDF. Choose page size, orientation, margins and order.",
     "keywords": [
       "jpg to pdf",
@@ -544,6 +541,12 @@ export default defineTools('pdf', [
       "flatten annotations",
       "lock form",
       "non editable pdf"
+    ],
+    "faq": [
+      {
+        "q": "What does flattening do?",
+        "a": "Form fields, comments and stamps are merged into the page so the document looks the same everywhere and can no longer be edited."
+      }
     ]
   },
   {
@@ -653,6 +656,12 @@ export default defineTools('pdf', [
       "pdf to txt",
       "copy text from pdf",
       "text extractor"
+    ],
+    "faq": [
+      {
+        "q": "Why is the output empty?",
+        "a": "Scanned PDFs contain pictures of text, not real text. Run them through an OCR (text recognition) tool first."
+      }
     ]
   },
   {
@@ -1080,6 +1089,12 @@ export default defineTools('pdf', [
       "decrypt pdf",
       "pdf password remover",
       "unprotect"
+    ],
+    "faq": [
+      {
+        "q": "Can this crack a PDF without the password?",
+        "a": "No. If the file needs a password to open, you must know it. Files that only restrict printing or copying (no open password) can be unlocked directly."
+      }
     ]
   },
   {
@@ -1100,6 +1115,16 @@ export default defineTools('pdf', [
       "secure pdf",
       "lock pdf",
       "aes"
+    ],
+    "faq": [
+      {
+        "q": "How strong is the protection?",
+        "a": "Files are encrypted with AES-256, the strongest standard PDF encryption, supported by Adobe Reader, browsers and all modern PDF apps. Use a long password: it is the only key."
+      },
+      {
+        "q": "Can I recover a forgotten password?",
+        "a": "No. Neither we nor this tool keep a copy of your password or file, so keep the password somewhere safe."
+      }
     ]
   },
   {

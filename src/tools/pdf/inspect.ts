@@ -594,15 +594,19 @@ const attachments = fileTool({
     const js = await src.pdfjs();
     const found: { name: string; blob: Blob; where: string; desc: string }[] = [];
     const att = (await js.getAttachments().catch(() => null)) as Map<string, any> | Record<string, any> | null;
-    const list = att instanceof Map ? [...att.values()] : Object.values(att ?? {});
-    for (const a of list) {
-      if (a?.content) found.push({ name: a.filename || 'attachment', blob: new Blob([a.content]), where: 'Document', desc: a.description ?? '' });
+    const entries: [string, any][] = att instanceof Map ? [...att.entries()] : Object.entries(att ?? {});
+    const content = async (id: string | null | undefined, inline?: Uint8Array | null) => inline ?? (id ? await (js as any).getAttachmentContent(id).catch(() => null) : null);
+    for (const [id, a] of entries) {
+      const data: Uint8Array | null = await content(id, a?.content);
+      if (data) found.push({ name: a.filename || id || 'attachment', blob: new Blob([data as BlobPart]), where: 'Document', desc: a.description ?? '' });
     }
     for (let i = 0; i < src.pageCount; i++) {
       const page = await src.page(i);
       const annots = await page.getAnnotations().catch(() => []);
       for (const an of annots as any[]) {
-        if (an.annotationType === pdfjs.AnnotationType.FILEATTACHMENT && an.file?.content) found.push({ name: an.file.filename || 'attachment', blob: new Blob([an.file.content]), where: `Page ${i + 1}`, desc: an.file.description ?? '' });
+        if (an.annotationType !== pdfjs.AnnotationType.FILEATTACHMENT) continue;
+        const data: Uint8Array | null = await content(an.fileId, an.file?.content);
+        if (data) found.push({ name: an.file?.filename || 'attachment', blob: new Blob([data as BlobPart]), where: `Page ${i + 1}`, desc: an.file?.description ?? '' });
       }
     }
     src.destroy();

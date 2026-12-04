@@ -173,7 +173,7 @@ const mount: ToolMount = (root, ctx) => {
   const mergeBtn = button('Merge PDF', {
     variant: 'primary',
     size: 'lg',
-    icon: 'combine',
+    icon: 'layers',
     onClick: () =>
       busy(mergeBtn, async () => {
         setChildren(out);

@@ -77,7 +77,7 @@ const mount: ToolMount = (root, ctx) => {
             const landscape = orient.value === 'l' || (orient.value === 'auto' && maxCols > 6);
             let [W, H] = PAPER[size.value];
             if (landscape) [W, H] = [H, W];
-            const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: landscape ? 'landscape' : 'portrait' });
+            const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: landscape ? 'landscape' : 'portrait', compress: true });
             const all = chosen.map((s) => s.rows.flat().join(' ')).join(' ');
             const font = needsUnicode(all) ? await useUnicodeFont(doc) : 'helvetica';
             doc.setProperties({ title: fileName });

@@ -364,6 +364,7 @@ const presentation: ToolMount = (root, ctx) => {
     };
     function exit() {
       clearInterval(timer);
+      removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('fullscreenchange', onFs);
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -406,12 +407,13 @@ const compare: ToolMount = (root, ctx) => {
   let A: PdfSource | null = null;
   let B: PdfSource | null = null;
   const work = h('div', { class: 'tk-col' });
-  const slot = (label: string, set: (s: PdfSource) => void) => {
+  const slot = (label: string, set: (s: PdfSource) => void, withCtx = false) => {
     const info = h('div', { class: 'tk-hint' });
     const d = dropzone({
       accept: PDF_ACCEPT,
       label,
       compact: true,
+      ctx: withCtx ? ctx : undefined,
       onFiles: async (f) => {
         try {
           const s = await PdfSource.open(f[0]);
@@ -426,8 +428,8 @@ const compare: ToolMount = (root, ctx) => {
     });
     return h('div', { class: 'tk-col', style: 'gap:6px' }, d, info);
   };
-  const slots = h('div', { class: 'tk-grid-2' }, slot('Original PDF (A)', (s) => ((A = s), void 0)), slot('Changed PDF (B)', (s) => ((B = s), void 0)));
-  if (ctx.handoff.length) ctx.handoff.splice(0);
+  // A file handed over from the home page goes into slot A.
+  const slots = h('div', { class: 'tk-grid-2' }, slot('Original PDF (A)', (s) => ((A = s), void 0), true), slot('Changed PDF (B)', (s) => ((B = s), void 0)));
 
   function build() {
     const a = A!;

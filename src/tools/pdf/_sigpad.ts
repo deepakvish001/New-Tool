@@ -33,9 +33,32 @@ export const SIG_FONTS = [
   { css: "'Snell Roundhand', 'Edwardian Script ITC', 'Monotype Corsiva', 'Z003', cursive", label: 'Elegant' },
   { css: "'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive", label: 'Casual' },
   { css: "Georgia, 'Times New Roman', serif", label: 'Serif italic', italic: true },
+  { css: "'Palatino Linotype', 'Book Antiqua', Palatino, 'URW Palladio L', serif", label: 'Classic italic', italic: true },
+  { css: 'cursive', label: 'Cursive' },
 ];
 
 const store = persisted<string[]>('pdf-signatures', []);
+
+/** Is at least one of the named families in a CSS font list installed? (width comparison trick) */
+function hasFont(cssList: string): boolean {
+  const names = cssList.split(',').map((x) => x.trim().replace(/^['"]|['"]$/g, '')).filter((n) => !/^(cursive|serif|sans-serif|monospace)$/.test(n));
+  const g = document.createElement('canvas').getContext('2d');
+  if (!g) return true;
+  const sample = 'mmmmmmmmmlli WQ@#';
+  return names.some((n) =>
+    ['monospace', 'serif', 'sans-serif'].some((base) => {
+      g.font = `40px ${base}`;
+      const w0 = g.measureText(sample).width;
+      g.font = `40px '${n}', ${base}`;
+      return g.measureText(sample).width !== w0;
+    }),
+  );
+}
+let availableFonts: typeof SIG_FONTS | null = null;
+function sigFonts() {
+  availableFonts ??= SIG_FONTS.filter((f) => f.italic || f.css === 'cursive' || hasFont(f.css));
+  return availableFonts;
+}
 
 /** Crop transparent/white borders and return PNG bytes. */
 export async function trimCanvas(c: HTMLCanvasElement, pad = 6): Promise<SigImage | null> {
@@ -180,7 +203,7 @@ export function signatureDialog(kind: 'signature' | 'initials' = 'signature'): P
     const renderFonts = () =>
       setChildren(
         fontsBox,
-        SIG_FONTS.map((f, i) =>
+        sigFonts().map((f, i) =>
           h(
             'button',
             {
@@ -307,7 +330,7 @@ export function signatureDialog(kind: 'signature' | 'initials' = 'signature'): P
       if (mode === 'type') {
         const text = nameIn.value.trim();
         if (!text) return toast('Type your name first', 'error'), null;
-        const f = SIG_FONTS[fontIdx];
+        const f = sigFonts()[fontIdx] ?? sigFonts()[0];
         const c = document.createElement('canvas');
         const size = 120;
         const g = c.getContext('2d')!;

@@ -186,7 +186,9 @@ export function donutChart(
   o: { center?: string; centerLabel?: string; format?: (n: number) => string; size?: number } = {},
 ): HTMLElement {
   const size = o.size ?? 180;
+  segments = segments.map((sg) => ({ ...sg, value: Number.isFinite(sg.value) ? sg.value : 0 }));
   const total = segments.reduce((a, b) => a + Math.max(0, b.value), 0);
+  if (!Number.isFinite(total)) return h('div', { class: 'tk-hint' }, 'Chart not available for values this large.');
   const r = 70;
   const C = 2 * Math.PI * r;
   const svg = s('svg', { viewBox: '0 0 180 180', width: size, height: size, role: 'img', 'aria-label': 'Chart' });
@@ -286,7 +288,7 @@ export function xyChart(o: {
       let pos = 0;
       let neg = 0;
       for (const se of o.series) {
-        const v = se.values[i] ?? 0;
+        const v = Number.isFinite(se.values[i]) ? se.values[i] : 0;
         if (v >= 0) pos += v;
         else neg += v;
       }
@@ -301,7 +303,9 @@ export function xyChart(o: {
         }
       }
   }
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || Math.abs(hi - lo) > 1e300) return h('div', { class: 'tk-hint' }, 'Chart not available for values this large.');
   const ticks = niceTicks(lo, hi);
+  if (!ticks.every(Number.isFinite) || ticks.length > 50) return h('div', { class: 'tk-hint' }, 'Chart not available for these values.');
   const y0 = ticks[0];
   const y1 = ticks[ticks.length - 1];
   const ih = H - pad.t - pad.b;

@@ -98,7 +98,7 @@ function xfrm(spPr: Element | null): Frame | null {
 /** Placeholder lookup in layout / master by type and idx. */
 function findPh(docs: (Document | null)[], ph: Element | null): Element | null {
   if (!ph) return null;
-  const type = ph.getAttribute('type') ?? 'body';
+  const type = ph.getAttribute('type') ?? 'obj';
   const idx = ph.getAttribute('idx');
   for (const d of docs) {
     if (!d) continue;
@@ -106,8 +106,37 @@ function findPh(docs: (Document | null)[], ph: Element | null): Element | null {
       const p2 = desc(sp, 'p:ph');
       if (!p2) continue;
       const t2 = p2.getAttribute('type') ?? 'body';
-      if ((idx && p2.getAttribute('idx') === idx) || t2 === type || (type === 'ctrTitle' && t2 === 'title') || (type === 'subTitle' && t2 === 'body')) return sp;
+      const match = (idx && p2.getAttribute('idx') === idx) || t2 === type || (type === 'ctrTitle' && t2 === 'title') || (type === 'subTitle' && t2 === 'body') || (type === 'obj' && t2 === 'body');
+      // only useful if it defines a position; otherwise keep looking (layout -> master)
+      if (match && xfrm(kid(sp, 'p:spPr'))) return sp;
     }
+  }
+  return null;
+}
+
+/** Default font size of a placeholder from layout/master list styles or the master text styles. */
+function phSize(docs: (Document | null)[], ph: Element | null, lvl: number): number | null {
+  if (!ph) return null;
+  const type = ph.getAttribute('type') ?? 'obj';
+  const idx = ph.getAttribute('idx');
+  for (const d of docs) {
+    if (!d) continue;
+    for (const sp of d.getElementsByTagName('p:sp')) {
+      const p2 = desc(sp, 'p:ph');
+      if (!p2) continue;
+      const t2 = p2.getAttribute('type') ?? 'obj';
+      const match = (idx && p2.getAttribute('idx') === idx) || t2 === type || (type === 'ctrTitle' && t2 === 'title') || (type === 'subTitle' && t2 === 'body') || (type === 'obj' && t2 === 'body');
+      if (!match) continue;
+      const sz = desc(desc(desc(sp, 'a:lstStyle'), `a:lvl${lvl + 1}pPr`), 'a:defRPr')?.getAttribute('sz');
+      if (sz) return Number(sz) / 100;
+    }
+  }
+  const master = docs[docs.length - 1];
+  const ts = master?.getElementsByTagName('p:txStyles')[0];
+  if (ts) {
+    const st = type === 'title' || type === 'ctrTitle' ? 'p:titleStyle' : type === 'body' || type === 'obj' || type === 'subTitle' ? 'p:bodyStyle' : 'p:otherStyle';
+    const sz = desc(desc(kid(ts, st), `a:lvl${lvl + 1}pPr`), 'a:defRPr')?.getAttribute('sz');
+    if (sz) return Number(sz) / 100;
   }
   return null;
 }
@@ -147,7 +176,7 @@ function defaultSize(phType: string | null): number {
   return 18;
 }
 
-function drawText(ctx: Ctx, txBody: Element, f: Frame, phType: string | null, fallbackColor: string) {
+function drawText(ctx: Ctx, txBody: Element, f: Frame, phType: string | null, fallbackColor: string, defSize?: (lvl: number) => number | null) {
   const { doc } = ctx;
   const bodyPr = kid(txBody, 'a:bodyPr');
   const lIns = num(bodyPr?.getAttribute('lIns'), 91440) / EMU;
@@ -171,14 +200,14 @@ function drawText(ctx: Ctx, txBody: Element, f: Frame, phType: string | null, fa
     for (const r of p.children) {
       if (r.tagName !== 'a:r' && r.tagName !== 'a:br' && r.tagName !== 'a:fld') continue;
       const rPr = kid(r, 'a:rPr');
-      const size = (num(rPr?.getAttribute('sz'), 0) / 100 || endSize || defaultSize(phType) - lvl * 2) * scale;
+      const size = (num(rPr?.getAttribute('sz'), 0) / 100 || endSize || defSize?.(lvl) || defaultSize(phType) - lvl * 2) * scale;
       const bold = rPr?.getAttribute('b') === '1';
       const italic = rPr?.getAttribute('i') === '1';
       const col = color(kid(rPr, 'a:solidFill'), ctx.theme) ?? fallbackColor;
       if (r.tagName === 'a:br') runs.push({ text: '\n', size, bold, italic, color: col });
       else runs.push({ text: kid(r, 'a:t')?.textContent ?? '', size, bold, italic, color: col });
     }
-    const pSize = runs[0]?.size ?? (endSize || defaultSize(phType)) * scale;
+    const pSize = runs[0]?.size ?? (endSize || defSize?.(lvl) || defaultSize(phType)) * scale;
     const indent = lvl * 18 + (bullet ? pSize * 0.9 : 0);
     // word wrap
     let cur: Line = { segs: [], align: algn, size: pSize, indent, bullet };
@@ -303,7 +332,7 @@ async function drawShapes(ctx: Ctx, tree: Element, slidePath: string, relMap: Ma
       if (tx && tx.textContent?.trim()) {
         const phType = ph ? ph.getAttribute('type') ?? 'body' : null;
         const fb = fill && luminance(fill) < 0.45 ? '#ffffff' : ctx.theme.dk1 ? `#${ctx.theme.dk1}` : '#000000';
-        drawText(ctx, tx, f, phType, fb);
+        drawText(ctx, tx, f, phType, fb, (lvl) => phSize(phDocs, ph, lvl));
       }
       continue;
     }
@@ -391,7 +420,7 @@ async function convert(file: File, progress: (s: string) => void) {
       theme[name] = v?.getAttribute('val') ?? v?.getAttribute('lastClr') ?? '';
       if (v?.tagName === 'a:sysClr') theme[name] = v.getAttribute('lastClr') ?? (v.getAttribute('val') === 'window' ? 'FFFFFF' : '000000');
     }
-  const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: W > H ? 'landscape' : 'portrait' });
+  const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: W > H ? 'landscape' : 'portrait', compress: true });
   // Unicode font if needed
   let allText = '';
   for (const p of slidePaths) allText += (await zip.file(p)?.async('string'))?.replace(/<[^>]+>/g, ' ') ?? '';
@@ -480,7 +509,7 @@ const mount: ToolMount = (root, ctx) => {
           }
         }, 'Converting…'),
     });
-    setChildren(work, h('div', { class: 'tk-file' }, icon('presentation'), h('span', { class: 'tk-file-name' }, f.name), h('span', { class: 'tk-file-size' }, formatBytes(f.size))), h('div', { class: 'tk-row' }, btn, status));
+    setChildren(work, h('div', { class: 'tk-file' }, icon('monitor'), h('span', { class: 'tk-file-name' }, f.name), h('span', { class: 'tk-file-size' }, formatBytes(f.size))), h('div', { class: 'tk-row' }, btn, status));
     btn.click();
   }
   root.append(

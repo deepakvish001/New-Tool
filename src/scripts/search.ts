@@ -7,6 +7,8 @@ export interface IndexTool {
   cat: string;
   kw: string;
   popular: boolean;
+  /** 1..N hand-picked order, 100 other popular, 0 not popular. */
+  rank: number;
   accepts: string[];
   isNew: boolean;
 }
@@ -34,6 +36,7 @@ export function loadIndex(): Promise<SearchIndex> {
         cat,
         kw,
         popular: !!popular,
+        rank: popular,
         accepts: accepts ? accepts.split(',') : [],
         isNew: !!isNew,
       }));

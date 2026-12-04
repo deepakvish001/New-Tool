@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import nodes from 'lucide-static/icon-nodes.json';
-import { TOOLS } from '../tools/registry';
+import { TOOLS, popularRank } from '../tools/registry';
 import { CATEGORIES } from '../tools/categories';
 
 const svg = (name: string) => {
@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     t.description,
     t.category,
     [...(t.keywords ?? []), ...(t.also ?? [])].join(' '),
-    t.popular ? 1 : 0,
+    popularRank(t),
     (t.accepts ?? []).join(','),
     t.isNew ? 1 : 0,
   ]);

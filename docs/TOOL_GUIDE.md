@@ -198,7 +198,7 @@ CSS classes available (see `src/styles/global.css`, prefix `tk-`): `tk-panel tk-
 Run your own dev server (unique port and cache dir so you don't clash with others):
 
 ```bash
-VITE_CACHE_DIR=node_modules/.vite-<group> npx astro dev --port <port> --host 127.0.0.1
+VITE_CACHE_DIR=node_modules/.vite-<group> npx astro dev --port <port> --host 127.0.0.1 --ignore-lock
 ```
 
 Smoke-test your tools (each page must mount with no console errors):

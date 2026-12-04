@@ -42,7 +42,7 @@ export async function openPalette(initial = '') {
     if (!q) {
       const recent = getRecent().map((s) => index.bySlug[s]).filter(Boolean).slice(0, 6);
       const favs = getFavorites().map((s) => index.bySlug[s]).filter(Boolean).slice(0, 6);
-      const popular = index.tools.filter((t) => t.popular).slice(0, 8);
+      const popular = index.tools.filter((t) => t.popular).sort((a, b) => a.rank - b.rank).slice(0, 8);
       items = [];
       html += group('Favorites', favs, index);
       html += group('Recently used', recent.filter((t) => !favs.includes(t)), index);

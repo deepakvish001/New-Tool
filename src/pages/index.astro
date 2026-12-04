@@ -5,7 +5,7 @@ import ToolCard from '../components/ToolCard.astro';
 import { TOOLS, CATEGORIES, toolsIn, popularTools } from '../tools/registry';
 import { SITE } from '../site.config';
 
-const popular = popularTools(16);
+const popular = popularTools(24);
 const newTools = TOOLS.filter((t) => t.isNew).slice(0, 8);
 const jsonLd = {
   '@context': 'https://schema.org',

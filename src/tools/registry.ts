@@ -47,8 +47,24 @@ export function relatedTools(t: ToolMeta, n = 8): ToolMeta[] {
     .map((v) => v.x);
 }
 
+/** Hand-picked order for the home page; other tools flagged popular follow. */
+const HOME_POPULAR = [
+  'image-compress', 'pdf-merge', 'image-resize', 'qr-generator', 'pdf-compress', 'json-formatter',
+  'word-counter', 'image-convert', 'pdf-to-images', 'images-to-pdf', 'password-generator', 'income-tax-calculator',
+  'photo-editor', 'case-converter', 'emi-calculator', 'gst-calculator', 'pdf-split', 'video-to-gif',
+  'upi-qr-generator', 'image-crop', 'pdf-sign', 'csv-to-json', 'audio-trimmer', 'screen-recorder',
+];
+
+/** 1..N for hand-picked tools, 100 for other popular tools, 0 otherwise. */
+export function popularRank(t: ToolMeta): number {
+  const i = HOME_POPULAR.indexOf(t.slug);
+  return i >= 0 ? i + 1 : t.popular ? 100 : 0;
+}
+
 export function popularTools(n = 16): ToolMeta[] {
-  return TOOLS.filter((t) => t.popular).slice(0, n);
+  const picked = HOME_POPULAR.map((s) => TOOL_MAP[s]).filter(Boolean);
+  const rest = TOOLS.filter((t) => t.popular && !picked.includes(t));
+  return [...picked, ...rest].slice(0, n);
 }
 
 // --- Validation ------------------------------------------------------------

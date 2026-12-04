@@ -1,12 +1,32 @@
 # ToolNest
 
-A fast, private collection of 600+ free online tools for images, PDFs, data, code, text, design, media, business and more. Every tool runs **entirely in the browser**: files are never uploaded.
+A fast, private collection of 680 free online tools for images, PDFs, data, code, text, design, media, business and more. Every tool runs **entirely in the browser**: files are never uploaded.
 
 - Static site built with [Astro](https://astro.build), plain TypeScript tools, no backend.
 - One page per tool (`/tools/<slug>/`) with SEO metadata, JSON-LD, FAQ and related tools.
 - Search all tools with <kbd>Ctrl</kbd>+<kbd>K</kbd>, favorites and recently used tools, dark mode.
 - "Universal drop" on the home page: drop any file and pick a tool to open it with.
 - Installable PWA that keeps working offline.
+
+## What's inside
+
+| Category | Tools | Highlights |
+|---|---|---|
+| Images | 121 | photo editor, compressor, resizer, converters (incl. HEIC), OCR, passport photo, effects, favicons, mockups, GIF maker |
+| PDF | 68 | merge, split, compress, edit, sign, organize, protect/unlock (AES-256), watermark, page numbers, PDF ⇄ images, Word/PowerPoint/Excel to PDF |
+| Data | 51 | CSV Studio (500k+ rows), JSON Studio, CSV/JSON/YAML/XML/TOML/Excel/SQL converters, statistics |
+| Developer | 167 | regex tester, diff, JWT, hashes, Base64, cron, cURL converter (13 languages), HTTP client, playgrounds, subnet calculator |
+| Text | 84 | word counter, case converters, diff, Markdown editor, fancy text, text to speech, typing test, handwriting |
+| Design | 75 | color tools, palettes, gradients, CSS generators, contrast checker, SVG optimizer, code to image |
+| Files | 22 | ZIP create/extract, hex viewer, batch rename, duplicate finder, file splitter, encoding converter |
+| Utilities | 104 | scientific calculator, unit converters, finance calculators, QR codes and barcodes, timers |
+| Business | 49 | invoices, quotes, receipts and purchase orders as PDFs, margin/markup/ROI/ad metrics |
+| Social | 62 | post image templates for every platform, character counter, thread splitter, caption tools |
+| Security | 41 | passwords, encryption, 2FA (TOTP), SSH/RSA keys, bcrypt, steganography, metadata removal |
+| Media | 53 | audio trimmer, MP3 converter, screen/voice/webcam recorder, video to GIF, tuner, metronome |
+| India | 35 | income tax (new vs old regime), GST, GST invoice, UPI QR, PAN/GSTIN/Aadhaar checks, PPF/FD/RD/EPF/HRA |
+
+Counts include tools listed in more than one category (680 unique tools, 134 of them marked "New").
 
 ## Quick start
 

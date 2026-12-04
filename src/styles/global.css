@@ -1845,3 +1845,11 @@ kbd,
 .tk-code {
   font-variant-ligatures: none;
 }
+@media (max-width: 640px) {
+  .page-head .ph-icon {
+    display: none;
+  }
+  .page-head {
+    gap: 10px;
+  }
+}

@@ -4,7 +4,11 @@ import sitemap from '@astrojs/sitemap';
 
 // Public URL of the deployed site (used for sitemap, canonical and Open Graph URLs).
 // Set SITE_URL when building for production, e.g. SITE_URL=https://example.com npm run build
-const SITE_URL = process.env.SITE_URL || 'https://toolnest.example.com';
+// On Vercel the production domain is picked up automatically when SITE_URL is not set.
+const SITE_URL =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+  'https://toolnest.example.com';
 
 export default defineConfig({
   site: SITE_URL,

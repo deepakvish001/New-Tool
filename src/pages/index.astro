@@ -96,7 +96,7 @@ const features = [
     )}
 
     <section class="section">
-      <div class="info-grid">
+      <div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
         {features.map((f) => (
           <div class="info-card">
             <div class="cat-dot" style="--cat:var(--accent);width:40px;height:40px;font-size:20px;border-radius:12px;margin-bottom:10px"><Icon name={f.icon} /></div>

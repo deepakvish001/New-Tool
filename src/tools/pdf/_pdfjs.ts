@@ -1,0 +1,215 @@
+/**
+ * pdf.js setup shared by every PDF tool: worker, standard fonts, CMaps and wasm
+ * decoders are all served from our own build (no CDN), so rendering works offline.
+ */
+import * as pdfjs from 'pdfjs-dist';
+import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+export { pdfjs };
+export type { PDFDocumentProxy, PDFPageProxy };
+
+// Font / CMap / wasm files that pdf.js fetches on demand. Vite turns each into a URL.
+const ASSETS = import.meta.glob(
+  [
+    '../../../node_modules/pdfjs-dist/standard_fonts/*.{pfb,ttf}',
+    '../../../node_modules/pdfjs-dist/cmaps/*.bcmap',
+    '../../../node_modules/pdfjs-dist/wasm/*.{wasm,js}',
+  ],
+  { query: '?url', import: 'default', eager: true },
+) as Record<string, string>;
+
+const assetIndex = new Map<string, string>();
+for (const [path, url] of Object.entries(ASSETS)) {
+  const m = /pdfjs-dist\/(standard_fonts|cmaps|wasm)\/([^/]+)$/.exec(path);
+  if (m) assetIndex.set(`${m[1]}/${m[2]}`, url);
+}
+
+/** Serves pdf.js binary data (fonts, cmaps, wasm) from bundled asset URLs. */
+class BundledDataFactory {
+  constructor(_o: unknown) {}
+  async fetch({ kind, filename }: { kind: string; filename: string }): Promise<Uint8Array> {
+    const dir = kind === 'cMapUrl' ? 'cmaps' : kind === 'standardFontDataUrl' ? 'standard_fonts' : 'wasm';
+    const url = assetIndex.get(`${dir}/${filename}`);
+    if (!url) throw new Error(`Missing PDF asset ${dir}/${filename}`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Could not load ${filename}`);
+    return new Uint8Array(await res.arrayBuffer());
+  }
+}
+
+export class PasswordError extends Error {
+  constructor(public wrong: boolean) {
+    super(wrong ? 'The password is incorrect.' : 'This PDF is password protected.');
+  }
+}
+
+/**
+ * Open a PDF with pdf.js. `bytes` is copied (pdf.js transfers its buffer to the worker).
+ * Throws PasswordError when a password is needed or wrong.
+ */
+export async function openPdfjs(bytes: Uint8Array, password?: string): Promise<PDFDocumentProxy> {
+  const task = pdfjs.getDocument({
+    data: bytes.slice(),
+    password,
+    BinaryDataFactory: BundledDataFactory,
+    cMapUrl: 'bundled/',
+    standardFontDataUrl: 'bundled/',
+    wasmUrl: 'bundled/',
+    cMapPacked: true,
+    useWorkerFetch: false,
+    verbosity: 0,
+    isEvalSupported: false,
+  } as any);
+  let pwReason = 0;
+  task.onPassword = (_update: (pw: string) => void, reason: number) => {
+    pwReason = reason;
+    task.destroy();
+  };
+  try {
+    return await task.promise;
+  } catch (e: any) {
+    if (pwReason || e?.name === 'PasswordException') throw new PasswordError(pwReason === 2 || e?.code === 2);
+    throw friendlyPdfError(e);
+  }
+}
+
+export function friendlyPdfError(e: any): Error {
+  const msg = String(e?.message ?? e ?? '');
+  if (e?.name === 'InvalidPDFException' || /Invalid PDF|No password given|xref|startxref|not a PDF/i.test(msg))
+    return new Error('This file is not a valid PDF or it is damaged.');
+  return e instanceof Error ? e : new Error(msg || 'Could not read this PDF.');
+}
+
+export interface RenderOpts {
+  /** Scale relative to 72 dpi (1 = 72 dpi). */
+  scale?: number;
+  /** Fit inside this width in CSS px (overrides scale). */
+  width?: number;
+  /** Fit inside a box (overrides width/scale). */
+  fit?: { w: number; h: number };
+  /** Extra rotation in degrees (multiple of 90) applied on top of the page rotation. */
+  rotation?: number;
+  background?: string;
+  /** Render annotations / form fields (default true). */
+  annotations?: boolean;
+  intent?: 'display' | 'print';
+  signal?: AbortSignal;
+}
+
+/** Render a page into a new canvas. */
+export async function renderPage(page: PDFPageProxy, o: RenderOpts = {}): Promise<HTMLCanvasElement> {
+  const rotation = (((page.rotate + (o.rotation ?? 0)) % 360) + 360) % 360;
+  const base = page.getViewport({ scale: 1, rotation });
+  let scale = o.scale ?? 1;
+  if (o.fit) scale = Math.min(o.fit.w / base.width, o.fit.h / base.height);
+  else if (o.width) scale = o.width / base.width;
+  // Keep canvases below browser limits (~16k px side, ~100 MP area).
+  const maxSide = 12000;
+  const maxArea = 60e6;
+  scale = Math.min(scale, maxSide / base.width, maxSide / base.height, Math.sqrt(maxArea / (base.width * base.height)));
+  const vp = page.getViewport({ scale, rotation });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(vp.width));
+  canvas.height = Math.max(1, Math.round(vp.height));
+  // pdf.js uses an opaque context when given `canvas`; pass a context for transparent output.
+  const transparent = !!o.background && /rgba?\(.*,\s*0(\.0+)?\)\s*$|transparent/i.test(o.background);
+  const task = page.render({
+    ...(transparent ? { canvas: null, canvasContext: canvas.getContext('2d')! } : { canvas }),
+    viewport: vp,
+    background: o.background ?? 'rgb(255,255,255)',
+    annotationMode: o.annotations === false ? pdfjs.AnnotationMode.DISABLE : pdfjs.AnnotationMode.ENABLE_FORMS,
+    intent: o.intent ?? 'display',
+  } as any);
+  const onAbort = () => task.cancel();
+  o.signal?.addEventListener('abort', onAbort);
+  try {
+    await task.promise;
+  } finally {
+    o.signal?.removeEventListener('abort', onAbort);
+  }
+  return canvas;
+}
+
+export interface TextLine {
+  text: string;
+  /** Top of the line in viewport units (points, y down). */
+  y: number;
+  x: number;
+  /** Approximate font size in points. */
+  size: number;
+  bold: boolean;
+}
+
+/** Extract text from a page grouped into visual lines (top to bottom). */
+export async function pageLines(page: PDFPageProxy): Promise<TextLine[]> {
+  const vp = page.getViewport({ scale: 1 });
+  const tc = await page.getTextContent();
+  type It = { str: string; x: number; y: number; w: number; size: number; font: string; eol: boolean };
+  const items: It[] = [];
+  for (const it of tc.items as any[]) {
+    if (typeof it.str !== 'string') continue;
+    const tr = pdfjs.Util.transform(vp.transform, it.transform);
+    const size = Math.hypot(tr[2], tr[3]) || Math.abs(it.height) || 10;
+    items.push({ str: it.str, x: tr[4], y: tr[5], w: it.width * (vp.scale || 1), size, font: it.fontName, eol: !!it.hasEOL });
+  }
+  const styles = tc.styles as Record<string, any>;
+  const lines: { items: It[]; y: number; size: number }[] = [];
+  for (const it of items) {
+    if (!it.str && !it.eol) continue;
+    let line = lines.length ? lines[lines.length - 1] : null;
+    // Same baseline (within 40% of font size) continues the line.
+    if (!line || Math.abs(line.y - it.y) > Math.max(2, Math.min(line.size, it.size) * 0.4)) {
+      line = lines.find((l) => Math.abs(l.y - it.y) <= Math.max(2, Math.min(l.size, it.size) * 0.4)) ?? null;
+      if (!line) {
+        line = { items: [], y: it.y, size: it.size };
+        lines.push(line);
+      }
+    }
+    if (it.str) line.items.push(it);
+    line.size = Math.max(line.size, it.size);
+  }
+  const out: TextLine[] = [];
+  for (const l of lines) {
+    if (!l.items.length) continue;
+    l.items.sort((a, b) => a.x - b.x);
+    let text = '';
+    let lastEnd = -Infinity;
+    for (const it of l.items) {
+      if (text && !/\s$/.test(text) && !/^\s/.test(it.str)) {
+        const gap = it.x - lastEnd;
+        if (gap > it.size * 0.15) text += gap > it.size * 2.5 ? '    ' : ' ';
+      }
+      text += it.str;
+      lastEnd = it.x + it.w;
+    }
+    const fontName = String(styles[l.items[0].font]?.fontFamily ?? '') + ' ' + l.items[0].font;
+    out.push({
+      text: text.replace(/\s+$/, ''),
+      y: l.y - l.size,
+      x: l.items[0].x,
+      size: Math.round(l.size * 10) / 10,
+      bold: /bold|black|heavy|semibold/i.test(fontName),
+    });
+  }
+  out.sort((a, b) => a.y - b.y || a.x - b.x);
+  return out;
+}
+
+/** Plain text of a page with line breaks and blank lines between paragraphs. */
+export async function pageText(page: PDFPageProxy): Promise<string> {
+  const lines = await pageLines(page);
+  let txt = '';
+  let prev: TextLine | null = null;
+  for (const l of lines) {
+    if (prev) {
+      const gap = l.y - (prev.y + prev.size);
+      txt += gap > Math.max(prev.size, l.size) * 0.9 ? '\n\n' : '\n';
+    }
+    txt += l.text;
+    prev = l;
+  }
+  return txt;
+}

@@ -167,7 +167,8 @@ const inFinder = (r: number, c: number, n: number) => (r < 7 && c < 7) || (r < 7
 function drawCanvas(m: Matrix, st: Style, px: number, logo: HTMLImageElement | null): HTMLCanvasElement {
   const total = m.size + st.margin * 2;
   const scale = Math.max(1, Math.floor(px / total));
-  const W = total * scale;
+  // exact requested size; the QR is drawn at a whole-pixel module size and centred
+  const W = Math.max(px, total * scale);
   const c = document.createElement('canvas');
   c.width = W;
   c.height = W;
@@ -177,7 +178,7 @@ function drawCanvas(m: Matrix, st: Style, px: number, logo: HTMLImageElement | n
     g.fillRect(0, 0, W, W);
   }
   g.fillStyle = st.fg;
-  const o = st.margin * scale;
+  const o = Math.floor((W - m.size * scale) / 2);
   const rr = (x: number, y: number, w: number, hh: number, r: number) => {
     g.beginPath();
     g.roundRect(x, y, w, hh, r);

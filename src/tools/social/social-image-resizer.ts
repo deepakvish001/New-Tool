@@ -179,7 +179,7 @@ const mount: ToolMount = (root, ctx) => {
       busy(all, async () => {
         const list = SIZES.filter((s) => chosen.has(s.id));
         if (!list.length) return toast('Choose at least one size', 'error');
-        const files = [];
+        const files: { name: string; data: Blob }[] = [];
         for (const s of list) {
           const { blob, name } = await encode(s);
           files.push({ name, data: blob });

@@ -146,7 +146,7 @@ export function codePanel(title = 'Code') {
 // ---------------------------------------------------------------------------
 // Preview stage
 // ---------------------------------------------------------------------------
-export type StageBg = 'grid' | 'light' | 'dark' | 'checker';
+export type StageBg = 'grid' | 'light' | 'dark' | 'checker' | 'none';
 export function stage(o: { bg?: StageBg; height?: number; switcher?: boolean } = {}) {
   ensureStyles();
   const inner = h('div', { style: 'display:contents' });

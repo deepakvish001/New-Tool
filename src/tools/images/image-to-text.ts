@@ -130,7 +130,7 @@ const mount: ToolMount = (root, ctx) => {
     try {
       const langs = [lang1.value, lang2.value].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join('+');
       const w = await getWorker(langs);
-      await w.setParameters({ tessedit_pageseg_mode: psm.value, preserve_interword_spaces: '1' });
+      await w.setParameters({ tessedit_pageseg_mode: psm.value, preserve_interword_spaces: '1', user_defined_dpi: '300' });
       const c = prep();
       const res = await w.recognize(c, {}, { text: true, blocks: true });
       const data = res.data;

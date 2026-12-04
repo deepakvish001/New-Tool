@@ -94,7 +94,7 @@ async function readTables(buf: ArrayBuffer, rep: FontReport): Promise<Tables | n
       const off = v.getUint32(o + 4);
       const comp = v.getUint32(o + 8);
       const orig = v.getUint32(o + 12);
-      let data = new Uint8Array(buf, off, comp);
+      let data: Uint8Array = new Uint8Array(buf, off, comp);
       if (comp < orig) data = await inflate(data);
       tables.set(t, new DataView(data.buffer, data.byteOffset, data.byteLength));
       rep.tables.push(t.trim());

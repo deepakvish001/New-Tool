@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" noindex>
+  <div class="container-narrow" style="text-align:center;padding-top:40px">
+    <div class="ph-icon" style="margin:0 auto 16px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--accent-soft);color:var(--accent)"><Icon name="search" /></div>
+    <h1>Page not found</h1>
+    <p class="muted">The page you are looking for does not exist. Try searching for the tool instead.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+      <button class="btn btn-primary" type="button" data-open-palette><Icon name="search" /> Search tools</button>
+      <a class="btn" href="/">Go home</a>
+    </div>
+  </div>
+</Base>

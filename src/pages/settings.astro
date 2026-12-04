@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Settings" description="Theme and local data settings." activeNav="settings" noindex>
+  <div class="container-narrow">
+    <div class="page-head">
+      <div class="ph-icon"><Icon name="settings" /></div>
+      <div><h1>Settings</h1><p class="ph-desc">Preferences are stored only in this browser.</p></div>
+    </div>
+    <div class="tk">
+      <section class="tk-panel">
+        <div class="tk-panel-title">Appearance</div>
+        <div class="tk-seg" role="group" data-theme-seg>
+          <button type="button" data-v="system">System</button>
+          <button type="button" data-v="light">Light</button>
+          <button type="button" data-v="dark">Dark</button>
+        </div>
+      </section>
+      <section class="tk-panel">
+        <div class="tk-panel-title">Your data</div>
+        <p class="muted">Favorites, recent tools and tool preferences live in this browser's local storage. Nothing is synced or sent anywhere.</p>
+        <div class="tk-row">
+          <button class="tk-btn" type="button" data-clear="favorites">Clear favorites</button>
+          <button class="tk-btn" type="button" data-clear="recent">Clear recent tools</button>
+          <button class="tk-btn danger" type="button" data-clear="all">Reset everything</button>
+        </div>
+      </section>
+      <section class="tk-panel">
+        <div class="tk-panel-title">Install as an app</div>
+        <p class="muted" style="margin:0">Use your browser's “Install app” or “Add to Home screen” option. Tools you have opened keep working offline.</p>
+      </section>
+    </div>
+  </div>
+</Base>
+<script>
+  import { setThemePref } from '../scripts/app';
+  import { clearFavorites, clearRecent } from '../lib/storage';
+  import { toast } from '../lib/ui';
+  const seg = document.querySelector<HTMLElement>('[data-theme-seg]')!;
+  const sync = () => {
+    const cur = localStorage.getItem('tn:theme') || 'system';
+    seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === cur)));
+  };
+  seg.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    setThemePref(b.dataset.v as 'light' | 'dark' | 'system');
+    sync();
+  });
+  sync();
+  document.querySelectorAll<HTMLButtonElement>('[data-clear]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const what = b.dataset.clear;
+      if (what === 'favorites') clearFavorites();
+      if (what === 'recent') clearRecent();
+      if (what === 'all') {
+        if (!confirm('Reset all local data for this site?')) return;
+        Object.keys(localStorage).filter((k) => k.startsWith('tn:')).forEach((k) => localStorage.removeItem(k));
+        sync();
+      }
+      toast('Done');
+    }),
+  );
+</script>

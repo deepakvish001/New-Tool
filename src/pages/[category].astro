@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { CATEGORIES, toolsIn } from '../tools/registry';
+import type { CategoryMeta } from '../tools/types';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.id }, props: { cat: c } }));
+}
+const { cat } = Astro.props as { cat: CategoryMeta };
+const tools = toolsIn(cat.id);
+const featured = tools.filter((t) => t.featured).slice(0, 6);
+const others = CATEGORIES.filter((c) => c.id !== cat.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${cat.name} tools`,
+  description: cat.description,
+  hasPart: tools.slice(0, 50).map((t) => ({ '@type': 'SoftwareApplication', name: t.name, url: new URL(`/tools/${t.slug}/`, Astro.site).toString() })),
+};
+---
+<Base title={`${tools.length} Free ${cat.name} Tools Online`} description={cat.description} activeCategory={cat.id} jsonLd={jsonLd}>
+  <div class="container" style={`--cat:${cat.color}`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>{cat.name}</span></nav>
+    <div class="page-head">
+      <div class="ph-icon"><Icon name={cat.icon} /></div>
+      <div>
+        <h1>{cat.name} tools</h1>
+        <p class="ph-desc">{cat.tagline} {cat.description}</p>
+        <div class="ph-meta">
+          <span class="chip chip-accent">{tools.length} tools</span>
+          <span class="chip chip-success"><Icon name="shield-check" /> Everything runs locally</span>
+        </div>
+      </div>
+    </div>
+
+    {featured.length > 0 && (
+      <section class="section" style="margin-top:24px">
+        <div class="section-head"><h2>Featured</h2></div>
+        <div class="tool-grid">{featured.map((t) => <ToolCard tool={t} />)}</div>
+      </section>
+    )}
+
+    <section class="section" style="margin-top:32px">
+      <div class="section-head"><h2>All {cat.name} tools</h2></div>
+      <div class="filter-bar">
+        <input class="tk-input" type="search" placeholder={`Filter ${tools.length} ${cat.name.toLowerCase()} tools…`} data-filter aria-label="Filter tools" />
+        <select class="tk-select" style="width:auto" data-sort aria-label="Sort">
+          <option value="recommended">Recommended</option>
+          <option value="az">A–Z</option>
+          <option value="popular">Popular first</option>
+          <option value="new">New first</option>
+        </select>
+      </div>
+      <div class="tool-grid" data-grid>
+        {tools.map((t) => <ToolCard tool={t} />)}
+      </div>
+      <p class="empty-state" data-empty hidden>No tools match your filter.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Other categories</h2></div>
+      <div class="cat-grid">
+        {others.map((c) => (
+          <a class="cat-card" href={`/${c.id}/`} style={`--cat:${c.color}`}>
+            <div class="cat-head">
+              <span class="cat-icon"><Icon name={c.icon} /></span>
+              <div><h3>{c.name}</h3><div class="cat-count">{toolsIn(c.id).length} tools</div></div>
+            </div>
+            <p>{c.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const input = document.querySelector<HTMLInputElement>('[data-filter]')!;
+  const sort = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.tool-card')];
+  const original = [...cards];
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = !q || q.split(/\s+/).every((w) => (c.dataset.search ?? '').includes(w));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+  }
+  function doSort() {
+    let list = [...original];
+    const by = sort.value;
+    if (by === 'az') list.sort((a, b) => (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''));
+    if (by === 'popular') list.sort((a, b) => Number(!!b.dataset.popular) - Number(!!a.dataset.popular));
+    if (by === 'new') list.sort((a, b) => Number(!!b.dataset.new) - Number(!!a.dataset.new));
+    if (by === 'recommended')
+      list.sort((a, b) => Number(!!b.dataset.popular) - Number(!!a.dataset.popular) || original.indexOf(a) - original.indexOf(b));
+    grid.append(...list);
+  }
+  input.addEventListener('input', apply);
+  sort.addEventListener('change', doSort);
+  doSort();
+</script>

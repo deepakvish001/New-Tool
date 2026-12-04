@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-*/
+.astro/
+.vite-*/
+.env
+.env.*
+*.log
+.DS_Store
+/tmp/

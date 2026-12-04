@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { TOOLS, CATEGORIES } from '../tools/registry';
+---
+<Base title={`All ${TOOLS.length} Free Online Tools`} description={`Browse all ${TOOLS.length} free browser-based tools by category. No uploads, no sign-up.`} activeNav="all">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>All tools</span></nav>
+    <div class="page-head">
+      <div class="ph-icon"><Icon name="layout-grid" /></div>
+      <div>
+        <h1>All tools</h1>
+        <p class="ph-desc">Every one of our {TOOLS.length} tools, grouped by category. Type to filter.</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input class="tk-input" type="search" placeholder={`Filter ${TOOLS.length} tools…`} data-filter aria-label="Filter tools" autofocus />
+    </div>
+    {CATEGORIES.map((c) => {
+      const list = TOOLS.filter((t) => t.category === c.id);
+      return list.length ? (
+        <section class="section" style="margin-top:28px" data-group>
+          <div class="section-head">
+            <h2 style={`display:flex;align-items:center;gap:10px`}><span class="cat-dot" style={`--cat:${c.color}`}><Icon name={c.icon} /></span>{c.name} <span class="muted" style="font-weight:500;font-size:.9rem">{list.length}</span></h2>
+            <a href={`/${c.id}/`}>Open category →</a>
+          </div>
+          <div class="tool-grid">{list.map((t) => <ToolCard tool={t} />)}</div>
+        </section>
+      ) : null;
+    })}
+    <p class="empty-state" data-empty hidden>No tools match your filter.</p>
+  </div>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-filter]')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let total = 0;
+    for (const g of groups) {
+      let shown = 0;
+      g.querySelectorAll<HTMLElement>('.tool-card').forEach((c) => {
+        const ok = !q || q.split(/\s+/).every((w) => (c.dataset.search ?? '').includes(w));
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.hidden = shown === 0;
+      total += shown;
+    }
+    empty.hidden = total > 0;
+  }
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) input.value = q;
+  input.addEventListener('input', apply);
+  apply();
+</script>

@@ -1,0 +1,31 @@
+---
+// Server-rendered Lucide icon by kebab-case name (https://lucide.dev/icons).
+import nodes from 'lucide-static/icon-nodes.json';
+interface Props {
+  name: string;
+  class?: string;
+  size?: number | string;
+  strokeWidth?: number;
+}
+const { name, class: cls = '', size, strokeWidth = 2 } = Astro.props;
+const all = nodes as unknown as Record<string, [string, Record<string, string>][]>;
+const node = all[name] ?? all['circle'];
+const esc = (v: string) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const inner = node
+  .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}/>`)
+  .join('');
+const style = size ? `width:${size}${typeof size === 'number' ? 'px' : ''};height:${size}${typeof size === 'number' ? 'px' : ''}` : undefined;
+---
+<svg
+  class={`icon ${cls}`}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  style={style}
+  set:html={inner}
+/>

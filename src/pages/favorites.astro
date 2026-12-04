@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Favorite tools" description="Your favorite tools, saved in this browser." activeNav="favorites" noindex>
+  <div class="container">
+    <div class="page-head">
+      <div class="ph-icon" style="--cat:#f59e0b"><Icon name="star" /></div>
+      <div><h1>Favorites</h1><p class="ph-desc">Tools you starred. Saved only in this browser.</p></div>
+      <div class="ph-actions"><button class="btn" type="button" data-clear>Clear all</button></div>
+    </div>
+    <div class="tool-grid" data-grid></div>
+    <p class="empty-state" data-empty hidden>No favorites yet. Open any tool and tap the <strong>☆</strong> star to save it here.</p>
+  </div>
+</Base>
+<script>
+  import { loadIndex, toolCardHtml } from '../scripts/search';
+  import { getFavorites, clearFavorites } from '../lib/storage';
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  async function render() {
+    const idx = await loadIndex();
+    const tools = getFavorites().map((s) => idx.bySlug[s]).filter(Boolean);
+    grid.innerHTML = tools.map((t) => toolCardHtml(t, idx.cats)).join('');
+    empty.hidden = tools.length > 0;
+  }
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    if (confirm('Remove all favorites?')) {
+      clearFavorites();
+      render();
+    }
+  });
+  render();
+</script>

@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { TOOLS, CATEGORIES, toolsIn, popularTools } from '../tools/registry';
+import { SITE } from '../site.config';
+
+const popular = popularTools(16);
+const newTools = TOOLS.filter((t) => t.isNew).slice(0, 8);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: Astro.site?.toString(),
+  description: SITE.description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: new URL('/all-tools/?q={search_term_string}', Astro.site).toString(),
+    'query-input': 'required name=search_term_string',
+  },
+};
+const features = [
+  { icon: 'shield-check', title: '100% private', text: 'Files are processed by your own browser. Nothing is uploaded, ever.' },
+  { icon: 'zap', title: 'Instant', text: 'No upload queues or waiting. Results appear as you type or drop.' },
+  { icon: 'cloud-off', title: 'Works offline', text: 'Install it as an app and keep using your tools without internet.' },
+  { icon: 'sparkles', title: 'Free, no limits', text: 'No sign-up, no daily caps, no watermarks on your files.' },
+];
+---
+<Base title={`${SITE.name}: ${TOOLS.length}+ Free Online Tools, No Upload`} rawTitle activeNav="home" jsonLd={jsonLd}>
+  <div class="container">
+    <section class="hero">
+      <span class="chip chip-accent" style="margin-bottom:16px"><Icon name="shield-check" /> {TOOLS.length}+ tools · 0 uploads</span>
+      <h1>Every tool you need, <span class="grad">right in your browser.</span></h1>
+      <p class="lead">Images, PDFs, data, code, text, media and more. Everything is processed on your device, so your files never leave it.</p>
+
+      <div class="universal-drop" data-udrop>
+        <div class="ud-title">Drop any file to see what you can do with it</div>
+        <div class="ud-kinds">Image · PDF · CSV · JSON · ZIP · Text · Audio · Video · SVG · Word · Excel · Font</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" data-ud-pick><Icon name="upload" /> Choose file</button>
+          <button class="btn" type="button" data-open-palette><Icon name="search" /> Search tools</button>
+        </div>
+        <input type="file" multiple hidden data-ud-input />
+        <div class="ud-results" data-ud-results hidden></div>
+      </div>
+
+      <div class="hero-stats">
+        <span><b>{TOOLS.length}</b>tools</span>
+        <span><b>{CATEGORIES.length}</b>categories</span>
+        <span><b>0</b>uploads</span>
+        <span><b>100%</b>free</span>
+      </div>
+    </section>
+
+    <section class="section" data-mine hidden>
+      <div class="section-head">
+        <div><h2>Your tools</h2><p>Favorites and recently used, saved only in this browser.</p></div>
+        <a href="/favorites/">Manage →</a>
+      </div>
+      <div class="tool-grid" data-mine-grid></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>Most popular</h2><p>The tools people reach for every day.</p></div>
+        <a href="/all-tools/">All {TOOLS.length} tools →</a>
+      </div>
+      <div class="tool-grid">{popular.map((t) => <ToolCard tool={t} showCategory />)}</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Browse by category</h2><p>{CATEGORIES.length} categories, every tool free.</p></div></div>
+      <div class="cat-grid">
+        {CATEGORIES.map((c) => {
+          const list = toolsIn(c.id);
+          const top = [...list.filter((t) => t.featured || t.popular), ...list].filter((t, i, a) => a.indexOf(t) === i).slice(0, 5);
+          return (
+            <a class="cat-card" href={`/${c.id}/`} style={`--cat:${c.color}`}>
+              <div class="cat-head">
+                <span class="cat-icon"><Icon name={c.icon} /></span>
+                <div><h3>{c.name}</h3><div class="cat-count">{list.length} tools</div></div>
+              </div>
+              <p>{c.tagline}</p>
+              <ul>{top.map((t) => <li>{t.name}</li>)}</ul>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    {newTools.length > 0 && (
+      <section class="section">
+        <div class="section-head"><div><h2>New and unique</h2><p>Tools you won't find on most other sites.</p></div></div>
+        <div class="tool-grid">{newTools.map((t) => <ToolCard tool={t} showCategory />)}</div>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="info-grid">
+        {features.map((f) => (
+          <div class="info-card">
+            <div class="cat-dot" style="--cat:var(--accent);width:40px;height:40px;font-size:20px;border-radius:12px;margin-bottom:10px"><Icon name={f.icon} /></div>
+            <h2 style="font-size:1.05rem">{f.title}</h2>
+            <p class="muted" style="margin:0">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { loadIndex, toolCardHtml, type IndexTool } from '../scripts/search';
+  import { getFavorites, getRecent, saveHandoff } from '../lib/storage';
+
+  // ---- Your tools (favorites + recent) ----
+  loadIndex().then((idx) => {
+    const slugs = [...new Set([...getFavorites(), ...getRecent()])].slice(0, 12);
+    const tools = slugs.map((s) => idx.bySlug[s]).filter(Boolean);
+    if (!tools.length) return;
+    const sec = document.querySelector<HTMLElement>('[data-mine]')!;
+    sec.querySelector('[data-mine-grid]')!.innerHTML = tools.map((t) => toolCardHtml(t, idx.cats)).join('');
+    sec.hidden = false;
+  });
+
+  // ---- Universal drop ----
+  const box = document.querySelector<HTMLElement>('[data-udrop]')!;
+  const input = document.querySelector<HTMLInputElement>('[data-ud-input]')!;
+  const results = document.querySelector<HTMLElement>('[data-ud-results]')!;
+  let pending: File[] = [];
+
+  function kindOf(f: File): string[] {
+    const n = f.name.toLowerCase();
+    const t = f.type;
+    const k: string[] = [];
+    if (t === 'image/svg+xml' || n.endsWith('.svg')) k.push('svg', 'image');
+    else if (t.startsWith('image/') || /\.(heic|heif|avif|webp|bmp|ico|tiff?)$/.test(n)) k.push('image');
+    if (t === 'application/pdf' || n.endsWith('.pdf')) k.push('pdf');
+    if (n.endsWith('.csv') || n.endsWith('.tsv') || t === 'text/csv') k.push('csv');
+    if (n.endsWith('.json') || t === 'application/json') k.push('json');
+    if (n.endsWith('.zip') || t.includes('zip')) k.push('zip');
+    if (t.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac|opus)$/.test(n)) k.push('audio');
+    if (t.startsWith('video/') || /\.(mp4|webm|mov|mkv|avi)$/.test(n)) k.push('video');
+    if (/\.(ttf|otf|woff2?)$/.test(n)) k.push('font');
+    if (n.endsWith('.docx')) k.push('docx');
+    if (/\.(xlsx|xls|ods)$/.test(n)) k.push('xlsx');
+    if (!k.length && (t.startsWith('text/') || /\.(txt|md|html?|css|js|ts|xml|ya?ml|log|sql|ini|env)$/.test(n))) k.push('text');
+    k.push('any');
+    return k;
+  }
+
+  async function show(files: File[]) {
+    if (!files.length) return;
+    pending = files;
+    const idx = await loadIndex();
+    const kinds = new Set(files.flatMap(kindOf));
+    const primary = kindOf(files[0])[0];
+    const matches = idx.tools
+      .filter((t) => t.accepts.some((a) => kinds.has(a)))
+      .sort((a, b) => {
+        const pa = a.accepts.includes(primary) ? 0 : 1;
+        const pb = b.accepts.includes(primary) ? 0 : 1;
+        return pa - pb || Number(b.popular) - Number(a.popular) || a.name.localeCompare(b.name);
+      });
+    const label = files.length === 1 ? files[0].name : `${files.length} files`;
+    results.hidden = false;
+    results.innerHTML =
+      `<p style="margin:0 0 10px"><strong>${label.replace(/[<>&]/g, '')}</strong> · ${matches.length} tools can open this. Pick one:</p>` +
+      (matches.length
+        ? `<div class="tool-grid">${matches.slice(0, 24).map((t) => toolCardHtml(t, idx.cats)).join('')}</div>`
+        : '<p class="muted">No tool accepts this file type yet.</p>');
+  }
+
+  results.addEventListener('click', async (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.tool-card');
+    if (!a || !pending.length) return;
+    e.preventDefault();
+    await saveHandoff(pending);
+    location.href = a.getAttribute('href') + '?handoff=1';
+  });
+  document.querySelector('[data-ud-pick]')!.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => {
+    show([...(input.files ?? [])]);
+    input.value = '';
+  });
+  ['dragenter', 'dragover'].forEach((ev) =>
+    box.addEventListener(ev, (e) => {
+      e.preventDefault();
+      box.classList.add('dragover');
+    }),
+  );
+  box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+  box.addEventListener('drop', (e) => {
+    e.preventDefault();
+    box.classList.remove('dragover');
+    show([...(e.dataTransfer?.files ?? [])]);
+  });
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])];
+    if (files.length) show(files);
+  });
+  void ({} as IndexTool);
+</script>

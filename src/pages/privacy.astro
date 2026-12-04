@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+---
+<Base title="Privacy" description={`How ${SITE.name} handles your files and data: everything stays on your device.`}>
+  <div class="container-narrow prose">
+    <div class="page-head">
+      <div class="ph-icon" style="--cat:#22c55e"><Icon name="shield-check" /></div>
+      <div><h1>Privacy</h1><p class="ph-desc">Short version: your files never leave your device.</p></div>
+    </div>
+    <h2>Your files stay on your device</h2>
+    <p>Every tool on {SITE.name} runs inside your web browser using standard browser features (JavaScript, WebAssembly, Canvas, Web Audio and the Web Crypto API). When you open a file, the page reads it locally and processes it on your computer or phone. Files are not uploaded to any server.</p>
+    <h2>What is stored</h2>
+    <ul>
+      <li>Your theme, favorite tools and recently used tools are saved in your browser's local storage so the site can remember them.</li>
+      <li>Some tools remember their last settings in the same way.</li>
+      <li>When you drop a file on the home page and pick a tool, the file is kept in your browser's IndexedDB for a moment so the tool page can open it, then deleted.</li>
+    </ul>
+    <p>You can delete all of this at any time on the <a href="/settings/">Settings</a> page.</p>
+    <h2>Network requests</h2>
+    <p>The site loads its own pages, scripts and styles. A few tools need extra resources the first time you use them (for example OCR language data or a video encoder), which are downloaded from a public CDN. Your files are never part of those requests. Tools that make requests you ask for, like the HTTP client, say so clearly.</p>
+    <h2>No accounts, no tracking of your files</h2>
+    <p>There are no accounts. We never see, store or analyse the contents of the files you process.</p>
+  </div>
+</Base>

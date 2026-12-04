@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+import { TOOLS, CATEGORIES } from '../tools/registry';
+---
+<Base title="About" description={`${SITE.name} is a free collection of ${TOOLS.length}+ browser-based tools.`}>
+  <div class="container-narrow prose">
+    <div class="page-head">
+      <div class="ph-icon"><Icon name="info" /></div>
+      <div><h1>About {SITE.name}</h1><p class="ph-desc">{TOOLS.length} free tools in {CATEGORIES.length} categories, all running in your browser.</p></div>
+    </div>
+    <p>{SITE.name} brings the small tools you need every day into one fast, private place: compress an image, merge PDFs, format JSON, convert units, make a QR code, calculate GST or trim an audio clip, without installing software or uploading files.</p>
+    <h2>Principles</h2>
+    <ul>
+      <li><strong>Private by design.</strong> Processing happens on your device.</li>
+      <li><strong>Free and unlimited.</strong> No sign-up, quotas or watermarks.</li>
+      <li><strong>Fast.</strong> Results appear as you type; there is no upload step.</li>
+      <li><strong>Works everywhere.</strong> Phones, tablets and computers, online or offline.</li>
+    </ul>
+    <h2>Keyboard shortcuts</h2>
+    <ul>
+      <li><kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: search all tools</li>
+      <li><kbd>Ctrl</kbd> + <kbd>V</kbd>: paste a file or image into the open tool</li>
+    </ul>
+  </div>
+</Base>

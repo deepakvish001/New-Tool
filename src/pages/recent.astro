@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Recently used tools" description="Tools you used recently in this browser." activeNav="recent" noindex>
+  <div class="container">
+    <div class="page-head">
+      <div class="ph-icon" style="--cat:#64748b"><Icon name="clock" /></div>
+      <div><h1>Recently used</h1><p class="ph-desc">The last tools you opened. Saved only in this browser.</p></div>
+      <div class="ph-actions"><button class="btn" type="button" data-clear>Clear history</button></div>
+    </div>
+    <div class="tool-grid" data-grid></div>
+    <p class="empty-state" data-empty hidden>Nothing here yet. Tools you open will appear here.</p>
+  </div>
+</Base>
+<script>
+  import { loadIndex, toolCardHtml } from '../scripts/search';
+  import { getRecent, clearRecent } from '../lib/storage';
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  async function render() {
+    const idx = await loadIndex();
+    const tools = getRecent().map((s) => idx.bySlug[s]).filter(Boolean);
+    grid.innerHTML = tools.map((t) => toolCardHtml(t, idx.cats)).join('');
+    empty.hidden = tools.length > 0;
+  }
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    clearRecent();
+    render();
+  });
+  render();
+</script>

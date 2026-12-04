@@ -12,7 +12,7 @@ const mount: ToolMount = (root, ctx) => {
   let stream: MediaStream | null = null;
   const video = h('video', { muted: true, playsInline: true, autoplay: true, style: 'max-width:100%;max-height:60vh;display:block' }) as HTMLVideoElement;
   video.muted = true;
-  const placeholder = h('div', { class: 'mx-center', style: 'color:#aaa;padding:60px 20px' }, icon('webcam'), h('div', null, 'Click "Test my camera" and allow access.'));
+  const placeholder = h('div', { class: 'mx-center', style: 'color:#aaa;padding:60px 20px' }, icon('video'), h('div', null, 'Click "Test my camera" and allow access.'));
   const stage = h('div', { class: 'mx-stage' }, placeholder, video);
   video.hidden = true;
   const err = h('div');
@@ -122,7 +122,7 @@ const mount: ToolMount = (root, ctx) => {
     sync();
   }
   ctx.signal.addEventListener('abort', stop);
-  const startBtn = button('Test my camera', { variant: 'primary', size: 'lg', icon: 'webcam', onClick: () => (stream ? stop() : void start()) });
+  const startBtn = button('Test my camera', { variant: 'primary', size: 'lg', icon: 'video', onClick: () => (stream ? stop() : void start()) });
   const snapBtn = button('Snapshot', {
     icon: 'camera',
     onClick: async () => {
@@ -134,7 +134,7 @@ const mount: ToolMount = (root, ctx) => {
   });
   const fsBtn = button('Fullscreen', { icon: 'fullscreen', onClick: () => void stage.requestFullscreen?.().catch(() => {}) });
   const sync = () => {
-    setChildren(startBtn, icon(stream ? 'square' : 'webcam'), h('span', null, stream ? 'Stop camera' : 'Test my camera'));
+    setChildren(startBtn, icon(stream ? 'square' : 'video'), h('span', null, stream ? 'Stop camera' : 'Test my camera'));
     snapBtn.disabled = fsBtn.disabled = !stream;
   };
   root.append(

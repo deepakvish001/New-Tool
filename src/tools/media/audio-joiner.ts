@@ -174,7 +174,7 @@ const mount: ToolMount = (root, ctx) => {
   const resInfo = h('div', { class: 'mx-sub', style: 'margin-bottom:8px' });
   const joinBtn = button('Join files', {
     variant: 'primary',
-    icon: 'merge',
+    icon: 'layers',
     onClick: () =>
       busy(joinBtn, async () => {
         if (clips.length < 2) return toast('Add at least two files', 'error');

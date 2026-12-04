@@ -96,7 +96,7 @@ function makeTool(cfg: TrimConfig): ToolMount {
     const durEl = h('span', { class: 'mx-sub' }, ' / 0:00.00');
     const playBtn = button('Play', { icon: 'play', onClick: () => togglePlay() });
     const selBtn = button('Play selection', { icon: 'play', variant: 'primary', onClick: () => playSelection() });
-    const prevBtn = button('Preview result', { icon: 'headphones', onClick: () => playResult() });
+    const prevBtn = button('Preview result', { icon: 'audio-lines', onClick: () => playResult() });
     const loop = checkbox('Loop', { checked: false, onChange: (v) => (player.loop = v) });
     const setStart = button('Start here', { icon: 'arrow-right', size: 'sm', variant: 'ghost', title: 'Set selection start at the playhead (I)', onClick: () => markAt('start') });
     const setEnd = button('End here', { icon: 'arrow-left', size: 'sm', variant: 'ghost', title: 'Set selection end at the playhead (O)', onClick: () => markAt('end') });
@@ -106,7 +106,7 @@ function makeTool(cfg: TrimConfig): ToolMount {
       stateIcons(playBtn, p && !rangePlay, 'Play');
       stateIcons(selBtn, p && rangePlay, 'Play selection');
     };
-    preview.onState = (p) => setChildren(prevBtn, icon(p ? 'pause' : 'headphones'), h('span', null, p ? 'Stop preview' : 'Preview result'));
+    preview.onState = (p) => setChildren(prevBtn, icon(p ? 'pause' : 'audio-lines'), h('span', null, p ? 'Stop preview' : 'Preview result'));
     let rangePlay = false;
 
     function togglePlay() {
@@ -284,7 +284,7 @@ function makeTool(cfg: TrimConfig): ToolMount {
     // --- export ----------------------------------------------------------------
     const m4rBtn = cfg.ringtone
       ? button('Make iPhone .m4r (ffmpeg)', {
-          icon: 'smartphone',
+          icon: 'phone',
           size: 'sm',
           onClick: async () => {
             if (!buf) return;

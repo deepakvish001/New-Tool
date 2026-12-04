@@ -86,7 +86,7 @@ const mount: ToolMount = (root, ctx) => {
         style: 'font:inherit',
         onClick: () => play(side, channelBuf(side), side === 'center' ? 'Playing in both speakers — it should sound centered.' : `Playing in the ${side} speaker only.`),
       },
-      icon('speaker'),
+      icon('volume-2'),
       side === 'center' ? 'Both (center)' : side === 'left' ? 'Left' : 'Right',
     ),
   );

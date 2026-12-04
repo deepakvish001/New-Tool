@@ -49,7 +49,7 @@ const mount: ToolMount = (root, ctx) => {
   const err = h('div');
   const video = h('video', { muted: true, playsInline: true, autoplay: true, style: 'max-width:100%;max-height:56vh;display:block' }) as HTMLVideoElement;
   video.muted = true;
-  const placeholder = h('div', { class: 'mx-center', style: 'color:#aaa;padding:50px 20px' }, icon('webcam'), h('div', null, 'Click "Turn on camera" to see the preview.'));
+  const placeholder = h('div', { class: 'mx-center', style: 'color:#aaa;padding:50px 20px' }, icon('video'), h('div', null, 'Click "Turn on camera" to see the preview.'));
   const badge = h('div', { class: 'mx-badge-live', hidden: true }, h('span', { class: 'mx-rec-dot' }), 'REC');
   const stage = h('div', { class: 'mx-stage' }, placeholder, video, badge);
   video.hidden = true;
@@ -96,7 +96,7 @@ const mount: ToolMount = (root, ctx) => {
     info.textContent = '';
     sync();
   }
-  const camBtn = button('Turn on camera', { icon: 'webcam', onClick: () => (stream ? closeCamera() : void openCamera()) });
+  const camBtn = button('Turn on camera', { icon: 'video', onClick: () => (stream ? closeCamera() : void openCamera()) });
   const startBtn = button('Start recording', { variant: 'primary', size: 'lg', icon: 'circle-dot', onClick: () => void start() });
   const pauseBtn = button('Pause', { size: 'lg', icon: 'pause', onClick: () => { rec.state === 'recording' ? rec.pause() : rec.resume(); sync(); } });
   const stopBtn = button('Stop', { size: 'lg', variant: 'danger', icon: 'square', onClick: () => void stop() });
@@ -105,7 +105,7 @@ const mount: ToolMount = (root, ctx) => {
     startBtn.hidden = s !== 'idle';
     pauseBtn.hidden = stopBtn.hidden = s === 'idle';
     camBtn.hidden = s !== 'idle';
-    setChildren(camBtn, icon('webcam'), h('span', null, stream ? 'Turn off camera' : 'Turn on camera'));
+    setChildren(camBtn, icon('video'), h('span', null, stream ? 'Turn off camera' : 'Turn on camera'));
     setChildren(pauseBtn, icon(s === 'paused' ? 'play' : 'pause'), h('span', null, s === 'paused' ? 'Resume' : 'Pause'));
     badge.hidden = s !== 'recording';
     for (const c of [camDev.el, micDev.el, res, audio.input, quality, fmtSel]) (c as HTMLInputElement).disabled = s !== 'idle';

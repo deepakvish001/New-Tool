@@ -185,24 +185,33 @@ export function codeEditor(o: { value?: string; rows?: number; placeholder?: str
   errBar.hidden = true;
   const gut = h('div', { class: 'dt-ed-gut', 'aria-hidden': 'true' }, nums, errBar);
   const el = h('div', { class: 'dt-ed' }, gut, ta);
-  let lines = 0;
-  const lh = () => parseFloat(getComputedStyle(ta).lineHeight) || 20;
+  let lines = 1;
+  let lhCache = 0;
+  const lh = () => lhCache || (lhCache = parseFloat(getComputedStyle(ta).lineHeight) || 20);
   let errLine = 0;
+  const countLines = () => {
+    const v = ta.value;
+    let n = 1;
+    for (let i = v.indexOf('\n'); i >= 0; i = v.indexOf('\n', i + 1)) n++;
+    lines = n;
+  };
+  // Only the visible line numbers are rendered, so huge documents stay fast.
   const sync = () => {
-    const n = ta.value.split('\n').length;
-    if (n !== lines) {
-      lines = n;
-      let s = '';
-      for (let i = 1; i <= n; i++) s += i + '\n';
-      nums.textContent = s;
-    }
-    nums.style.transform = `translateY(${-ta.scrollTop}px)`;
+    const h0 = lh();
+    const first = Math.floor(ta.scrollTop / h0);
+    const count = Math.ceil((ta.clientHeight || 400) / h0) + 2;
+    let s = '';
+    for (let i = first + 1; i <= Math.min(lines, first + count); i++) s += i + '\n';
+    nums.textContent = s;
+    nums.style.transform = `translateY(${first * h0 - ta.scrollTop}px)`;
+    gut.style.minWidth = `${Math.max(42, String(lines).length * 9 + 18)}px`;
     if (errLine) {
-      errBar.style.top = 10 + (errLine - 1) * lh() - ta.scrollTop + 'px';
-      errBar.style.height = lh() + 'px';
+      errBar.style.top = 10 + (errLine - 1) * h0 - ta.scrollTop + 'px';
+      errBar.style.height = h0 + 'px';
     }
   };
   ta.addEventListener('input', () => {
+    countLines();
     sync();
     o.onInput?.(ta.value);
   });
@@ -215,7 +224,8 @@ export function codeEditor(o: { value?: string; rows?: number; placeholder?: str
       ta.dispatchEvent(new Event('input'));
     }
   });
-  queueMicrotask(sync);
+  queueMicrotask(() => (countLines(), sync()));
+  if ('ResizeObserver' in window) new ResizeObserver(() => sync()).observe(ta);
   return {
     el,
     ta,
@@ -224,6 +234,7 @@ export function codeEditor(o: { value?: string; rows?: number; placeholder?: str
     },
     set(v: string) {
       ta.value = v;
+      countLines();
       sync();
     },
     markError(line: number | null) {

@@ -50,7 +50,7 @@ const mount: ToolMount = (root) => {
   const opts = renderOptions(
     [
       { key: 'title', label: 'Page title', type: 'text', default: 'ToolNest – Free Online Developer Tools', width: 'full' },
-      { key: 'description', label: 'Description', type: 'textarea', rows: 3, default: 'Format JSON, test regex, decode JWTs and convert timestamps right in your browser. Fast, private and free – no sign-up.', width: 'full' },
+      { key: 'description', label: 'Description', type: 'textarea', rows: 4, default: 'Format JSON, test regex, decode JWTs and convert timestamps right in your browser. Fast, private and free – no sign-up.', width: 'full' },
       { key: 'url', label: 'Canonical URL', type: 'text', default: 'https://toolnest.example/developer/', width: 'full', mono: true },
       { key: 'siteName', label: 'Site name', type: 'text', default: 'ToolNest' },
       { key: 'type', label: 'Content type (og:type)', type: 'select', options: ['website', 'article', 'product', 'profile', 'video.other', 'book'], default: 'website' },
@@ -159,7 +159,7 @@ const mount: ToolMount = (root) => {
         h(
           'div',
           { class: 'tk-col' },
-          panel({ title: 'Search result preview', actions: [counters] }, serp, h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'Approximate: search engines may rewrite titles and descriptions.')),
+          panel('Search result preview', h('div', { style: 'margin-bottom:10px' }, counters), serp, h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'Approximate: search engines may rewrite titles and descriptions.')),
           panel('Social share preview', card),
           panel({ title: 'HTML for your <head>', actions: [copyButton(() => html), downloadButton('Download', () => html, 'meta-tags.html', 'text/html')] }, code),
         ),

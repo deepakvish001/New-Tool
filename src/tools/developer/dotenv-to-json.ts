@@ -1,5 +1,6 @@
 // dotenv (KEY=value) <-> JSON converter.
 import { textTool, type OptionValues } from '../../lib/factories';
+import './_dev';
 
 export interface EnvEntry {
   key: string;

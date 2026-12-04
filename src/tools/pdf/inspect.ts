@@ -353,7 +353,7 @@ const structure = fileTool({
             ['Form fields', f.forms ? `${f.forms}${f.xfa ? ' (XFA form)' : ''}` : 'None'],
             ['Digital signatures', f.signatures ? String(f.signatures) : 'None'],
             ['JavaScript', yesNo(f.javascript, 'no')],
-            ['Attachments', attachments ? String(Object.keys(attachments).length) : 'None'],
+            ['Attachments', attachments ? String(attachments instanceof Map ? attachments.size : Object.keys(attachments).length) || 'None' : 'None'],
             ['Bookmarks', f.outlines ? `${outlineItems.length}${outlineItems.length > 200 ? '+' : ''}` : 'None'],
             ['Layers (optional content)', yesNo(f.layers)],
             ['Transparency', yesNo(f.transparency)],
@@ -593,8 +593,9 @@ const attachments = fileTool({
     const src = await PdfSource.open(files[0]);
     const js = await src.pdfjs();
     const found: { name: string; blob: Blob; where: string; desc: string }[] = [];
-    const att = (await js.getAttachments().catch(() => null)) as Record<string, any> | null;
-    for (const a of Object.values(att ?? {})) {
+    const att = (await js.getAttachments().catch(() => null)) as Map<string, any> | Record<string, any> | null;
+    const list = att instanceof Map ? [...att.values()] : Object.values(att ?? {});
+    for (const a of list) {
       if (a?.content) found.push({ name: a.filename || 'attachment', blob: new Blob([a.content]), where: 'Document', desc: a.description ?? '' });
     }
     for (let i = 0; i < src.pageCount; i++) {

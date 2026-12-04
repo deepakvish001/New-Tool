@@ -1,5 +1,6 @@
 // Generate Go structs, Python classes, Zod schemas and Rust structs from a JSON sample.
 import { textTool, tools, type OptionSpec, type OptionValues } from '../../lib/factories';
+import './_dev';
 
 type Kind = 'null' | 'bool' | 'int' | 'float' | 'string' | 'any' | 'array' | 'object';
 interface T {

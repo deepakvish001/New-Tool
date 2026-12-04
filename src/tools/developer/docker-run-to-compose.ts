@@ -2,6 +2,7 @@
 import { textTool } from '../../lib/factories';
 import { h, notice } from '../../lib/ui';
 import { shellSplit } from './_shell';
+import './_dev';
 
 interface Service {
   name: string;

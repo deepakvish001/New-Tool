@@ -108,7 +108,7 @@ const mount: ToolMount = (root, ctx) => {
   ensureStyles();
   injectStyle('dv-regex', HL_CSS);
   const store = persisted('regex-tester', {
-    src: '(?<user>[\\w.+-]+)@(?<domain>[\\w-]+\\.[\\w.]+)',
+    src: '(?<user>[\\w.+-]+)@(?<domain>[\\w-]+(?:\\.[\\w-]+)+)',
     flags: 'gi',
     text: 'Contact us at hello@toolnest.dev or sales@example.co.in.\nInvalid: john@ and @nobody.com\nSupport: Support.Team+help@Example.org',
     repl: '$<user> [at] $<domain>',
@@ -170,6 +170,8 @@ const mount: ToolMount = (root, ctx) => {
     },
   );
 
+  loadSel.style.width = 'auto';
+  loadSel.style.maxWidth = '240px';
   const err = h('div');
   const summary = h('div', { class: 'dv-flex' });
   const editor = highlightEditor(state.text, () => schedule());

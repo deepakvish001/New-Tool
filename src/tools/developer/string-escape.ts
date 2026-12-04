@@ -1,5 +1,6 @@
 // String escaper / unescaper for many languages and formats.
 import { textTool, type OptionValues } from '../../lib/factories';
+import './_dev';
 
 const hex4 = (n: number) => n.toString(16).padStart(4, '0');
 

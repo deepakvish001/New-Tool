@@ -1,5 +1,6 @@
 // SQL tools: formatter, minifier, INSERT generator and IN-clause builder.
 import { textTool, tools, type OptionValues } from '../../lib/factories';
+import './_dev';
 
 // ---------------------------------------------------------------------------
 // Formatter

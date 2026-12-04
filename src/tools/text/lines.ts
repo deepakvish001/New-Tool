@@ -214,6 +214,7 @@ export default tools({
     options: [{ key: 'empty', label: 'Remove empty lines', type: 'checkbox', default: true }],
     transform: (s, o) => shuffle(lines(s).filter((l) => !o.empty || l.trim())).join('\n'),
     sample: 'Asha\nLiam\nMeera\nNoah\nPriya\nSofia\nArjun',
+    initial: 'Asha\nLiam\nMeera\nNoah\nPriya\nSofia\nArjun',
     live: false,
     runLabel: 'Shuffle',
     swap: true,

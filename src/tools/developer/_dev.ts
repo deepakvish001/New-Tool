@@ -8,6 +8,7 @@ import { h, button, toast, copyText, setChildren, notice, type Child } from '../
 // ---------------------------------------------------------------------------
 const CSS = `
 .dv-mono{font-family:var(--mono);font-size:13px}
+#tool-root .tk-code,#tool-root .tk-textarea.tk-mono,#tool-root .tk-input.tk-mono,.dv-pre,.dv-token,.dv-editor{font-variant-ligatures:none}
 .dv-muted{color:var(--text-3)}
 .dv-small{font-size:12.5px}
 .dv-break{word-break:break-all;overflow-wrap:anywhere}
@@ -367,3 +368,6 @@ export function plural(n: number, word: string, pl = word + 's') {
 export function escapeXmlText(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
 }
+
+// Apply the shared developer-tool styles as soon as any developer tool loads.
+if (typeof document !== 'undefined') ensureStyles();

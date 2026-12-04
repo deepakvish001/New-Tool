@@ -1,5 +1,6 @@
 // Small regex utilities: escape, split, extract matches.
 import { textTool, tools, type OptionValues } from '../../lib/factories';
+import './_dev';
 
 export const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const escapeClass = (s: string) => s.replace(/[\]\\^-]/g, '\\$&');

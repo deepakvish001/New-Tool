@@ -1,6 +1,7 @@
 // Nano ID generator with custom alphabet, size and collision estimate.
 import { generatorTool } from '../../lib/factories';
 import { h } from '../../lib/ui';
+import './_dev';
 
 const ALPHABETS: Record<string, [string, string]> = {
   urlsafe: ['URL-safe (A-Z a-z 0-9 _ -)', 'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict'],

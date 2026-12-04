@@ -336,7 +336,6 @@ export default defineTools('text', [
     icon: 'replace',
     keywords: ['search and replace', 'regex replace', 'bulk replace'],
     accepts: ['text'],
-    popular: true,
   },
   {
     slug: 'whitespace-visualizer',

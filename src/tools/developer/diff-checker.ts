@@ -58,7 +58,7 @@ const mount: ToolMount = (root) => {
   injectStyle(
     'dv-diff',
     `.dv-diff-wrap{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:auto;max-height:75vh;background:var(--surface)}
-.dv-diff{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+.dv-diff{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono);font-size:12.5px;line-height:1.6;font-variant-ligatures:none}
 .dv-diff td{vertical-align:top;padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .dv-diff td.ln{width:3.6em;text-align:right;color:var(--text-3);user-select:none;padding:0 6px;background:var(--surface-2)}
 .dv-diff td.sg{width:1.4em;user-select:none;color:var(--text-3);padding:0 2px;text-align:center}

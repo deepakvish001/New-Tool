@@ -1,6 +1,6 @@
 import { defineTools } from '../define';
 
-// Core image tools (group images-a). Effects and generators live in meta-fx.ts.
+// Core image tools (group images-a). Effects and generators live in meta.fx.ts.
 const conv = (from: string, to: string, extra: string) =>
   `Convert ${from} images to ${to} in your browser. ${extra}`.slice(0, 160);
 

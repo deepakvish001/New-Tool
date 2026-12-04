@@ -14,7 +14,8 @@ injectStyle(
 .ub-tzname span{font-size:.76rem;color:var(--text-3)}
 .ub-tztime{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
 .ub-tztime small{font-size:.75rem;font-weight:600;color:var(--text-3);margin-left:6px}
-.ub-hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:6px}
+.ub-hourswrap{min-width:0}
+.ub-hours{display:grid;grid-template-columns:repeat(24,minmax(22px,1fr));gap:2px;margin-top:6px;overflow-x:auto;padding-bottom:2px}
 .ub-hours button{all:unset;cursor:pointer;text-align:center;font-size:.66rem;padding:5px 0;border-radius:4px;font-variant-numeric:tabular-nums;color:var(--text-2);background:var(--surface-3)}
 .ub-hours button.work{background:color-mix(in srgb,#10b981 26%,var(--surface))}
 .ub-hours button.edge{background:color-mix(in srgb,#f59e0b 22%,var(--surface))}

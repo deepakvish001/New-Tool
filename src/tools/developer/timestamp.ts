@@ -82,7 +82,7 @@ export function describeTime(p: ParsedTime, tz: string): [string, string, string
     ['Unix timestamp (milliseconds)', String(ms)],
     ['Microseconds / nanoseconds', `${ns / 1000n} / ${ns}`],
     ['ISO 8601 (UTC)', new Date(ms).toISOString()],
-    [`ISO 8601 (${tz})`, isoInZone(ms, tz)],
+    ...(tz !== 'UTC' ? [[`ISO 8601 (${tz})`, isoInZone(ms, tz)] as [string, string]] : []),
     ['RFC 2822 / HTTP date', new Date(ms).toUTCString()],
     [`Human readable (${tz})`, humanInZone(ms, tz)],
     ['Relative', relTime(ms)],

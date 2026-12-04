@@ -54,6 +54,7 @@ interface FieldDef {
   key: string;
   name: string;
   unit: string;
+  plural?: string;
   min: number;
   max: number;
   names?: string[];
@@ -65,9 +66,9 @@ const FIELDS: FieldDef[] = [
   { key: 'second', name: 'Second', unit: 'second', min: 0, max: 59, picks: [['*', 'Every second'], ['0', 'At second 0'], ['*/10', 'Every 10 seconds'], ['*/30', 'Every 30 seconds']] },
   { key: 'minute', name: 'Minute', unit: 'minute', min: 0, max: 59, picks: [['*', 'Every minute'], ['0', 'At minute 0'], ['*/5', 'Every 5 minutes'], ['*/10', 'Every 10 minutes'], ['*/15', 'Every 15 minutes'], ['*/30', 'Every 30 minutes'], ['0,30', 'At 0 and 30']] },
   { key: 'hour', name: 'Hour', unit: 'hour', min: 0, max: 23, picks: [['*', 'Every hour'], ['0', 'Midnight (0)'], ['9', '9 AM'], ['12', 'Noon (12)'], ['18', '6 PM'], ['*/2', 'Every 2 hours'], ['*/6', 'Every 6 hours'], ['9-17', '9 to 17 (office hours)']] },
-  { key: 'dom', name: 'Day of month', unit: 'day-of-month', min: 1, max: 31, picks: [['*', 'Every day'], ['1', '1st'], ['15', '15th'], ['L', 'Last day'], ['1,15', '1st and 15th'], ['*/2', 'Every 2 days'], ['1-7', 'First 7 days']] },
+  { key: 'dom', name: 'Day of month', unit: 'day of the month', plural: 'days', min: 1, max: 31, picks: [['*', 'Every day'], ['1', '1st'], ['15', '15th'], ['L', 'Last day'], ['1,15', '1st and 15th'], ['*/2', 'Every 2 days'], ['1-7', 'First 7 days']] },
   { key: 'month', name: 'Month', unit: 'month', min: 1, max: 12, names: MONTHS, picks: [['*', 'Every month'], ['1', 'January'], ['*/3', 'Every 3 months'], ['1,4,7,10', 'Quarterly'], ['6-8', 'June to August'], ['12', 'December']] },
-  { key: 'dow', name: 'Day of week', unit: 'day-of-week', min: 0, max: 7, names: DAYS, picks: [['*', 'Every day of the week'], ['1-5', 'Monday to Friday'], ['6,0', 'Weekends'], ['1', 'Monday'], ['5', 'Friday'], ['0', 'Sunday'], ['1#1', 'First Monday'], ['5L', 'Last Friday']] },
+  { key: 'dow', name: 'Day of week', unit: 'day of the week', plural: 'days', min: 0, max: 7, names: DAYS, picks: [['*', 'Every day of the week'], ['1-5', 'Monday to Friday'], ['6,0', 'Weekends'], ['1', 'Monday'], ['5', 'Friday'], ['0', 'Sunday'], ['1#1', 'First Monday'], ['5L', 'Last Friday']] },
 ];
 
 function nameOf(f: FieldDef, v: string): string {
@@ -83,21 +84,23 @@ function nameOf(f: FieldDef, v: string): string {
 /** Explain one cron field in words. */
 export function explainField(f: FieldDef, raw: string): string {
   const v = raw.trim();
+  const units = f.plural ?? f.unit + 's';
+  const numeric = f.unit === 'minute' || f.unit === 'second' || f.unit === 'hour';
   if (v === '*' || v === '?') return `every ${f.unit}`;
   return v
     .split(',')
     .map((part) => {
       let m: RegExpExecArray | null;
-      if ((m = /^\*\/(\d+)$/.exec(part))) return `every ${m[1]} ${f.unit}s`;
-      if ((m = /^(\w+)-(\w+)\/(\d+)$/.exec(part))) return `every ${m[3]} ${f.unit}s from ${nameOf(f, m[1])} through ${nameOf(f, m[2])}`;
-      if ((m = /^(\w+)\/(\d+)$/.exec(part))) return `every ${m[2]} ${f.unit}s starting at ${nameOf(f, m[1])}`;
-      if ((m = /^(\w+)-(\w+)$/.exec(part))) return `${nameOf(f, m[1])} through ${nameOf(f, m[2])}`;
+      if ((m = /^\*\/(\d+)$/.exec(part))) return `every ${m[1]} ${units}`;
+      if ((m = /^(\w+)-(\w+)\/(\d+)$/.exec(part))) return `every ${m[3]} ${units} from ${nameOf(f, m[1])} through ${nameOf(f, m[2])}`;
+      if ((m = /^(\w+)\/(\d+)$/.exec(part))) return `every ${m[2]} ${units} starting at ${nameOf(f, m[1])}`;
+      if ((m = /^(\w+)-(\w+)$/.exec(part))) return `${numeric ? units + ' ' : ''}${nameOf(f, m[1])} through ${nameOf(f, m[2])}`;
       if (part === 'L') return f.key === 'dom' ? 'the last day of the month' : 'Saturday (last day of week)';
       if ((m = /^(\d+)L$/.exec(part))) return `the last ${nameOf(f, m[1])} of the month`;
       if ((m = /^(\d+)#(\d)$/.exec(part))) return `the ${['', 'first', 'second', 'third', 'fourth', 'fifth'][+m[2]] ?? m[2] + 'th'} ${nameOf(f, m[1])} of the month`;
       if ((m = /^(\d+)W$/.exec(part))) return `the weekday nearest day ${m[1]}`;
       if (part === 'LW') return 'the last weekday of the month';
-      return f.unit === 'minute' || f.unit === 'second' || f.unit === 'hour' ? `${f.unit} ${part}` : nameOf(f, part);
+      return numeric ? `${f.unit} ${part}` : f.key === 'dom' ? `day ${part}` : nameOf(f, part);
     })
     .join(', ');
 }

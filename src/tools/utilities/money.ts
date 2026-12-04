@@ -2,7 +2,7 @@
 import { calcTool, type CalcResult } from '../../lib/factories';
 import type { ToolMount } from '../types';
 import { h, panel, button, setChildren, fmt, pct } from '../../lib/ui';
-import { currencyField, cur, isNum, dataTable, donutChart, xyChart, col, CURRENCIES, bigText } from './_kit';
+import { currencyField, cur, isNum, dataTable, donutChart, xyChart, col, CURRENCIES } from './_kit';
 
 const bad = (msg: string): CalcResult => ({ error: msg });
 const num = (v: number, d = 0) => (isNum(v) ? v : d);
@@ -642,7 +642,6 @@ const meeting: ToolMount = (root, ctx) => {
   root.append(h('div', { style: 'margin-top:14px' }, panel('Live meeting cost meter', h('div', { class: 'tk-row', style: 'justify-content:space-between;gap:16px' }, h('div', null, big, clock), h('div', { class: 'tk-row' }, startBtn, reset)))));
 };
 
-void bigText;
 export default {
   'discount-calculator': discount,
   'tip-calculator': tip,

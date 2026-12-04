@@ -2,7 +2,7 @@
 
 Every tool is two things:
 
-1. **Metadata** in `src/tools/<category>/meta.ts` (or any `meta-*.ts` file in that folder) (name, description, icon, keywords...).
+1. **Metadata** in `src/tools/<category>/meta.ts` (or any `meta.<name>.ts` file in that folder, e.g. `meta.fx.ts`) (name, description, icon, keywords...).
 2. **An implementation module** `src/tools/<category>/<module>.ts` whose default export mounts the UI.
 
 The tool page `/tools/<slug>/` is generated automatically from the metadata. The page shell (title, breadcrumbs, how-to steps, FAQ, related tools, SEO) is done for you. You only build the interactive part.

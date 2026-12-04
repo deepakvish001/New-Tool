@@ -2,7 +2,7 @@
  * PdfSource: one opened PDF file, usable with both pdf.js (render / text) and
  * pdf-lib (edit / save). Handles password-protected files transparently.
  */
-import { PDFDocument, PDFName, PDFDict, PDFRef } from '@cantoo/pdf-lib';
+import { PDFDocument, PDFName, PDFDict, PDFRef, ParseSpeeds } from '@cantoo/pdf-lib';
 import { openPdfjs, PasswordError, friendlyPdfError, renderPage, type PDFDocumentProxy, type PDFPageProxy, type RenderOpts } from './_pdfjs';
 import { askPassword } from './_ui';
 import { baseName } from '../../lib/ui';
@@ -125,14 +125,14 @@ export async function loadLib(bytes: Uint8Array, password: string | undefined, e
   try {
     if (!encrypted) {
       try {
-        return await PDFDocument.load(bytes, { updateMetadata, ignoreEncryption: false });
+        return await PDFDocument.load(bytes, { updateMetadata, ignoreEncryption: false, parseSpeed: ParseSpeeds.Fast });
       } catch (e: any) {
         if (!/encrypted/i.test(String(e?.message))) throw e;
       }
     }
-    const raw = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+    const raw = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false, parseSpeed: ParseSpeeds.Fast });
     const t = raw.context.trailerInfo;
-    const doc = await PDFDocument.load(bytes, { password: password ?? '', updateMetadata });
+    const doc = await PDFDocument.load(bytes, { password: password ?? '', updateMetadata, parseSpeed: ParseSpeeds.Fast });
     const ctx = doc.context;
     if (!ctx.trailerInfo.Info && t.Info) ctx.trailerInfo.Info = t.Info;
     if (t.Encrypt instanceof PDFRef) ctx.delete(t.Encrypt);
@@ -160,7 +160,7 @@ export async function openAll(files: File[], onProgress?: (i: number, n: number)
 
 /** Save with sensible defaults. */
 export async function saveLib(doc: PDFDocument, o: { objectStreams?: boolean } = {}): Promise<Blob> {
-  const bytes = await doc.save({ useObjectStreams: o.objectStreams ?? true });
+  const bytes = await doc.save({ useObjectStreams: o.objectStreams ?? true, objectsPerTick: 400 });
   return new Blob([bytes as BlobPart], { type: 'application/pdf' });
 }
 

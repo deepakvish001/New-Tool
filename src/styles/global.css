@@ -1235,7 +1235,7 @@ kbd,
 }
 .tk-mono {
   font-family: var(--mono) !important;
-  font-size: 0.86rem !important;
+  font-size: 0.86rem;
 }
 .tk-input[type='color'] {
   padding: 3px;

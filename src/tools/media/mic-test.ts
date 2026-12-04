@@ -20,7 +20,7 @@ const mount: ToolMount = (root, ctx) => {
   const err = h('div');
   const verdict = h('div', { class: 'tk-big-result', style: 'font-size:1.4rem' }, 'Not started');
   const verdictHint = h('div', { class: 'mx-sub' }, 'Click "Test my microphone" and allow access when asked.');
-  const settingsBox = h('div');
+  const settingsBox = h('div', null, h('div', { class: 'tk-hint' }, 'Shown after the test starts.'));
   const devicesBox = h('div');
   const scope = h('canvas', { style: 'width:100%;height:120px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
   let analyser: AnalyserNode | null = null;
@@ -166,9 +166,9 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,360px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, h('div', { class: 'tk-row between', style: 'margin-bottom:14px' }, h('div', null, verdict, verdictHint), startBtn), scope, h('div', { style: 'margin-top:12px' }, meter.el), err, h('div', { style: 'margin-top:14px' }, recBtn), h('div', { style: 'margin-top:10px' }, playback)),
-        h('div', { class: 'tk-col' }, panel('Input', h('div', { class: 'tk-col' }, h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'Microphone'), dev.el), ec, ns, agc)), panel('Track settings', settingsBox, h('div', { class: 'tk-hint' }, 'Shown after the test starts.')), panel('Microphones found', devicesBox)),
+        h('div', { class: 'tk-col' }, panel('Input', h('div', { class: 'tk-col' }, h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'Microphone'), dev.el), ec, ns, agc)), panel('Track settings', settingsBox), panel('Microphones found', devicesBox)),
       ),
       notice('Nothing is recorded or sent anywhere unless you use the playback test, and even then the audio stays in this tab.', 'info'),
     ),

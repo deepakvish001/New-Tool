@@ -126,6 +126,7 @@ const mount: ToolMount = (root, ctx) => {
     joined = null;
     resPlayer.stop();
     wave.setBuffer(null);
+    wave.setMarkers([]);
     resInfo.textContent = clips.length < 2 ? 'Add at least two files.' : 'Click "Join files" to build the result.';
   }
 
@@ -186,6 +187,18 @@ const mount: ToolMount = (root, ctx) => {
         }
       }, 'Joining…'),
   });
+  const resPlay = playButton(resPlayer, { label: 'Play', size: 'md' });
+  // build first when the result is out of date
+  resPlay.addEventListener(
+    'click',
+    (e) => {
+      if (resPlayer.playing || (!dirty && joined)) return;
+      e.stopImmediatePropagation();
+      if (clips.length < 2) return toast('Add at least two files', 'error');
+      void build().then((b) => b && resPlayer.play(0));
+    },
+    true,
+  );
   const exp = exportPanel({
     getBuffer: async () => {
       if (clips.length < 2) {
@@ -229,7 +242,7 @@ const mount: ToolMount = (root, ctx) => {
       panel({ title: 'Order', actions: [button('Clear', { size: 'sm', variant: 'ghost', icon: 'trash', onClick: () => { clips = []; changed(); } })] }, list, summary, h('div', { class: 'tk-hint', style: 'margin-top:4px' }, 'Drag rows or use the arrows to change the order.')),
       panel(
         null,
-        h('div', { class: 'tk-panel-title' }, h('span', null, 'Result'), row(joinBtn, playButton(resPlayer, { label: 'Play', size: 'md' }))),
+        h('div', { class: 'tk-panel-title' }, h('span', null, 'Result'), row(joinBtn, resPlay)),
         resInfo,
         wave.el,
       ),

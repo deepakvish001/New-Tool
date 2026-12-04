@@ -96,7 +96,7 @@ export default fileTool({
       blocks.push(
         panel(
           { title: f.name, actions: [row(copyButton(() => text, 'Copy as text'))] },
-          h('div', { class: poster ? 'tk-side' : '', style: poster ? 'grid-template-columns:minmax(0,1fr) minmax(200px,360px)' : '' }, kv(general), poster),
+          h('div', { class: poster ? 'tk-side mx-side-r' : '' }, kv(general), poster),
           tracks.length ? h('div', { class: 'tk-grid-2', style: 'margin-top:14px' }, tracks) : h('div', { style: 'margin-top:12px' }, notice(parseErr || 'No track details could be read from this file. The browser information above may still help.', 'info')),
         ),
       );

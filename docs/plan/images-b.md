@@ -1,6 +1,6 @@
 # images-b — image effects, generators and mockups
 
-Metadata: `src/tools/images/meta-fx.ts` (already contains `grayscale-image`). Helpers: `src/tools/images/_fx-*.ts`. Category `images`.
+Metadata: `src/tools/images/meta.fx.ts` (already contains `grayscale-image`). Helpers: `src/tools/images/_fx-*.ts`. Category `images`.
 Use `imageTool` for effects (one shared module e.g. `effects.ts` with a map by slug is fine). gifenc is available for GIF encoding.
 
 ## Reference tools (must build all)

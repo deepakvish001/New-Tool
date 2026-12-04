@@ -137,6 +137,8 @@ injectStyle(
 .ub-paper pre{font:inherit;white-space:pre-wrap;margin:0}
 .ub-sect{display:flex;flex-direction:column;gap:10px}
 .ub-docactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ub-mobonly{display:none}
+@media (max-width:1100px){.ub-mobonly{display:flex}}
 `,
 );
 
@@ -1054,7 +1056,9 @@ export function documentTool(v: Variant): ToolMount {
       ro.disconnect();
       documentTool(v)(root, { meta: {} as any, handoff: [], signal: new AbortController().signal });
     }
-    const left = h('div', { class: 'tk-col' }, docPanel, fromPanel, toPanel, shipPanel, itemsPanel, totalsPanel, notesPanel);
+    const quickDl = button('Download PDF', { variant: 'primary', icon: 'download', onClick: () => dlBtn.click() });
+    const quickBar = h('div', { class: 'ub-mobonly tk-row', style: 'justify-content:space-between' }, h('span', { class: 'tk-hint' }, 'Preview below'), quickDl);
+    const left = h('div', { class: 'tk-col' }, docPanel, fromPanel, toPanel, shipPanel, itemsPanel, totalsPanel, notesPanel, quickBar);
     const right = h(
       'div',
       { class: 'ub-docprev tk-col' },

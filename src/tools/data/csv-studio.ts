@@ -478,10 +478,12 @@ const mount: ToolMount = (root, ctx) => {
     setChildrenOptions(cX, all);
     setChildrenOptions(cY, [{ value: '-1', label: '(count rows)' }, ...numeric]);
     // Default X: a categorical column with few distinct values; default Y: a numeric column that is not an id.
-    let bestX = -1;
-    meta.types.forEach((t, j) => {
-      if ((t === 'text' || t === 'boolean' || t === 'date') && card[j] >= 2 && (bestX < 0 || card[j] < card[bestX])) bestX = j;
-    });
+    // prefer the leftmost text column with 3–30 groups, then any categorical column with the fewest groups
+    let bestX = meta.types.findIndex((t, j) => t === 'text' && card[j] >= 3 && card[j] <= 30);
+    if (bestX < 0)
+      meta.types.forEach((t, j) => {
+        if ((t === 'text' || t === 'boolean' || t === 'date') && card[j] >= 2 && (bestX < 0 || card[j] < card[bestX])) bestX = j;
+      });
     if (bestX < 0) bestX = 0;
     const idLike = (n: string) => /(^|[_\s-])(id|no|number|code|zip|pin|phone|year)$/i.test(n) || /^id/i.test(n);
     const yCand = numeric.find((o) => !idLike(meta!.headers[Number(o.value)])) ?? numeric[0];

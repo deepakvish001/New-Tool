@@ -995,6 +995,18 @@ export default defineTools('pdf', [
     ]
   },
   {
+    "slug": "pptx-to-pdf",
+    "name": "PowerPoint to PDF",
+    "icon": "presentation",
+    "description": "Convert PowerPoint (.pptx) slides to PDF: text boxes, images and basic shapes are laid out on each slide.",
+    "keywords": [
+      "ppt to pdf",
+      "slides to pdf",
+      "presentation converter",
+      "pptx"
+    ]
+  },
+  {
     "slug": "html-to-pdf",
     "module": "convert",
     "name": "HTML to PDF",
@@ -1010,6 +1022,45 @@ export default defineTools('pdf', [
       "web page to pdf",
       "html converter",
       "html2pdf"
+    ]
+  },
+  {
+    "slug": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "icon": "file-spreadsheet",
+    "accepts": [
+      "xlsx",
+      "csv"
+    ],
+    "also": [
+      "data"
+    ],
+    "isNew": true,
+    "description": "Convert Excel or CSV sheets into clean, paginated PDF tables with repeating headers.",
+    "keywords": [
+      "xlsx to pdf",
+      "spreadsheet to pdf",
+      "csv to pdf",
+      "table to pdf"
+    ]
+  },
+  {
+    "slug": "latex-editor",
+    "name": "LaTeX Editor",
+    "icon": "sigma",
+    "accepts": [
+      "text"
+    ],
+    "also": [
+      "text"
+    ],
+    "description": "Write LaTeX maths with a live preview and export it as PDF, PNG or HTML. Includes templates for common formulas.",
+    "keywords": [
+      "latex",
+      "katex",
+      "math editor",
+      "equation editor",
+      "formula to pdf"
     ]
   },
   {

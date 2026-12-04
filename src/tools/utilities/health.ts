@@ -40,7 +40,7 @@ const bmi = calcTool({
         { label: 'Your BMI', value: fmt(b, 1), big: true, hint: cat },
         { label: 'Healthy weight for your height', value: `${wFmt(lo, v.units)} – ${wFmt(hi, v.units)}` },
         { label: diff ? (kg < lo ? 'To reach a healthy BMI, gain' : 'To reach a healthy BMI, lose') : 'Weight status', value: diff ? wFmt(diff, v.units) : 'In the healthy range' },
-        { label: 'BMI Prime', value: fmt(b / (normalTop - 0.1 + 0.1), 2), hint: 'BMI ÷ upper healthy limit' },
+        { label: 'BMI Prime', value: fmt(b / normalTop, 2), hint: 'BMI ÷ upper healthy limit' },
         { label: 'Ponderal index', value: `${fmt(kg / (m * m * m), 1)} kg/m³` },
       ],
       element: gauge(

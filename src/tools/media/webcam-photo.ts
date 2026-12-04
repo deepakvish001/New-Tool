@@ -252,7 +252,7 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, stage, h('div', { class: 'tk-row between', style: 'margin-top:12px' }, h('div', { class: 'mx-transport' }, shootBtn, camBtn), h('span', { class: 'mx-sub' }, 'Space = take photo')), h('div', { style: 'margin-top:12px' }, filterPills), err),
         panel(
           'Settings',

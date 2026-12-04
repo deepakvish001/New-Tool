@@ -141,7 +141,7 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,360px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, stage, h('div', { class: 'tk-row', style: 'margin-top:12px' }, startBtn, snapBtn, fsBtn), err, h('div', { style: 'margin-top:12px' }, stats)),
         h('div', { class: 'tk-col' }, panel('Camera', h('div', { class: 'tk-col' }, h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'Device'), dev.el), h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'Requested resolution'), res), mirror)), panel('Capabilities', capsBox)),
       ),

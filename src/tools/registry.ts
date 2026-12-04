@@ -8,7 +8,7 @@ import iconNodes from 'lucide-static/icon-nodes.json';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const metaModules = import.meta.glob<{ default: ToolMeta[] }>('./*/meta*.ts', { eager: true });
+const metaModules = import.meta.glob<{ default: ToolMeta[] }>(['./*/meta.ts', './*/meta.*.ts'], { eager: true });
 
 export const TOOLS: ToolMeta[] = Object.values(metaModules)
   .flatMap((m) => m.default ?? [])

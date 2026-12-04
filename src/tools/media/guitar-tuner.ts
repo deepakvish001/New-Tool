@@ -249,7 +249,7 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, h('div', { class: 'mx-center' }, h('div', { style: 'display:flex;align-items:baseline;gap:4px' }, noteEl, octEl), gauge, stateEl, freqEl, strings, startBtn), err),
         panel(
           'Instrument',

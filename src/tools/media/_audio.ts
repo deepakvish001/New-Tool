@@ -614,7 +614,7 @@ export function extForMime(m: string): string {
   if (/mp4/.test(m)) return m.startsWith('audio') ? 'm4a' : 'mp4';
   if (/ogg/.test(m)) return 'ogg';
   if (/x-matroska/.test(m)) return 'mkv';
-  if (/webm/.test(m)) return m.startsWith('audio') ? 'weba' : 'webm';
+  if (/webm/.test(m)) return 'webm';
   if (/mpeg/.test(m)) return 'mp3';
   if (/wav/.test(m)) return 'wav';
   return 'bin';

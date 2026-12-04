@@ -91,7 +91,8 @@ export function jsonTree(o: TreeOpts = {}): Tree {
         const frag = document.createDocumentFragment();
         for (let i = rendered; i < end; i++) {
           const k = arr ? i : keys![i];
-          frag.append(node((v as any)[k], k, [...path, k], depth + 1, auto));
+          // large containers: show the items collapsed so the first render stays light
+          frag.append(node((v as any)[k], k, [...path, k], depth + 1, entries > 50 ? Math.min(auto, depth + 1) : auto));
         }
         rendered = end;
         kids.append(frag);

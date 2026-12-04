@@ -146,6 +146,9 @@ const mount: ToolMount = (root, ctx) => {
     { value: 'utf8', onChange: () => run() },
   );
   const keyRow = h('div', { class: 'tk-options' }, field('HMAC key', keyIn, undefined, 'w-lg'), field('Key encoding', keyEnc));
+  inEnc.style.width = 'auto';
+  outFmt.style.width = 'auto';
+  keyEnc.style.width = 'auto';
   const verifyIn = input({ placeholder: 'Paste an expected hash to compare (hex or Base64)', mono: true, onInput: () => markMatches() });
   const verifyMsg = h('div');
   const rowsBox = h('div');

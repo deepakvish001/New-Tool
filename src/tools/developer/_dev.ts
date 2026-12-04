@@ -363,3 +363,7 @@ export function setError(box: HTMLElement, msg: string | null, kind: 'error' | '
 export function plural(n: number, word: string, pl = word + 's') {
   return `${n.toLocaleString('en-US')} ${n === 1 ? word : pl}`;
 }
+
+export function escapeXmlText(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
+}

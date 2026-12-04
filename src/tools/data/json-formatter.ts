@@ -102,12 +102,17 @@ const mount: ToolMount = (root, ctx) => {
     lastAst = ast;
     const out = printAst(ast, { indent: indentValue(), sortKeys: sortSel.value === 'none' ? false : sortSel.value === 'desc' ? 'desc' : true, compactArrays: compact.input.checked, escapeUnicode: escape.input.checked });
     lastOut = out;
-    outEd.set(out);
+    // Very large outputs make the browser's text box slow: show a preview and keep the full text for copy/download.
+    const PREVIEW = 1_000_000;
+    if (out.length > PREVIEW) {
+      const cut = out.lastIndexOf('\n', PREVIEW);
+      outEd.set(out.slice(0, cut > 0 ? cut : PREVIEW) + '\n… (preview truncated: use Copy or Download for the full result)');
+    } else outEd.set(out);
     const s = stats(ast);
     const dups = duplicateKeys(ast);
     setChildren(
       status,
-      notice(h('div', null, h('strong', null, 'Valid JSON. '), `${fmt(s.keys)} keys, ${fmt(s.objects)} objects, ${fmt(s.arrays)} arrays, nesting depth ${s.depth}.`), 'success'),
+      notice(h('div', null, h('strong', null, 'Valid JSON. '), `${fmt(s.keys)} keys, ${fmt(s.objects)} objects, ${fmt(s.arrays)} arrays, nesting depth ${s.depth}.`, out.length > 1_000_000 ? ' The output is large, so only the beginning is shown; Copy and Download include everything.' : ''), 'success'),
       dups.length ? notice(`Duplicate keys found (only the last value is kept by most parsers): ${dups.slice(0, 5).join(', ')}${dups.length > 5 ? '…' : ''}`, 'warn') : null,
     );
     const inSize = new Blob([text]).size;

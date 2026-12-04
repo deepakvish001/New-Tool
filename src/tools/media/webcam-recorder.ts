@@ -144,7 +144,7 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, h('div', { class: 'tk-row between', style: 'margin-bottom:12px' }, timer.el, h('div', { class: 'mx-transport' }, camBtn, startBtn, pauseBtn, stopBtn)), stage, h('div', { class: 'tk-row between', style: 'margin-top:10px' }, info), h('div', { style: 'margin-top:8px' }, meter.el), err),
         panel(
           'Settings',

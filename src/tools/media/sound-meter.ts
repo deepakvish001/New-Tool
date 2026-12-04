@@ -199,7 +199,7 @@ const mount: ToolMount = (root, ctx) => {
       notice('Phone and computer microphones are not calibrated, and their automatic processing varies, so readings are estimates (often ±5–10 dB). Use the calibration offset if you can compare with a real sound level meter.', 'warn'),
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' },
+        { class: 'tk-side mx-side-r' },
         panel(null, h('div', { class: 'mx-center' }, big, unit, desc, startBtn), h('div', { style: 'margin-top:16px' }, stats), h('div', { class: 'tk-label', style: 'margin:14px 0 6px' }, 'Last 60 seconds'), graph, err, h('div', { class: 'tk-row', style: 'margin-top:10px' }, button('Reset min / avg / max', { size: 'sm', variant: 'ghost', icon: 'rotate-ccw', onClick: reset }))),
         panel(
           'Settings',

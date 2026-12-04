@@ -30,7 +30,7 @@ const CSS = `
 .mx-badge-live{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font:600 12px/1.4 var(--font)}
 .mx-timeline{position:relative;height:56px;border-radius:var(--radius);overflow:hidden;background:var(--surface-3);border:1px solid var(--border);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
 .mx-timeline .mx-strip{position:absolute;inset:0;display:flex}
-.mx-timeline .mx-strip canvas{height:100%;flex:1 1 0;min-width:0;object-fit:cover;opacity:.9}
+.mx-wave.mx-timeline .mx-strip canvas{position:static;inset:auto;width:auto;height:100%;flex:1 1 0;min-width:0;object-fit:cover;opacity:.9}
 .mx-takes{display:flex;flex-direction:column;gap:10px}
 .mx-take{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .mx-take audio,.mx-take video{width:100%;max-height:220px}
@@ -60,6 +60,7 @@ const CSS = `
 .mx-eq .mx-band span{font:600 .72rem/1.2 var(--mono);color:var(--text-3);white-space:nowrap}
 .mx-eq .mx-band b{font:650 .72rem/1.2 var(--mono);color:var(--text)}
 @media (max-width:620px){.mx-eq input[type=range]{height:120px;width:22px}.mx-eq .mx-band span{font-size:.6rem}}
+@media (min-width:861px){.tk-side.mx-side-r{grid-template-columns:minmax(0,1fr) minmax(260px,350px)}}
 .mx-gauge{width:100%;max-width:420px;display:block;margin:0 auto}
 .mx-pills{display:flex;gap:6px;flex-wrap:wrap}
 .mx-pills button{border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);border-radius:99px;padding:5px 12px;font:600 .8rem/1.2 var(--font);cursor:pointer}

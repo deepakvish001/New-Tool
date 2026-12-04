@@ -14,6 +14,7 @@ export default defineTools('business', [
     icon: 'file-text',
     module: 'documents',
     keywords: ['invoice', 'invoice maker', 'invoice template', 'bill', 'pdf invoice', 'freelance invoice', 'tax invoice'],
+    steps: ['Enter your business details and logo once; they are remembered on this device.', 'Add the client, line items, tax, discount and any amount already paid.', 'Check the live preview, then download the PDF or print it.'],
     popular: true,
     featured: true,
     about:

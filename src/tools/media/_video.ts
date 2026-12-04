@@ -187,7 +187,10 @@ export function videoFormats(withAudio = true): VideoFormat[] {
   const out: VideoFormat[] = [];
   for (const c of CANDIDATES) {
     const m = supportedMime(withAudio ? c.audio : c.video);
-    if (m) out.push({ id: c.id, label: c.label, mime: m, ext: c.ext });
+    if (!m) continue;
+    // plain "video/mp4" may use VP9/AV1 inside MP4 in some browsers
+    const label = c.id === 'mp4' && !/avc1/.test(m) ? 'MP4' : c.label;
+    out.push({ id: c.id, label, mime: m, ext: c.ext });
   }
   return out;
 }

@@ -315,7 +315,7 @@ const mount: ToolMount = (root, ctx) => {
     .hx-scroll{height:min(62vh,620px);overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);outline:none;position:relative}
     .hx-scroll:focus-visible{box-shadow:var(--ring)}
     .hx-inner{position:relative}
-    .hx-view{position:sticky;top:0;overflow:hidden;font-family:var(--mono);font-size:13px;line-height:${ROW_H}px;padding:0 12px;white-space:pre}
+    .hx-view{position:sticky;top:0;overflow-x:visible;overflow-y:clip;width:max-content;min-width:100%;box-sizing:border-box;font-family:var(--mono);font-size:13px;line-height:${ROW_H}px;padding:0 12px;white-space:pre}
     .hx-row{display:flex;gap:18px;height:${ROW_H}px}
     .hx-off{color:var(--text-3);user-select:none}
     .hx-hex{display:grid;grid-template-columns:repeat(var(--bpr),2ch);column-gap:.6ch}

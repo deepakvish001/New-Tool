@@ -114,7 +114,7 @@ const mount: ToolMount = (root, ctx) => {
     stack(
       h(
         'div',
-        { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' },
+        { class: 'tk-side mx-side-r' },
         panel(
           'Recorder',
           h('div', { class: 'tk-col', style: 'gap:14px' }, timer.el, meter.el, h('div', { class: 'mx-transport' }, startBtn, pauseBtn, stopBtn), err, h('div', { class: 'tk-hint' }, `Recording format: ${mime ? mime.split(';')[0].replace('audio/', '').toUpperCase() : 'browser default'}. Each take can also be saved as WAV or MP3. Space starts / pauses.`)),

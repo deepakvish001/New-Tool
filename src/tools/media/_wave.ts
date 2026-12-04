@@ -255,8 +255,8 @@ export class Waveform {
       const cb = Math.max(-1, Math.min(101, b));
       this.selEl.style.left = ca + '%';
       this.selEl.style.width = Math.max(0, cb - ca) + '%';
-      this.hl.style.left = ca + '%';
-      this.hr.style.left = cb + '%';
+      this.hl.style.left = `clamp(8px, ${ca}%, calc(100% - 8px))`;
+      this.hr.style.left = `clamp(8px, ${cb}%, calc(100% - 8px))`;
       this.hl.hidden = a < -0.5 || a > 100.5;
       this.hr.hidden = b < -0.5 || b > 100.5;
       this.hl.setAttribute('aria-valuetext', fmtTime(sel.start));

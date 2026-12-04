@@ -206,6 +206,7 @@ export default defineTools('utilities', [
     module: 'qr',
     also: ['business', 'social'],
     keywords: ['qr code', 'qr maker', 'qr with logo', 'wifi qr', 'vcard qr', 'url to qr'],
+    steps: ['Choose what the code should contain (link, text, Wi-Fi, email, phone, SMS or contact) and fill in the details.', 'Pick colours, a pattern and error correction, and optionally add your logo.', 'Download a PNG in the size you need or a scalable SVG, and test-scan it before printing.'],
     popular: true,
     featured: true,
     about:
@@ -224,6 +225,7 @@ export default defineTools('utilities', [
     icon: 'scan-qr-code',
     accepts: ['image'],
     keywords: ['qr reader', 'scan qr', 'decode qr', 'qr from image', 'qr camera'],
+    steps: ['Drop or choose an image with a QR code, or paste a screenshot with Ctrl+V.', 'Or press "Scan with camera" and point your camera at the code.', 'Copy the decoded text, Wi-Fi password or contact details, or open the link.'],
     featured: true,
     popular: true,
     about:
@@ -237,6 +239,7 @@ export default defineTools('utilities', [
     module: 'barcode',
     also: ['business'],
     keywords: ['barcode', 'code 128', 'ean 13', 'upc', 'code 39', 'product barcode', 'itf-14'],
+    steps: ['Choose a barcode format and type the value to encode; check digits are added for you.', 'Adjust bar width, height, text and colours.', 'Download a PNG or SVG, or paste many values into the batch box to export a ZIP.'],
     featured: true,
     popular: true,
     about:

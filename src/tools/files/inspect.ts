@@ -120,7 +120,7 @@ const inspector = fileTool({
             ['MIME type (from content)', det.mime],
             ['MIME type (from browser)', f.type || '—'],
             ['Identified by', det.by === 'signature' ? `magic bytes ${det.signature}` : det.by === 'text' ? 'text analysis' : 'not recognised'],
-            ...(dims ? [['Image size', dims] as [string, string]] : []),
+            ...(dims ? [['Image size (as displayed)', dims] as [string, string]] : []),
             ['Printable ASCII bytes', f.size ? `${((printable / f.size) * 100).toFixed(1)}%` : '—'],
             ['Zero bytes', f.size ? `${((hist[0] / f.size) * 100).toFixed(1)}%` : '—'],
             ...(isText ? ([['Lines', lines.toLocaleString('en-US')], ['Line endings', ends], ['Longest line', `${longest.toLocaleString('en-US')} bytes`]] as [string, string][]) : []),

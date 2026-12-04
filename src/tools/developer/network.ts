@@ -77,7 +77,7 @@ const subnetCalc: ToolMount = (root) => {
       { class: 'dv-flex' },
       net > 0n ? button(`← ${IP.formatV4(net - BigInt(total))}/${p}`, { size: 'sm', variant: 'ghost', onClick: () => { ipIn.value = `${IP.formatV4(net - BigInt(total))}/${p}`; run(); } }) : null,
       last < IP.MAX(4) ? button(`${IP.formatV4(last + 1n)}/${p} →`, { size: 'sm', variant: 'ghost', onClick: () => { ipIn.value = `${IP.formatV4(last + 1n)}/${p}`; run(); } }) : null,
-      h('a', { class: 'tk-btn sm', href: '/tools/cidr-splitter/' }, 'Split this network'),
+      h('a', { class: 'tk-btn sm', href: `/tools/cidr-splitter/#net=${encodeURIComponent(`${IP.formatV4(net)}/${p}`)}` }, 'Split this network'),
     );
     setChildren(out, panel('Subnet details', copyRows(rows)), panel('Binary', bin), panel('Neighbouring subnets', neighbours));
   }
@@ -98,7 +98,9 @@ const subnetCalc: ToolMount = (root) => {
 // ---------------------------------------------------------------------------
 const splitter: ToolMount = (root) => {
   ensureStyles();
-  const netIn = input({ mono: true, value: '10.0.0.0/22', attrs: { 'aria-label': 'Network to split' } });
+  const fromHash = /^#net=(.+)$/.exec(location.hash);
+  const netIn = input({ mono: true, value: fromHash ? decodeURIComponent(fromHash[1]) : '10.0.0.0/22', attrs: { 'aria-label': 'Network to split' } });
+  if (fromHash) history.replaceState(null, '', location.pathname);
   const mode = segmented([{ value: 'prefix', label: 'New prefix' }, { value: 'count', label: 'Number of subnets' }, { value: 'hosts', label: 'Hosts per subnet' }], { value: 'count', onChange: () => run() });
   const val = numberInput({ value: 8, min: 1 });
   val.addEventListener('input', debounce(() => run(), 120));

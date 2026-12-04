@@ -5,7 +5,8 @@ import { takeHandoff } from '../lib/storage';
 // Every tool module: src/tools/<category>/<module>.ts (files starting with "_" are helpers).
 const loaders = import.meta.glob<{ default: ToolMount | Record<string, ToolMount> }>([
   '../tools/*/*.ts',
-  '!../tools/*/meta*.ts',
+  '!../tools/*/meta.ts',
+  '!../tools/*/meta.*.ts',
   '!../tools/*/_*.ts',
 ]);
 

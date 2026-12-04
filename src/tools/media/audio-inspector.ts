@@ -75,7 +75,7 @@ export default fileTool({
             );
           })()
         : null;
-      parts.push(h('div', { class: coverEl ? 'tk-side' : '', style: coverEl ? 'grid-template-columns:minmax(0,1fr) auto' : '' }, kv(fmtPairs), coverEl));
+      parts.push(h('div', { class: coverEl ? 'tk-side mx-side-r' : '' }, kv(fmtPairs), coverEl));
       if (buf) {
         const ch = channelsOf(buf);
         const lufs = integratedLoudness(ch, buf.sampleRate);

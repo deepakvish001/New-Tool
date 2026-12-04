@@ -259,7 +259,7 @@ const mount: ToolMount = (root, ctx) => {
   document.addEventListener('keydown', onKey);
   ctx.signal.addEventListener('abort', () => document.removeEventListener('keydown', onKey));
   const tapPanel = panel({ title: 'Tap tempo', actions: [button('Reset', { size: 'sm', variant: 'ghost', icon: 'rotate-ccw', onClick: () => { taps = []; tapBig.textContent = '—'; tapInfo.textContent = 'Tap at least 4 times in time with the music (or press T).'; } })] }, h('div', { class: 'mx-center' }, tapBig, h('div', { style: 'font-weight:700;color:var(--text-3)' }, 'BPM'), tapInfo, tapBtn));
-  root.append(stack(drop, status, h('div', { class: 'tk-side', style: 'grid-template-columns:minmax(0,1fr) minmax(260px,340px)' }, workspace, tapPanel)));
+  root.append(stack(drop, status, h('div', { class: 'tk-side mx-side-r' }, workspace, tapPanel)));
   void row;
 };
 export default mount;

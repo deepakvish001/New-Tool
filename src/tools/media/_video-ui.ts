@@ -93,8 +93,8 @@ export class RangeTimeline {
     const b = this.pct(this.end);
     this.sel.style.left = a + '%';
     this.sel.style.width = b - a + '%';
-    this.hl.style.left = a + '%';
-    this.hr.style.left = b + '%';
+    this.hl.style.left = `clamp(8px, ${a}%, calc(100% - 8px))`;
+    this.hr.style.left = `clamp(8px, ${b}%, calc(100% - 8px))`;
     this.dimL.style.left = '0';
     this.dimL.style.width = a + '%';
     this.dimR.style.left = b + '%';
@@ -487,7 +487,7 @@ export function videoEditTool(cfg: VideoEditConfig): ToolMount {
     const sourceBps = () => (file && meta && meta.duration ? (file.size * 8) / meta.duration : undefined);
 
     async function go() {
-      if (!file || !meta) return;
+      if (!file) return;
       setChildren(errHost);
       setChildren(resultHost);
       const o = opts?.values ?? {};
@@ -510,6 +510,7 @@ export function videoEditTool(cfg: VideoEditConfig): ToolMount {
           if (blob) setChildren(resultHost, resultCard(blob, `${baseName(file.name)}${cfg.suffix}.${spec.out.split('.').pop()}`, file.size, ctx.signal));
           return;
         }
+        if (!meta) throw new Error(cfg.ffmpeg ? 'This browser cannot play this video, so it cannot re-encode it. Turn on the ffmpeg engine option instead.' : 'This browser cannot play this video, so it cannot re-encode it.');
         if (!canReencode()) throw new Error('Your browser cannot re-encode video (MediaRecorder with canvas capture is missing). Try the ffmpeg engine option or a recent Chrome, Edge or Firefox.');
         const p = cfg.plan(meta, o, { crop });
         const f = out.format();
@@ -555,6 +556,7 @@ export function videoEditTool(cfg: VideoEditConfig): ToolMount {
         if (url) URL.revokeObjectURL(url);
         url = URL.createObjectURL(f);
         video.src = url;
+        stage.hidden = false;
         info.textContent = `${f.name} · ${m.videoWidth}×${m.videoHeight} · ${fmtTime(m.duration)} · ${formatBytes(f.size)}`;
         workspace.hidden = false;
         drop.classList.add('compact');
@@ -562,7 +564,17 @@ export function videoEditTool(cfg: VideoEditConfig): ToolMount {
         setupCrop();
         onOpts();
       } catch (e: any) {
-        setChildren(status, notice(e?.message ?? String(e), 'error'));
+        if (!cfg.fastPath && !cfg.ffmpeg) return void setChildren(status, notice(e?.message ?? String(e), 'error'));
+        // The browser cannot play it, but lossless / ffmpeg paths may still work.
+        disposeVideo(meta);
+        meta = null;
+        file = f;
+        stage.hidden = true;
+        info.textContent = `${f.name} · ${formatBytes(f.size)}`;
+        planInfo.textContent = '';
+        workspace.hidden = false;
+        drop.classList.add('compact');
+        setChildren(status, notice(`${e?.message ?? e} You can still try: ${cfg.fastPath ? 'the instant method (MP4/MOV), or ' : ''}the ffmpeg engine.`, 'warn'));
       }
     }
     syncFf();

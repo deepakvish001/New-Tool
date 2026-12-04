@@ -146,11 +146,15 @@ const timeCalc = calcTool({
 
 // ---------------------------------------------------------------------------
 function businessDays(a: Date, b: Date, working = [1, 2, 3, 4, 5], holidays: Set<string> = new Set()) {
-  // inclusive of a, exclusive of b
-  let n = 0;
+  // inclusive of a, exclusive of b; whole weeks are counted arithmetically
+  const total = daysBetween(a, b);
+  if (total <= 0) return 0;
+  const weeks = Math.floor(total / 7);
+  let n = holidays.size ? 0 : weeks * working.length;
   const d = new Date(a);
+  if (!holidays.size) d.setDate(d.getDate() + weeks * 7);
   let guard = 0;
-  while (daysBetween(d, b) > 0 && guard++ < 200000) {
+  while (daysBetween(d, b) > 0 && guard++ < 400000) {
     if (working.includes(d.getDay()) && !holidays.has(isoDate(d))) n++;
     d.setDate(d.getDate() + 1);
   }
@@ -412,6 +416,7 @@ const working = calcTool({
     if (v.mode === 'add') {
       const n = Math.trunc(v.n);
       if (!isNum(n)) return bad('Enter the number of working days.');
+      if (Math.abs(n) > 50000) return bad('Enter at most 50,000 working days.');
       const d = new Date(a);
       const step = n >= 0 ? 1 : -1;
       let left = Math.abs(n);
@@ -476,6 +481,7 @@ const addDays = calcTool({
     const a = parseISODate(v.date);
     if (!a) return bad('Choose a start date.');
     if (!isNum(v.n) || v.n < 0) return bad('Enter an amount of 0 or more.');
+    if (v.n > (v.unit === 'b' ? 100000 : v.unit === 'y' ? 5000 : v.unit === 'm' ? 60000 : v.unit === 'w' ? 250000 : 2000000)) return bad('That amount is too large.');
     const n = Math.round(v.n) * (v.op === '-' ? -1 : 1);
     let d: Date;
     if (v.unit === 'd') {

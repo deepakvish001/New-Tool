@@ -591,7 +591,7 @@ const savingsGoal = calcTool({
     const c = v.currency;
     if (!pos(v.goal)) return bad('Enter your savings goal.');
     const cur0 = isNum(v.current) ? v.current : 0;
-    if (!pos(v.years)) return bad('Enter the time to reach the goal.');
+    if (!pos(v.years) || v.years > 100) return bad('Enter a time between 0 and 100 years.');
     if (!isNum(v.rate) || v.rate <= -100) return bad('Enter the expected return.');
     const n = Math.round(v.years * 12);
     const i = Math.pow(1 + v.rate / 100, 1 / 12) - 1;
@@ -702,8 +702,8 @@ const loanComparison = calcTool({
     const c = v.currency;
     const loans = ['1', '2', '3']
       .map((k) => ({ name: (v[`n${k}`] || `Loan ${k}`).trim(), P: v[`a${k}`], rate: v[`r${k}`], years: v[`y${k}`], fees: isNum(v[`f${k}`]) ? v[`f${k}`] : 0 }))
-      .filter((l) => pos(l.P) && isNum(l.rate) && l.rate >= 0 && pos(l.years));
-    if (loans.length < 2) return bad('Fill in at least two loans (amount, rate and term).');
+      .filter((l) => pos(l.P) && isNum(l.rate) && l.rate >= 0 && l.rate <= 100 && pos(l.years) && l.years <= 50);
+    if (loans.length < 2) return bad('Fill in at least two loans (amount, a rate up to 100% and a term up to 50 years).');
     const res = loans.map((l) => {
       const n = Math.round(l.years * 12);
       const pay = pmt(l.P, l.rate / 1200, n);
@@ -828,6 +828,7 @@ const retirement = calcTool({
     if (![v.age, v.retire, v.life].every(isNum)) return bad('Enter your ages.');
     if (!(v.retire > v.age)) return bad('Retirement age must be greater than your current age.');
     if (!(v.life > v.retire)) return bad('"Plan until age" must be greater than the retirement age.');
+    if (v.age < 0 || v.life > 130) return bad('Enter ages between 0 and 130.');
     const yrsTo = v.retire - v.age;
     const yrsIn = v.life - v.retire;
     const saved = isNum(v.saved) ? v.saved : 0;

@@ -7,7 +7,7 @@ import { NAME_SETS } from './_names';
 
 /** Uniform random integer in [0, n) without modulo bias. */
 export function randInt(n: number): number {
-  if (n <= 0) return 0;
+  if (!(n > 0) || !Number.isFinite(n)) return 0;
   if (n <= 2 ** 32) {
     const lim = Math.floor(2 ** 32 / n) * n;
     const buf = new Uint32Array(1);
@@ -78,8 +78,8 @@ const randomNumber = generatorTool({
     const lo = Math.ceil(Math.min(o.min, o.max) * k);
     const hi = Math.floor(Math.max(o.min, o.max) * k);
     const span = hi - lo + 1;
+    if (!Number.isFinite(lo) || !Number.isFinite(hi) || !Number.isFinite(span) || span > 2 ** 53) throw new Error('The range is too large.');
     if (span < 1) throw new Error('The range is too small for the chosen decimal places.');
-    if (span > 2 ** 53) throw new Error('The range is too large.');
     const count = Math.max(1, Math.min(10000, Math.floor(o.count) || 1));
     let vals: number[] = [];
     if (o.unique) {

@@ -1,0 +1,177 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+import { CATEGORIES } from '../tools/categories';
+import { categoryCounts, TOOLS } from '../tools/registry';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Use the title as-is (no " | Site" suffix). */
+  rawTitle?: boolean;
+  activeCategory?: string;
+  activeNav?: 'home' | 'all' | 'favorites' | 'recent' | 'settings';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex } = Astro.props;
+const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const counts = categoryCounts();
+const total = TOOLS.length;
+const year = new Date().getFullYear();
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang={SITE.locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('tn:theme') || 'system';
+          var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+        <span class="brand-mark">{SITE.mark}</span>
+        <span class="brand-name">{SITE.name}</span>
+      </a>
+      <button class="header-search" type="button" data-open-palette aria-label="Search tools">
+        <Icon name="search" />
+        <span class="label">Search {total}+ tools…</span>
+        <span class="kbd-hint"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
+      </button>
+      <div class="header-actions">
+        <a class="icon-btn hide-sm" href="/favorites/" title="Favorites" aria-label="Favorites"><Icon name="star" /></a>
+        <a class="icon-btn hide-sm" href="/recent/" title="Recently used" aria-label="Recently used"><Icon name="clock" /></a>
+        <button class="icon-btn" type="button" data-theme-toggle title="Toggle dark mode" aria-label="Toggle dark mode">
+          <Icon name="moon" class="when-light" />
+          <Icon name="sun" class="when-dark" />
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Categories">
+        <nav class="sidebar-section">
+          <a class="side-link" href="/" aria-current={activeNav === 'home' ? 'page' : undefined}>
+            <span class="cat-dot" style="--cat:var(--accent)"><Icon name="house" /></span> Home
+          </a>
+          <a class="side-link" href="/all-tools/" aria-current={activeNav === 'all' ? 'page' : undefined}>
+            <span class="cat-dot" style="--cat:var(--accent)"><Icon name="layout-grid" /></span> All tools
+            <span class="count">{total}</span>
+          </a>
+          <a class="side-link" href="/favorites/" aria-current={activeNav === 'favorites' ? 'page' : undefined}>
+            <span class="cat-dot" style="--cat:#f59e0b"><Icon name="star" /></span> Favorites
+          </a>
+          <a class="side-link" href="/recent/" aria-current={activeNav === 'recent' ? 'page' : undefined}>
+            <span class="cat-dot" style="--cat:#64748b"><Icon name="clock" /></span> Recent
+          </a>
+        </nav>
+        <nav class="sidebar-section">
+          <p class="sidebar-title">Categories</p>
+          {
+            CATEGORIES.map((c) => (
+              <a class="side-link" href={`/${c.id}/`} aria-current={activeCategory === c.id ? 'page' : undefined}>
+                <span class="cat-dot" style={`--cat:${c.color}`}>
+                  <Icon name={c.icon} />
+                </span>
+                {c.name}
+                <span class="count">{counts[c.id]}</span>
+              </a>
+            ))
+          }
+        </nav>
+        <nav class="sidebar-section">
+          <p class="sidebar-title">More</p>
+          <a class="side-link" href="/settings/" aria-current={activeNav === 'settings' ? 'page' : undefined}>
+            <span class="cat-dot" style="--cat:#64748b"><Icon name="settings" /></span> Settings
+          </a>
+          <a class="side-link" href="/privacy/">
+            <span class="cat-dot" style="--cat:#22c55e"><Icon name="shield-check" /></span> Privacy
+          </a>
+          <a class="side-link" href="/about/">
+            <span class="cat-dot" style="--cat:#0ea5e9"><Icon name="info" /></span> About
+          </a>
+        </nav>
+      </aside>
+      <main id="main" class="main">
+        <slot />
+        <footer class="site-footer container">
+          <div class="footer-grid">
+            <div>
+              <a class="brand" href="/"><span class="brand-mark">{SITE.mark}</span><span>{SITE.name}</span></a>
+              <p style="margin-top:12px;max-width:360px">
+                {total}+ free tools that run entirely in your browser. No uploads, no sign-up, no watermarks.
+              </p>
+            </div>
+            <div>
+              <h4>Popular</h4>
+              <ul>
+                {CATEGORIES.slice(0, 5).map((c) => <li><a href={`/${c.id}/`}>{c.name} tools</a></li>)}
+              </ul>
+            </div>
+            <div>
+              <h4>More tools</h4>
+              <ul>
+                {CATEGORIES.slice(5, 10).map((c) => <li><a href={`/${c.id}/`}>{c.name} tools</a></li>)}
+              </ul>
+            </div>
+            <div>
+              <h4>Site</h4>
+              <ul>
+                <li><a href="/all-tools/">All tools</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/privacy/">Privacy</a></li>
+                <li><a href="/settings/">Settings</a></li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:24px">© {year} {SITE.name}. Files are processed on your device and never uploaded.</p>
+        </footer>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="/"><Icon name="house" /><span>Home</span></a>
+      <a href="/all-tools/"><Icon name="layout-grid" /><span>Browse</span></a>
+      <button type="button" data-open-palette><Icon name="search" /><span>Search</span></button>
+      <a href="/favorites/"><Icon name="star" /><span>Saved</span></a>
+    </nav>
+    <style is:global>
+      [data-theme='light'] .when-dark,
+      [data-theme='dark'] .when-light {
+        display: none;
+      }
+    </style>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

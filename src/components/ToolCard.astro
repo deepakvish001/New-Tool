@@ -1,0 +1,28 @@
+---
+import type { ToolMeta } from '../tools/types';
+import { CATEGORY_MAP } from '../tools/categories';
+import Icon from './Icon.astro';
+interface Props {
+  tool: ToolMeta;
+  showCategory?: boolean;
+}
+const { tool, showCategory = false } = Astro.props;
+const cat = CATEGORY_MAP[tool.category];
+const search = [tool.name, tool.description, ...(tool.keywords ?? [])].join(' ').toLowerCase();
+---
+<a
+  class="tool-card"
+  href={`/tools/${tool.slug}/`}
+  style={`--cat:${cat.color}`}
+  data-slug={tool.slug}
+  data-name={tool.name}
+  data-search={search}
+  data-popular={tool.popular ? '1' : undefined}
+  data-new={tool.isNew ? '1' : undefined}
+>
+  <span class="t-icon"><Icon name={tool.icon ?? cat.icon} /></span>
+  <span class="t-body">
+    <span class="t-name">{tool.name}{tool.isNew && <span class="badge-new">New</span>}</span>
+    <span class="t-desc">{showCategory ? `${cat.name} · ` : ''}{tool.description}</span>
+  </span>
+</a>

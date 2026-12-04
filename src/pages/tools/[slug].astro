@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { TOOLS, CATEGORY_MAP, relatedTools, moduleId } from '../../tools/registry';
+import type { ToolMeta, FileKind } from '../../tools/types';
+import { SITE } from '../../site.config';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props as { tool: ToolMeta };
+const cat = CATEGORY_MAP[tool.category];
+const related = relatedTools(tool, 9);
+const accepts = tool.accepts ?? [];
+const kindNames: Record<FileKind, string> = {
+  image: 'image',
+  pdf: 'PDF',
+  csv: 'CSV',
+  json: 'JSON',
+  zip: 'ZIP',
+  text: 'text',
+  audio: 'audio',
+  video: 'video',
+  svg: 'SVG',
+  font: 'font',
+  docx: 'Word',
+  xlsx: 'Excel',
+  any: '',
+};
+const kindLabel = accepts.filter((k) => k !== 'any').map((k) => kindNames[k]).join(', ');
+const steps =
+  tool.steps ??
+  (accepts.length
+    ? [
+        `Drop your ${kindLabel || ''} file${kindLabel ? '' : 's'} onto the tool, click to choose, or paste with Ctrl+V.`.replace('  ', ' '),
+        'Adjust the options. The result updates right away when possible.',
+        'Download or copy the result. Nothing is uploaded at any step.',
+      ]
+    : [
+        'Type, paste or pick your input in the tool above.',
+        'Adjust the options to get exactly what you need.',
+        'Copy or download the result with one click.',
+      ]);
+const faq = [
+  ...(tool.faq ?? []),
+  {
+    q: `Is ${tool.name} free?`,
+    a: `Yes. ${tool.name} is completely free with no sign-up, no limits and no watermarks.`,
+  },
+  {
+    q: accepts.length ? 'Are my files uploaded to a server?' : 'Is my data sent anywhere?',
+    a: accepts.length
+      ? `No. ${tool.name} runs entirely in your browser. Your files are read by this page and processed on your own device; they are never uploaded.`
+      : `No. Everything you type is processed locally in your browser and is never sent to a server.`,
+  },
+  {
+    q: 'Does it work offline and on mobile?',
+    a: 'Yes. After the page has loaded once it keeps working without an internet connection, and it works in modern browsers on phones, tablets and computers.',
+  },
+];
+const title = tool.title ?? `${tool.name}${accepts.length ? ' Online – Free, No Upload' : ' – Free Online Tool'}`;
+const pageUrl = new URL(`/tools/${tool.slug}/`, Astro.site).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (web browser)',
+    url: pageUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: cat.name, item: new URL(`/${cat.id}/`, Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={title} description={tool.description} activeCategory={tool.category} jsonLd={jsonLd}>
+  <div class="container" style={`--cat:${cat.color}`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href={`/${cat.id}/`}>{cat.name}</a><span>/</span><span>{tool.name}</span>
+    </nav>
+    <div class="page-head">
+      <div class="ph-icon"><Icon name={tool.icon ?? cat.icon} /></div>
+      <div>
+        <h1>{tool.name}</h1>
+        <p class="ph-desc">{tool.description}</p>
+        <div class="ph-meta">
+          <span class="chip chip-success"><Icon name="shield-check" /> Runs in your browser</span>
+          {accepts.length > 0 && <span class="chip"><Icon name="cloud-off" /> No upload</span>}
+          <span class="chip"><Icon name="zap" /> Free, no sign-up</span>
+          {tool.requires && <span class="chip"><Icon name="info" /> Needs {tool.requires}</span>}
+        </div>
+      </div>
+      <div class="ph-actions">
+        <button class="icon-btn" type="button" data-fav={tool.slug} aria-pressed="false" title="Add to favorites" aria-label="Add to favorites"><Icon name="star" /></button>
+        <button class="icon-btn" type="button" data-share title="Copy link" aria-label="Copy link to this tool"><Icon name="link" /></button>
+      </div>
+    </div>
+
+    <div id="tool-root" class="tool-root" data-slug={tool.slug} data-module={moduleId(tool)}>
+      <div class="tool-loading"><span class="spinner"></span> Loading tool…</div>
+      <noscript><div class="tk-notice warn" style="margin-top:12px">This tool needs JavaScript. Please enable it in your browser.</div></noscript>
+    </div>
+
+    <div class="section info-grid">
+      <section class="info-card">
+        <h2>How to use {tool.name}</h2>
+        <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
+      </section>
+      <section class="info-card">
+        <h2>Why use it here</h2>
+        <ul class="checks">
+          <li><Icon name="check" /> Free forever, with no sign-up, limits or watermarks.</li>
+          <li><Icon name="check" /> {accepts.length ? 'Your files never leave your device.' : 'Your data never leaves your device.'}</li>
+          <li><Icon name="check" /> Fast: no waiting for uploads or downloads.</li>
+          <li><Icon name="check" /> Works offline after the first visit.</li>
+        </ul>
+      </section>
+    </div>
+
+    {tool.about && (
+      <section class="section prose">
+        <h2>About {tool.name}</h2>
+        <p>{tool.about}</p>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <div class="info-card faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>Related tools</h2></div>
+        <a href={`/${cat.id}/`}>All {cat.name} tools →</a>
+      </div>
+      <div class="tool-grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { mountTool } from '../../scripts/tool-runner';
+  import { isFavorite, toggleFavorite, pushRecent } from '../../lib/storage';
+  import { toast, copyText } from '../../lib/ui';
+
+  const root = document.getElementById('tool-root')!;
+  const slug = root.dataset.slug!;
+  pushRecent(slug);
+  mountTool(root);
+
+  const fav = document.querySelector<HTMLButtonElement>('[data-fav]');
+  if (fav) {
+    const sync = () => {
+      const on = isFavorite(slug);
+      fav.setAttribute('aria-pressed', String(on));
+      fav.title = on ? 'Remove from favorites' : 'Add to favorites';
+    };
+    sync();
+    fav.addEventListener('click', () => {
+      const on = toggleFavorite(slug);
+      sync();
+      toast(on ? 'Added to favorites' : 'Removed from favorites');
+    });
+  }
+  document.querySelector('[data-share]')?.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: document.title, url }).catch(() => {});
+    } else {
+      await copyText(url);
+      toast('Link copied');
+    }
+  });
+</script>

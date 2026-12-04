@@ -1,0 +1,259 @@
+/**
+ * Declarative option forms. Used by all tool factories and usable directly.
+ *
+ *   const opts = renderOptions([
+ *     { key: 'width', label: 'Width', type: 'number', default: 800, min: 1 },
+ *     { key: 'fit', label: 'Fit', type: 'select', options: ['contain', 'cover'], default: 'contain' },
+ *   ], (values) => update(values));
+ *   root.append(opts.el);
+ */
+import {
+  h,
+  input,
+  numberInput,
+  textarea,
+  select,
+  checkbox,
+  range,
+  segmented,
+  colorInput,
+  type SelectOption,
+} from './ui';
+
+type Base = {
+  key: string;
+  label: string;
+  hint?: string;
+  /** Width inside a horizontal options row. */
+  width?: 'sm' | 'md' | 'lg' | 'full';
+  /** Show this option only when the function returns true. */
+  showIf?: (values: Record<string, any>) => boolean;
+};
+
+export type OptionSpec = Base &
+  (
+    | { type: 'checkbox'; default?: boolean }
+    | { type: 'select'; options: SelectOption[]; default?: string }
+    | { type: 'segmented'; options: SelectOption[]; default?: string }
+    | { type: 'number'; default?: number; min?: number; max?: number; step?: number; placeholder?: string }
+    | { type: 'range'; default: number; min: number; max: number; step?: number; unit?: string; format?: (v: number) => string }
+    | { type: 'text'; default?: string; placeholder?: string; mono?: boolean }
+    | { type: 'textarea'; default?: string; placeholder?: string; rows?: number; mono?: boolean }
+    | { type: 'color'; default?: string }
+    | { type: 'date' | 'time' | 'datetime-local' | 'month'; default?: string }
+  );
+
+export type OptionValues = Record<string, any>;
+
+export interface RenderedOptions {
+  el: HTMLElement;
+  values: OptionValues;
+  /** Set a value programmatically (does not fire onChange unless fire=true). */
+  set(key: string, value: any, fire?: boolean): void;
+  /** Re-evaluate showIf conditions. */
+  refresh(): void;
+}
+
+export function defaultsOf(specs: OptionSpec[]): OptionValues {
+  const v: OptionValues = {};
+  for (const s of specs) {
+    switch (s.type) {
+      case 'checkbox':
+        v[s.key] = s.default ?? false;
+        break;
+      case 'number':
+        v[s.key] = s.default ?? NaN;
+        break;
+      case 'range':
+        v[s.key] = s.default;
+        break;
+      case 'select':
+      case 'segmented': {
+        const first = s.options[0];
+        v[s.key] = s.default ?? (typeof first === 'string' ? first : first?.value) ?? '';
+        break;
+      }
+      case 'color':
+        v[s.key] = s.default ?? '#000000';
+        break;
+      default:
+        v[s.key] = (s as any).default ?? '';
+    }
+  }
+  return v;
+}
+
+export function renderOptions(
+  specs: OptionSpec[],
+  onChange?: (values: OptionValues, key: string) => void,
+  o: { stack?: boolean; initial?: OptionValues } = {},
+): RenderedOptions {
+  const values: OptionValues = { ...defaultsOf(specs), ...o.initial };
+  const el = h('div', { class: 'tk-options' + (o.stack ? ' stack' : '') });
+  const setters: Record<string, (v: any) => void> = {};
+  const wrappers: { spec: OptionSpec; node: HTMLElement }[] = [];
+  const fire = (key: string) => {
+    refresh();
+    onChange?.(values, key);
+  };
+
+  for (const s of specs) {
+    let control: HTMLElement;
+    let valueLabel: HTMLElement | null = null;
+    switch (s.type) {
+      case 'checkbox': {
+        const c = checkbox(s.label, {
+          checked: values[s.key],
+          onChange: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.input.checked = !!v);
+        control = c;
+        break;
+      }
+      case 'select': {
+        const c = select(s.options, {
+          value: values[s.key],
+          onChange: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.value = v);
+        control = c;
+        break;
+      }
+      case 'segmented': {
+        const c = segmented(s.options, {
+          value: values[s.key],
+          onChange: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.value = v);
+        control = c;
+        break;
+      }
+      case 'number': {
+        const c = numberInput({
+          value: Number.isFinite(values[s.key]) ? values[s.key] : '',
+          min: s.min,
+          max: s.max,
+          step: s.step ?? 'any',
+          placeholder: s.placeholder,
+          onInput: (v) => {
+            values[s.key] = v === '' ? NaN : Number(v);
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.value = Number.isFinite(v) ? String(v) : '');
+        control = c;
+        break;
+      }
+      case 'range': {
+        const formatV = (v: number) => (s.format ? s.format(v) : `${v}${s.unit ?? ''}`);
+        valueLabel = h('span', { class: 'tk-val' }, formatV(values[s.key]));
+        const c = range({
+          min: s.min,
+          max: s.max,
+          step: s.step,
+          value: values[s.key],
+          onInput: (v) => {
+            values[s.key] = v;
+            valueLabel!.textContent = formatV(v);
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => {
+          c.value = String(v);
+          valueLabel!.textContent = formatV(v);
+        };
+        control = c;
+        break;
+      }
+      case 'textarea': {
+        const c = textarea({
+          value: values[s.key],
+          rows: s.rows ?? 4,
+          mono: s.mono,
+          placeholder: s.placeholder,
+          onInput: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        c.style.minHeight = '0';
+        setters[s.key] = (v) => (c.value = v);
+        control = c;
+        break;
+      }
+      case 'color': {
+        const c = colorInput({
+          value: values[s.key],
+          onInput: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.value = v);
+        control = c;
+        break;
+      }
+      default: {
+        const type = s.type === 'text' ? 'text' : s.type;
+        const c = input({
+          type,
+          value: values[s.key],
+          placeholder: (s as any).placeholder,
+          mono: (s as any).mono,
+          onInput: (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          },
+        });
+        setters[s.key] = (v) => (c.value = v);
+        control = c;
+      }
+    }
+    const widthCls = s.type === 'checkbox' ? 'is-check' : s.width ? 'w-' + s.width : '';
+    const node =
+      s.type === 'checkbox'
+        ? h('div', { class: 'tk-field ' + widthCls }, control, s.hint ? h('span', { class: 'tk-hint' }, s.hint) : null)
+        : h(
+            'div',
+            { class: 'tk-field ' + widthCls },
+            h('label', { class: 'tk-label' }, h('span', null, s.label), valueLabel),
+            control,
+            s.hint ? h('span', { class: 'tk-hint' }, s.hint) : null,
+          );
+    wrappers.push({ spec: s, node });
+    el.append(node);
+  }
+
+  function refresh() {
+    for (const w of wrappers) {
+      if (!w.spec.showIf) continue;
+      try {
+        w.node.hidden = !w.spec.showIf(values);
+      } catch {
+        /* showIf may reference state that is not ready during the first render */
+      }
+    }
+  }
+  refresh();
+
+  return {
+    el,
+    values,
+    set(key, value, doFire = false) {
+      values[key] = value;
+      setters[key]?.(value);
+      if (doFire) fire(key);
+      else refresh();
+    },
+    refresh,
+  };
+}

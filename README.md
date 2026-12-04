@@ -50,7 +50,8 @@ SITE_URL=https://your-domain.com npm run build
 
 `dist/` is plain static files. Any static host works:
 
-- **Vercel / Netlify / Cloudflare Pages:** build command `npm run build`, output directory `dist`, and set the `SITE_URL` environment variable.
+- **Vercel (set up):** the Vercel project `toolnest` is linked to this GitHub repository. Every push deploys automatically: pushes to `main` go to production, other branches get preview URLs. `vercel.json` sets caching and security headers. The production domain is used for canonical URLs automatically; set `SITE_URL` once you add a custom domain.
+- **Netlify / Cloudflare Pages:** build command `npm run build`, output directory `dist`, and set the `SITE_URL` environment variable.
 - **GitHub Pages / any web server:** upload the contents of `dist/`.
 
 ## Rename / rebrand

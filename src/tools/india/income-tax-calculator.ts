@@ -94,10 +94,19 @@ const mount: ToolMount = (root) => {
     return panel(title, table(['Income slab', 'Rate', 'Your income in slab', 'Tax'], rows));
   }
 
-  function deductionList(r: RegimeCalc) {
-    const lines = [...(r.std ? [{ label: 'Standard deduction', amount: r.std }] : []), ...r.exemptions, ...r.deductions];
-    if (!lines.length) return h('p', { class: 'tk-hint', style: 'margin:0' }, 'No deductions claimed.');
-    return table(['Deduction / exemption', 'Amount'], lines.map((l) => [l.label, inr(l.amount)]));
+  function deductionTable(nw: RegimeCalc, od: RegimeCalc) {
+    const lines = (r: RegimeCalc) => [...(r.std ? [{ label: 'Standard deduction', amount: r.std }] : []), ...r.exemptions, ...r.deductions];
+    const a = lines(nw);
+    const b = lines(od);
+    const labels = [...new Set([...a.map((l) => l.label), ...b.map((l) => l.label)])];
+    if (!labels.length) return h('p', { class: 'tk-hint', style: 'margin:0' }, 'No deductions claimed.');
+    const amt = (list: { label: string; amount: number }[], l: string) => {
+      const x = list.find((y) => y.label === l);
+      return x ? inr(x.amount) : '—';
+    };
+    const rows = labels.map((l) => [l, amt(a, l), amt(b, l)]);
+    rows.push(['Total', inr(nw.totalReductions), inr(od.totalReductions)]);
+    return table(['Deduction / exemption', 'New regime', 'Old regime'], rows);
   }
 
   function update() {
@@ -174,13 +183,9 @@ const mount: ToolMount = (root) => {
         { title: 'Side-by-side comparison', actions: [downloadButton('CSV', () => [['Item', 'New regime', 'Old regime'], ...csvRows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n'), 'income-tax-comparison.csv', 'text/csv')] },
         table(['', 'New regime', 'Old regime'], csvRows),
       ),
-      h('div', { class: 'tk-grid-2' }, slabPanel(nw, 'New regime slabs (FY 2025-26)'), slabPanel(od, `Old regime slabs (${v.age === 'super' ? '80+' : v.age === 'senior' ? '60–79' : 'below 60'})`)),
-      h(
-        'div',
-        { class: 'tk-grid-2' },
-        panel('New regime: what reduced your income', deductionList(nw)),
-        panel('Old regime: what reduced your income', deductionList(od)),
-      ),
+      slabPanel(nw, 'New regime slabs (FY 2025-26)'),
+      slabPanel(od, `Old regime slabs (${v.age === 'super' ? '80+' : v.age === 'senior' ? '60–79' : 'below 60'})`),
+      panel('What reduced your taxable income', deductionTable(nw, od)),
       hra && input.hraReceived > 0
         ? panel(
             { title: 'HRA exemption (old regime)', actions: [badge(`Exempt ${inr(hra.exempt)}`, 'ok')] },

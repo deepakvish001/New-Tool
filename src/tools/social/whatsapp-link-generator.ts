@@ -63,6 +63,7 @@ const mount: ToolMount = (root) => {
     const QR: any = (await import('qrcode')).default ?? (await import('qrcode'));
     const c = document.createElement('canvas');
     await QR.toCanvas(c, link, { width: 600, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#111111', light: '#ffffff' } });
+    c.style.width = c.style.height = '240px';
     setChildren(qrBox, c);
     code.update([
       { label: 'HTML link', code: `<a href="${link}" target="_blank" rel="noopener">Chat on WhatsApp</a>`, filename: '', plain: true },

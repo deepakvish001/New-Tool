@@ -502,7 +502,7 @@ export function videoEditTool(cfg: VideoEditConfig): ToolMount {
           }
         }
         if (wantFf()) {
-          const spec = cfg.ffmpeg(o, 'input.' + srcExt, srcExt);
+          const spec = cfg.ffmpeg!(o, 'input.' + srcExt, srcExt);
           if (!spec) throw new Error('This option is not available with ffmpeg.');
           const status = h('div');
           setChildren(resultHost, status);

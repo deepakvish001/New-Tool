@@ -29,6 +29,7 @@ export default textTool({
       key: 'filler',
       label: 'Keep blank lines using',
       type: 'select',
+      width: 'lg',
       options: [
         { value: 'braille', label: 'Invisible character (⠀ U+2800, recommended)' },
         { value: 'hangul', label: 'Hangul filler (U+3164)' },
@@ -42,6 +43,7 @@ export default textTool({
       key: 'tags',
       label: 'Hashtags',
       type: 'select',
+      width: 'lg',
       options: [
         { value: 'keep', label: 'Leave where they are' },
         { value: 'end', label: 'Move to a block at the end' },

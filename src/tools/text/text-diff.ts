@@ -9,6 +9,7 @@ injectCss(
   'text-diff',
   `
 .td-opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.td-opts .tk-select{width:auto;min-width:200px}
 .td-view{border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:70vh;background:var(--surface)}
 .td-table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.82rem;line-height:1.55;table-layout:fixed}
 .td-table td{padding:0 8px;vertical-align:top;white-space:pre-wrap;word-break:break-word}

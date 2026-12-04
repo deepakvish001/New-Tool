@@ -32,6 +32,7 @@ export default textTool({
       key: 'mode',
       label: 'Line breaks',
       type: 'select',
+      width: 'lg',
       options: [
         { value: 'keep', label: 'Keep my line breaks and blank lines' },
         { value: 'single', label: 'One blank line between paragraphs' },
@@ -44,6 +45,7 @@ export default textTool({
       key: 'filler',
       label: 'Make blank lines survive with',
       type: 'select',
+      width: 'lg',
       options: [
         { value: 'braille', label: 'Invisible character ⠀ (U+2800)' },
         { value: 'hangul', label: 'Hangul filler (U+3164)' },

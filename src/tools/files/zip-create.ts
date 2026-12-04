@@ -25,7 +25,7 @@ const mount: ToolMount = (root, ctx) => {
 
   const list = virtualList<PathFile>({
     rowHeight: 36,
-    height: 'min(42vh,420px)',
+    fit: 420,
     signal: ctx.signal,
     empty: 'No files added yet.',
     render: (it, i) =>

@@ -119,6 +119,10 @@ export const DICTIONARY: Record<string, string> = {
   buddhi: 'बुद्धि', shuddhi: 'शुद्धि', vidhi: 'विधि', nidhi: 'निधि', hari: 'हरि', pati: 'पति', rashi: 'राशि',
   shashi: 'शशि', rishi: 'ऋषि', kripa: 'कृपा', hriday: 'हृदय', drishti: 'दृष्टि', vriddhi: 'वृद्धि', shruti: 'श्रुति',
   smriti: 'स्मृति', kriti: 'कृति', samiti: 'समिति', sampatti: 'संपत्ति', vyakti: 'व्यक्ति', shreni: 'श्रेणी',
+  // Common names and places
+  rahul: 'राहुल', priya: 'प्रिया', amit: 'अमित', sunil: 'सुनील', anil: 'अनिल', sanjay: 'संजय', pooja: 'पूजा', neha: 'नेहा',
+  mumbai: 'मुंबई', delhi: 'दिल्ली', dilli: 'दिल्ली', kolkata: 'कोलकाता', chennai: 'चेन्नई', bengaluru: 'बेंगलुरु',
+  bangalore: 'बैंगलोर', hyderabad: 'हैदराबाद', pune: 'पुणे', jaipur: 'जयपुर', lucknow: 'लखनऊ', india: 'इंडिया',
 };
 
 export interface TranslitOpts {
@@ -162,7 +166,8 @@ function word(w: string, o: TranslitOpts): string {
     const d = DICTIONARY[w.toLowerCase()];
     if (d && (o.caseInsensitive || /^[a-z][a-z]*$/.test(w) || /^[A-Z][a-z]+$/.test(w))) return d;
   }
-  const src = o.caseInsensitive ? w.toLowerCase() : w;
+  // A capital only at the start (Rahul, Mumbai) is normal capitalisation, not a retroflex letter.
+  const src = o.caseInsensitive || /^[A-Z][a-z]+$/.test(w) ? w.toLowerCase() : w;
   const toks = tokenize(src);
   if (o.smartEndings !== false && toks.length >= 2) {
     const last = toks[toks.length - 1];

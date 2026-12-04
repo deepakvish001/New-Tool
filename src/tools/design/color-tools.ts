@@ -126,7 +126,7 @@ const mount: ToolMount = (root) => {
         'div',
         { style: { background: bg, color: fg } },
         h('span', null, 'Aa'),
-        h('small', null, `${ratio.toFixed(2)}:1 `, badge(ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : 'Fail', ratio >= 4.5 ? 'ok' : ratio >= 3 ? 'warn' : 'bad')),
+        h('small', null, `${(Math.floor(ratio * 100) / 100).toFixed(2)}:1 `, badge(ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : 'Fail', ratio >= 4.5 ? 'ok' : ratio >= 3 ? 'warn' : 'bad')),
       );
     setChildren(cmp, cmpCell('#ffffff', toHex(solid), cw), cmpCell('#000000', toHex(solid), cb));
 

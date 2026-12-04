@@ -44,6 +44,7 @@ const mount: ToolMount = (root, ctx) => {
   const xSel = select([], { onChange: () => draw() });
   const ySlot = h('div');
   let yPick: ReturnType<typeof chipPicker> | null = null;
+  let yCols: number[] = [];
   const agg = select(
     [
       { value: 'sum', label: 'Sum' },
@@ -95,8 +96,9 @@ const mount: ToolMount = (root, ctx) => {
     const numeric = t.headers.map((_, j) => j).filter((j) => isNumType(types[j]));
     const firstCat = types.findIndex((x) => !isNumType(x));
     xSel.value = String(firstCat >= 0 ? firstCat : 0);
-    yPick = chipPicker(t.headers, { selected: numeric.filter((j) => j !== Number(xSel.value)).slice(0, 1), onChange: () => draw() });
-    setChildren(ySlot, yPick);
+    yCols = numeric;
+    yPick = chipPicker(numeric.map((j) => t.headers[j]), { selected: numeric.map((j, k) => (j !== Number(xSel.value) ? k : -1)).filter((k) => k >= 0).slice(0, 1), onChange: () => draw() });
+    setChildren(ySlot, numeric.length ? yPick : h('div', { class: 'tk-hint' }, 'No numeric columns found; bar, line and pie charts will count rows instead.'));
     draw();
   }
 
@@ -110,7 +112,7 @@ const mount: ToolMount = (root, ctx) => {
     }
     const k = kind.value;
     const x = Number(xSel.value);
-    const ys = (yPick?.selected ?? []).filter((j) => j !== x);
+    const ys = (yPick?.selected ?? []).map((k) => yCols[k]).filter((j) => j !== undefined && j !== x);
     const theme = { pie: k === 'pie' || k === 'doughnut' };
     let cfg: any;
     try {

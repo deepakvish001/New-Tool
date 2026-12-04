@@ -22,6 +22,7 @@ export default defineTools('data', [
   },
   {
     slug: 'json-studio',
+    steps: ['Paste JSON, open a file or load the sample.', 'Fix any error using the exact line and column shown.', 'Explore the tree, search keys and values, or run a JSONPath query.', 'Convert to CSV, YAML, XML, TOML, TypeScript or JSON Schema and download.'],
     name: 'JSON Studio',
     description: 'Edit, validate and format JSON, explore it as a tree, search keys and values, query with JSONPath and convert to CSV, YAML or XML.',
     icon: 'braces',
@@ -403,6 +404,7 @@ export default defineTools('data', [
   // ---------------------------------------------------------------- Excel
   {
     slug: 'excel-viewer',
+    steps: ['Drop an .xlsx, .xls, .ods or .csv file.', 'Switch between sheets with the tabs.', 'Scroll, resize columns and click a cell to see its value.', 'Download any sheet as CSV or JSON.'],
     module: 'excel',
     name: 'Excel Viewer',
     description: 'Open .xlsx, .xls and .ods spreadsheets in your browser with every sheet as a tab, without Excel and without uploading.',
@@ -454,6 +456,7 @@ export default defineTools('data', [
   // ---------------------------------------------------------------- statistics
   {
     slug: 'statistics-calculator',
+    steps: ['Paste or type your numbers, separated by commas, spaces or new lines.', 'Read the mean, median, mode, spread and quartiles instantly.', 'Check the histogram to see the distribution.', 'Copy all statistics with one click.'],
     module: 'stats',
     name: 'Statistics Calculator',
     description: 'Mean, median, mode, range, variance, standard deviation, quartiles, skewness and a histogram for any list of numbers.',
@@ -483,6 +486,7 @@ export default defineTools('data', [
   // ---------------------------------------------------------------- mock data
   {
     slug: 'mock-data-generator',
+    steps: ['Choose a dataset (users, orders, products…) and how many rows you need.', 'Pick the output format: JSON, CSV, SQL, TypeScript, JSON Lines or XML.', 'Set a seed to get the same data every time, or press Regenerate.', 'Copy or download the result.'],
     module: 'mock',
     name: 'Mock Data Generator',
     description: 'Generate realistic fake users, orders, products, employees or transactions as JSON, CSV, SQL, TypeScript or XML.',

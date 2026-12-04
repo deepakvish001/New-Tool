@@ -565,6 +565,25 @@ export default defineTools('pdf', [
     ]
   },
   {
+    "slug": "pdf-screenshot",
+    "module": "viewers",
+    "name": "PDF Screenshot",
+    "icon": "crop",
+    "accepts": [
+      "pdf"
+    ],
+    "also": [
+      "images"
+    ],
+    "description": "Select an area of any PDF page and save it as a high-resolution PNG or JPG image, or copy it to the clipboard.",
+    "keywords": [
+      "snip pdf",
+      "capture pdf region",
+      "crop page to image",
+      "pdf snapshot"
+    ]
+  },
+  {
     "slug": "pdf-to-jpg",
     "name": "PDF to JPG",
     "icon": "file-image",
@@ -667,6 +686,57 @@ export default defineTools('pdf', [
       "word count pdf",
       "character count",
       "reading time"
+    ]
+  },
+  {
+    "slug": "pdf-images",
+    "module": "viewers",
+    "name": "Extract PDF Images",
+    "icon": "image-down",
+    "accepts": [
+      "pdf"
+    ],
+    "also": [
+      "images"
+    ],
+    "description": "Pull out the photos and graphics embedded in a PDF at their original resolution.",
+    "keywords": [
+      "extract images from pdf",
+      "save pictures",
+      "get images",
+      "pdf image extractor"
+    ]
+  },
+  {
+    "slug": "pdf-presentation",
+    "module": "viewers",
+    "name": "PDF Presentation Mode",
+    "icon": "presentation",
+    "accepts": [
+      "pdf"
+    ],
+    "description": "Present a PDF full screen like slides, with keyboard and swipe navigation, a timer and a laser pointer.",
+    "keywords": [
+      "slideshow",
+      "present pdf",
+      "fullscreen pdf",
+      "pdf slides"
+    ]
+  },
+  {
+    "slug": "pdf-compare",
+    "module": "viewers",
+    "name": "Compare PDFs",
+    "icon": "git-compare",
+    "accepts": [
+      "pdf"
+    ],
+    "description": "Find differences between two PDFs: side by side, overlay, blink, pixel difference and a text diff.",
+    "keywords": [
+      "diff pdf",
+      "compare documents",
+      "pdf difference",
+      "changes between versions"
     ]
   },
   {
@@ -873,6 +943,76 @@ export default defineTools('pdf', [
     ]
   },
   {
+    "slug": "text-to-pdf",
+    "module": "convert",
+    "name": "Text to PDF",
+    "icon": "file-type",
+    "accepts": [
+      "text"
+    ],
+    "also": [
+      "text"
+    ],
+    "description": "Turn plain text into a neat PDF. Choose the font, size, margins, page size and line spacing.",
+    "keywords": [
+      "txt to pdf",
+      "convert text file",
+      "notes to pdf"
+    ]
+  },
+  {
+    "slug": "markdown-to-pdf",
+    "module": "convert",
+    "name": "Markdown to PDF",
+    "icon": "file-code",
+    "accepts": [
+      "text"
+    ],
+    "also": [
+      "text"
+    ],
+    "description": "Write or paste Markdown and export a nicely styled PDF with headings, lists, tables and code.",
+    "keywords": [
+      "md to pdf",
+      "readme to pdf",
+      "markdown converter"
+    ]
+  },
+  {
+    "slug": "docx-to-pdf",
+    "module": "convert",
+    "name": "Word to PDF",
+    "icon": "file-text",
+    "accepts": [
+      "docx"
+    ],
+    "description": "Convert Word (.docx) documents to PDF in your browser. Text, headings, lists, tables and images are kept.",
+    "keywords": [
+      "doc to pdf",
+      "word converter",
+      "docx converter",
+      "microsoft word"
+    ]
+  },
+  {
+    "slug": "html-to-pdf",
+    "module": "convert",
+    "name": "HTML to PDF",
+    "icon": "code-xml",
+    "accepts": [
+      "text"
+    ],
+    "also": [
+      "developer"
+    ],
+    "description": "Paste HTML (or open a file), preview it safely and export it as a PDF.",
+    "keywords": [
+      "web page to pdf",
+      "html converter",
+      "html2pdf"
+    ]
+  },
+  {
     "slug": "pdf-unlock",
     "name": "Unlock PDF",
     "icon": "lock-open",
@@ -1045,6 +1185,23 @@ export default defineTools('pdf', [
       "duplex scan",
       "alternate merge",
       "odd even merge"
+    ]
+  },
+  {
+    "slug": "pdf-grayscale",
+    "module": "viewers",
+    "name": "Grayscale PDF",
+    "icon": "contrast",
+    "accepts": [
+      "pdf"
+    ],
+    "isNew": true,
+    "description": "Convert a colour PDF to black and white for cheaper, print-friendly copies.",
+    "keywords": [
+      "black and white pdf",
+      "remove color",
+      "monochrome",
+      "greyscale"
     ]
   },
   {

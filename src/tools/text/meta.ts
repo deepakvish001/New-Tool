@@ -416,6 +416,7 @@ export default defineTools('text', [
   // ---------------------------------------------------------------- markdown
   {
     slug: 'markdown-editor',
+    steps: ['Write Markdown on the left or use the toolbar and shortcuts (Ctrl+B, Ctrl+I, Ctrl+K).', 'Watch the formatted preview update on the right.', 'Your work autosaves in this browser.', 'Export as .md, .html or print to PDF.'],
     name: 'Markdown Editor',
     description: 'Write Markdown with a formatting toolbar and live preview, then export to .md, HTML or PDF.',
     icon: 'square-pen',
@@ -494,6 +495,7 @@ export default defineTools('text', [
   // ---------------------------------------------------------------- compare
   {
     slug: 'text-diff',
+    steps: ['Paste the original text on the left and the changed text on the right.', 'Choose side-by-side, inline or unified patch view.', 'Turn on ignore case, whitespace or blank lines if needed.', 'Copy or download the patch, or swap the two sides.'],
     name: 'Text Diff',
     description: 'Compare two texts side by side or inline, with changed words and characters highlighted, and export a patch.',
     icon: 'git-compare',
@@ -506,6 +508,7 @@ export default defineTools('text', [
   // ---------------------------------------------------------------- fancy text
   {
     slug: 'fancy-text-generator',
+    steps: ['Type your text in the box.', 'Browse the styles or filter by group (bold, cursive, bubbles…).', 'Click a style to copy it.', 'Paste it into your bio, post, chat or game name.'],
     name: 'Fancy Text Generator',
     description: 'Turn text into 40 copy-and-paste styles: bold, italic, cursive, gothic, bubble, small caps, upside down and more.',
     icon: 'sparkles',
@@ -590,6 +593,7 @@ export default defineTools('text', [
   },
   {
     slug: 'invisible-character',
+    steps: ['Pick the blank character that suits the app you are using.', 'Set how many copies you need, then click its card to copy.', 'Paste it into the name, message or bio field.', 'Paste suspicious text in the checker to reveal hidden characters.'],
     name: 'Invisible Character',
     description: 'Copy blank and invisible characters for empty names, messages and bios, and detect hidden characters in text.',
     icon: 'eye-off',
@@ -609,6 +613,7 @@ export default defineTools('text', [
   },
   {
     slug: 'text-to-speech',
+    steps: ['Type or paste the text you want to hear.', 'Pick a language and voice, then set speed, pitch and volume.', 'Press Speak; the current word is highlighted as it is read.', 'Use Pause, Resume or Stop at any time.'],
     name: 'Text to Speech',
     description: 'Read text aloud with your device’s voices (including Hindi when installed), with speed, pitch and word highlighting.',
     icon: 'volume-2',
@@ -619,6 +624,7 @@ export default defineTools('text', [
   },
   {
     slug: 'typing-speed-test',
+    steps: ['Choose passages or common words and a time limit.', 'Click the text box and start typing; the timer starts with your first key.', 'Fix mistakes with Backspace, or keep going; only correct characters count.', 'See your WPM and accuracy when time runs out, and press Esc to try again.'],
     name: 'Typing Speed Test',
     description: 'Test your typing speed in words per minute with accuracy, timed passages and a personal best.',
     icon: 'keyboard',
@@ -627,6 +633,7 @@ export default defineTools('text', [
   },
   {
     slug: 'text-to-handwriting',
+    steps: ['Type or paste your text (English or Hindi).', 'Choose the handwriting, ink colour, paper and messiness.', 'Click New variation for a different natural-looking result.', 'Download the pages as PNG images or a single PDF.'],
     name: 'Text to Handwriting',
     description: 'Turn typed text into realistic handwriting on ruled notebook paper and download PNG pages or a PDF.',
     icon: 'notebook-pen',

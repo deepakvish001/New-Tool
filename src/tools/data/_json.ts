@@ -66,10 +66,11 @@ export function parseAst(text: string, lenient = false): Node {
     i++;
     let out = '';
     let seg = i;
+    const qc = q.charCodeAt(0);
     for (;;) {
       if (i >= n) fail('Unterminated string', seg - 1);
       const c = text.charCodeAt(i);
-      if (text[i] === q) {
+      if (c === qc) {
         out += text.slice(seg, i);
         i++;
         return out;
@@ -96,38 +97,43 @@ export function parseAst(text: string, lenient = false): Node {
       i++;
     }
   }
+  const isDigit = (k: number) => {
+    const c = text.charCodeAt(k);
+    return c >= 48 && c <= 57;
+  };
   function num(): Node {
     const start = i;
-    if (lenient && text[i] === '+') i++;
-    if (text[i] === '-') i++;
+    if (lenient && text.charCodeAt(i) === 43) i++;
+    if (text.charCodeAt(i) === 45) i++;
     if (lenient && /^(Infinity|NaN)/.test(text.slice(i, i + 8))) fail('Infinity and NaN are not valid JSON values');
     if (lenient && text[i] === '0' && (text[i + 1] === 'x' || text[i + 1] === 'X')) {
       i += 2;
-      const s = i;
+      const s0 = i;
       while (/[0-9a-fA-F]/.test(text[i] ?? '')) i++;
-      if (i === s) fail('Invalid hex number');
-      return { t: 'n', raw: String(parseInt(text.slice(s, i), 16)) };
+      if (i === s0) fail('Invalid hex number');
+      return { t: 'n', raw: String(parseInt(text.slice(s0, i), 16)) };
     }
-    if (text[i] === '0') {
+    const c0 = text.charCodeAt(i);
+    if (c0 === 48) {
       i++;
-      if (/[0-9]/.test(text[i] ?? '')) fail('Numbers cannot have leading zeros', i - 1);
-    } else if (/[1-9]/.test(text[i] ?? '')) while (/[0-9]/.test(text[i] ?? '')) i++;
-    else if (!(lenient && text[i] === '.')) fail(`Unexpected ${desc(i)}`);
-    if (text[i] === '.') {
+      if (isDigit(i)) fail('Numbers cannot have leading zeros', i - 1);
+    } else if (c0 >= 49 && c0 <= 57) while (isDigit(i)) i++;
+    else if (!(lenient && c0 === 46)) fail(`Unexpected ${desc(i)}`);
+    if (text.charCodeAt(i) === 46) {
       i++;
-      if (!/[0-9]/.test(text[i] ?? '')) {
-        if (!lenient) fail('Expected a digit after the decimal point');
-      }
-      while (/[0-9]/.test(text[i] ?? '')) i++;
+      if (!isDigit(i) && !lenient) fail('Expected a digit after the decimal point');
+      while (isDigit(i)) i++;
     }
-    if (text[i] === 'e' || text[i] === 'E') {
+    const ce = text.charCodeAt(i);
+    if (ce === 101 || ce === 69) {
       i++;
-      if (text[i] === '+' || text[i] === '-') i++;
-      if (!/[0-9]/.test(text[i] ?? '')) fail('Expected a digit in the exponent');
-      while (/[0-9]/.test(text[i] ?? '')) i++;
+      const cs = text.charCodeAt(i);
+      if (cs === 43 || cs === 45) i++;
+      if (!isDigit(i)) fail('Expected a digit in the exponent');
+      while (isDigit(i)) i++;
     }
     let raw = text.slice(start, i);
-    if (lenient) {
+    if (lenient && (raw.charCodeAt(0) === 43 || raw.includes('.'))) {
       raw = raw.replace(/^\+/, '').replace(/^(-?)\./, '$10.').replace(/\.(?=$|[eE])/, '');
     }
     return { t: 'n', raw };
@@ -256,12 +262,10 @@ export function astToValue(node: Node): unknown {
 
 /** Parse to a JS value with a precise error. Uses the fast native parser when possible. */
 export function parseJson(text: string, lenient = false): unknown {
-  if (!lenient) {
-    try {
-      return JSON.parse(text);
-    } catch {
-      /* fall through for a precise message */
-    }
+  try {
+    return JSON.parse(text);
+  } catch {
+    /* fall through: precise error message, or lenient parsing */
   }
   return astToValue(parseAst(text, lenient));
 }

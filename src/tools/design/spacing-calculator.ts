@@ -10,7 +10,7 @@ function scale(type: string, base: number, steps: number): { name: string; mult:
     case 'tailwind':
       return [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48].slice(0, steps).map((m) => ({ name: String(m).replace('.', '_'), mult: m }));
     case 'tshirt': {
-      const mults = [0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48];
+      const mults = [0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24];
       return mults.slice(0, steps).map((m, i) => ({ name: TSHIRT[i], mult: m }));
     }
     case 'geometric':

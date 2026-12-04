@@ -89,7 +89,7 @@ const simple = (fn: (s: string) => string, sample = IDS, extra: Partial<Paramete
   textTool({ transform: fn, sample, swap: true, placeholder: 'Type or paste text (one item per line)…', ...extra });
 
 // --- all-in-one -----------------------------------------------------------------------------
-injectCss('case-conv', `.cc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.cc-cards .dt-card-body{max-height:160px;overflow:auto}`);
+injectCss('case-conv', `#tool-root .cc-input{min-height:110px}.cc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.cc-cards .dt-card-body{max-height:160px;overflow:auto}`);
 const ALL: { id: string; label: string; fn: (s: string) => string; mono?: boolean }[] = [
   { id: 'upper', label: 'UPPERCASE', fn: (s) => s.toUpperCase() },
   { id: 'lower', label: 'lowercase', fn: (s) => s.toLowerCase() },
@@ -109,7 +109,8 @@ const ALL: { id: string; label: string; fn: (s: string) => string; mono?: boolea
   { id: 'inverse', label: 'iNVERSE cASE', fn: inverse },
 ];
 const converter: ToolMount = (root, ctx) => {
-  const ta = textarea({ rows: 7, placeholder: 'Type or paste your text here…', value: SAMPLE });
+  const ta = textarea({ rows: 5, placeholder: 'Type or paste your text here…', value: SAMPLE });
+  ta.classList.add('cc-input');
   const perLineChk = checkbox('Programmer cases: convert each line separately', { checked: true, onChange: () => update() });
   const cards = ALL.map((c) => ({ c, card: copyCard(c.label, '', { mono: c.mono, extra: button('Use', { size: 'sm', variant: 'ghost', title: 'Replace the input with this', onClick: (e) => (e.stopPropagation(), (ta.value = c.fn(ta.value)), update()) }) }) }));
   const stats = statGrid();

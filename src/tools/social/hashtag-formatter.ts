@@ -29,6 +29,7 @@ export default textTool({
       key: 'style',
       label: 'Style',
       type: 'select',
+      width: 'lg',
       options: [
         { value: 'pascal', label: '#CamelCase (most readable)' },
         { value: 'camel', label: '#camelCase' },
@@ -42,6 +43,7 @@ export default textTool({
       key: 'split',
       label: 'Make a hashtag from',
       type: 'segmented',
+      width: 'lg',
       options: [
         { value: 'phrase', label: 'Each phrase' },
         { value: 'word', label: 'Each word' },
@@ -52,6 +54,7 @@ export default textTool({
       key: 'sep',
       label: 'Separate with',
       type: 'segmented',
+      width: 'lg',
       options: [
         { value: ' ', label: 'Spaces' },
         { value: '\n', label: 'New lines' },

@@ -8,7 +8,7 @@ const SAMPLE = 'namaste! mera naam Rahul hai. main dillee mein rahataa hoon aur 
 const optSpecs: OptionSpec[] = [
   { key: 'smartEndings', label: 'Smart word endings (ladki → लड़की, hain → हैं)', type: 'checkbox', default: true },
   { key: 'dictionary', label: 'Common-word dictionary', type: 'checkbox', default: true },
-  { key: 'caseInsensitive', label: 'Ignore capital letters', type: 'checkbox', default: false, hint: 'Off: T, D, N, Sh give ट ड ण ष (ITRANS style).' },
+  { key: 'caseInsensitive', label: 'Ignore capital letters', type: 'checkbox', default: false, hint: 'Off: T, D, N, Sh inside a word give ट ड ण ष (ITRANS style). A capital at the start of a word (Rahul) is just capitalisation.' },
   { key: 'danda', label: 'Full stop “.” → “।”', type: 'checkbox', default: true },
   { key: 'devDigits', label: 'Devanagari digits (१२३)', type: 'checkbox', default: false },
 ];

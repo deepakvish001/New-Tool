@@ -82,7 +82,8 @@ const mount: ToolMount = (root) => {
     );
   }
   url.addEventListener('input', debounce(update, 250));
-  root.append(stack(panel(null, field('YouTube link', url), h('div', { style: 'margin-top:10px' }, status)), grid, h('div', { class: 'tk-hint' }, 'Thumbnails belong to their creators. Use them for reference, previews or with permission.')));
+  const example = button('Try an example', { size: 'sm', variant: 'ghost', icon: 'sparkles', onClick: () => ((url.value = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'), update()) });
+  root.append(stack(panel({ title: 'Video', actions: [example] }, field('YouTube link', url), h('div', { style: 'margin-top:10px' }, status)), grid, h('div', { class: 'tk-hint' }, 'Thumbnails belong to their creators. Use them for reference, previews or with permission.')));
   update();
 };
 

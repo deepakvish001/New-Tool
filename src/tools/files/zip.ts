@@ -121,6 +121,7 @@ function zipViewer(mode: 'extract' | 'browse'): ToolMount {
 
     const list = virtualList<Node>({
       rowHeight: ROW,
+      fit: 560,
       signal: ctx.signal,
       empty: 'No files match.',
       render: (n) => {

@@ -10,7 +10,7 @@ injectCss(
   `
 .ft-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .ft-cards .dt-card-body{font-size:1.15rem;line-height:1.5;font-family:var(--font),'Segoe UI Symbol','Noto Sans Symbols 2','Noto Sans Math','Apple Symbols',sans-serif}
-.ft-input{font-size:1.05rem}
+.ft-input{font-size:1.05rem;min-height:84px !important}
 .ft-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .ft-bar .tk-tabs{border-bottom:0}
 .inv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}

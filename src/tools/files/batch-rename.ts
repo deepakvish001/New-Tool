@@ -152,7 +152,7 @@ const mount: ToolMount = (root, ctx) => {
   const opts = renderOptions(spec, debounce(() => refresh(), 120));
   const list = virtualList<RenameRow>({
     rowHeight: 38,
-    height: 'min(50vh,480px)',
+    fit: 480,
     signal: ctx.signal,
     render: (r, i) =>
       h(
@@ -177,7 +177,7 @@ const mount: ToolMount = (root, ctx) => {
     list.setItems(rows);
     stats.update([
       { label: 'Files', value: rows.length.toLocaleString('en-US') },
-      { label: 'Will change', value: rows.filter((r) => r.newName !== r.oldName).length.toLocaleString('en-US'), big: true },
+      { label: 'Will change', value: rows.filter((r) => r.newName !== r.oldName).length.toLocaleString('en-US') },
       { label: 'Name clashes fixed', value: rows.filter((r) => r.conflict).length },
       { label: 'Total size', value: formatBytes(items.reduce((s, x) => s + x.file.size, 0)) },
     ]);

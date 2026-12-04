@@ -11,7 +11,7 @@ export interface VirtualList<T> {
   readonly items: T[];
 }
 
-export function virtualList<T>(o: { rowHeight: number; height?: string; render: (item: T, index: number) => HTMLElement; empty?: string; signal?: AbortSignal }): VirtualList<T> {
+export function virtualList<T>(o: { rowHeight: number; height?: string; /** Grow with the content up to this many px. */ fit?: number; render: (item: T, index: number) => HTMLElement; empty?: string; signal?: AbortSignal }): VirtualList<T> {
   let items: T[] = [];
   const scroller = h('div', { style: `height:${o.height ?? 'min(60vh,560px)'};overflow:auto;position:relative;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)` });
   const inner = h('div', { style: 'position:relative' });
@@ -33,6 +33,7 @@ export function virtualList<T>(o: { rowHeight: number; height?: string; render: 
     raf = requestAnimationFrame(draw);
   }
   function draw() {
+    if (o.fit) scroller.style.height = `${Math.max(rh * 2, Math.min(o.fit, items.length * rh + 2))}px`;
     inner.style.height = `${Math.max(scrollH(), 1)}px`;
     view.style.height = `${scroller.clientHeight}px`;
     if (!items.length) {

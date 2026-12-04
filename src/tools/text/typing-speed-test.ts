@@ -6,7 +6,7 @@ import { injectCss } from '../data/_kit';
 injectCss(
   'typing',
   `
-.ty-box{position:relative;font-family:var(--mono);font-size:1.32rem;line-height:2.1rem;height:calc(2.1rem * 4 + 24px);overflow:hidden;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);cursor:text;user-select:none;word-break:break-word;white-space:pre-wrap}
+.ty-box{position:relative;font-family:var(--mono);font-size:1.32rem;line-height:2.1rem;height:calc(2.1rem * 3 + 24px);overflow:hidden;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);cursor:text;user-select:none;word-break:break-word;white-space:pre-wrap}
 .ty-box.focus{border-color:var(--accent);box-shadow:var(--ring)}
 .ty-box .c{color:var(--text-3);transition:color .05s}
 .ty-box .c.ok{color:var(--text)}

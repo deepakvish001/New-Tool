@@ -35,7 +35,10 @@ export async function sanitizeSvg(text: string): Promise<{ svg: string; removed:
     ADD_TAGS: ['use'],
     FORBID_TAGS: ['foreignObject', 'script', 'iframe', 'embed', 'object'],
   });
-  const removed: string[] = (DOMPurify.removed ?? []).map((r: any) => (r.element ? `<${String(r.element.nodeName).toLowerCase()}>` : r.attribute ? `${r.attribute.name}=` : 'item'));
+  // Ignore parser artifacts (wrapper <body>, comments, XML prolog); report real removals only.
+  const removed: string[] = (DOMPurify.removed ?? [])
+    .filter((r: any) => !(r.element && (['body', 'html', 'head'].includes(String(r.element.nodeName).toLowerCase()) || r.element.nodeType === 7 || r.element.nodeType === 8 || r.element.nodeType === 3)))
+    .map((r: any) => (r.element ? `<${String(r.element.nodeName).toLowerCase()}>` : r.attribute ? `${r.attribute.name}=` : 'item'));
   return { svg: clean, removed };
 }
 

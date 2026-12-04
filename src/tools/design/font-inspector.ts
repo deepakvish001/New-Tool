@@ -101,7 +101,8 @@ const mount: ToolMount = (root, ctx) => {
     const feats = togglable.map((f) => {
       const defOn = ['liga', 'kern', 'calt', 'clig'].includes(f);
       if (defOn) featOn.add(f);
-      return checkbox(`${f} · ${FEATURE_NAMES[f] ?? 'feature'}`, { checked: defOn, onChange: (v) => (v ? featOn.add(f) : featOn.delete(f), paint()) });
+      const label = FEATURE_NAMES[f] ?? (/^cv\d\d$/.test(f) ? `Character variant ${Number(f.slice(2))}` : /^ss\d\d$/.test(f) ? `Stylistic set ${Number(f.slice(2))}` : 'feature');
+      return checkbox(`${f} · ${label}`, { checked: defOn, onChange: (v) => (v ? featOn.add(f) : featOn.delete(f), paint()) });
     });
     text.addEventListener('input', () => paint());
     function style(el: HTMLElement, px: number) {

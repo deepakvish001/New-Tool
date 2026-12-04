@@ -455,6 +455,7 @@ const CSS = `
 .se-layer .icon{color:var(--text-3)}
 .se-gp{display:flex;flex-wrap:wrap;gap:6px}
 @media (min-width:861px){.se-sticky{position:sticky;top:calc(var(--header-h) + 12px)}}
+@media (max-width:860px){.se-sticky{order:-1}}
 .se-gp button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);cursor:pointer;padding:0}
 `;
 

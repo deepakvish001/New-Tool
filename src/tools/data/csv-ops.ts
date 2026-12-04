@@ -747,7 +747,7 @@ const sortFilter = csvOp({
 });
 
 // ---------------------------------------------------------------- validator
-const SAMPLE_BAD = `id,name,email,age,age\n1,Asha,asha@example.com,34,x\n2,Liam,"liam@example.com,29\n3,Meera,meera@example.com,thirty,1\n4,Noah,noah@example.com,41\n\n5, Sara ,sara@example.com,22,1`;
+const SAMPLE_BAD = `id,name,email,age,age\n1,Asha,asha@example.com,34,x\n2,Liam,liam@example.com,29\n3,Meera,meera@example.com,thirty,1\n4,Noah,noah@example.com,41,2\n\n5, Sara ,sara@example.com,22,1\n6,"Ravi ""RK""",ravi@example.com,35,1`;
 const validator: ToolMount = (root, ctx) => {
   const out = h('div', { class: 'tk-col' });
   const delim = select(DELIMS, { value: 'auto', onChange: () => run(lastText) });

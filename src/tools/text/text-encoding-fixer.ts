@@ -36,7 +36,9 @@ function fixRuns(s: string, cp1252: boolean): string {
   return s.replace(/[À-ÿ][\u0080-¿€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ\u00a0]{1,3}(?:[À-ÿ][\u0080-¿€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ\u00a0]{1,3})*/g, (run) => {
     const b = encodeSingle(run, cp1252);
     if (!b) return run;
-    const d = tryUtf8(b);
+    let d = tryUtf8(b);
+    // a closing curly quote (E2 80 9D) often loses its invisible last byte
+    if (d === null && run.endsWith('\u00e2\u20ac')) d = tryUtf8(encodeSingle(run + '\u009d', cp1252)!);
     return d && !/[\u0080-\u009f]/.test(d) ? d : run;
   });
 }

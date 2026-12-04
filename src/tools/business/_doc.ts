@@ -29,6 +29,9 @@ import {
 import { CURRENCIES, injectStyle, todayISO, parseISODate } from '../utilities/_kit';
 import { rowsEditor, type Row, type RowCol } from '../utilities/_rows';
 import { amountInWords, CURRENCY_WORDS } from '../utilities/_words';
+// Unicode-capable fonts (Latin Extended, Greek, Cyrillic), only fetched when text needs them.
+import liberationRegularUrl from 'pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf?url';
+import liberationBoldUrl from 'pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf?url';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -218,11 +221,7 @@ function toBase64(buf: ArrayBuffer): string {
 let fontCache: Promise<[string, string]> | null = null;
 async function loadUnicodeFont(): Promise<[string, string]> {
   fontCache ??= (async () => {
-    const [{ default: regUrl }, { default: boldUrl }] = await Promise.all([
-      import('pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf?url'),
-      import('pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf?url'),
-    ]);
-    const [a, b] = await Promise.all([fetch(regUrl).then((r) => r.arrayBuffer()), fetch(boldUrl).then((r) => r.arrayBuffer())]);
+    const [a, b] = await Promise.all([fetch(liberationRegularUrl).then((r) => r.arrayBuffer()), fetch(liberationBoldUrl).then((r) => r.arrayBuffer())]);
     return [toBase64(a), toBase64(b)] as [string, string];
   })();
   return fontCache;

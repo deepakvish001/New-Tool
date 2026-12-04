@@ -289,7 +289,7 @@ const mount: ToolMount = (root, ctx) => {
   const shell = singleImageShell(ctx, {
     label: 'Drop a portrait photo here or click to choose',
     hint: 'Use a well-lit photo against a plain wall · JPG, PNG, HEIC · Your photo never leaves your device',
-    workspace: [h('div', { class: 'tk-side' }, side, main)],
+    workspace: [h('div', { class: 'tk-side ia-main-first' }, side, main)],
     onLoad: (dec, f) => {
       file = f;
       base = decodedToCanvas(dec);

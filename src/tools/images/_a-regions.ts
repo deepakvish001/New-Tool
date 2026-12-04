@@ -334,7 +334,7 @@ export function regionTool(o: { modes: RegionMode[]; defaultMode: RegionMode; wh
     );
     const main = panel({ title: 'Image', actions: [count] }, stage);
     const shell = singleImageShell(ctx, {
-      workspace: [h('div', { class: 'tk-side' }, side, main) as Child],
+      workspace: [h('div', { class: 'tk-side ia-main-first' }, side, main) as Child],
       onLoad: (dec, f) => {
         file = f;
         full = decodedToCanvas(dec);

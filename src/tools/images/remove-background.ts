@@ -33,7 +33,6 @@ export default batchImageTool({
     api.set('auto', false);
     api.set('color', toHex([r, g, b]), true);
   },
-  describe: (_r, it) => `${it.dec.width} × ${it.dec.height} px`,
   formats: ['png', 'webp', 'jpeg'],
   defaultFormat: 'png',
   allowSame: false,

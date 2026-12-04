@@ -551,7 +551,7 @@ const mount: ToolMount = (root, ctx) => {
   display.style.maxWidth = '100%';
   display.style.display = 'block';
   display.style.boxShadow = '0 2px 14px rgba(0,0,0,.18)';
-  const stage = h('div', { class: 'ia-stage', style: 'min-height:420px' }, display);
+  const stage = h('div', { class: 'ia-stage', style: 'min-height:clamp(240px,50vh,420px)' }, display);
   const crop = cropBox();
   const cropWrap = h('div', null, crop.el);
   cropWrap.hidden = true;
@@ -1227,7 +1227,7 @@ const mount: ToolMount = (root, ctx) => {
   const main = panel(null, toolbar, h('div', { style: 'margin-top:10px' }, stage, cropWrap), h('div', { class: 'tk-hint', style: 'margin-top:8px' }, h('span', { class: 'ia-kbd' }, 'Ctrl+Z'), ' undo · ', h('span', { class: 'ia-kbd' }, 'Ctrl+Y'), ' redo · hold ', icon('eye'), ' Compare to see the original'));
   const shell = singleImageShell(ctx, {
     label: 'Drop a photo to start editing',
-    workspace: [h('div', { class: 'tk-side' }, side, main) as Child],
+    workspace: [h('div', { class: 'tk-side ia-main-first' }, side, main) as Child],
     onLoad: (dec, f) => {
       file = f;
       full = decodedToCanvas(dec);

@@ -469,8 +469,8 @@ export function pdfEditor(cfg: EditorConfig) {
       const swIn = range({ min: 0.5, max: 12, step: 0.5, value: defaults.sw, onInput: (v) => applyProp('sw', v) });
       const sizeSel = select(['8', '9', '10', '11', '12', '14', '16', '18', '20', '24', '28', '32', '40', '48', '64', '72'].map((v) => ({ value: v, label: `${v} pt` })), { value: '14', onChange: (v) => applyProp('size', Number(v)) });
       const famSel = select(['Helvetica', 'Times', 'Courier'], { value: 'Helvetica', onChange: (v) => applyProp('family', v) });
-      const boldBtn = button('', { size: 'sm', variant: 'ghost', icon: 'type', title: 'Bold', onClick: () => applyProp('bold', !(selected?.obj.bold ?? defaults.bold)) });
-      const italBtn = button('', { size: 'sm', variant: 'ghost', icon: 'italic', title: 'Italic', onClick: () => applyProp('italic', !(selected?.obj.italic ?? defaults.italic)) });
+      const boldBtn = h('button', { type: 'button', class: 'tk-btn sm ghost icon-only', title: 'Bold', 'aria-label': 'Bold', style: 'font-weight:800;font-family:Georgia,serif', onClick: () => applyProp('bold', !(selected?.obj.bold ?? defaults.bold)) }, 'B') as HTMLButtonElement;
+      const italBtn = h('button', { type: 'button', class: 'tk-btn sm ghost icon-only', title: 'Italic', 'aria-label': 'Italic', style: 'font-style:italic;font-family:Georgia,serif', onClick: () => applyProp('italic', !(selected?.obj.italic ?? defaults.italic)) }, 'I') as HTMLButtonElement;
       const opIn = range({ min: 10, max: 100, step: 5, value: 100, onInput: (v) => applyProp('opacity', v / 100) });
       const pColor = h('label', null, 'Colour', colorIn);
       const pFill = h('label', null, fillOn, 'Fill', fillIn);
@@ -1043,7 +1043,7 @@ export function pdfEditor(cfg: EditorConfig) {
         const tc = await page.getTextContent();
         const vp = page.getViewport({ scale: 1 });
         const out: { x: number; y: number; w: number; h: number }[] = [];
-        const { pdfjs } = await import('./_pdfjs');
+        const { pdfjs, charSpan } = await import('./_pdfjs');
         for (const it of tc.items as any[]) {
           if (!it.str?.trim()) continue;
           const tr = pdfjs.Util.transform(vp.transform, it.transform);
@@ -1058,9 +1058,18 @@ export function pdfEditor(cfg: EditorConfig) {
           let a = ix;
           let b = ix + iw;
           if (!tiny && hh < ih * 1.6) {
-            const perChar = iw / Math.max(1, it.str.length);
-            a = Math.max(ix, ix + Math.floor((x - ix) / perChar) * perChar);
-            b = Math.min(ix + iw, ix + Math.ceil((x + w - ix) / perChar) * perChar);
+            // snap to character boundaries measured with a similar font
+            const fam = (tc.styles as any)?.[it.fontName]?.fontFamily;
+            const n = it.str.length;
+            const edges = Array.from({ length: n + 1 }, (_, k) => ix + charSpan(it.str, 0, k, fam)[1] * iw);
+            const first = edges.findIndex((e2, k) => k < n && edges[k + 1] > x);
+            let last = n;
+            for (let k = n; k > 0; k--) if (edges[k - 1] < x + w) {
+              last = k;
+              break;
+            }
+            a = Math.max(ix, edges[Math.max(0, first)]);
+            b = Math.min(ix + iw, edges[last]);
           }
           if (b - a < 1) continue;
           out.push({ x: a, y: iy, w: b - a, h: ih });

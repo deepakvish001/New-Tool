@@ -128,13 +128,13 @@ const gpa: ToolMount = (root) => {
     const g = qp / cr;
     const max = SCALES[scale].max;
     const stats = [
-      { label: 'Semester GPA', value: fmt(g, 2), big: true, hint: `out of ${max}` },
+      { label: 'Semester GPA', value: g.toFixed(2), big: true, hint: `out of ${max}` },
       { label: 'Total credits', value: fmt(cr, 1) },
       { label: 'Quality points', value: fmt(qp, 2) },
     ];
     if (isNum(st.prevGpa) && isNum(st.prevCredits) && st.prevCredits > 0) {
       const cum = (st.prevGpa * st.prevCredits + qp) / (st.prevCredits + cr);
-      stats.push({ label: 'Cumulative GPA (CGPA)', value: fmt(cum, 2), hint: `${fmt(st.prevCredits + cr)} credits in total` } as any);
+      stats.push({ label: 'Cumulative GPA (CGPA)', value: cum.toFixed(2), hint: `${fmt(st.prevCredits + cr)} credits in total` } as any);
     }
     if (scale === 'in10') stats.push({ label: 'Percentage (× 9.5)', value: pct(g * 9.5, 2) } as any);
     else stats.push({ label: 'As a percentage of max', value: pct((g / max) * 100, 1) } as any);

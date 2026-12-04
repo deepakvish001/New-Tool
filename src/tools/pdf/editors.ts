@@ -3,7 +3,7 @@ import { h, notice, input, button, checkbox, select, toast, segmented, range } f
 import { pdfEditor, type EditorApi } from './_editor';
 import { PL, type PDFDocument } from './_doc';
 import { collectGarbage, drawUpright, winAnsiSafe } from './_build';
-import { pdfjs } from './_pdfjs';
+import { charSpan } from './_pdfjs';
 import { plural } from './_ui';
 
 // ---------------------------------------------------------------------------
@@ -71,9 +71,11 @@ const redact = (() => {
                 continue;
               }
               // Position inside the item in text space, then transform to the viewport.
-              const a = (m.index / str.length) * it.width;
-              const b = ((m.index + m[0].length) / str.length) * it.width;
               const fs = Math.hypot(it.transform[2], it.transform[3]) || it.height || 10;
+              const span = charSpan(str, m.index, m.index + m[0].length, tc.styles?.[it.fontName]?.fontFamily);
+              // generous padding so nothing of the glyphs survives
+              const a = span[0] * it.width - fs * 0.15;
+              const b = span[1] * it.width + fs * 0.15;
               const corners = [
                 [a, -fs * 0.25],
                 [b, -fs * 0.25],
@@ -85,7 +87,8 @@ const redact = (() => {
                 const uy = it.transform[1] / (Math.hypot(it.transform[0], it.transform[1]) || 1);
                 const px = it.transform[4] + x * ux - y * uy;
                 const py = it.transform[5] + x * uy + y * ux;
-                return pdfjs.Util.applyTransform([px, py], vp.transform);
+                const m2 = vp.transform;
+                return [px * m2[0] + py * m2[2] + m2[4], px * m2[1] + py * m2[3] + m2[5]];
               });
               const xs = corners.map((c) => c[0]);
               const ys = corners.map((c) => c[1]);

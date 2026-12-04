@@ -107,7 +107,7 @@ const mount: ToolMount = (root, ctx) => {
   const side = h('div', { class: 'tk-col' }, panel('Result', previewBox, info), panel('Options', opts.el, row(dl)));
   const main = panel({ title: 'Position the circle' }, crop.el, h('div', { class: 'tk-hint', style: 'margin-top:8px' }, 'Drag the circle to move it and use the corner handles to resize it.'));
   const shell = singleImageShell(ctx, {
-    workspace: [h('div', { class: 'tk-side' }, side, main)],
+    workspace: [h('div', { class: 'tk-side ia-main-first' }, side, main)],
     onLoad: (dec, f) => {
       file = f;
       base = decodedToCanvas(dec);

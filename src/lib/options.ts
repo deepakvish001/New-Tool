@@ -234,7 +234,14 @@ export function renderOptions(
   }
 
   function refresh() {
-    for (const w of wrappers) if (w.spec.showIf) w.node.hidden = !w.spec.showIf(values);
+    for (const w of wrappers) {
+      if (!w.spec.showIf) continue;
+      try {
+        w.node.hidden = !w.spec.showIf(values);
+      } catch {
+        /* showIf may reference state that is not ready during the first render */
+      }
+    }
   }
   refresh();
 

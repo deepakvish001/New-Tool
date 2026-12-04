@@ -213,3 +213,17 @@ export async function pageText(page: PDFPageProxy): Promise<string> {
   }
   return txt;
 }
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+/**
+ * Horizontal span [from, to] (0..1) of the characters start..end inside a text item,
+ * measured with a similar font (much more accurate than character counting).
+ */
+export function charSpan(str: string, start: number, end: number, fontFamily = 'sans-serif'): [number, number] {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  const g = measureCtx;
+  if (!g || !str.length) return [start / Math.max(1, str.length), end / Math.max(1, str.length)];
+  g.font = `100px ${/serif|times/i.test(fontFamily) && !/sans/i.test(fontFamily) ? "'Times New Roman', serif" : /mono|courier/i.test(fontFamily) ? "'Courier New', monospace" : 'Arial, Helvetica, sans-serif'}`;
+  const total = g.measureText(str).width || 1;
+  return [g.measureText(str.slice(0, start)).width / total, g.measureText(str.slice(0, end)).width / total];
+}

@@ -102,6 +102,7 @@ export default textTool({
   },
   stats: () => {
     const total = Object.values(lastCounts).reduce((s, n) => s + n, 0);
-    return [{ label: 'Items redacted', value: total }, ...Object.entries(lastCounts).map(([k, v]) => ({ label: k === 'REDACTED' ? 'Custom words' : k.charAt(0) + k.slice(1).toLowerCase(), value: v }))];
+    const NAMES: Record<string, string> = { EMAIL: 'Emails', PHONE: 'Phone numbers', CARD: 'Card numbers', PAN: 'PAN', AADHAAR: 'Aadhaar', IP: 'IP addresses', URL: 'Links', REDACTED: 'Custom words' };
+    return [{ label: 'Items redacted', value: total }, ...Object.entries(lastCounts).map(([k, v]) => ({ label: NAMES[k] ?? k, value: v }))];
   },
 });

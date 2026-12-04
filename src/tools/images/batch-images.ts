@@ -1,4 +1,4 @@
-import { h } from '../../lib/ui';
+import { h, canEncode } from '../../lib/ui';
 import { batchImageTool } from './_a-batch';
 import { resizeOptions, resizeProcess, resizeBehaviour, pickFmt } from './_a-presets';
 import { encodeCanvas, encodePNGQuantized } from './_a-img';
@@ -45,7 +45,8 @@ export default batchImageTool({
   ],
   process: (src, o, info) => (o.doResize ? resizeProcess(src, o, info) : src),
   encode: async (out, o, _ex, info) => {
-    const fmt = pickFmt(o.fmt, info.item.file);
+    let fmt = pickFmt(o.fmt, info.item.file);
+    if (fmt === 'avif' && !(await canEncode('image/avif'))) fmt = 'webp';
     if (fmt === 'png' && Number(o.colors) > 0) return { blob: await encodePNGQuantized(out, Number(o.colors), true), fmt };
     const r = await encodeCanvas(out, fmt, Number(o.quality) / 100, o.bg);
     return { blob: r.blob, fmt: r.fmt, note: r.note };

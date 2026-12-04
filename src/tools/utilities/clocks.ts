@@ -110,7 +110,7 @@ const tzConverter: ToolMount = (root) => {
                 title: `${zoneCity(src)} ${pad(i)}:00 → ${zoneCity(tz)} ${fmtTime(hp, st.h12)}`,
                 onClick: () => setHour(i),
               },
-              st.h12 ? `${((hp.h + 11) % 12) + 1}${hp.h < 12 ? 'a' : 'p'}` : String(hp.h) + (hp.mi ? `:${pad(hp.mi)}` : ''),
+              (st.h12 ? `${((hp.h + 11) % 12) + 1}` : String(hp.h)) + (hp.mi === 30 ? '½' : hp.mi === 45 ? '¾' : hp.mi === 15 ? '¼' : '') + (st.h12 ? (hp.h < 12 ? 'a' : 'p') : ''),
             );
           }),
         );

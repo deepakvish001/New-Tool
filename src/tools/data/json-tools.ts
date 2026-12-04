@@ -115,7 +115,10 @@ const validator: ToolMount = (root, ctx) => {
     ),
   );
   if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then((t) => (ed.set(t), run()));
-  else run();
+  else {
+    ed.set('{\n  "name": "ToolNest",\n  "tools": 118,\n  "free": true,\n  "tags": ["json", "csv", "text"]\n}');
+    run();
+  }
 };
 
 // --- Viewer ------------------------------------------------------------------------

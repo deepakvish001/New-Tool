@@ -58,6 +58,7 @@ const CSS = `
 .ia-kbd{display:inline-block;padding:1px 6px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;font:600 .72rem/1.4 var(--mono);color:var(--text-2);background:var(--surface-2)}
 .ia-mini{font-size:.78rem;color:var(--text-3)}
 .ia-sep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}
+@media (max-width:860px){.ia-main-first > :last-child{order:-1}}
 `;
 
 export function ensureStyles() {

@@ -297,7 +297,7 @@ const mount: ToolMount = (root) => {
       v.bGstin ? `GSTIN: ${String(v.bGstin).toUpperCase()}` : 'Unregistered (B2C)',
       `State: ${STATES[v.bState] ?? ''} (${v.bState})`,
     ];
-    const bh = 9 + bLines.length * 4.2;
+    const bh = 7.5 + bLines.length * 4.2;
     doc.roundedRect(M, y, W - 2 * M, bh, 2, 2, 'F');
     doc.setFontSize(8);
     doc.setTextColor(110);
@@ -406,7 +406,7 @@ const mount: ToolMount = (root) => {
     if (upi && VPA_RE.test(upi)) {
       const QR = (await import('qrcode')).default;
       const url = await QR.toDataURL(buildUpiUri({ vpa: upi, name: String(v.accName || v.sName), amount: c.grand, note: `Invoice ${v.no}`.slice(0, 50) }), { margin: 1, width: 300, errorCorrectionLevel: 'M' });
-      doc.addImage(url, 'PNG', M, blockY, 30, 30);
+      doc.addImage(url, 'PNG', M, blockY, 30, 30, undefined, 'FAST');
       doc.setFontSize(7);
       doc.setTextColor(90);
       doc.text('Scan to pay (UPI)', M + 15, blockY + 33, { align: 'center' });
@@ -434,7 +434,7 @@ const mount: ToolMount = (root) => {
     doc.line(W - M - 55, blockY + 24, W - M, blockY + 24);
     doc.setFontSize(8);
     doc.text(v.sign ? `${v.sign} (Authorised signatory)` : 'Authorised signatory', W - M, blockY + 28, { align: 'right' });
-    y = blockY + Math.max(36, 10 + bank.length * 4.2);
+    y = blockY + Math.max(41, 12 + bank.length * 4.2);
     if (String(v.terms || '').trim()) {
       doc.setFontSize(8.5);
       doc.setFont('helvetica', 'bold');

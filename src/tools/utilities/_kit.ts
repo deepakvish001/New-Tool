@@ -317,7 +317,7 @@ export function xyChart(o: {
   const slot = iw / Math.max(1, n);
   const X = (i: number) => (type === 'bar' ? pad.l + slot * i + slot / 2 : pad.l + (n <= 1 ? iw / 2 : (iw * i) / (n - 1)));
   o.labels.forEach((lab, i) => {
-    if (i % every === 0 || i === n - 1)
+    if (i % every === 0 || (i === n - 1 && (n - 1) % every >= Math.ceil(every / 2)))
       svg.append(s('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:11px' }, String(lab)));
   });
   if (type === 'bar') {

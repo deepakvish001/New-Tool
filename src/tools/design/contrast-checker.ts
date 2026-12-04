@@ -31,25 +31,36 @@ const CSS = `
 /** Move one color's OKLCH lightness until the pair reaches the target ratio. */
 function adjust(fixed: RGBA, adj: RGBA, target: number, adjIsText: boolean): RGBA | null {
   const [L, C, hh] = toOklch(adj);
-  const ratioFor = (l: number) => {
-    const c = { ...fromOklch(l, C, hh), a: adj.a };
-    return adjIsText ? contrastRatio(c, fixed) : contrastRatio(fixed, { ...c, a: 1 });
+  // Work with 8-bit colors so the suggested HEX code really passes.
+  const at = (l: number): RGBA => {
+    const c = fromOklch(Math.min(1, Math.max(0, l)), C, hh);
+    if (C < 0.002) {
+      const v = Math.round((c.r + c.g + c.b) / 3);
+      return { r: v, g: v, b: v, a: adj.a };
+    }
+    return { r: Math.round(c.r), g: Math.round(c.g), b: Math.round(c.b), a: adj.a };
   };
+  const ratioOf = (c: RGBA) => Math.floor((adjIsText ? contrastRatio(c, fixed) : contrastRatio(fixed, { ...c, a: 1 })) * 100) / 100;
   let best: RGBA | null = null;
   let bestD = Infinity;
   for (const end of [0, 1]) {
-    if (ratioFor(end) < target) continue;
+    if (ratioOf(at(end)) < target) continue;
     let lo = L;
     let hi = end;
     for (let i = 0; i < 30; i++) {
       const mid = (lo + hi) / 2;
-      if (ratioFor(mid) >= target) hi = mid;
+      if (ratioOf(at(mid)) >= target) hi = mid;
       else lo = mid;
     }
-    const d = Math.abs(hi - L);
+    const dir = end === 0 ? -1 : 1;
+    let l = hi;
+    let c = at(l);
+    for (let k = 0; k < 200 && ratioOf(c) < target; k++) c = at((l += dir * 0.001));
+    if (ratioOf(c) < target) continue;
+    const d = Math.abs(l - L);
     if (d < bestD) {
       bestD = d;
-      best = { ...fromOklch(hi, C, hh), a: adj.a };
+      best = c;
     }
   }
   return best;

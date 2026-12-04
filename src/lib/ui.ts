@@ -642,7 +642,8 @@ export function dropzone(o: DropzoneOpts): HTMLElement {
   });
   if (o.paste !== false) {
     const onPaste = (e: ClipboardEvent) => {
-      if (!el.isConnected) return;
+      // Only the first visible drop zone on the page takes a pasted file.
+      if (!el.isConnected || e.defaultPrevented || el.offsetParent === null) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
       const files = [...(e.clipboardData?.files ?? [])];

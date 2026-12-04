@@ -110,8 +110,8 @@ export async function fromXml(text: string, o: XmlOpts = {}): Promise<unknown> {
     allowBooleanAttributes: true,
     ignoreDeclaration: true,
     ignorePiTags: true,
-    isArray: o.alwaysArray ? (_name: string, _jpath: unknown, _isLeaf: boolean, isAttr: boolean) => !isAttr : undefined,
-  });
+    ...(o.alwaysArray ? { isArray: (_name: string, _jpath: unknown, _isLeaf: boolean, isAttr: boolean) => !isAttr } : {}),
+  } as any);
   return parser.parse(text);
 }
 export async function toXml(v: unknown, o: { root?: string; indent?: number; attrPrefix?: string; textKey?: string; declaration?: boolean } = {}): Promise<string> {
@@ -184,7 +184,7 @@ export async function toToml(v: unknown): Promise<string> {
     }
     return x;
   };
-  return toml.stringify(clean(v) as Record<string, unknown>) + '\n';
+  return toml.stringify(clean(v) as Record<string, unknown>).trimEnd() + '\n';
 }
 
 // --- SQL --------------------------------------------------------------------------

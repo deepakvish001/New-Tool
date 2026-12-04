@@ -531,6 +531,40 @@ export default defineTools('pdf', [
     ]
   },
   {
+    "slug": "pdf-flatten",
+    "module": "forms",
+    "name": "Flatten PDF",
+    "icon": "layers",
+    "accepts": [
+      "pdf"
+    ],
+    "description": "Turn form fields and annotations into fixed page content so they can no longer be edited.",
+    "keywords": [
+      "flatten form",
+      "flatten annotations",
+      "lock form",
+      "non editable pdf"
+    ]
+  },
+  {
+    "slug": "pdf-form-filler",
+    "module": "forms",
+    "name": "Fill PDF Form",
+    "icon": "text-cursor-input",
+    "accepts": [
+      "pdf"
+    ],
+    "isNew": true,
+    "description": "Fill in PDF form fields (text boxes, checkboxes, dropdowns, radio buttons) and save, optionally flattened.",
+    "keywords": [
+      "fill form",
+      "pdf form",
+      "acroform",
+      "fillable pdf",
+      "complete form"
+    ]
+  },
+  {
     "slug": "pdf-to-jpg",
     "name": "PDF to JPG",
     "icon": "file-image",

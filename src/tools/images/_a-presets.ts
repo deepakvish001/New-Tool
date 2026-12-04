@@ -1,7 +1,7 @@
 /**
  * Reusable batchImageTool configurations for images-a: compress, convert, resize, geometry.
  */
-import { h, createCanvas, type Child } from '../../lib/ui';
+import { h, createCanvas, canEncode, type Child } from '../../lib/ui';
 import type { OptionSpec, OptionValues } from '../../lib/options';
 import type { BatchApi, BatchConfig, ExportValues } from './_a-batch';
 import {
@@ -104,10 +104,15 @@ export function compressConfig(over: Partial<BatchConfig> & { defaultQuality?: n
     ],
     process: (src, o, info) => shrinkTo(src, Number(o.maxdim), info.scale),
     encode: async (out, o, _ex, info) => {
-      const fmt = pickFmt(o.fmt, info.item.file);
+      let fmt = pickFmt(o.fmt, info.item.file);
+      let note: string | undefined;
+      if (fmt === 'avif' && !(await canEncode('image/avif'))) {
+        fmt = 'webp';
+        note = 'This browser cannot write AVIF, so WebP was used instead.';
+      }
       if (fmt === 'png' && Number(o.colors) > 0) return { blob: await encodePNGQuantized(out, Number(o.colors), !!o.dither), fmt };
       const r = await encodeCanvas(out, fmt, Number(o.quality) / 100, o.bg || '#ffffff');
-      return { blob: r.blob, fmt: r.fmt, note: r.note };
+      return { blob: r.blob, fmt: r.fmt, note: r.note ?? note };
     },
     fixedFormat: true,
     defaultFormat: 'same',

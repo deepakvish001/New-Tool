@@ -156,6 +156,7 @@ export function meter(frac: number, kind: '' | 'warn' | 'bad' = '') {
 /** Escape a CSV cell. */
 export function csvCell(v: unknown, delim = ',', quoteAll = false): string {
   const s = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  if (delim === '\t' && !quoteAll) return /[\t\r\n]/.test(s) || s.startsWith('"') ? '"' + s.replace(/"/g, '""') + '"' : s;
   if (quoteAll || s.includes(delim) || /["\r\n]/.test(s) || /^\s|\s$/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
   return s;
 }

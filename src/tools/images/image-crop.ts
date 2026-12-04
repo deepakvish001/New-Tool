@@ -153,7 +153,7 @@ const mount: ToolMount = (root, ctx) => {
   );
   const main = panel({ title: 'Image' }, crop.el, h('div', { style: 'margin-top:8px' }, info));
   const shell = singleImageShell(ctx, {
-    workspace: [h('div', { class: 'tk-side' }, side, main)],
+    workspace: [h('div', { class: 'tk-side ia-main-first' }, side, main)],
     onLoad: (dec, f) => {
       file = f;
       base = decodedToCanvas(dec);

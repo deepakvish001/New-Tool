@@ -155,6 +155,8 @@ interface Mark {
   tag: string;
   text: string | null;
 }
+/** "/Text#20body" is the name "Text body", as pdf.js gives it. */
+const nameOf = (s: string) => s.slice(1).replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
 function marksOf(doc: PL.PDFDocument, pageIndex: number): Mark[] {
   const out: Mark[] = [];
   const page = doc.getPages()[pageIndex];
@@ -208,8 +210,8 @@ function marksOf(doc: PL.PDFDocument, pageIndex: number): Mark[] {
         const m = /^\/?[^\s()<>[\]{}/%]*/.exec(code.slice(i, i + 200))![0] || c;
         i += m.length;
         if (m[0] === '/') push(m);
-        else if (m === 'BMC') out.push({ tag: b.slice(1), text: null });
-        else if (m === 'BDC') out.push({ tag: a.slice(1), text: b.startsWith('<<') ? inline(b) : spelled(dictOf(doc, props?.get(N(b.slice(1))))) });
+        else if (m === 'BMC') out.push({ tag: nameOf(b), text: null });
+        else if (m === 'BDC') out.push({ tag: nameOf(a), text: b.startsWith('<<') ? inline(b) : spelled(dictOf(doc, props?.get(N(b.slice(1))))) });
         else if (m === 'Do' && depth < 8) {
           const s = lookup(doc, forms?.get(N(b.slice(1))));
           if (s instanceof PL.PDFStream && s.dict.get(N('Subtype')) === N('Form')) {

@@ -18,7 +18,7 @@ export default {
     },
     {
       q: 'टेक्स्ट और सही कैसे निकले?',
-      a: 'साफ़ और अच्छी रोशनी वाली फ़ोटो लें, जिसमें अक्षर कम से कम 20 px ऊँचे हों। भाषा सही चुनें। कागज़ की फ़ोटो हो तो "पहले फ़ोटो साफ़ करें" वाला विकल्प भी आज़माएँ।',
+      a: 'साफ़ और अच्छी रोशनी वाली फ़ोटो लें, जिसमें अक्षर कम से कम 20 px ऊँचे हों। भाषा सही चुनें। हिंदी पेज पढ़ते समय दूसरी भाषा में अंग्रेज़ी रहने दें, इससे नंबर सही आते हैं। नंबर फिर भी एक बार मिला लें।',
     },
   ],
   keywords: [
@@ -49,6 +49,8 @@ export default {
     'Kannada (ಕನ್ನಡ)': 'कन्नड़ (ಕನ್ನಡ)',
     'Malayalam (മലയാളം)': 'मलयालम (മലയാളം)',
     'Punjabi (ਪੰਜਾਬੀ)': 'पंजाबी (ਪੰਜਾਬੀ)',
+    'Odia (ଓଡ଼ିଆ)': 'ओड़िया (ଓଡ଼ିଆ)',
+    'Assamese (অসমীয়া)': 'असमिया (অসমীয়া)',
     'Urdu (اردو)': 'उर्दू (اردو)',
     'Sanskrit (संस्कृतम्)': 'संस्कृत',
     Spanish: 'स्पेनिश',
@@ -71,18 +73,19 @@ export default {
     Thai: 'थाई',
     'Second language (optional)': 'दूसरी भाषा (ज़रूरी नहीं)',
     None: 'कोई नहीं',
-    'Use for mixed text, e.g. English + Hindi.': 'दो भाषाएँ मिली हों तो चुनें, जैसे अंग्रेज़ी + हिंदी।',
+    'For mixed text. Keep English here for Hindi pages, or numbers are read wrong.':
+      'दो भाषाएँ मिली हों तो चुनें। हिंदी पेज के लिए यहाँ अंग्रेज़ी रहने दें, नहीं तो नंबर गलत पढ़े जाते हैं।',
     Layout: 'टेक्स्ट कैसे लिखा है',
     'Automatic (pages, documents)': 'अपने-आप (पेज, कागज़ात)',
     'A single block of text': 'एक ही जगह लिखा टेक्स्ट',
     'A single column of varied sizes': 'एक कॉलम, छोटे-बड़े अक्षर',
     'A single line': 'सिर्फ़ एक लाइन',
     'Sparse text (screenshots, signs)': 'बिखरा हुआ टेक्स्ट (स्क्रीनशॉट, बोर्ड)',
-    'Clean up image first (grayscale + contrast)': 'पहले फ़ोटो साफ़ करें (ग्रेस्केल + कॉन्ट्रास्ट)',
+    'Straighten and clean the picture first': 'पहले फ़ोटो सीधी और साफ़ करें',
     'Extract text': 'टेक्स्ट निकालें',
     Image: 'फ़ोटो',
     'Show recognized words on the image': 'पहचाने गए शब्द फ़ोटो पर दिखाएँ',
-    'Green = confident, yellow = unsure, red = probably wrong.': 'हरा = सही लगता है, पीला = पक्का नहीं, लाल = शायद गलत।',
+    'Green = confident, yellow = unsure, red = probably wrong. Always check numbers.': 'हरा = सही लगता है, पीला = पक्का नहीं, लाल = शायद गलत। नंबर हमेशा मिला लें।',
     'Download .txt': '.txt डाउनलोड करें',
     'Join lines into paragraphs': 'लाइनें जोड़कर पैराग्राफ़ बनाएँ',
     'Privacy: your image is processed in this browser tab. The OCR engine and language data (about #–# MB per language) are downloaded once from a public CDN and then cached.':
@@ -98,8 +101,8 @@ export default {
     Lines: 'लाइनें',
     'No text was found. Try another language, the "Sparse text" layout, or the clean-up option.':
       'कोई टेक्स्ट नहीं मिला। दूसरी भाषा, "बिखरा हुआ टेक्स्ट" या फ़ोटो साफ़ करने वाला विकल्प आज़माएँ।',
-    'Could not download the OCR engine or language data. Check your internet connection and try again (only the OCR files are downloaded; your image stays on your device).':
-      'OCR इंजन या भाषा का डेटा डाउनलोड नहीं हो पाया। इंटरनेट देखकर दोबारा कोशिश करें (सिर्फ़ OCR की फ़ाइलें डाउनलोड होती हैं, आपकी फ़ोटो आपके डिवाइस पर ही रहती है)।',
+    'Could not download the reading engine or the language data. Check your internet connection and try again. Only these files are downloaded, your pages stay on your device.':
+      'पढ़ने वाला इंजन या भाषा का डेटा डाउनलोड नहीं हो पाया। इंटरनेट देखकर दोबारा कोशिश करें। सिर्फ़ यही फ़ाइलें डाउनलोड होती हैं, आपकी फ़ोटो आपके डिवाइस पर ही रहती है।',
     'Nothing to copy': 'कॉपी करने के लिए कुछ नहीं है',
     'Copied to clipboard': 'कॉपी हो गया',
     'That file type is not supported here': 'यहाँ इस तरह की फ़ाइल नहीं चलती',

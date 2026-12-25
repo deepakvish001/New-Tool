@@ -2,7 +2,8 @@
 import { fileTool } from '../../lib/factories';
 import { h, notice, statGrid, table, panel, textarea, copyButton, downloadButton, tabs, setChildren, fmt, escapeHtml, baseName } from '../../lib/ui';
 import { PdfSource } from './_doc';
-import { pageLines, pageText, type TextLine } from './_pdfjs';
+import type { TextLine } from './_pdfjs';
+import { linesOf, textOf } from './_lines';
 import { PDF_ACCEPT, parsePages, plural } from './_ui';
 
 async function readPages(files: File[], range: string, progress: (f: number, l: string) => void) {
@@ -34,7 +35,7 @@ const toText = fileTool({
     const parts: string[] = [];
     for (let k = 0; k < idx.length; k++) {
       api.progress(k / idx.length, `Reading page ${idx[k] + 1}…`);
-      let t = await pageText(await src.page(idx[k]));
+      let t = await textOf(src, idx[k]);
       if (o.join) t = t.replace(/([^\n])\n(?!\n)/g, (m, c) => (c === '-' ? '' : c + ' ')).replace(/ +/g, ' ');
       if (o.sep === 'line') parts.push(`--- Page ${idx[k] + 1} ---\n${t}`);
       else parts.push(t);
@@ -126,7 +127,7 @@ const toHtml = fileTool({
     const pages: TextLine[][] = [];
     for (let k = 0; k < idx.length; k++) {
       api.progress(k / idx.length, `Reading page ${idx[k] + 1}…`);
-      pages.push(await pageLines(await src.page(idx[k])));
+      pages.push(await linesOf(src, idx[k]));
     }
     const lib = await src.lib();
     const title = lib.getTitle() || baseName(files[0].name);
@@ -177,7 +178,7 @@ const wordCounter = fileTool({
     const freq = new Map<string, number>();
     for (let i = 0; i < src.pageCount; i++) {
       api.progress(i / src.pageCount, `Counting page ${i + 1}…`);
-      const t = await pageText(await src.page(i));
+      const t = await textOf(src, i);
       const w = t.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’-]*/gu) ?? [];
       const s = t.split(/[.!?।]+(?:\s|$)/).filter((x) => x.trim()).length;
       words += w.length;

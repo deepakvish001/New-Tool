@@ -1,10 +1,10 @@
 /**
  * Reading the letters of a page picture with tesseract.js, on the device. The engine and the data of a language
- * come once from a public CDN (the same files as Image to Text uses); the page itself never leaves the browser.
+ * come once from a public CDN. PDF to Text (scans) and Image to Text use this; the page itself never leaves the browser.
  */
 import { createCanvas } from '../../lib/ui';
 
-/** Languages as in Image to Text (src/tools/images/image-to-text.ts), and Odia and Assamese. */
+/** Also the list of Image to Text (src/tools/images/image-to-text.ts). */
 export const OCR_LANGS: [string, string][] = [
   ['eng', 'English'],
   ['hin', 'Hindi (हिन्दी)'],
@@ -72,6 +72,8 @@ export class Reader {
   private round = 0;
   private fail: ((e: Error) => void) | null = null;
   onProgress: (part: number | null, loading: boolean) => void = () => {};
+  /** How the text lies on the page, in the numbers of tesseract. 3 finds out by itself. */
+  layout = '3';
 
   /** Runs a job of the worker; stop() ends the wait at once. (A stopped worker never answers.) */
   private guard<T>(job: () => Promise<T>): Promise<T> {
@@ -142,7 +144,7 @@ export class Reader {
   private async once(src: HTMLCanvasElement, turn: number, skew: number, tidy: boolean, light?: Light, turned = false): Promise<OcrPage> {
     const { canvas, back } = prepare(src, turn, skew, tidy ? light : undefined);
     try {
-      let data = await this.read(canvas, '3');
+      let data = await this.read(canvas, this.layout);
       if (!data?.blocks?.some((b: any) => b.paragraphs?.length)) data = await this.read(canvas, '11');
       // Tesseract reads lines that run up or down as well, but then it mixes up their order: turn the page and read again.
       const way = tidy && !turned ? mainWay(data) : 0;
@@ -165,14 +167,23 @@ export class Reader {
     const langs = this.langs;
     if (!langs.split('+').includes('eng')) return false;
     const mixed = langs !== 'eng';
+    const signs: { line: any; word: any; end: number; x1: number }[] = [];
     const jobs: { line: any; from: number; to: number; x0: number; x1: number; y0: number; y1: number }[] = [];
     for (const b of data.blocks ?? [])
       for (const p of b.paragraphs ?? [])
         for (const line of p.lines ?? []) {
           const w = line.words ?? [];
           if (wayOf(line)) continue;
+          if (signs.length < 150) this.lostMoney(canvas, line);
+          w.forEach((x: any, i: number) => {
+            if (signs.length > 150 || !(/\d/.test(x.text) || (x.text.length < 5 && (x.confidence < 40 || /^[₹¥£€%र]/.test(x.text))))) return;
+            const x1 = Math.min(canvas.width, w[i + 1] ? w[i + 1].bbox.x0 - 2 : x.bbox.x1 + 3);
+            const end = rupeeEnd(canvas, x.bbox.x0 - 3, Math.max(x.bbox.x1, x1), line.bbox.y0, line.bbox.y1);
+            if (end) signs.push({ line, word: x, end, x1: Math.max(x.bbox.x1, x1) });
+          });
           const number = (x: any) => mixed && /^[!-~₹]*\d[!-~]*$/.test(x.text);
-          const doubt = (x: any) => x.confidence < 72 || /^[।|]$/.test(x.text) || number(x);
+          const money = (x: any) => signs.some((r) => r.word === x);
+          const doubt = (x: any) => !money(x) && (x.confidence < 72 || /^[।|]$/.test(x.text) || number(x));
           if (!w.some((x: any) => !doubt(x) || number(x))) continue;
           for (let i = 0; i < w.length; i++) {
             if (!doubt(w[i])) continue;
@@ -187,11 +198,12 @@ export class Reader {
             i = j;
           }
         }
-    if (!jobs.length) return false;
-    let changed = false;
+    if (!jobs.length && !signs.length) return false;
+    let changed = signs.length > 0;
     const w = this.worker;
     if (!w) throw new OcrStopped();
     if (mixed) await this.guard(() => w.reinitialize('eng', 1));
+    await this.rupees(canvas, signs);
     // From the end of a line to its start, so that the places in the list stay right.
     const unsure = (j: (typeof jobs)[0]) => j.line.words.slice(j.from, j.to + 1).some((x: any) => x.confidence < 72 || x.text.length < 2);
     let spare = 80;
@@ -261,6 +273,66 @@ export class Reader {
     return changed;
   }
 
+  /**
+   * "₹11" can be left out of a line altogether, and "₹18,500" can start at the 8. Where an amount stands in the space
+   * between two words, a word is put back there.
+   */
+  private lostMoney(canvas: HTMLCanvasElement, line: any) {
+    const w = line.words ?? [];
+    const { y0, y1 } = line.bbox;
+    const tall = y1 - y0;
+    for (let i = w.length; i > 0; i--) {
+      const from = w[i - 1].bbox.x1 + 2;
+      const to = w[i] ? w[i].bbox.x0 - 1 : Math.min(canvas.width, line.bbox.x1);
+      if (to - from < tall * 0.45) continue;
+      const end = rupeeEnd(canvas, from, to, y0, y1);
+      if (!end) continue;
+      const runs = inkRuns(canvas, end, to, y0, y1);
+      const last = runs.length ? runs[runs.length - 1][1] : end;
+      const x0 = Math.max(from, end - tall * 0.8);
+      if (w[i] && /^\d/.test(w[i].text) && to - last < tall * 0.25) w[i].bbox = { ...w[i].bbox, x0 };
+      else w.splice(i, 0, { text: '₹', confidence: 50, bbox: { x0, x1: last + 1, y0, y1 } });
+    }
+  }
+
+  /**
+   * The rupee sign is not in the data of tesseract: "₹18,500" comes out as "318,500" or "र8,500". So the sign is found
+   * by its shape (rupeeEnd), covered, and the number behind it is read alone.
+   */
+  private async rupees(canvas: HTMLCanvasElement, list: { line: any; word: any; end: number; x1: number }[]) {
+    for (const { line, word, end, x1 } of list) {
+      word.text = '₹';
+      word.confidence = 80;
+      if (x1 - end < 3) continue;
+      const tall = line.bbox.y1 - line.bbox.y0;
+      const [y0, h, w] = [line.bbox.y0 - tall * 0.15, tall * 1.3, x1 - end];
+      const reads: string[] = [];
+      const letters = inkRuns(canvas, end + 1, x1, line.bbox.y0, line.bbox.y1).length;
+      for (const more of [1, 1.4, 0.8, 1.8, 0.6]) {
+        const k = Math.min(3, Math.max(1, 48 / h)) * more;
+        const c = createCanvas(w * k + 28, h * k + 28);
+        const g = c.getContext('2d')!;
+        g.fillStyle = paper(canvas, { x0: end, x1, y0: Math.max(0, y0), y1: y0 + h });
+        g.fillRect(0, 0, c.width, c.height);
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(canvas, end, y0, w, h, 14, 14, w * k, h * k);
+        const d = await this.read(c, '7', '0123456789.,/-');
+        c.width = c.height = 0;
+        const text = (d?.blocks ?? []).flatMap((b: any) => (b.paragraphs ?? []).flatMap((p: any) => (p.lines ?? []).flatMap((l: any) => (l.words ?? []).map((v: any) => v.text)))).join('').trim();
+        // Two readings agree, and no letter was left out: "11" likes to become "1".
+        if (text && text.length >= letters && reads.includes(text)) {
+          word.text = `₹${text}`;
+          break;
+        }
+        reads.push(text);
+      }
+      if (word.text !== '₹') continue;
+      // No two readings agree: take the first and mark it.
+      word.text = `₹${reads.reduce((a, b) => (b.length > a.length ? b : a), '')}`;
+      word.confidence = 50;
+    }
+  }
+
   /** Stop at once, also in the middle of a page. */
   stop() {
     const fail = this.fail;
@@ -273,6 +345,105 @@ export class Reader {
     this.worker = null;
     this.langs = '';
     await w?.terminate?.().catch(() => {});
+  }
+}
+
+/** The separate letters in this box: runs of columns with ink, from the left. */
+function inkRuns(c: HTMLCanvasElement, x0: number, x1: number, y0: number, y1: number): [number, number][] {
+  x0 = Math.floor(x0);
+  const W = Math.floor(Math.min(x1, c.width)) - x0;
+  const H = Math.floor(Math.min(y1, c.height) - y0);
+  if (W < 2 || H < 4) return [];
+  const d = c.getContext('2d', { willReadFrequently: true })!.getImageData(x0, Math.floor(y0), W, H).data;
+  const runs: [number, number][] = [];
+  let before = false;
+  for (let x = 0; x < W; x++) {
+    let ink = 0;
+    for (let y = 0; y < H; y++) if (d[(y * W + x) * 4 + 1] < 130) ink++;
+    const now = ink > H * 0.06;
+    if (now && !before) runs.push([x0 + x, x0 + x]);
+    if (now) runs[runs.length - 1][1] = x0 + x;
+    before = now;
+  }
+  return runs;
+}
+
+/**
+ * Does the word in this box start with a rupee sign? Gives the place where the sign ends, or 0. The sign has two bars
+ * over its whole width near the top, nothing at the lower left, and a leg that ends at the lower right.
+ */
+function rupeeEnd(c: HTMLCanvasElement, x0: number, x1: number, y0: number, y1: number): number {
+  x0 = Math.max(0, Math.floor(x0));
+  y0 = Math.max(0, Math.floor(y0));
+  const tall = y1 - y0;
+  const W = Math.min(c.width - x0, Math.ceil(Math.min(x1 - x0, tall * 1.6)));
+  const H = Math.min(c.height - y0, Math.ceil(tall));
+  if (W < 6 || H < 12) return 0;
+  const d = c.getContext('2d', { willReadFrequently: true })!.getImageData(x0, y0, W, H).data;
+  const lum = new Uint8Array(W * H);
+  let lo = 255;
+  let hi = 0;
+  for (let i = 0; i < lum.length; i++) {
+    lum[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
+    if (lum[i] < lo) lo = lum[i];
+    if (lum[i] > hi) hi = lum[i];
+  }
+  if (hi - lo < 60) return 0;
+  const cut = lo + (hi - lo) * 0.55;
+  const ink = (x: number, y: number) => lum[y * W + x] < cut;
+  // The first letter: a run of columns with ink.
+  const full = (x: number) => {
+    for (let y = 0; y < H; y++) if (ink(x, y)) return true;
+    return false;
+  };
+  let a = 0;
+  // A bit of the word before may stand at the edge.
+  for (;;) {
+    while (a < W && !full(a)) a++;
+    let e = a;
+    while (e < W && full(e)) e++;
+    if (e >= W && a === 0) return 0;
+    if (e - a >= tall * 0.12) {
+      // The sign can touch the figure behind it: cut where the ink is thinnest.
+      if (e - a > tall * 0.72) {
+        const inkAt = (x: number) => {
+          let n = 0;
+          for (let y = 0; y < H; y++) if (ink(x, y)) n++;
+          return n;
+        };
+        let best = -1;
+        for (let x = a + Math.floor(tall * 0.4); x < Math.min(e, a + tall * 0.8); x++) if (best < 0 || inkAt(x) < inkAt(best)) best = x;
+        if (best > 0 && inkAt(best) < tall * 0.16) e = best;
+      }
+      let t = 0;
+      let b = H - 1;
+      const row = (y: number) => {
+        let n = 0;
+        for (let x = a; x < e; x++) if (ink(x, y)) n++;
+        return n / (e - a);
+      };
+      while (t < b && !row(t)) t++;
+      while (b > t && !row(b)) b--;
+      const h = b - t + 1;
+      const w = e - a;
+      if (h < 10 || w / h < 0.42 || w / h > 1.05) return 0;
+      const rows = Array.from({ length: h }, (_, i) => row(t + i));
+      const most = (from: number, to: number) => Math.max(...rows.slice(Math.floor(h * from), Math.max(Math.floor(h * from) + 1, Math.ceil(h * to))));
+      // Two bars with a gap between them.
+      let gap = Math.floor(h * 0.06);
+      for (let i = gap; i < Math.ceil(h * 0.32); i++) if (rows[i] < rows[gap]) gap = i;
+      const under = Math.max(0, ...rows.slice(gap + 1, Math.ceil(h * 0.45)));
+      const part = (fx: number, tx: number, fy: number, ty: number) => {
+        let n = 0;
+        let all = 0;
+        for (let y = t + Math.floor(h * fy); y < t + Math.ceil(h * ty); y++) for (let x = a + Math.floor(w * fx); x < a + Math.ceil(w * tx); x++) (all++, ink(x, y) && n++);
+        return n / Math.max(1, all);
+      };
+      const sign = most(0, 0.14) > 0.8 && under > 0.8 && rows[gap] < 0.62 && part(0, 0.28, 0.78, 1) < 0.12 && part(0.5, 1, 0.85, 1) > 0.07;
+      return sign ? x0 + e : 0;
+    }
+    if (e >= W) return 0;
+    a = e;
   }
 }
 

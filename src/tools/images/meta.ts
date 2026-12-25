@@ -461,7 +461,7 @@ export default defineTools('images', [
     isNew: true,
     faq: [
       { q: 'Is my image uploaded for OCR?', a: 'No. Recognition runs in your browser. Only the OCR engine and language data (a few MB) are downloaded once from a public CDN and cached.' },
-      { q: 'How can I get better results?', a: 'Use a sharp, well-lit image where the text is at least 20 px tall, pick the right language, and try the "Clean up image" option for photos of paper.' },
+      { q: 'How can I get better results?', a: 'Use a sharp, well-lit image where the text is at least 20 px tall, and pick the right language. For a Hindi page keep English as the second language, because numbers need it. Compare numbers with the picture.' },
     ],
   },
   {

@@ -4,7 +4,7 @@ import { fileTool } from '../../lib/factories';
 import { h, stack, panel, dropzone, button, setChildren, segmented, range, select, icon, notice, toast, downloadBlob, formatBytes, busy, statGrid, debounce, tabs, fmt, copyImage } from '../../lib/ui';
 import { PdfSource, PDFDocument, PL, saveLib } from './_doc';
 import { forEachImage } from './_images';
-import { pageText } from './_pdfjs';
+import { textOf } from './_lines';
 import { PDF_ACCEPT, resultPanel, outName, plural, showError, injectCss, group, type OutFile } from './_ui';
 
 /** Single-PDF loader shell used by the viewer tools. */
@@ -517,7 +517,7 @@ const compare: ToolMount = (root, ctx) => {
       setChildren(textBox, h('div', { class: 'tk-row' }, h('div', { class: 'pdfx-spin' }), h('span', { class: 'tk-hint' }, 'Extracting text…')));
       const all = async (s: PdfSource) => {
         const parts: string[] = [];
-        for (let i = 0; i < s.pageCount; i++) parts.push(`--- Page ${i + 1} ---\n${await pageText(await s.page(i))}`);
+        for (let i = 0; i < s.pageCount; i++) parts.push(`--- Page ${i + 1} ---\n${await textOf(s, i)}`);
         return parts.join('\n\n');
       };
       const [ta, tb] = await Promise.all([all(a), all(b)]);

@@ -117,7 +117,7 @@ const faq = [
   { q: 'क्या सारे टूल हिन्दी में हैं?', a: `अभी ${total} टूल हिन्दी में हैं। साइट पर कुल ${TOOLS.length.toLocaleString('en-IN')} टूल हैं, बाकी अंग्रेज़ी में खुलते हैं।` },
 ];
 const pageUrl = new URL('/hi/', Astro.site).toString();
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, inLanguage: 'hi', url: pageUrl }, faqLd(faq)];
+const jsonLd = [{ '@type': 'CollectionPage', name: `${SITE.name} हिन्दी में`, inLanguage: 'hi', url: pageUrl }, faqLd(faq)];
 ---
 <Base lang="hi" activeNav="home" alternate={{ en: '/', hi: '/hi/' }} title={`${total} मुफ़्त ऑनलाइन टूल हिन्दी में: फ़ोटो, PDF | ${SITE.name}`} rawTitle description="फ़ोटो का साइज़ कम करें, PDF जोड़ें, GST और EMI निकालें, रिज़्यूमे और बायोडाटा बनाएँ। सब मुफ़्त, फ़ाइल कहीं अपलोड नहीं होती।" jsonLd={jsonLd}>
   {/* Holds the room for the tools used before, before the first paint, so nothing moves later. */}

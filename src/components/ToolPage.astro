@@ -9,7 +9,8 @@ import type { Crumb } from './TopLine.astro';
 import '../styles/prose.css';
 import '../styles/tool.css';
 import '../styles/toolkit.css';
-import { CATEGORY_MAP, categoryCounts, relatedTools, moduleId } from '../tools/registry';
+import { CATEGORY_MAP, categoryCounts, moduleId } from '../tools/registry';
+import { relatedTools } from '../tools/related';
 import type { ToolMeta, FileKind } from '../tools/types';
 import { CHROME, type Lang } from '../i18n/chrome';
 import { HI, hasHindi } from '../i18n/hi';
@@ -36,7 +37,7 @@ const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.descriptio
 const prefix = lang === 'hi' ? '/hi/tools/' : '/tools/';
 const names = lang === 'hi' ? Object.fromEntries(Object.entries(HI).map(([s, x]) => [s, x.name])) : {};
 const cat = CATEGORY_MAP[tool.category];
-const related = relatedTools(base, 30).filter((x) => lang === 'en' || hasHindi(x.slug)).slice(0, 10);
+const related = lang === 'hi' ? relatedTools(base.slug, 'hi', (x) => hasHindi(x.slug)) : relatedTools(base.slug, 'en');
 const accepts = tool.accepts ?? [];
 const kindNames: Record<FileKind, string> = {
   image: 'image',
@@ -105,7 +106,7 @@ const { title, raw } = job
   : lang === 'hi'
     ? pageTitle(tool.name, [' – मुफ़्त ऑनलाइन टूल', ' – मुफ़्त'])
     : pageTitle(tool.title ?? tool.name, tool.title ? [' – Free', ''] : free);
-const description = job?.description ?? (lang === 'hi' ? tool.description : metaDescription(tool.description, accepts.length ? 'Free, no sign-up, and your files stay on your device.' : 'Free, no sign-up, works in your browser.'));
+const description = job?.description ?? (lang === 'hi' ? metaDescription(tool.description, accepts.length ? 'मुफ़्त, बिना साइन-अप के, और आपकी फ़ाइल फ़ोन में ही रहती है।' : 'मुफ़्त, बिना साइन-अप के, सीधे ब्राउज़र में।') : metaDescription(tool.description, accepts.length ? 'Free, no sign-up, and your files stay on your device.' : 'Free, no sign-up, works in your browser.'));
 const toolPath = `${prefix}${tool.slug}/`;
 const here = task ? `${toolPath}${task.id}/` : toolPath;
 const tasks = tasksOf(tool.slug, lang);
@@ -118,13 +119,17 @@ const hiHere = task ? !!task.text.hi : hasHindi(tool.slug);
 const enPath = `/tools/${tool.slug}/${task ? task.id + '/' : ''}`;
 const heading = job?.h1 ?? tool.name;
 const crumbs: Crumb[] = [...(catPath === '/hi/' ? [] : [[catName, catPath] as Crumb]), ...(job ? [[tool.name, toolPath], [job.label]] as Crumb[] : [[tool.name] as Crumb])];
+// The kinds of application that schema.org search features know.
+const APP_KIND: Partial<Record<string, string>> = { images: 'MultimediaApplication', media: 'MultimediaApplication', design: 'DesignApplication', developer: 'DeveloperApplication', business: 'BusinessApplication', documents: 'BusinessApplication', india: 'FinanceApplication', education: 'EducationalApplication', health: 'HealthApplication', security: 'SecurityApplication', social: 'SocialNetworkingApplication' };
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: heading,
     description,
-    applicationCategory: 'UtilitiesApplication',
+    applicationCategory: APP_KIND[tool.category] ?? 'UtilitiesApplication',
+    applicationSubCategory: catName,
+    image: new URL(`/og/${cat.id}.png`, Astro.site).toString(),
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     inLanguage: lang,

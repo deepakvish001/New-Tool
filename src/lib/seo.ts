@@ -9,8 +9,16 @@ export function pageTitle(name: string, endings: string[]): { title: string; raw
 /** Meta description: short ones get a true sentence added, long ones are cut at a word. */
 export function metaDescription(text: string, extra = ''): string {
   const full = text.length < 100 && extra ? `${text.replace(/\s+$/, '')} ${extra}` : text;
-  return full.length <= 160 ? full : full.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  return full.length <= 160 ? full : text.length <= 160 ? text : text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 }
+/** Who runs the site, and the site itself. Every page names both, and its own entries point to them by @id. */
+export const siteLd = (site: URL | undefined) => {
+  const home = new URL('/', site).toString();
+  return [
+    { '@type': 'Organization', '@id': `${home}#org`, name: SITE.name, url: home, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).toString(), width: 512, height: 512 } },
+    { '@type': 'WebSite', '@id': `${home}#site`, name: SITE.name, url: home, description: SITE.description, inLanguage: ['en', 'hi'], publisher: { '@id': `${home}#org` } },
+  ];
+};
 export const faqLd = (faq: { q: string; a: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

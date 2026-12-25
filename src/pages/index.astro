@@ -70,26 +70,9 @@ const faq = [
   { q: 'Can I use it in Hindi?', a: 'Yes. More than 100 tools, the exam form kit and the shop kit among them, have a Hindi version. Use the हिन्दी link at the top.' },
   { q: 'Can I use the results at work?', a: 'Yes. What you make with the tools is yours. Check anything official, such as tax figures or form limits, against the notice or with your accountant.' },
 ];
-const jsonLd = [faqLd(faq), {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE.name,
-  url: Astro.site?.toString(),
-  logo: new URL('/icon-512.png', Astro.site).toString(),
-}, {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: Astro.site?.toString(),
-  description: SITE.description,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: new URL('/all-tools/?q={search_term_string}', Astro.site).toString(),
-    'query-input': 'required name=search_term_string',
-  },
-}];
+const jsonLd = [faqLd(faq)];
 ---
-<Base title={`${total} Free Online Tools: Photo, PDF, GST | ${SITE.name}`} rawTitle activeNav="home" alternate={{ en: '/', hi: '/hi/' }} jsonLd={jsonLd}>
+<Base title={`${total} Free Online Tools: Photo, PDF, GST | ${SITE.name}`} rawTitle description={`${total} free tools for photos, PDFs, exam forms, GST, EMI, resumes and text. They work in your browser: no upload, no sign-up, no watermark.`} activeNav="home" alternate={{ en: '/', hi: '/hi/' }} jsonLd={jsonLd}>
   {/* Holds the room for "Pick up where you left off" before the first paint, so nothing moves later. */}
   <script is:inline slot="head">
     try { if (/\w/.test((localStorage.getItem('tn:favorites') || '') + (localStorage.getItem('tn:recent') || ''))) document.documentElement.dataset.own = ''; } catch (e) {}

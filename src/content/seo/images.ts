@@ -973,7 +973,7 @@ export default {
     steps: [
       'Drop, choose or paste a picture that contains text. Reading starts at once.',
       'Pick the language, and a second one if the text is mixed.',
-      'If words are missing, change Layout or tick Clean up image, then press Extract text.',
+      'If words are missing, change Layout, then press Extract text.',
       'Compare the marked words with the picture, then copy or save the text.',
     ],
   },

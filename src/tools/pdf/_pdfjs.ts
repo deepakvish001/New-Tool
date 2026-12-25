@@ -233,9 +233,8 @@ export async function pageLines(page: PDFPageProxy): Promise<TextLine[]> {
   return out;
 }
 
-/** Plain text of a page with line breaks and blank lines between paragraphs. */
-export async function pageText(page: PDFPageProxy): Promise<string> {
-  const lines = await pageLines(page);
+/** Lines as plain text, with blank lines between paragraphs. */
+export function joinLines(lines: TextLine[]): string {
   let txt = '';
   let prev: TextLine | null = null;
   for (const l of lines) {

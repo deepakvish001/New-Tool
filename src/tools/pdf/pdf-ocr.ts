@@ -8,7 +8,8 @@ import { wakeLock } from '../health/_health-timer';
 import { PDFName } from '@cantoo/pdf-lib';
 import { PdfSource, PDFDocument, saveLib } from './_doc';
 import { displaySize, uprightMatrix } from './_build';
-import { pageText, pdfjs, type PDFPageProxy } from './_pdfjs';
+import { pdfjs, type PDFPageProxy } from './_pdfjs';
+import { textOf } from './_lines';
 import { injectCss, outName, parsePages } from './_ui';
 import { addBlankFont } from './_ocr-font';
 import { apply, layerOps, type LayerWord } from './_ocr-layer';
@@ -371,7 +372,7 @@ const mount: ToolMount = (root, ctx) => {
     if (had && !again.input.checked) {
       // A page number or a stamp on a scan does not count as text of the page.
       const cover = had < 600 ? await largestPicture(page) : 0;
-      if (!((had < 100 && cover > 0.25) || cover > 0.6)) return { state: 'had', text: await pageText(page), layer: [], doubt: [], conf: 100 };
+      if (!((had < 100 && cover > 0.25) || cover > 0.6)) return { state: 'had', text: await textOf(src!, i), layer: [], doubt: [], conf: 100 };
     }
     await reader.open(langs);
     if (stopped) throw new OcrStopped();

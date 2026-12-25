@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Tuloza: Photo to KB, Resize & Convert Images"
+    "message": "Tuloza: Photo & PDF to KB, Resize, Join, Convert"
   },
   "description": {
-    "message": "Right-click any picture to bring it under 20, 50 or 100 KB, change its size, or save it as JPG, PNG or WebP. On your device."
+    "message": "Get a photo or PDF ready to upload: under 50, 100 or 200 KB, resize, convert, join PDFs, keep only some pages. On your device."
   },
   "actionTitle": {
-    "message": "Resize or convert a picture"
+    "message": "Get a photo or PDF ready to upload"
   },
   "menuKb": {
     "message": "Save under $X$ KB",
@@ -28,13 +28,13 @@
     "message": "Set size and format"
   },
   "title": {
-    "message": "Resize and convert pictures"
+    "message": "Get a file ready to upload"
   },
   "dropTitle": {
-    "message": "Choose or drop pictures"
+    "message": "Choose or drop files"
   },
   "dropHint": {
-    "message": "Paste works too. On a web page, right-click a picture."
+    "message": "The right tools show up for your file."
   },
   "fileSize": {
     "message": "File size, at most"
@@ -92,14 +92,11 @@
   "working": {
     "message": "Working…"
   },
-  "saved": {
-    "message": "Saved to your downloads"
-  },
   "tooBig": {
     "message": "This is as small as it gets at these pixels. Choose Keep or a smaller width."
   },
   "askSite": {
-    "message": "This picture is stored on $X$. Chrome needs your OK before Tuloza can open pictures from there.",
+    "message": "This file is stored on $X$. Chrome needs your OK before Tuloza can open files from there.",
     "placeholders": {
       "x": {
         "content": "$1"
@@ -113,7 +110,7 @@
     "message": "Not now"
   },
   "cannotOpen": {
-    "message": "This picture could not be opened. Save it to your computer first, then choose it here."
+    "message": "This file could not be opened. Save it to your computer first, then choose it here."
   },
   "notPicture": {
     "message": "$X$ is not a picture this browser can open.",
@@ -124,9 +121,195 @@
     }
   },
   "local": {
-    "message": "Pictures are changed on your computer. Nothing is uploaded."
+    "message": "Files are changed on your computer. Nothing is uploaded."
   },
   "more": {
     "message": "1,390 more free tools on Tuloza"
+  },
+  "menuPdf": {
+    "message": "Open this PDF in Tuloza"
+  },
+  "photo": {
+    "message": "Photo"
+  },
+  "other": {
+    "message": "Others"
+  },
+  "introPhoto": {
+    "message": "KB limit, width and height, JPG, PNG, WebP or PDF. You can also right-click a picture on any page."
+  },
+  "introPdf": {
+    "message": "Under a KB limit, join files, keep only some pages, pages to JPG."
+  },
+  "introOther": {
+    "message": "Word, Excel, video, audio: links to the right tool on our website."
+  },
+  "task": {
+    "message": "What do you need?"
+  },
+  "taskSize": {
+    "message": "Make it smaller"
+  },
+  "taskJoin": {
+    "message": "Join into one PDF"
+  },
+  "taskPages": {
+    "message": "Keep only some pages"
+  },
+  "taskJpg": {
+    "message": "Pages to JPG"
+  },
+  "whichPages": {
+    "message": "Pages to keep"
+  },
+  "pageNumbers": {
+    "message": "Page numbers"
+  },
+  "oneFile": {
+    "message": "One PDF"
+  },
+  "fileEach": {
+    "message": "One PDF each"
+  },
+  "paper": {
+    "message": "Page size for photos"
+  },
+  "paperSame": {
+    "message": "Same as photo"
+  },
+  "eachSize": {
+    "message": "Each file, at most"
+  },
+  "goSize": {
+    "message": "Make it smaller"
+  },
+  "goJoin": {
+    "message": "Make one PDF"
+  },
+  "goPages": {
+    "message": "Make PDF of these pages"
+  },
+  "goJpg": {
+    "message": "Make JPGs"
+  },
+  "needMore": {
+    "message": "Add one more PDF or photo to join."
+  },
+  "needPages": {
+    "message": "Choose at least one page."
+  },
+  "needOpen": {
+    "message": "Type the password first."
+  },
+  "onPage": {
+    "message": "Page $X$ of $Y$",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      },
+      "y": {
+        "content": "$2"
+      }
+    }
+  },
+  "onFile": {
+    "message": "File $X$ of $Y$",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      },
+      "y": {
+        "content": "$2"
+      }
+    }
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "pages1": {
+    "message": "1 page"
+  },
+  "pagesN": {
+    "message": "$X$ pages",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "locked": {
+    "message": "This PDF has a password."
+  },
+  "wrongPassword": {
+    "message": "That password did not open it. Try again."
+  },
+  "password": {
+    "message": "Password"
+  },
+  "unlock": {
+    "message": "Open"
+  },
+  "up": {
+    "message": "Move up"
+  },
+  "down": {
+    "message": "Move down"
+  },
+  "view": {
+    "message": "View"
+  },
+  "downloadZip": {
+    "message": "Download all $X$ (ZIP)",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "howSame": {
+    "message": "Already under the limit. Nothing was changed."
+  },
+  "howPacked": {
+    "message": "Packed tighter. It looks exactly the same."
+  },
+  "howPictures": {
+    "message": "The pictures inside were made smaller. Typed text did not change."
+  },
+  "howPages": {
+    "message": "To fit, each page became a picture. Text in it can no longer be selected."
+  },
+  "checkText": {
+    "message": "Open it and check that small text is readable."
+  },
+  "notFit": {
+    "message": "It stays over the limit, even at the smallest readable size. Keep fewer pages or raise the limit."
+  },
+  "wasSigned": {
+    "message": "This PDF had a digital signature. It is not valid in the new file, so keep the original too."
+  },
+  "badPdf": {
+    "message": "$X$ could not be opened. The PDF may be damaged.",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "This did not work. The file may be too large or damaged."
+  },
+  "onSite": {
+    "message": "Tools for this file on our website. Choose the file again there."
+  },
+  "noPassword": {
+    "message": "The new file has no password. Anyone who gets it can open it."
+  },
+  "unreadable": {
+    "message": "$X$ could not be read. A folder must be opened first; choose the files inside it.",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1,0 +1,132 @@
+{
+  "name": {
+    "message": "Tuloza: Photo to KB, Resize & Convert Images"
+  },
+  "description": {
+    "message": "Right-click any picture to bring it under 20, 50 or 100 KB, change its size, or save it as JPG, PNG or WebP. On your device."
+  },
+  "actionTitle": {
+    "message": "Resize or convert a picture"
+  },
+  "menuKb": {
+    "message": "Save under $X$ KB",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSaveAs": {
+    "message": "Save as $X$",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuOpen": {
+    "message": "Set size and format"
+  },
+  "title": {
+    "message": "Resize and convert pictures"
+  },
+  "dropTitle": {
+    "message": "Choose or drop pictures"
+  },
+  "dropHint": {
+    "message": "Paste works too. On a web page, right-click a picture."
+  },
+  "fileSize": {
+    "message": "File size, at most"
+  },
+  "noLimit": {
+    "message": "Any size"
+  },
+  "ownLimit": {
+    "message": "Your own limit"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "pixels": {
+    "message": "Width and height"
+  },
+  "keep": {
+    "message": "Keep"
+  },
+  "fit": {
+    "message": "Longest side"
+  },
+  "exact": {
+    "message": "Exact"
+  },
+  "longest": {
+    "message": "Longest side"
+  },
+  "width": {
+    "message": "Width"
+  },
+  "height": {
+    "message": "Height"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "downloadAll": {
+    "message": "Download all $X$",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "Working…"
+  },
+  "saved": {
+    "message": "Saved to your downloads"
+  },
+  "tooBig": {
+    "message": "This is as small as it gets at these pixels. Choose Keep or a smaller width."
+  },
+  "askSite": {
+    "message": "This picture is stored on $X$. Chrome needs your OK before Tuloza can open pictures from there.",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "allow": {
+    "message": "Allow and open"
+  },
+  "notNow": {
+    "message": "Not now"
+  },
+  "cannotOpen": {
+    "message": "This picture could not be opened. Save it to your computer first, then choose it here."
+  },
+  "notPicture": {
+    "message": "$X$ is not a picture this browser can open.",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "local": {
+    "message": "Pictures are changed on your computer. Nothing is uploaded."
+  },
+  "more": {
+    "message": "1,390 more free tools on Tuloza"
+  }
+}

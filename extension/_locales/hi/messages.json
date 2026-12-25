@@ -1,0 +1,132 @@
+{
+  "name": {
+    "message": "Tuloza: फ़ोटो KB में, रिसाइज़ और कन्वर्ट"
+  },
+  "description": {
+    "message": "किसी भी फ़ोटो पर राइट क्लिक करके उसे 20, 50 या 100 KB में लाएँ, साइज़ बदलें या JPG, PNG, WebP में सेव करें। सब आपके कंप्यूटर पर।"
+  },
+  "actionTitle": {
+    "message": "फ़ोटो का साइज़ या फ़ॉर्मैट बदलें"
+  },
+  "menuKb": {
+    "message": "$X$ KB के अंदर सेव करें",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSaveAs": {
+    "message": "$X$ में सेव करें",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuOpen": {
+    "message": "साइज़ और फ़ॉर्मैट चुनें"
+  },
+  "title": {
+    "message": "फ़ोटो का साइज़ और फ़ॉर्मैट"
+  },
+  "dropTitle": {
+    "message": "फ़ोटो चुनें या यहाँ छोड़ें"
+  },
+  "dropHint": {
+    "message": "पेस्ट भी कर सकते हैं। वेब पेज की फ़ोटो पर राइट क्लिक करें।"
+  },
+  "fileSize": {
+    "message": "फ़ाइल ज़्यादा से ज़्यादा"
+  },
+  "noLimit": {
+    "message": "कोई भी"
+  },
+  "ownLimit": {
+    "message": "अपनी लिमिट"
+  },
+  "format": {
+    "message": "फ़ॉर्मैट"
+  },
+  "pixels": {
+    "message": "चौड़ाई और ऊँचाई"
+  },
+  "keep": {
+    "message": "वही रखें"
+  },
+  "fit": {
+    "message": "लंबी तरफ़"
+  },
+  "exact": {
+    "message": "तय साइज़"
+  },
+  "longest": {
+    "message": "लंबी तरफ़"
+  },
+  "width": {
+    "message": "चौड़ाई"
+  },
+  "height": {
+    "message": "ऊँचाई"
+  },
+  "download": {
+    "message": "डाउनलोड करें"
+  },
+  "copy": {
+    "message": "कॉपी करें"
+  },
+  "copied": {
+    "message": "कॉपी हो गया"
+  },
+  "remove": {
+    "message": "हटाएँ"
+  },
+  "downloadAll": {
+    "message": "सभी $X$ डाउनलोड करें",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "working": {
+    "message": "काम हो रहा है…"
+  },
+  "saved": {
+    "message": "डाउनलोड में सेव हो गई"
+  },
+  "tooBig": {
+    "message": "इतने पिक्सेल पर इससे छोटी नहीं होगी। \"वही रखें\" या कम चौड़ाई चुनें।"
+  },
+  "askSite": {
+    "message": "यह फ़ोटो $X$ पर रखी है। वहाँ की फ़ोटो खोलने से पहले Chrome को आपकी इजाज़त चाहिए।",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "allow": {
+    "message": "इजाज़त दें और खोलें"
+  },
+  "notNow": {
+    "message": "अभी नहीं"
+  },
+  "cannotOpen": {
+    "message": "यह फ़ोटो नहीं खुल पाई। पहले इसे कंप्यूटर में सेव करें, फिर यहाँ चुनें।"
+  },
+  "notPicture": {
+    "message": "$X$ ऐसी फ़ोटो नहीं है जिसे यह ब्राउज़र खोल सके।",
+    "placeholders": {
+      "x": {
+        "content": "$1"
+      }
+    }
+  },
+  "local": {
+    "message": "फ़ोटो आपके कंप्यूटर पर ही बदलती है। कुछ भी अपलोड नहीं होता।"
+  },
+  "more": {
+    "message": "Tuloza पर 1,390 और मुफ़्त टूल"
+  }
+}

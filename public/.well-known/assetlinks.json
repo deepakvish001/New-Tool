@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tuloza.app",
+      "sha256_cert_fingerprints": [
+        "55:D8:F0:DD:4C:34:53:E9:3D:4B:DB:AC:BF:39:31:F1:71:1C:0E:7F:68:48:F4:D3:60:BC:2E:73:63:CF:F9:C2"
+      ]
+    }
+  }
+]

@@ -83,6 +83,7 @@ const pageUrl = new URL('/hi/', Astro.site).toString();
       .map((r) => ({ r, s: words.reduce((n, w) => n + (plain(r[1]).includes(w) ? 3 : plain(r[3]).includes(w) ? 2 : plain(r[2]).includes(w) ? 1 : 0), 0) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s)
+      .filter((x, _i, l) => x.s > l[0].s / 2)
       .slice(0, 7);
     const jobs = understand(q);
     const list = jobs.map((j) => {

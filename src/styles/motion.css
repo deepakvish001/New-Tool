@@ -181,3 +181,4 @@ html[lang='hi'] h1, html[lang='hi'] h2, html[lang='hi'] h3 { letter-spacing: 0; 
 .kit h3 { margin: 18px 0 5px; font-size: 1.35rem; }
 .kit p { margin: 0; color: var(--text-2); }
 @media (max-width: 760px) { .kits { grid-template-columns: minmax(0, 1fr); } .kit { padding: 18px; } }
+html[lang='hi'] .header-actions { margin-left: auto; }

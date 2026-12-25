@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Tuloza</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/128.png" width="34" height="34" alt="" />
+      <h1 data-t="title"></h1>
+    </header>
+    <main>
+      <button class="drop" id="drop" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+        <span><strong data-t="dropTitle"></strong><small data-t="dropHint"></small></span>
+      </button>
+      <input id="file" type="file" accept="image/*" multiple hidden />
+
+      <section class="ask" id="ask" hidden>
+        <p id="ask-text"></p>
+        <div class="row"><button class="btn sun" id="allow" type="button" data-t="allow"></button><button class="btn plain" id="skip" type="button" data-t="notNow"></button></div>
+      </section>
+      <p class="msg" id="msg" role="alert" hidden></p>
+
+      <section id="list" aria-live="polite"></section>
+      <button class="btn sun wide" id="all" type="button" hidden></button>
+
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend data-t="fileSize"></legend>
+          <div class="chips" id="kbs"></div>
+          <label class="inline"><span data-t="ownLimit"></span><input id="kb" type="number" min="2" max="20000" inputmode="numeric" /><span>KB</span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="format"></legend>
+          <div class="seg" id="fmts"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="pixels"></legend>
+          <div class="seg" id="dims"></div>
+          <label class="inline" id="max-row" hidden><span data-t="longest"></span><input id="max" type="number" min="16" max="10000" /><span>px</span></label>
+          <div class="inline" id="exact-row" hidden><label><span class="vh" data-t="width"></span><input id="w" type="number" min="16" max="10000" /></label><span aria-hidden="true">×</span><label><span class="vh" data-t="height"></span><input id="h" type="number" min="16" max="10000" /></label><span>px</span></div>
+        </fieldset>
+      </form>
+
+    </main>
+    <footer>
+      <p data-t="local"></p>
+      <a href="https://tuloza.vercel.app/" target="_blank" rel="noopener" data-t="more"></a>
+    </footer>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

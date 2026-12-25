@@ -28,6 +28,6 @@ export default defineConfig({
     cacheDir: process.env.VITE_CACHE_DIR || 'node_modules/.vite',
     build: { chunkSizeWarningLimit: 4000 },
     worker: { format: 'es' },
-    optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'] },
+    optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util', 'harper.js', 'libarchive.js', 'sql.js', '@neslinesli93/qpdf-wasm'] },
   },
 });

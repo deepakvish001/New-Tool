@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { CATEGORY_MAP } from '../../tools/registry';
+import type { CategoryId } from '../../tools/types';
+import { HI } from '../../i18n/hi';
+import { HI_CATS, hiCategories, hiToolsIn } from '../../i18n/hi/categories';
+import { CATEGORY_TEXT } from '../../content/categories';
+import { crumbsLd, faqLd, pageTitle } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return hiCategories.map((id) => ({ params: { category: id }, props: { id } }));
+}
+const { id } = Astro.props as { id: CategoryId };
+const cat = CATEGORY_MAP[id];
+const name = HI_CATS[id];
+const tools = hiToolsIn(id).sort((a, b) => Number(b.category === id) - Number(a.category === id) || Number(!!b.popular) - Number(!!a.popular));
+const text = CATEGORY_TEXT.hi[id];
+const { title, raw } = pageTitle(text?.title ?? `${name} के मुफ़्त ऑनलाइन टूल`, ['']);
+const description = text?.description ?? `${name} के ${tools.length} मुफ़्त टूल हिन्दी में: ${tools.slice(0, 4).map((t) => HI[t.slug].name).join(', ')} और दूसरे।`;
+const path = `/hi/${id}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} के टूल`, description, inLanguage: 'hi', url: new URL(path, Astro.site).toString(),
+    mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: HI[t.slug].name, url: new URL(`/hi/tools/${t.slug}/`, Astro.site).toString() })) },
+  },
+  crumbsLd(Astro.site, [['होम', '/hi/'], [name, path]]),
+  ...(text?.faq.length ? [faqLd(text.faq)] : []),
+];
+---
+<Base lang="hi" alternate={{ en: `/${id}/`, hi: path }} title={title} rawTitle={raw} description={description} image={id} jsonLd={jsonLd}>
+  <div class="container" style={`--cat:${cat.color}`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/hi/">होम</a><span>/</span><span>{name}</span></nav>
+    <header class="cat-hero">
+      <div class="cat-hero-text"><h1>{name} के टूल</h1><p>{description}</p></div>
+      <div class="cat-hero-tiles" aria-hidden="true">{tools.slice(0, 9).map((t, i) => <span style={`--i:${i}`}><Icon name={t.icon ?? cat.icon} /></span>)}</div>
+    </header>
+    <div class="tool-grid">
+      {tools.map((t) => (
+        <a class="tool-card" href={`/hi/tools/${t.slug}/`} style={`--cat:${CATEGORY_MAP[t.category].color}`}>
+          <span class="tile"><Icon name={t.icon ?? CATEGORY_MAP[t.category].icon} /></span>
+          <span class="t-body"><span class="t-name">{HI[t.slug].name}</span><span class="t-desc">{HI[t.slug].description}</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:24px"><a href={`/${id}/`}>इस श्रेणी के बाकी टूल अंग्रेज़ी में देखें</a></p>
+    {text && (
+      <div class="cat-more">
+        <section class="prose"><h2 style="margin-top:0">कौन सा टूल चाहिए?</h2>{text.about.map((x) => <p>{x}</p>)}</section>
+        <Faq title="सवाल-जवाब" faq={text.faq} />
+      </div>
+    )}
+  </div>
+</Base>

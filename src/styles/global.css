@@ -1207,3 +1207,38 @@ a.chip:hover, button.chip:hover { border-color: var(--text-3); color: var(--text
 .tk-code {
   font-variant-ligatures: none;
 }
+
+/* Page text, guides, requests */
+.data-table { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; }
+.data-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.data-table tr:last-child > * { border-bottom: 0; }
+.data-table thead th { background: var(--surface-2); color: var(--text); font-weight: 600; white-space: nowrap; }
+.data-table tbody th { color: var(--text); font-weight: 600; }
+.tool-below .task-chips { justify-content: flex-start; margin-top: 0; }
+.rail-guides { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.93rem; }
+.rail-ask { margin: 24px 0 0; color: var(--text-3); font-size: 0.93rem; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left; }
+.link-btn:hover { text-decoration: underline; }
+.footer-grid .link-btn, .footer-row .link-btn, .footer-row a { color: var(--text-2); }
+.footer-row { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.cat-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin-top: 64px; }
+.cat-more .faq h2 { margin-top: 0; }
+.guide h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); color: var(--text); margin: 0 0 8px; text-wrap: balance; }
+.guide-date { margin: 0 0 18px; color: var(--text-3); font-size: 0.9rem; }
+.guide-intro { font-size: 1.12rem; color: var(--text); }
+.guide .steps { margin: 12px 0; }
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.guide-list a { display: block; height: 100%; padding: 20px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); transition: border-color 0.15s, transform 0.15s; }
+.guide-list a:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.guide-list h2, .guide-list h3 { font-size: 1.12rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.guide-list p { margin: 0; color: var(--text-2); font-size: 0.93rem; }
+dialog.request { width: min(480px, calc(100vw - 32px)); border: 1px solid var(--border); border-radius: 18px; padding: 24px; background: var(--surface); color: var(--text); box-shadow: 0 24px 70px rgb(0 0 0 / 0.28); }
+dialog.request::backdrop { background: rgb(8 16 13 / 0.5); }
+dialog.request h2 { margin: 0 0 14px; font-size: 1.35rem; }
+dialog.request label { display: block; font-weight: 600; margin-bottom: 6px; }
+dialog.request textarea { width: 100%; height: auto; min-height: 104px; padding: 10px 12px; resize: vertical; }
+.request-msg { color: var(--danger); margin: 8px 0 0; font-size: 0.92rem; }
+.request-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.palette-empty .tk-btn { margin-top: 14px; }
+@media (max-width: 760px) { .cat-more { grid-template-columns: minmax(0, 1fr); } }

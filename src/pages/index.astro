@@ -1,4 +1,6 @@
 ---
+import { TASKS } from '../content/tasks';
+import { GUIDES } from '../content/guides';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ToolCard from '../components/ToolCard.astro';
@@ -44,7 +46,15 @@ const kits = [
   { slug: 'shop-kit', title: 'Shop kit', text: 'Bills with UPI QR, udhaar khata, price tags and the day\'s total, kept on your phone.' },
   { slug: 'job-application-kit', title: 'Job application kit', text: 'Resume, cover letter and certificates in one PDF, checked before you send it.' },
 ].filter((k) => TOOL_MAP[k.slug]);
-const jsonLd = {
+// Ready-made jobs, a few from each tool.
+const quick = [...new Set(TASKS.map((t) => t.tool))].flatMap((tool) => TASKS.filter((t) => t.tool === tool).slice(0, 3)).slice(0, 18);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: Astro.site?.toString(),
+  logo: new URL('/icon-512.png', Astro.site).toString(),
+}, {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
@@ -55,9 +65,9 @@ const jsonLd = {
     target: new URL('/all-tools/?q={search_term_string}', Astro.site).toString(),
     'query-input': 'required name=search_term_string',
   },
-};
+}];
 ---
-<Base title={`${SITE.name}: ${total} free online tools, no upload`} rawTitle activeNav="home" jsonLd={jsonLd}>
+<Base title={`${total} Free Online Tools: Photo, PDF, GST | ${SITE.name}`} rawTitle activeNav="home" alternate={{ en: '/', hi: '/hi/' }} jsonLd={jsonLd}>
   <div class="container">
     <section class="hero" data-hero>
       {[left, right].map((side, s) => (
@@ -104,6 +114,13 @@ const jsonLd = {
       </section>
     )}
 
+    {quick.length > 0 && (
+      <section class="section cv">
+        <div class="section-head"><h2>Already set up for you</h2></div>
+        <div class="task-chips" style="justify-content:flex-start;margin-top:0">{quick.map((q) => <a class="chip" href={`/tools/${q.tool}/${q.id}/`}>{q.text.en.h1}</a>)}</div>
+      </section>
+    )}
+
     <section class="section">
       <div class="section-head"><h2>Good places to start</h2><a href="/all-tools/">See all {total}</a></div>
       <div class="people" role="tablist" aria-label="Tools by kind of work">
@@ -113,6 +130,13 @@ const jsonLd = {
         <div class="tool-grid people-panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>{p.tools.map((t) => <ToolCard tool={t} />)}</div>
       ))}
     </section>
+
+    {GUIDES.length > 0 && (
+      <section class="section cv">
+        <div class="section-head"><h2>How to do it</h2><a href="/guides/">All guides</a></div>
+        <ul class="guide-list">{GUIDES.slice(0, 6).map((g) => <li><a href={`/guides/${g.slug}/`}><h3>{g.text.en.h1}</h3><p>{g.text.en.description}</p></a></li>)}</ul>
+      </section>
+    )}
 
     <section class="section">
       <div class="section-head"><h2>Watch them work</h2></div>
@@ -193,6 +217,7 @@ const jsonLd = {
   import { getFavorites, getRecent, saveHandoff, takeHandoff } from '../lib/storage';
   import { kindOf } from '../lib/kinds';
   import { presetQuery } from '../lib/preset';
+  import { cancelMissed, missedSearch } from '../scripts/metrics';
 
   // Only fetch the tool index right away when there is something to show from it.
   const slugs = [...new Set([...getFavorites(), ...getRecent()])];
@@ -256,7 +281,18 @@ const jsonLd = {
         }),
       );
     }
-    else results.replaceChildren(note(`Nothing matches "${q}". Try a shorter word, like "pdf" or "loan".`));
+    else {
+      const ask = document.createElement('button');
+      ask.type = 'button';
+      ask.className = 'tk-btn sm';
+      ask.dataset.requestTool = q;
+      ask.textContent = 'Request this tool';
+      const n = note(`Nothing matches "${q}". Try a shorter word, like "pdf" or "loan". `);
+      n.append(ask);
+      results.replaceChildren(n);
+    }
+    if (rows.length || jobs.length) cancelMissed();
+    else missedSearch(q, 'home');
   }
 
   async function show(files: File[]) {

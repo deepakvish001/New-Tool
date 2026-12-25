@@ -10,4 +10,6 @@ export const SITE = {
   twitter: '',
   themeColor: '#0b6b4f',
   locale: 'en',
+  // Codes from Google Search Console and Bing Webmaster Tools (HTML tag method, only the content value).
+  verify: { google: '', bing: '' },
 };

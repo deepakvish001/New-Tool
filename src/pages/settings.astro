@@ -19,12 +19,26 @@ import Icon from '../components/Icon.astro';
       </section>
       <section class="tk-panel">
         <div class="tk-panel-title">Your data</div>
-        <p class="muted">Favorites, recent tools and tool preferences live in this browser's local storage. Nothing is synced or sent anywhere.</p>
+        <p class="muted">Favorites, recent tools and tool preferences live in this browser's local storage. Nothing is synced.</p>
         <div class="tk-row">
           <button class="tk-btn" type="button" data-clear="favorites">Clear favorites</button>
           <button class="tk-btn" type="button" data-clear="recent">Clear recent tools</button>
           <button class="tk-btn danger" type="button" data-clear="all">Reset everything</button>
         </div>
+      </section>
+      <section class="tk-panel">
+        <div class="tk-panel-title">Move to another phone or computer</div>
+        <p class="muted">Save one file here, send it to your other device and open it there on this same page. It holds your favorites, settings and saved drafts, so keep it private. The shop kit has its own backup under Files.</p>
+        <div class="tk-row">
+          <button class="tk-btn primary" type="button" data-export>Save my data</button>
+          <button class="tk-btn" type="button" data-import>Bring in a saved file</button>
+          <input type="file" accept=".json,application/json" data-import-file hidden />
+        </div>
+      </section>
+      <section class="tk-panel">
+        <div class="tk-panel-title">Visit counts</div>
+        <p class="muted">Page visits are counted without cookies, to see which tools are used. <a href="/privacy/">What is counted</a></p>
+        <label class="tk-check"><input type="checkbox" data-count /> <span>Count my visits</span></label>
       </section>
       <section class="tk-panel">
         <div class="tk-panel-title">Install as an app</div>
@@ -36,7 +50,39 @@ import Icon from '../components/Icon.astro';
 <script>
   import { setThemePref } from '../scripts/app';
   import { clearFavorites, clearRecent } from '../lib/storage';
-  import { toast } from '../lib/ui';
+  import { downloadText, toast } from '../lib/ui';
+  import { countingOff, setCounting } from '../scripts/metrics';
+  import { exportData, importData } from '../lib/transfer';
+
+  const count = document.querySelector<HTMLInputElement>('[data-count]')!;
+  count.checked = !countingOff();
+  count.addEventListener('change', () => {
+    setCounting(count.checked);
+    if (count.checked && countingOff()) {
+      count.checked = false;
+      toast('Your browser asks sites not to track, so visits stay uncounted', 'info');
+    } else toast(count.checked ? 'Visits are counted' : 'Visits are no longer counted');
+  });
+
+  const file = document.querySelector<HTMLInputElement>('[data-import-file]')!;
+  document.querySelector('[data-export]')!.addEventListener('click', () => {
+    const { text, items } = exportData();
+    if (!items) return toast('There is nothing saved on this device yet', 'info');
+    downloadText(text, `my-tools-data-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+  });
+  document.querySelector('[data-import]')!.addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const f = file.files?.[0];
+    file.value = '';
+    if (!f) return;
+    try {
+      const n = importData(await f.text(), () => confirm('Some of this is already saved here. Replace it with the version in the file?'));
+      if (n) toast(`${n} saved items brought in`);
+      sync();
+    } catch (e) {
+      toast((e as Error).message, 'error', 5000);
+    }
+  });
   const seg = document.querySelector<HTMLElement>('[data-theme-seg]')!;
   const sync = () => {
     const cur = localStorage.getItem('tn:theme') || 'system';

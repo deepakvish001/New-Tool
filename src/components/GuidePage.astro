@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Faq from './Faq.astro';
+import DataTable from './DataTable.astro';
+import { CATEGORY_MAP, TOOL_MAP } from '../tools/registry';
+import { HI, hasHindi } from '../i18n/hi';
+import { CHROME, type Lang } from '../i18n/chrome';
+import { presetQuery } from '../lib/preset';
+import { crumbsLd, faqLd, pageTitle } from '../lib/seo';
+import { SITE } from '../site.config';
+import { GUIDES } from '../content/guides';
+import type { Guide } from '../content/guides/types';
+
+interface Props {
+  guide: Guide;
+  lang: Lang;
+}
+const { guide, lang } = Astro.props;
+const t = CHROME[lang];
+const g = guide.text[lang];
+const root = lang === 'hi' ? '/hi' : '';
+const path = `${root}/guides/${guide.slug}/`;
+const { title, raw } = pageTitle(g.title, ['']);
+const toolHref = (slug: string) => `${lang === 'hi' && hasHindi(slug) ? '/hi' : ''}/tools/${slug}/`;
+const toolName = (slug: string) => (lang === 'hi' && HI[slug]?.name) || TOOL_MAP[slug].name;
+const day = new Date(guide.updated + 'T00:00:00Z').toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = GUIDES.filter((x) => x.slug !== guide.slug).slice(0, 5);
+const org = { '@type': 'Organization', name: SITE.name, url: Astro.site?.toString() };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.description, inLanguage: lang, datePublished: guide.updated, dateModified: guide.updated,
+    mainEntityOfPage: new URL(path, Astro.site).toString(), image: new URL('/og/guides.png', Astro.site).toString(), author: org, publisher: org,
+  },
+  crumbsLd(Astro.site, [[t.home, `${root}/`], [t.guides, `${root}/guides/`], [g.h1, path]]),
+  ...(g.faq.length ? [faqLd(g.faq)] : []),
+];
+---
+<Base lang={lang} alternate={{ en: `/guides/${guide.slug}/`, hi: `/hi/guides/${guide.slug}/` }} title={title} rawTitle={raw} description={g.description} image="guides" type="article" jsonLd={jsonLd}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={`${root}/`}>{t.home}</a><span>/</span><a href={`${root}/guides/`}>{t.guides}</a><span>/</span><span>{g.h1}</span></nav>
+    <div class="tool-below guide">
+      <article class="prose">
+        <h1>{g.h1}</h1>
+        <p class="guide-date"><time datetime={guide.updated}>{day}</time></p>
+        <p class="guide-intro">{g.intro}</p>
+        {g.sections.map((s) => (
+          <section>
+            <h2>{s.h}</h2>
+            {s.p?.map((x) => <p>{x}</p>)}
+            {s.steps && <ol class="steps">{s.steps.map((x) => <li>{x}</li>)}</ol>}
+            {s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}
+            {s.table && <DataTable table={s.table} />}
+            {s.tool && <p><a class="btn btn-primary" href={toolHref(s.tool.slug) + presetQuery(s.tool.set ?? {})}>{s.tool.label} <Icon name="arrow-right" /></a></p>}
+          </section>
+        ))}
+        <Faq title={t.questions} faq={g.faq} />
+      </article>
+      <aside class="rail">
+        <h2>{t.related}</h2>
+        {guide.tools.map((s) => { const c = CATEGORY_MAP[TOOL_MAP[s].category]; return <a class="rail-link" href={toolHref(s)} style={`--cat:${c.color}`}><span class="tile tile-sm"><Icon name={TOOL_MAP[s].icon ?? c.icon} /></span>{toolName(s)}</a>; })}
+        {others.length > 0 && <h2 style="margin-top:28px">{t.guides}</h2>}
+        <ul class="rail-guides">{others.map((x) => <li><a href={`${root}/guides/${x.slug}/`}>{x.text[lang].h1}</a></li>)}</ul>
+      </aside>
+    </div>
+  </div>
+</Base>

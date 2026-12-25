@@ -1,6 +1,7 @@
 // Command palette: Ctrl/Cmd+K or "/" to search every tool.
 import { loadIndex, search, type IndexTool, type SearchIndex } from './search';
 import { getRecent, getFavorites } from '../lib/storage';
+import { cancelMissed, missedSearch } from './metrics';
 
 let root: HTMLElement | null = null;
 
@@ -50,7 +51,9 @@ export async function openPalette(initial = '') {
     } else {
       items = [];
       const res = search(index, q, 50);
-      html = res.length ? group(`${res.length === 50 ? '50+' : res.length} results`, res, index) : `<div class="palette-empty">No tools match “${esc(q)}”.</div>`;
+      html = res.length ? group(`${res.length === 50 ? '50+' : res.length} results`, res, index) : `<div class="palette-empty">No tools match “${esc(q)}”.<br><button type="button" class="tk-btn sm" data-request-tool="${esc(q)}">Request this tool</button></div>`;
+      if (res.length) cancelMissed();
+      else missedSearch(q, 'palette');
     }
     list.innerHTML = html;
     sel = Math.min(sel, Math.max(0, items.length - 1));

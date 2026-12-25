@@ -9,9 +9,12 @@ import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolag
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import { SITE } from '../site.config';
+import { HI_CATS, hiCategories } from '../i18n/hi/categories';
 import { CATEGORY_MAP } from '../tools/categories';
 import { SECTIONS } from '../tools/sections';
 import { categoryCounts, TOOLS } from '../tools/registry';
+
+const ogImages = [...SECTIONS.flatMap((s) => s.cats as string[]), 'guides'];
 
 interface Props {
   title: string;
@@ -25,12 +28,16 @@ interface Props {
   lang?: 'en' | 'hi';
   /** Paths of the same page in each language. */
   alternate?: { en: string; hi: string };
+  /** Picture for link previews: public/og/<image>.png */
+  image?: string;
+  type?: 'website' | 'article';
 }
-const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex, lang = 'en', alternate } = Astro.props;
+const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex, lang = 'en', alternate, image, type = 'website' } = Astro.props;
 const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const counts = categoryCounts();
 const total = TOOLS.length.toLocaleString('en-US');
+const ogImage = new URL(image && ogImages.includes(image) ? `/og/${image}.png` : '/og.png', Astro.site).toString();
 const year = new Date().getFullYear();
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
@@ -48,18 +55,24 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     {alternate && <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="hi" href={new URL(alternate.hi, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="x-default" href={new URL(alternate.en, Astro.site).toString()} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
+    {SITE.verify.google && <meta name="google-site-verification" content={SITE.verify.google} />}
+    {SITE.verify.bing && <meta name="msvalidate.01" content={SITE.verify.bing} />}
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
     {/* Fetch the next page while the pointer rests on its link, so it opens at once. */}
     <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }] }, eagerness: 'moderate' }] })} />
@@ -79,6 +92,7 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
       <div class="wrap">
         <a class="brand" href={lang === 'hi' ? '/hi/' : '/'} aria-label={`${SITE.name} home`}><Logo /></a>
         {lang === 'hi' && <a class="nav-link hide-sm" href="/hi/">सभी हिन्दी टूल</a>}
+        {lang === 'hi' && <a class="nav-link hide-sm" href="/hi/guides/">गाइड</a>}
         {lang === 'en' && <>
         <button class="nav-link hide-sm" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega">
           Tools <Icon name="chevron-down" class="chev" />
@@ -123,7 +137,15 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     <footer class="site-footer">
       <div class="wrap">
         {lang === 'hi' ? (
-          <p>मुफ़्त टूल, बिना अकाउंट और बिना वॉटरमार्क। फ़ाइलें आपके डिवाइस पर ही रहती हैं। <a href="/privacy/">प्राइवेसी (अंग्रेज़ी में)</a></p>
+          <div>
+            <p>मुफ़्त टूल, बिना अकाउंट और बिना वॉटरमार्क। फ़ाइलें आपके डिवाइस पर ही रहती हैं।</p>
+            <ul class="footer-row">
+              {hiCategories.map((id) => <li><a href={`/hi/${id}/`}>{HI_CATS[id]}</a></li>)}
+              <li><a href="/hi/guides/">गाइड</a></li>
+              <li><a href="/privacy/">प्राइवेसी (अंग्रेज़ी में)</a></li>
+              <li><button type="button" class="link-btn" data-request-tool>नया टूल माँगें</button></li>
+            </ul>
+          </div>
         ) : (
         <div class="footer-grid">
           <div>
@@ -140,6 +162,8 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
             <h2>{SITE.name}</h2>
             <ul>
               <li><a href="/all-tools/">All tools</a></li>
+              <li><a href="/guides/">Guides</a></li>
+              <li><button type="button" class="link-btn" data-request-tool>Request a tool</button></li>
               <li><a href="/about/">About</a></li>
               <li><a href="/privacy/">Privacy</a></li>
               <li><a href="/settings/">Settings</a></li>

@@ -49,6 +49,13 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Visit counts and "Request a tool"
+import('./metrics');
+document.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest?.<HTMLElement>('[data-request-tool]');
+  if (b) import('./request').then((m) => m.openRequest(b.dataset.requestTool || ''));
+});
+
 // Offline support
 if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

@@ -20,7 +20,15 @@ import { SITE } from '../site.config';
     <p>You can delete all of this at any time on the <a href="/settings/">Settings</a> page.</p>
     <h2>Network requests</h2>
     <p>The site loads its own pages, scripts and styles. A few tools need extra resources the first time you use them (for example OCR language data, a video encoder or an AI model), which are downloaded from a public CDN after you start the tool. Your files are never part of those requests. Tools that make requests you ask for, like the HTTP client, say so clearly.</p>
-    <h2>No accounts, no tracking of your files</h2>
+    <h2>Visit counts</h2>
+    <p>To see which tools are useful and what is missing, page visits are counted with Vercel Web Analytics. It uses no cookies. For each visit it records the page address (without the part after the question mark, where a tool may keep its settings), the site you came from, your country, region and city, and the type of device, system and browser. Visitors are told apart by a code made from the request, which is thrown away after 24 hours.</p>
+    <p>Two more things can be sent:</p>
+    <ul>
+      <li><strong>A search that finds no tool.</strong> The words you searched for, so the missing tool can be built. Searches that contain an email address, a link or a long number are not sent.</li>
+      <li><strong>A tool request.</strong> The text you write in the “Request a tool” window, when you press Send.</li>
+    </ul>
+    <p>The files you open, the text you type into tools and the results are never part of this. You can switch the counting off on the <a href="/settings/">Settings</a> page, and it stays off when your browser sends a “do not track” or global privacy signal.</p>
+    <h2>No accounts</h2>
     <p>There are no accounts. We never see, store or analyse the contents of the files you process.</p>
   </div>
 </Base>

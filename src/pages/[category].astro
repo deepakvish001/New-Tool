@@ -5,6 +5,10 @@ import ToolCard from '../components/ToolCard.astro';
 import { CATEGORIES, toolsIn } from '../tools/registry';
 import { groupTools } from '../tools/groups';
 import type { CategoryMeta } from '../tools/types';
+import Faq from '../components/Faq.astro';
+import { CATEGORY_TEXT } from '../content/categories';
+import { hiCategories } from '../i18n/hi/categories';
+import { crumbsLd, faqLd, metaDescription, pageTitle } from '../lib/seo';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.id }, props: { cat: c } }));
@@ -12,20 +16,28 @@ export function getStaticPaths() {
 const { cat } = Astro.props as { cat: CategoryMeta };
 const tools = toolsIn(cat.id).sort((a, b) => Number(!!b.popular) - Number(!!a.popular));
 const groups = groupTools(cat.id, tools);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `${cat.name} tools`,
-  description: cat.description,
-  hasPart: tools.slice(0, 50).map((t) => ({ '@type': 'SoftwareApplication', name: t.name, url: new URL(`/tools/${t.slug}/`, Astro.site).toString() })),
-};
+const text = CATEGORY_TEXT.en[cat.id];
+const { title, raw } = pageTitle(text?.title ?? `Free ${cat.name} Tools Online`, ['']);
+const description = text?.description ?? metaDescription(cat.description, 'Free, no sign-up.');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${cat.name} tools`,
+    description,
+    url: new URL(`/${cat.id}/`, Astro.site).toString(),
+    mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.slice(0, 50).map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: new URL(`/tools/${t.slug}/`, Astro.site).toString() })) },
+  },
+  crumbsLd(Astro.site, [['Home', '/'], [cat.name, `/${cat.id}/`]]),
+  ...(text?.faq.length ? [faqLd(text.faq)] : []),
+];
 ---
-<Base title={`${tools.length} Free ${cat.name} Tools Online`} description={cat.description} activeCategory={cat.id} jsonLd={jsonLd}>
+<Base title={title} rawTitle={raw} description={description} image={cat.id} alternate={hiCategories.includes(cat.id) ? { en: `/${cat.id}/`, hi: `/hi/${cat.id}/` } : undefined} activeCategory={cat.id} jsonLd={jsonLd}>
   <div class="container" style={`--cat:${cat.color}`}>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>{cat.name}</span></nav>
     <header class="cat-hero">
       <div class="cat-hero-text">
-        <h1>{cat.name}</h1>
+        <h1>{cat.name} tools</h1>
         <p>{cat.description}</p>
         <div class="cat-hero-filter">
           <Icon name="search" />
@@ -44,6 +56,12 @@ const jsonLd = {
       </section>
     ))}
     <p class="empty-state" data-empty hidden>Nothing here matches. Press Ctrl K to search every category.</p>
+    {text && (
+      <div class="cat-more">
+        <section class="prose"><h2 style="margin-top:0">Which tool do you need?</h2>{text.about.map((x) => <p>{x}</p>)}</section>
+        <Faq title="Questions" faq={text.faq} />
+      </div>
+    )}
   </div>
 </Base>
 

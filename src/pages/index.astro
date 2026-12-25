@@ -164,14 +164,17 @@ const jsonLd = {
     <section class="section promise">
       <div><h3>Your files stay with you</h3><p>Tools read files inside the browser tab. Turn off your internet after a tool loads and it still works.</p></div>
       <div><h3>Free, and no account</h3><p>There is nothing to sign up for, no daily limit, and no watermark on what you download.</p></div>
-      <div><h3>Install it if you like</h3><p>Add {SITE.name} to your phone or desktop. Tools you have opened keep working offline.</p></div>
+      <div><h3>Install it if you like</h3><p>Add {SITE.name} to your phone or desktop. Tools you have opened keep working offline. On Android you can then share a photo or PDF straight to it.</p><button class="btn" type="button" data-install hidden style="margin-top:14px"><Icon name="download" /> Install</button></div>
     </section>
   </div>
 </Base>
 
 <script>
   import { loadIndex, search, toolCardHtml, resultRowHtml } from '../scripts/search';
-  import { getFavorites, getRecent, saveHandoff } from '../lib/storage';
+  import { getFavorites, getRecent, saveHandoff, takeHandoff } from '../lib/storage';
+  import { kindOf } from '../lib/kinds';
+  import { understand } from '../lib/intent';
+  import { presetQuery } from '../lib/preset';
 
   // Only fetch the tool index right away when there is something to show from it.
   const slugs = [...new Set([...getFavorites(), ...getRecent()])];
@@ -188,26 +191,6 @@ const jsonLd = {
   const input = document.querySelector<HTMLInputElement>('[data-ud-input]')!;
   const results = document.querySelector<HTMLElement>('[data-ud-results]')!;
   let pending: File[] = [];
-
-  function kindOf(f: File): string[] {
-    const n = f.name.toLowerCase();
-    const t = f.type;
-    const k: string[] = [];
-    if (t === 'image/svg+xml' || n.endsWith('.svg')) k.push('svg', 'image');
-    else if (t.startsWith('image/') || /\.(heic|heif|avif|webp|bmp|ico|tiff?)$/.test(n)) k.push('image');
-    if (t === 'application/pdf' || n.endsWith('.pdf')) k.push('pdf');
-    if (n.endsWith('.csv') || n.endsWith('.tsv') || t === 'text/csv') k.push('csv');
-    if (n.endsWith('.json') || t === 'application/json') k.push('json');
-    if (n.endsWith('.zip') || t.includes('zip')) k.push('zip');
-    if (t.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac|opus)$/.test(n)) k.push('audio');
-    if (t.startsWith('video/') || /\.(mp4|webm|mov|mkv|avi)$/.test(n)) k.push('video');
-    if (/\.(ttf|otf|woff2?)$/.test(n)) k.push('font');
-    if (n.endsWith('.docx')) k.push('docx');
-    if (/\.(xlsx|xls|ods)$/.test(n)) k.push('xlsx');
-    if (!k.length && (t.startsWith('text/') || /\.(txt|md|html?|css|js|ts|xml|ya?ml|log|sql|ini|env)$/.test(n))) k.push('text');
-    k.push('any');
-    return k;
-  }
 
   function note(text: string) {
     const p = document.createElement('p');
@@ -234,9 +217,25 @@ const jsonLd = {
     const idx = await loadIndex();
     if (find.value.trim() !== q) return;
     const list = search(idx, q, 8);
+    const jobs = understand(q).filter((j) => idx.bySlug[j.slug]).slice(0, 2);
+    if (jobs.length) list.unshift(...jobs.map((j) => idx.bySlug[j.slug]).filter((t) => !list.includes(t)));
     light(new Set(list.map((t) => t.cat)));
     results.hidden = false;
-    if (list.length) results.innerHTML = list.map((t) => resultRowHtml(t, idx.cats)).join('');
+    if (list.length) {
+      results.innerHTML = list.slice(0, 8).map((t) => resultRowHtml(t, idx.cats)).join('');
+      // "photo to 50 KB": a first row that opens the tool already set up.
+      results.prepend(
+        ...jobs.map((j) => {
+          const box = document.createElement('div');
+          box.innerHTML = resultRowHtml({ ...idx.bySlug[j.slug], name: 'x', desc: idx.bySlug[j.slug].name }, idx.cats);
+          const a = box.firstElementChild as HTMLAnchorElement;
+          a.classList.add('do-it');
+          a.href = `/tools/${j.slug}/${presetQuery(j.set)}`;
+          a.querySelector('.p-name')!.textContent = j.title;
+          return a;
+        }),
+      );
+    }
     else results.replaceChildren(note(`Nothing matches "${q}". Try a shorter word, like "pdf" or "loan".`));
   }
 
@@ -297,6 +296,28 @@ const jsonLd = {
   document.addEventListener('paste', (e) => {
     const files = [...(e.clipboardData?.files ?? [])];
     if (files.length) show(files);
+  });
+
+  // Files shared from a phone app, or opened with the installed app
+  if (new URLSearchParams(location.search).has('shared')) {
+    history.replaceState(null, '', '/');
+    takeHandoff('shared').then((f) => f.length && show(f));
+  }
+  (window as any).launchQueue?.setConsumer(async (p: any) => {
+    if (p.files?.length) show(await Promise.all(p.files.map((f: any) => f.getFile())));
+  });
+
+  // Install button
+  const installBtn = document.querySelector<HTMLButtonElement>('[data-install]')!;
+  let prompt: any = null;
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    prompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', async () => {
+    await prompt?.prompt();
+    installBtn.hidden = true;
   });
 
   // Example searches type themselves until the box is used.

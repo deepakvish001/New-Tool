@@ -22,8 +22,11 @@ interface Props {
   activeNav?: 'home' | 'all' | 'favorites' | 'recent' | 'settings';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  lang?: 'en' | 'hi';
+  /** Paths of the same page in each language. */
+  alternate?: { en: string; hi: string };
 }
-const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex } = Astro.props;
+const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex, lang = 'en', alternate } = Astro.props;
 const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const counts = categoryCounts();
@@ -33,7 +36,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
 ---
 <!doctype html>
-<html lang={SITE.locale} data-theme="light">
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -42,6 +45,9 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site).toString()} />}
+    {alternate && <link rel="alternate" hreflang="hi" href={new URL(alternate.hi, Astro.site).toString()} />}
+    {alternate && <link rel="alternate" hreflang="x-default" href={new URL(alternate.en, Astro.site).toString()} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -71,7 +77,7 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}><Logo /></a>
+        <a class="brand" href={lang === 'hi' ? '/hi/' : '/'} aria-label={`${SITE.name} home`}><Logo /></a>
         <button class="nav-link hide-sm" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega">
           Tools <Icon name="chevron-down" class="chev" />
         </button>
@@ -85,6 +91,7 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
           <kbd class="kbd-hint">Ctrl K</kbd>
         </button>
         <div class="header-actions">
+          <a class="lang-link" href={lang === 'hi' ? (alternate?.en ?? '/') : (alternate?.hi ?? '/hi/')} hreflang={lang === 'hi' ? 'en' : 'hi'} lang={lang === 'hi' ? 'en' : 'hi'}>{lang === 'hi' ? 'English' : 'हिन्दी'}</a>
           <a class="icon-btn hide-sm" href="/favorites/" title="Favorites" aria-label="Favorites"><Icon name="star" /></a>
           <a class="icon-btn hide-sm" href="/recent/" title="Recently used" aria-label="Recently used"><Icon name="clock" /></a>
           <button class="icon-btn" type="button" data-theme-toggle title="Switch theme" aria-label="Switch between light and dark theme">

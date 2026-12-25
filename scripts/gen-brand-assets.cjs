@@ -2,15 +2,14 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const out = (f) => path.join(__dirname, '..', 'public', f);
-const icon = (size) => `<html><body style="margin:0;width:${size}px;height:${size}px;display:grid;place-items:center;background:linear-gradient(135deg,#6d5efc 0%,#a855f7 60%,#f97316 125%);font-family:Inter,Arial,sans-serif">
-<div style="color:#fff;font-weight:800;font-size:${size * 0.4}px;letter-spacing:-${size * 0.01}px">TN</div></body></html>`;
-const og = `<html><body style="margin:0;width:1200px;height:630px;font-family:Inter,Arial,sans-serif;background:#0c0c11;color:#fff;position:relative;overflow:hidden">
-<div style="position:absolute;inset:0;background:radial-gradient(700px 400px at 15% 10%,#3b2f9e 0%,transparent 60%),radial-gradient(600px 400px at 100% 100%,#7a2f12 0%,transparent 60%)"></div>
-<div style="position:relative;padding:80px">
-<div style="display:flex;align-items:center;gap:22px"><div style="width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#6d5efc,#a855f7 60%,#f97316 125%);font-weight:800;font-size:34px">TN</div><div style="font-size:46px;font-weight:800">ToolNest</div></div>
-<div style="margin-top:60px;font-size:76px;font-weight:800;line-height:1.05;letter-spacing:-2px">Every tool you need,<br><span style="background:linear-gradient(90deg,#8a7dff,#c084fc 50%,#fb923c);-webkit-background-clip:text;color:transparent">right in your browser.</span></div>
-<div style="margin-top:34px;font-size:30px;color:#b9b9c6">Images · PDF · Data · Code · Text · Media · 600+ free tools · No uploads</div>
-</div></body></html>`;
+const T = '<path fill="#fff" fill-rule="evenodd" d="M9.5 7h13a3.5 3.5 0 0 1 0 7H19.5v8.5a3.5 3.5 0 0 1-7 0V14h-3a3.5 3.5 0 0 1 0-7Zm12.8 1.9a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/>';
+const fs = require('fs');
+const font = fs.readFileSync(path.join(__dirname, '..', 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')).toString('base64');
+const icon = (size) => `<html><body style="margin:0;background:#0b6b4f"><svg width="${size}" height="${size}" viewBox="0 0 32 32">${T}</svg></body></html>`;
+const og = `<html><style>@font-face{font-family:B;src:url(data:font/woff2;base64,${font});font-weight:200 800}</style><body style="margin:0;width:1200px;height:630px;font-family:B;background:#0c1f19;color:#eef5f2;box-sizing:border-box;padding:76px 80px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:20px;font-size:46px;font-weight:700;letter-spacing:-1.5px"><svg width="68" height="68" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#17936d"/>${T}</svg>Tuloza</div>
+<div style="font-size:112px;font-weight:700;line-height:.98;letter-spacing:-5px">Small tools,<br>one tidy place</div>
+<div style="font-size:32px;color:#a9beb5;font-weight:450">Images, PDF, India, documents, code and more. Free, with no uploads.</div></body></html>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage();
@@ -21,6 +20,7 @@ const og = `<html><body style="margin:0;width:1200px;height:630px;font-family:In
   }
   await p.setViewportSize({ width: 1200, height: 630 });
   await p.setContent(og);
+  await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: out('og.png') });
   await b.close();
 })();

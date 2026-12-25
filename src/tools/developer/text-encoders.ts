@@ -360,7 +360,7 @@ function hexTool(dir: Dir) {
       return joinBytes(parts, o, Number.isFinite(o.perLine) ? o.perLine : 0);
     },
     decode: (s) => bytesToText(fromHex(s)),
-    sampleEnc: 'Hello, ToolNest! 👋',
+    sampleEnc: 'Hello, Tuloza! 👋',
     sampleDec: '48 65 6c 6c 6f 2c 20 54 6f 6f 6c 4e 65 73 74 21 20 f0 9f 91 8b',
   });
 }

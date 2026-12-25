@@ -116,7 +116,7 @@ const validator: ToolMount = (root, ctx) => {
   );
   if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then((t) => (ed.set(t), run()));
   else {
-    ed.set('{\n  "name": "ToolNest",\n  "tools": 118,\n  "free": true,\n  "tags": ["json", "csv", "text"]\n}');
+    ed.set('{\n  "name": "Tuloza",\n  "tools": 118,\n  "free": true,\n  "tags": ["json", "csv", "text"]\n}');
     run();
   }
 };
@@ -231,7 +231,7 @@ const jsonPath: ToolMount = (root, ctx) => {
 
 // --- JSON diff -----------------------------------------------------------------------
 const SAMPLE_A = `{
-  "name": "ToolNest",
+  "name": "Tuloza",
   "version": "1.4.0",
   "license": "MIT",
   "features": ["csv", "json", "pdf"],
@@ -240,7 +240,7 @@ const SAMPLE_A = `{
 }`;
 const SAMPLE_B = `{
   "version": "1.5.0",
-  "name": "ToolNest",
+  "name": "Tuloza",
   "features": ["csv", "json", "pdf", "images"],
   "limits": { "maxFileMB": 250, "workers": 4, "gpu": true },
   "beta": "no",

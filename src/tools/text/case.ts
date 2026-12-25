@@ -145,8 +145,8 @@ const converter: ToolMount = (root, ctx) => {
 };
 
 export default tools({
-  uppercase: textTool({ transform: (s) => s.toUpperCase(), sample: 'Hello world, this is ToolNest.', swap: true }),
-  lowercase: textTool({ transform: (s) => s.toLowerCase(), sample: 'HELLO WORLD, THIS IS TOOLNEST.', swap: true }),
+  uppercase: textTool({ transform: (s) => s.toUpperCase(), sample: 'Hello world, this is Tuloza.', swap: true }),
+  lowercase: textTool({ transform: (s) => s.toLowerCase(), sample: 'HELLO WORLD, THIS IS TULOZA.', swap: true }),
   'case-converter': converter,
   'camel-case': simple(camel),
   'pascal-case': simple(pascal),

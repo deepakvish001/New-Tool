@@ -64,7 +64,7 @@ export async function openPalette(initial = '') {
       items.push(t);
       const c = idx.cats[t.cat];
       s += `<a class="palette-item" role="option" href="/tools/${t.slug}/" data-i="${i}">
-        <span class="cat-dot" style="--cat:${c?.color}">${c?.svg ?? ''}</span>
+        <span class="tile tile-sm" style="--cat:${c?.color}">${c?.svg ?? ''}</span>
         <span class="p-body"><div class="p-name">${esc(t.name)}</div><div class="p-desc">${esc(t.desc)}</div></span>
         <span class="p-cat">${esc(c?.name ?? '')}</span></a>`;
     }

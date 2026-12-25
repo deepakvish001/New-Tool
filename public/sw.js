@@ -1,5 +1,5 @@
 // Offline support: hashed assets cache-first, pages network-first with cache fallback.
-const VERSION = 'tn-v1';
+const VERSION = 'tuloza-v2';
 const ASSETS = `${VERSION}-assets`;
 const PAGES = `${VERSION}-pages`;
 
@@ -9,7 +9,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k)))),
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => /^(tn|tuloza)-/.test(k) && !k.startsWith(VERSION)).map((k) => caches.delete(k)))),
   );
   self.clients.claim();
 });

@@ -165,7 +165,7 @@ function fileCrypt(mode: 'encrypt' | 'decrypt'): ToolMount {
         workspace,
         mode === 'encrypt'
           ? notice('Files are encrypted on your device with AES-256-GCM. Use a long, unique password: anyone with the .enc file can try to guess it offline.', 'info')
-          : notice('Only files encrypted with ToolNest’s Encrypt File tool (or the same TNENC format) can be decrypted here.', 'info'),
+          : notice('Only files encrypted with Tuloza’s Encrypt File tool (or the same TNENC format) can be decrypted here.', 'info'),
         formatDetails(),
       ),
     );

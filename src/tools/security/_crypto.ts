@@ -1,7 +1,7 @@
 /**
  * Crypto helpers for the security tools. Everything uses the Web Crypto API and crypto.getRandomValues.
  *
- * ToolNest encrypted format ("TNENC", version 1) — used by Encrypt/Decrypt File, Encrypt/Decrypt Text and Steganography:
+ * Tuloza encrypted format ("TNENC", version 1) — used by Encrypt/Decrypt File, Encrypt/Decrypt Text and Steganography:
  *
  *   offset  size  field
  *   0       5     magic "TNENC" (ASCII)
@@ -173,7 +173,7 @@ export class WrongPasswordError extends Error {}
 
 export function parseHeader(b: Uint8Array): Header {
   if (b.length < 12 || dec.decode(b.subarray(0, 5)) !== MAGIC)
-    throw new FormatError('This is not a ToolNest-encrypted file or text (the "TNENC" header is missing). It may have been encrypted with another tool, or copied incompletely.');
+    throw new FormatError('This is not a Tuloza-encrypted file or text (the "TNENC" header is missing). It may have been encrypted with another tool, or copied incompletely.');
   const version = b[5];
   if (version !== 1) throw new FormatError(`Unsupported format version ${version}. Try a newer version of this tool.`);
   if (b[6] !== 1) throw new FormatError('Unsupported key-derivation method in header.');

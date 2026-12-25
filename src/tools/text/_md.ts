@@ -133,7 +133,7 @@ export function htmlDocument(body: string, title = 'Document'): string {
 
 export const SAMPLE_MD = `# Markdown Guide
 
-Write **bold**, *italic*, ~~strikethrough~~ and \`inline code\`. Links look like [ToolNest](https://example.com).
+Write **bold**, *italic*, ~~strikethrough~~ and \`inline code\`. Links look like [Tuloza](https://example.com).
 
 ## Lists
 

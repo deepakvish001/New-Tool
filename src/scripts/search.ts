@@ -72,16 +72,17 @@ export function score(t: IndexTool, q: string): number {
     else if (kw.includes(term)) s += 7;
     else if (desc.includes(term)) s += 3;
     else if (t.cat.startsWith(term)) s += 2;
-    else return terms.length === 1 && subsequence(query.replace(/\s/g, ''), name.replace(/\s/g, '')) ? 4 : 0;
+    else return terms.length === 1 && subsequence(query.replace(/\s/g, ''), name.replace(/\s/g, '')) ? 0.5 : 0;
   }
   if (t.popular) s += 3;
   return s;
 }
 
 export function search(index: SearchIndex, q: string, limit = 40): IndexTool[] {
-  return index.tools
-    .map((t) => ({ t, s: score(t, q) }))
-    .filter((x) => x.s > 0)
+  const hits = index.tools.map((t) => ({ t, s: score(t, q) })).filter((x) => x.s > 0);
+  // Loose letter-by-letter matches (0.5) are only useful when nothing really matches.
+  const real = hits.filter((x) => x.s >= 1);
+  return (real.length ? real : hits)
     .sort((a, b) => b.s - a.s || a.t.name.localeCompare(b.t.name))
     .slice(0, limit)
     .map((x) => x.t);
@@ -92,7 +93,16 @@ export function toolCardHtml(t: IndexTool, cats: Record<string, IndexCat>): stri
   const c = cats[t.cat];
   const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
   return `<a class="tool-card" href="/tools/${t.slug}/" style="--cat:${c?.color ?? 'var(--accent)'}" data-slug="${t.slug}">
-    <span class="t-icon">${c?.svg ?? ''}</span>
-    <span class="t-body"><span class="t-name">${esc(t.name)}${t.isNew ? '<span class="badge-new">New</span>' : ''}</span>
+    <span class="tile">${c?.svg ?? ''}</span>
+    <span class="t-body"><span class="t-name">${esc(t.name)}</span>
     <span class="t-desc">${esc(t.desc)}</span></span></a>`;
+}
+
+/** Compact result row used by the home page finder. */
+export function resultRowHtml(t: IndexTool, cats: Record<string, IndexCat>): string {
+  const c = cats[t.cat];
+  const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+  return `<a class="palette-item" href="/tools/${t.slug}/"><span class="tile tile-sm" style="--cat:${c?.color}">${c?.svg ?? ''}</span>
+    <span class="p-body"><span class="p-name" style="display:block">${esc(t.name)}</span><span class="p-desc" style="display:block">${esc(t.desc)}</span></span>
+    <span class="p-cat">${esc(c?.name ?? '')}</span></a>`;
 }

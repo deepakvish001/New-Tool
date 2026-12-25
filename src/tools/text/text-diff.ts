@@ -185,7 +185,7 @@ function patchView(patch: string) {
   return h('div', { class: 'td-view' }, pre);
 }
 
-const SAMPLE_A = `ToolNest release checklist
+const SAMPLE_A = `Tuloza release checklist
 1. Update the version number
 2. Run the test suite
 3. Build the production bundle
@@ -193,7 +193,7 @@ const SAMPLE_A = `ToolNest release checklist
 5. Publish to the CDN
 
 Contact: team@example.com`;
-const SAMPLE_B = `ToolNest release checklist
+const SAMPLE_B = `Tuloza release checklist
 1. Update the version number in package.json
 2. Run the full test suite
 3. Build the production bundle
@@ -330,8 +330,8 @@ function mdBlocks(md: string): string[] {
   if (cur.length) out.push(cur.join('\n'));
   return out;
 }
-const MD_A = `# Getting started\n\nInstall the package and run the setup wizard.\n\n## Requirements\n\n- Node 18 or newer\n- 2 GB of free disk space\n\n## Usage\n\nRun \`toolnest start\` to open the dashboard.`;
-const MD_B = `# Getting started\n\nInstall the package, then run the setup wizard.\n\n## Requirements\n\n- Node 20 or newer\n- 2 GB of free disk space\n- A modern browser\n\n## Usage\n\nRun \`toolnest start\` to open the dashboard.\n\n> Tip: everything runs locally.`;
+const MD_A = `# Getting started\n\nInstall the package and run the setup wizard.\n\n## Requirements\n\n- Node 18 or newer\n- 2 GB of free disk space\n\n## Usage\n\nRun \`tuloza start\` to open the dashboard.`;
+const MD_B = `# Getting started\n\nInstall the package, then run the setup wizard.\n\n## Requirements\n\n- Node 20 or newer\n- 2 GB of free disk space\n- A modern browser\n\n## Usage\n\nRun \`tuloza start\` to open the dashboard.\n\n> Tip: everything runs locally.`;
 
 const markdownDiff: ToolMount = (root) => {
   const a = textarea({ rows: 14, mono: true, value: MD_A });

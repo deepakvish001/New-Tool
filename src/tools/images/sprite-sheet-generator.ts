@@ -269,7 +269,7 @@ const mount: ToolMount = (root, ctx) => {
         sourceSize: { w: p.srcW, h: p.srcH },
       };
     const json = JSON.stringify(
-      { frames, meta: { app: 'ToolNest Sprite Sheet Generator', version: '1.0', image: file, format: 'RGBA8888', size: { w: sheet?.width ?? 0, h: sheet?.height ?? 0 }, scale: '1' } },
+      { frames, meta: { app: 'Tuloza Sprite Sheet Generator', version: '1.0', image: file, format: 'RGBA8888', size: { w: sheet?.width ?? 0, h: sheet?.height ?? 0 }, scale: '1' } },
       null,
       2,
     );

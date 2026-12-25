@@ -89,7 +89,7 @@ export default tools({
     ],
     transform: escapeTool,
     initial: 'price (USD): $19.99 + tax?\nfile[1].txt',
-    sample: 'https://example.com/path?a=1&b=[2]\n*.min.js\n(c) 2026 ToolNest',
+    sample: 'https://example.com/path?a=1&b=[2]\n*.min.js\n(c) 2026 Tuloza',
     mono: true,
     swap: true,
   }),
@@ -150,7 +150,7 @@ export default tools({
       if (o.join === 'json') return JSON.stringify(o.withCount ? list.map((v) => ({ value: v, count: counts.get(v) })) : list, null, 2);
       return items.join(o.join === 'comma' ? ', ' : o.join === 'tab' ? '\t' : '\n');
     },
-    initial: 'Contact hello@toolnest.dev or SALES@example.com.\nCC: hello@toolnest.dev, team+news@mail.example.org',
+    initial: 'Contact hello@tuloza.dev or SALES@example.com.\nCC: hello@tuloza.dev, team+news@mail.example.org',
     sample: 'Order #1042 shipped to jane@example.com on 2026-03-04; order #1043 to raj@example.in on 2026-03-05.',
     mono: true,
     stats: (_i, out) => [{ label: 'Results', value: out ? (out.trim().startsWith('[') ? (JSON.parse(out) as unknown[]).length : out.split('\n').length) : 0 }],

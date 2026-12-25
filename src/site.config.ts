@@ -1,13 +1,13 @@
 // Central branding. Change these values to rename the site.
 export const SITE = {
-  name: 'ToolNest',
+  name: 'Tuloza',
   tagline: 'Free online tools that run in your browser',
   description:
     'Hundreds of free online tools for images, PDFs, data, code, text, design, media and more. Everything runs locally in your browser: no uploads, no sign-up, no watermarks.',
   // Short brand mark shown in the logo tile.
-  mark: 'TN',
-  author: 'ToolNest',
+  mark: 'T',
+  author: 'Tuloza',
   twitter: '',
-  themeColor: '#6d5efc',
+  themeColor: '#0b6b4f',
   locale: 'en',
 };

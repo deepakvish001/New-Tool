@@ -53,3 +53,50 @@ document.addEventListener('keydown', (e) => {
 if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+
+// Category menu in the header
+const megaBtn = document.querySelector<HTMLButtonElement>('[data-mega-toggle]');
+const mega = document.getElementById('mega');
+if (megaBtn && mega) {
+  const setOpen = (open: boolean) => {
+    mega.hidden = !open;
+    megaBtn.setAttribute('aria-expanded', String(open));
+  };
+  megaBtn.addEventListener('click', () => setOpen(mega.hidden === true));
+  document.addEventListener('click', (e) => {
+    if (!mega.hidden && !mega.contains(e.target as Node) && !megaBtn.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mega.hidden) {
+      setOpen(false);
+      megaBtn.focus();
+    }
+  });
+}
+
+// Shared-element transition: the icon you tap becomes the icon in the next page's header.
+if ('startViewTransition' in document) {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const tile = a.querySelector<HTMLElement>('.tile');
+    const here = document.querySelector<HTMLElement>('.ph-icon');
+    if (!tile || !/^\/(tools\/)?[a-z0-9-]+\/$/.test(new URL(a.href).pathname)) return;
+    if (here) here.style.viewTransitionName = 'none';
+    tile.style.viewTransitionName = 'tool-icon';
+  });
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll<HTMLElement>('.tile, .ph-icon').forEach((el) => (el.style.viewTransitionName = ''));
+  });
+}
+
+// Play a demo while it is on screen; stop it when it leaves.
+const demos = document.querySelectorAll<HTMLElement>('[data-play]');
+if (demos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((x) => x.target.classList.toggle('playing', x.isIntersecting)),
+    { threshold: 0.45 },
+  );
+  demos.forEach((d) => io.observe(d));
+}

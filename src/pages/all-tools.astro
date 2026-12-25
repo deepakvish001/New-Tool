@@ -1,58 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import ToolCard from '../components/ToolCard.astro';
-import { TOOLS, CATEGORIES } from '../tools/registry';
+import { TOOLS, CATEGORY_MAP } from '../tools/registry';
+import { SECTIONS } from '../tools/sections';
+const total = TOOLS.length.toLocaleString('en-US');
+const cats = SECTIONS.flatMap((s) => s.cats).map((id) => ({ c: CATEGORY_MAP[id], list: TOOLS.filter((t) => t.category === id) })).filter((x) => x.list.length);
 ---
-<Base title={`All ${TOOLS.length} Free Online Tools`} description={`Browse all ${TOOLS.length} free browser-based tools by category. No uploads, no sign-up.`} activeNav="all">
+<Base title={`All ${total} Free Online Tools`} description={`Every one of our ${total} free browser tools, listed by category. No uploads, no sign-up.`} activeNav="all">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>All tools</span></nav>
     <div class="page-head">
-      <div class="ph-icon"><Icon name="layout-grid" /></div>
+      <div><h1>All {total} tools</h1><p class="ph-desc">Listed once each, under their main category.</p></div>
+    </div>
+    <div class="filter-bar"><input class="tk-input" type="search" placeholder="Filter by name or task" data-filter aria-label="Filter all tools" /></div>
+    <div class="index-layout">
+      <nav class="index-nav" aria-label="Categories">{cats.map(({ c, list }) => <a href={`#${c.id}`} style={`--cat:${c.color}`}><i></i>{c.name}<span>{list.length}</span></a>)}</nav>
       <div>
-        <h1>All tools</h1>
-        <p class="ph-desc">Every one of our {TOOLS.length} tools, grouped by category. Type to filter.</p>
+        {cats.map(({ c, list }) => (
+          <section data-group class="cv" style={`--cat:${c.color};margin-bottom:36px`}>
+            <h2 class="group-title" id={c.id} style="margin-top:0"><a href={`/${c.id}/`} style="color:inherit">{c.name}</a> <span>{list.length}</span></h2>
+            <ul class="link-list">
+              {list.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}
+            </ul>
+          </section>
+        ))}
+        <p class="empty-state" data-empty hidden>No tool matches that. Try a shorter word.</p>
       </div>
     </div>
-    <div class="filter-bar">
-      <input class="tk-input" type="search" placeholder={`Filter ${TOOLS.length} tools…`} data-filter aria-label="Filter tools" autofocus />
-    </div>
-    {CATEGORIES.map((c) => {
-      const list = TOOLS.filter((t) => t.category === c.id);
-      return list.length ? (
-        <section class="section" style="margin-top:28px" data-group>
-          <div class="section-head">
-            <h2 style={`display:flex;align-items:center;gap:10px`}><span class="cat-dot" style={`--cat:${c.color}`}><Icon name={c.icon} /></span>{c.name} <span class="muted" style="font-weight:500;font-size:.9rem">{list.length}</span></h2>
-            <a href={`/${c.id}/`}>Open category →</a>
-          </div>
-          <div class="tool-grid">{list.map((t) => <ToolCard tool={t} />)}</div>
-        </section>
-      ) : null;
-    })}
-    <p class="empty-state" data-empty hidden>No tools match your filter.</p>
   </div>
 </Base>
 <script>
-  const input = document.querySelector<HTMLInputElement>('[data-filter]')!;
-  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
-  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
-  function apply() {
-    const q = input.value.trim().toLowerCase();
-    let total = 0;
-    for (const g of groups) {
-      let shown = 0;
-      g.querySelectorAll<HTMLElement>('.tool-card').forEach((c) => {
-        const ok = !q || q.split(/\s+/).every((w) => (c.dataset.search ?? '').includes(w));
-        c.hidden = !ok;
-        if (ok) shown++;
-      });
-      g.hidden = shown === 0;
-      total += shown;
-    }
-    empty.hidden = total > 0;
-  }
-  const q = new URLSearchParams(location.search).get('q');
-  if (q) input.value = q;
-  input.addEventListener('input', apply);
-  apply();
+  import { wireFilter } from '../scripts/filter';
+  wireFilter('li');
 </script>

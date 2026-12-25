@@ -281,7 +281,7 @@ const decoder: ToolMount = (root) => {
     const header = { alg: 'HS256', typ: 'JWT' };
     const payload = { sub: '1234567890', name: 'Jane Doe', email: 'jane@example.com', role: 'admin', iat: now, exp: now + 3600 };
     const si = `${b64urlText(JSON.stringify(header))}.${b64urlText(JSON.stringify(payload))}`;
-    const secret = 'toolnest-demo-secret';
+    const secret = 'tuloza-demo-secret';
     tokIn.value = `${si}.${await hsSign('HS256', utf8(secret), si)}`;
     secretIn.value = secret;
     secretB64.input.checked = false;

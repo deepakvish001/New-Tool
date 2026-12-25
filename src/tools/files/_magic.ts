@@ -149,7 +149,7 @@ const RULES: Rule[] = [
   T('Blender file', 'blend', 'application/x-blender', 'Data', [tx(0, 'BLENDER')]),
   T('KeePass database', 'kdbx', 'application/x-keepass2', 'Data', [hx(0, '03d9a29a')]),
   T('BitTorrent file', 'torrent', 'application/x-bittorrent', 'Data', [tx(0, 'd8:announce')]),
-  T('ToolNest encrypted file', 'enc', 'application/octet-stream', 'Data', [tx(0, 'TNENC')]),
+  T('Tuloza encrypted file', 'enc', 'application/octet-stream', 'Data', [tx(0, 'TNENC')]),
   T('PGP/GPG encrypted or signed', 'gpg', 'application/pgp-encrypted', 'Data', [tx(0, '-----BEGIN PGP')], { alt: ['asc', 'pgp', 'sig'] }),
   T('PEM certificate or key', 'pem', 'application/x-pem-file', 'Text', [tx(0, '-----BEGIN ')], { alt: ['crt', 'cer', 'key', 'pub', 'csr'] }),
   T('OpenSSH private key', 'key', 'application/x-pem-file', 'Text', [tx(0, '-----BEGIN OPENSSH')], { alt: ['pem', ''] }),

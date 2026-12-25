@@ -2,11 +2,43 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ToolCard from '../components/ToolCard.astro';
-import { TOOLS, CATEGORIES, toolsIn, popularTools } from '../tools/registry';
+import { TOOLS, TOOL_MAP, CATEGORY_MAP, toolsIn } from '../tools/registry';
+import { SECTIONS } from '../tools/sections';
 import { SITE } from '../site.config';
 
-const popular = popularTools(24);
-const newTools = TOOLS.filter((t) => t.isNew).slice(0, 8);
+const total = TOOLS.length.toLocaleString('en-US');
+const pick = (slugs: string[]) => slugs.map((s) => TOOL_MAP[s]).filter(Boolean);
+const color = (slug: string) => CATEGORY_MAP[TOOL_MAP[slug].category].color;
+
+// Tiles around the search box. Each one is a real tool.
+const wall = pick([
+  'image-compress', 'pdf-merge', 'gst-calculator', 'ai-background-remover', 'video-to-gif', 'resume-builder',
+  'qr-generator', 'json-formatter', 'word-counter', 'color-tools', 'kg-to-lbs', 'bmr-calculator',
+  'password-generator', 'graphing-calculator', 'audio-trimmer', 'whatsapp-sticker-maker', 'pdf-sign', 'emi-calculator',
+]);
+const left = wall.filter((_, i) => i % 2 === 0);
+const right = wall.filter((_, i) => i % 2 === 1);
+const launcher = ['images', 'pdf', 'india', 'ai', 'documents', 'converters', 'utilities', 'education'] as const;
+
+const people = [
+  { id: 'everyone', name: 'Everyone', tools: pick(['image-compress', 'pdf-merge', 'qr-generator', 'pdf-compress', 'image-resize', 'images-to-pdf', 'unit-converter', 'password-generator']) },
+  { id: 'students', name: 'Students', tools: pick(['ssc-photo-signature-resizer', 'graphing-calculator', 'citation-generator', 'attendance-calculator', 'periodic-table', 'equation-solver', 'flashcards-maker', 'cgpa-to-percentage']) },
+  { id: 'office', name: 'Office', tools: pick(['pdf-editor', 'pdf-sign', 'resume-builder', 'docx-to-pdf', 'csv-studio', 'meeting-minutes-maker', 'timezone-converter', 'excel-to-csv']) },
+  { id: 'shops', name: 'Shop owners', tools: pick(['gst-invoice-generator', 'upi-qr-generator', 'gst-calculator', 'profit-margin', 'restaurant-menu-maker', 'barcode-generator', 'price-tag-maker', 'whatsapp-link-generator']) },
+  { id: 'creators', name: 'Creators', tools: pick(['ai-background-remover', 'youtube-thumbnail-image', 'video-to-gif', 'subtitle-editor', 'whatsapp-sticker-maker', 'fancy-text-generator', 'audio-trimmer', 'instagram-post-image']) },
+  { id: 'developers', name: 'Developers', tools: pick(['json-formatter', 'regex-tester', 'diff-checker', 'jwt-decoder', 'curl-converter', 'cron-helper', 'hash-generator', 'html-playground']) },
+];
+const link = (slug: string, label: string) => (TOOL_MAP[slug] ? { slug, label, icon: TOOL_MAP[slug].icon ?? 'circle' } : null);
+const india = [
+  link('ssc-photo-signature-resizer', 'SSC photo and signature'),
+  link('krutidev-to-unicode', 'Kruti Dev to Unicode'),
+  link('income-tax-calculator', 'Income tax, old vs new'),
+  link('land-area-converter-india', 'Bigha, gunta, marla, acre'),
+  link('upi-qr-generator', 'UPI payment QR'),
+  link('marriage-biodata-maker', 'Marriage biodata'),
+  link('gst-invoice-generator', 'GST invoice'),
+  link('rent-receipt-generator', 'Rent receipts for HRA'),
+].filter((x) => x !== null);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -19,112 +51,140 @@ const jsonLd = {
     'query-input': 'required name=search_term_string',
   },
 };
-const features = [
-  { icon: 'shield-check', title: '100% private', text: 'Files are processed by your own browser. Nothing is uploaded, ever.' },
-  { icon: 'zap', title: 'Instant', text: 'No upload queues or waiting. Results appear as you type or drop.' },
-  { icon: 'cloud-off', title: 'Works offline', text: 'Install it as an app and keep using your tools without internet.' },
-  { icon: 'sparkles', title: 'Free, no limits', text: 'No sign-up, no daily caps, no watermarks on your files.' },
-];
 ---
-<Base title={`${SITE.name}: ${TOOLS.length}+ Free Online Tools, No Upload`} rawTitle activeNav="home" jsonLd={jsonLd}>
+<Base title={`${SITE.name}: ${total} free online tools, no upload`} rawTitle activeNav="home" jsonLd={jsonLd}>
   <div class="container">
-    <section class="hero">
-      <span class="chip chip-accent" style="margin-bottom:16px"><Icon name="shield-check" /> {TOOLS.length}+ tools · 0 uploads</span>
-      <h1>Every tool you need, <span class="grad">right in your browser.</span></h1>
-      <p class="lead">Images, PDFs, data, code, text, media and more. Everything is processed on your device, so your files never leave it.</p>
-
-      <div class="universal-drop" data-udrop>
-        <div class="ud-title">Drop any file to see what you can do with it</div>
-        <div class="ud-kinds">Image · PDF · CSV · JSON · ZIP · Text · Audio · Video · SVG · Word · Excel · Font</div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-primary" type="button" data-ud-pick><Icon name="upload" /> Choose file</button>
-          <button class="btn" type="button" data-open-palette><Icon name="search" /> Search tools</button>
+    <section class="hero" data-hero>
+      {[left, right].map((side, s) => (
+        <div class={`wall ${s ? 'wall-r' : 'wall-l'}`}>
+          {side.map((t, i) => (
+            <a class="tile" href={`/tools/${t.slug}/`} style={`--cat:${CATEGORY_MAP[t.category].color};--i:${i}`} data-cat={t.category} title={t.name} aria-label={t.name}><Icon name={t.icon ?? 'circle'} /></a>
+          ))}
         </div>
-        <input type="file" multiple hidden data-ud-input />
-        <div class="ud-results" data-ud-results hidden></div>
+      ))}
+      <div class="hero-main">
+        <h1>{total} small tools, one tidy place</h1>
+        <p class="lead">Type what you need, or drop a file. The work happens on your device, so nothing gets uploaded.</p>
+        <div class="finder" data-udrop>
+          <div class="finder-row">
+            <Icon name="search" />
+            <input type="search" data-find placeholder="merge pdf" aria-label="What do you need to do?" autocomplete="off" spellcheck="false" />
+            <button class="btn btn-primary" type="button" data-ud-pick><Icon name="upload" /> Open a file</button>
+          </div>
+          <div class="finder-out" data-ud-results aria-live="polite" hidden></div>
+          <input type="file" multiple hidden data-ud-input aria-label="Choose files" />
+        </div>
       </div>
-
-      <div class="hero-stats">
-        <span><b>{TOOLS.length}</b>tools</span>
-        <span><b>{CATEGORIES.length}</b>categories</span>
-        <span><b>0</b>uploads</span>
-        <span><b>100%</b>free</span>
-      </div>
+      <nav class="launcher" aria-label="Popular categories">
+        {launcher.map((id) => { const c = CATEGORY_MAP[id]; return <a href={`/${id}/`} style={`--cat:${c.color}`}><span class="tile"><Icon name={c.icon} /></span>{c.name}</a>; })}
+      </nav>
     </section>
 
     <section class="section" data-mine hidden>
-      <div class="section-head">
-        <div><h2>Your tools</h2><p>Favorites and recently used, saved only in this browser.</p></div>
-        <a href="/favorites/">Manage →</a>
-      </div>
+      <div class="section-head"><h2>Pick up where you left off</h2><a href="/favorites/">Favorites</a></div>
       <div class="tool-grid" data-mine-grid></div>
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <div><h2>Most popular</h2><p>The tools people reach for every day.</p></div>
-        <a href="/all-tools/">All {TOOLS.length} tools →</a>
+      <div class="section-head"><h2>Good places to start</h2><a href="/all-tools/">See all {total}</a></div>
+      <div class="people" role="tablist" aria-label="Tools by kind of work">
+        {people.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.name}</button>)}
       </div>
-      <div class="tool-grid">{popular.map((t) => <ToolCard tool={t} showCategory />)}</div>
+      {people.map((p, i) => (
+        <div class="tool-grid people-panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>{p.tools.map((t) => <ToolCard tool={t} />)}</div>
+      ))}
     </section>
 
     <section class="section">
-      <div class="section-head"><div><h2>Browse by category</h2><p>{CATEGORIES.length} categories, every tool free.</p></div></div>
-      <div class="cat-grid">
-        {CATEGORIES.map((c) => {
-          const list = toolsIn(c.id);
-          const top = [...list.filter((t) => t.featured || t.popular), ...list].filter((t, i, a) => a.indexOf(t) === i).slice(0, 5);
-          return (
-            <a class="cat-card" href={`/${c.id}/`} style={`--cat:${c.color}`}>
-              <div class="cat-head">
-                <span class="cat-icon"><Icon name={c.icon} /></span>
-                <div><h3>{c.name}</h3><div class="cat-count">{list.length} tools</div></div>
-              </div>
-              <p>{c.tagline}</p>
-              <ul>{top.map((t) => <li>{t.name}</li>)}</ul>
-            </a>
-          );
-        })}
+      <div class="section-head"><h2>Watch them work</h2></div>
+      <div class="demos">
+        <a class="demo d-photo" href="/tools/ai-background-remover/" style={`--cat:${color('ai-background-remover')}`} data-play>
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+              <g class="ph-bg"><rect width="320" height="200" fill="#ffd9a8"/><circle cx="252" cy="52" r="26" fill="#ff8a4c"/><path d="M0 150 70 88l52 44 58-62 140 96v34H0Z" fill="#3f9e8f"/><path d="M0 172l90-40 80 34 150-30v64H0Z" fill="#2b7a78"/></g>
+              <g><path d="M104 200c0-40 24-60 56-60s56 20 56 60Z" fill="#fff"/><path d="M146 122h28v26a14 14 0 0 1-28 0Z" fill="#c98a63"/><circle cx="160" cy="96" r="33" fill="#d99b73"/><path d="M125 98c-6-44 22-56 40-52 26 2 36 24 30 52-6-18-18-24-34-24-20 0-30 8-36 24Z" fill="#33231c"/></g>
+            </svg>
+            <span class="wipe"></span>
+          </div>
+          <h3>Cut out a photo</h3><p>AI removes the background without sending your picture anywhere.</p>
+        </a>
+        <a class="demo d-pdf" href="/tools/pdf-merge/" style={`--cat:${color('pdf-merge')}`} data-play>
+          <div class="stage" aria-hidden="true"><span class="sheet s1"><i></i><i></i><i></i></span><span class="sheet s2"><i></i><i></i><i></i></span><span class="sheet s3"><i></i><i></i><i></i></span></div>
+          <h3>Join PDFs</h3><p>Drag them into order and save one file.</p>
+        </a>
+        <a class="demo d-kb" href="/tools/image-compress/" style={`--cat:${color('image-compress')}`} data-play>
+          <div class="stage" aria-hidden="true"><span class="meter"><b></b></span><span class="kb"><em>4.2 MB</em><strong>380 KB</strong></span></div>
+          <h3>Shrink a photo</h3><p>Smaller file, with a side by side check of quality.</p>
+        </a>
+        <div class="demo d-conv" style={`--cat:${CATEGORY_MAP.converters.color}`}>
+          <div class="stage">
+            <label>kg<input type="number" value="60" min="0" step="any" inputmode="decimal" data-kg aria-label="Kilograms" /></label>
+            <span aria-hidden="true">=</span>
+            <label>lbs<input type="number" value="132.28" min="0" step="any" inputmode="decimal" data-lb aria-label="Pounds" /></label>
+          </div>
+          <h3><a href="/converters/">Convert anything</a></h3><p>This one is live. Change a number.</p>
+        </div>
+        <a class="demo d-doc" href="/tools/resume-builder/" style={`--cat:${CATEGORY_MAP.documents.color}`} data-play>
+          <div class="stage" aria-hidden="true"><span class="cv-sheet"><b></b><i style="--w:70%"></i><i style="--w:44%"></i><u></u><i style="--w:92%"></i><i style="--w:84%"></i><i style="--w:60%"></i><u></u><i style="--w:88%"></i><i style="--w:72%"></i></span></div>
+          <h3>Write a resume</h3><p>Fill in the blanks, pick a layout, download the PDF.</p>
+        </a>
       </div>
     </section>
 
-    {newTools.length > 0 && (
-      <section class="section">
-        <div class="section-head"><div><h2>New and unique</h2><p>Tools you won't find on most other sites.</p></div></div>
-        <div class="tool-grid">{newTools.map((t) => <ToolCard tool={t} showCategory />)}</div>
-      </section>
-    )}
-
     <section class="section">
-      <div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-        {features.map((f) => (
-          <div class="info-card">
-            <div class="cat-dot" style="--cat:var(--accent);width:40px;height:40px;font-size:20px;border-radius:12px;margin-bottom:10px"><Icon name={f.icon} /></div>
-            <h2 style="font-size:1.05rem">{f.title}</h2>
-            <p class="muted" style="margin:0">{f.text}</p>
+      <div class="section-head"><h2>Every category</h2></div>
+      <div class="directory">
+        {SECTIONS.map((s) => (
+          <div class="dir-group">
+            <h3>{s.name}</h3>
+            {s.cats.map((id) => {
+              const c = CATEGORY_MAP[id];
+              return (
+                <a class="dir-cat" href={`/${id}/`} style={`--cat:${c.color}`}>
+                  <span class="tile"><Icon name={c.icon} /></span>
+                  <span><strong>{c.name}</strong><small>{c.tagline}</small></span>
+                  <span class="count">{toolsIn(id).length}</span>
+                </a>
+              );
+            })}
           </div>
         ))}
       </div>
+    </section>
+
+    <section class="section band">
+      <div>
+        <h2>Made with India in mind</h2>
+        <p>Exam form photos in the right pixels and KB, GST and income tax, land units by state, and typing in Indian languages.</p>
+        <a class="btn" href="/india/">See {toolsIn('india').length} India tools</a>
+      </div>
+      <div class="band-list">{india.map((t) => <a href={`/tools/${t.slug}/`} style={`--cat:${CATEGORY_MAP[TOOL_MAP[t.slug].category].color}`}><span class="tile tile-sm"><Icon name={t.icon} /></span>{t.label}</a>)}</div>
+    </section>
+
+    <section class="section promise">
+      <div><h3>Your files stay with you</h3><p>Tools read files inside the browser tab. Turn off your internet after a tool loads and it still works.</p></div>
+      <div><h3>Free, and no account</h3><p>There is nothing to sign up for, no daily limit, and no watermark on what you download.</p></div>
+      <div><h3>Install it if you like</h3><p>Add {SITE.name} to your phone or desktop. Tools you have opened keep working offline.</p></div>
     </section>
   </div>
 </Base>
 
 <script>
-  import { loadIndex, toolCardHtml, type IndexTool } from '../scripts/search';
+  import { loadIndex, search, toolCardHtml, resultRowHtml } from '../scripts/search';
   import { getFavorites, getRecent, saveHandoff } from '../lib/storage';
 
-  // ---- Your tools (favorites + recent) ----
-  loadIndex().then((idx) => {
-    const slugs = [...new Set([...getFavorites(), ...getRecent()])].slice(0, 12);
-    const tools = slugs.map((s) => idx.bySlug[s]).filter(Boolean);
+  // Only fetch the tool index right away when there is something to show from it.
+  const slugs = [...new Set([...getFavorites(), ...getRecent()])];
+  if (slugs.length) loadIndex().then((idx) => {
+    const tools = slugs.map((s) => idx.bySlug[s]).filter(Boolean).slice(0, 4);
     if (!tools.length) return;
     const sec = document.querySelector<HTMLElement>('[data-mine]')!;
     sec.querySelector('[data-mine-grid]')!.innerHTML = tools.map((t) => toolCardHtml(t, idx.cats)).join('');
     sec.hidden = false;
   });
 
-  // ---- Universal drop ----
   const box = document.querySelector<HTMLElement>('[data-udrop]')!;
+  const find = document.querySelector<HTMLInputElement>('[data-find]')!;
   const input = document.querySelector<HTMLInputElement>('[data-ud-input]')!;
   const results = document.querySelector<HTMLElement>('[data-ud-results]')!;
   let pending: File[] = [];
@@ -149,10 +209,42 @@ const features = [
     return k;
   }
 
+  function note(text: string) {
+    const p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = text;
+    return p;
+  }
+
+  // Dim the tiles that have nothing to do with the current results.
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  function light(cats: Set<string> | null) {
+    hero.classList.toggle('finding', !!cats);
+    hero.querySelectorAll<HTMLElement>('[data-cat]').forEach((t) => t.classList.toggle('on', !!cats?.has(t.dataset.cat!)));
+  }
+
+  async function runSearch() {
+    const q = find.value.trim();
+    pending = [];
+    if (!q) {
+      results.hidden = true;
+      light(null);
+      return;
+    }
+    const idx = await loadIndex();
+    if (find.value.trim() !== q) return;
+    const list = search(idx, q, 8);
+    light(new Set(list.map((t) => t.cat)));
+    results.hidden = false;
+    if (list.length) results.innerHTML = list.map((t) => resultRowHtml(t, idx.cats)).join('');
+    else results.replaceChildren(note(`Nothing matches "${q}". Try a shorter word, like "pdf" or "loan".`));
+  }
+
   async function show(files: File[]) {
     if (!files.length) return;
-    pending = files;
     const idx = await loadIndex();
+    pending = files;
+    find.value = '';
     const kinds = new Set(files.flatMap(kindOf));
     const primary = kindOf(files[0])[0];
     const matches = idx.tools
@@ -160,37 +252,44 @@ const features = [
       .sort((a, b) => {
         const pa = a.accepts.includes(primary) ? 0 : 1;
         const pb = b.accepts.includes(primary) ? 0 : 1;
-        return pa - pb || Number(b.popular) - Number(a.popular) || a.name.localeCompare(b.name);
+        return pa - pb || (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name);
       });
+    light(new Set(matches.map((t) => t.cat)));
     const label = files.length === 1 ? files[0].name : `${files.length} files`;
     results.hidden = false;
-    results.innerHTML =
-      `<p style="margin:0 0 10px"><strong>${label.replace(/[<>&]/g, '')}</strong> · ${matches.length} tools can open this. Pick one:</p>` +
-      (matches.length
-        ? `<div class="tool-grid">${matches.slice(0, 24).map((t) => toolCardHtml(t, idx.cats)).join('')}</div>`
-        : '<p class="muted">No tool accepts this file type yet.</p>');
+    results.innerHTML = matches.slice(0, 40).map((t) => resultRowHtml(t, idx.cats)).join('');
+    results.prepend(note(matches.length ? `${label}: ${matches.length} tools can open this` : `${label}: no tool opens this file type yet`));
   }
 
   results.addEventListener('click', async (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.tool-card');
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.palette-item');
     if (!a || !pending.length) return;
     e.preventDefault();
     await saveHandoff(pending);
     location.href = a.getAttribute('href') + '?handoff=1';
+  });
+  find.addEventListener('input', runSearch);
+  find.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') results.querySelector<HTMLAnchorElement>('a.palette-item')?.click();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      results.querySelector<HTMLAnchorElement>('a.palette-item')?.focus();
+    }
   });
   document.querySelector('[data-ud-pick]')!.addEventListener('click', () => input.click());
   input.addEventListener('change', () => {
     show([...(input.files ?? [])]);
     input.value = '';
   });
-  ['dragenter', 'dragover'].forEach((ev) =>
-    box.addEventListener(ev, (e) => {
-      e.preventDefault();
-      box.classList.add('dragover');
-    }),
-  );
-  box.addEventListener('dragleave', () => box.classList.remove('dragover'));
-  box.addEventListener('drop', (e) => {
+  // The whole page accepts a dropped file.
+  document.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    box.classList.add('dragover');
+  });
+  document.addEventListener('dragleave', (e) => {
+    if (!e.relatedTarget) box.classList.remove('dragover');
+  });
+  document.addEventListener('drop', (e) => {
     e.preventDefault();
     box.classList.remove('dragover');
     show([...(e.dataTransfer?.files ?? [])]);
@@ -199,5 +298,75 @@ const features = [
     const files = [...(e.clipboardData?.files ?? [])];
     if (files.length) show(files);
   });
-  void ({} as IndexTool);
+
+  // Example searches type themselves until the box is used.
+  const examples = ['merge pdf', 'photo to 50 KB', 'kg to lbs', 'gst on 2500', 'remove background', 'resume', 'hindi typing'];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  find.addEventListener('focus', () => loadIndex(), { once: true });
+  if (!still) {
+    let w = 0;
+    let n = examples[0].length;
+    let dir = -1;
+    let hold = 14;
+    const timer = setInterval(() => {
+      if (document.activeElement === find || find.value || document.hidden) return;
+      if (hold-- > 0) return;
+      n += dir;
+      if (n <= 0) {
+        dir = 1;
+        w++;
+        if (w > examples.length) {
+          clearInterval(timer);
+          find.placeholder = examples[0];
+          return;
+        }
+      }
+      const word = examples[w % examples.length];
+      if (dir === 1 && n >= word.length) {
+        dir = -1;
+        hold = 20;
+      }
+      find.placeholder = word.slice(0, Math.max(0, n)) || ' ';
+    }, 70);
+  }
+
+  // Tiles lean a little towards the pointer.
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        hero.style.setProperty('--px', String(e.clientX / innerWidth - 0.5));
+        hero.style.setProperty('--py', String(e.clientY / innerHeight - 0.5));
+      });
+    });
+  }
+
+  // Tabs
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.people [role=tab]')];
+  const choose = (tab: HTMLButtonElement) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => choose(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const next = tabs[(i + d + tabs.length) % tabs.length];
+      next.focus();
+      choose(next);
+    });
+  });
+
+  // Live converter card
+  const kg = document.querySelector<HTMLInputElement>('[data-kg]')!;
+  const lb = document.querySelector<HTMLInputElement>('[data-lb]')!;
+  const out = (v: number) => (Number.isFinite(v) ? String(Math.round(v * 100) / 100) : '');
+  kg.addEventListener('input', () => (lb.value = kg.value === '' ? '' : out(Number(kg.value) / 0.45359237)));
+  lb.addEventListener('input', () => (kg.value = lb.value === '' ? '' : out(Number(lb.value) * 0.45359237)));
 </script>

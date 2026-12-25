@@ -137,7 +137,7 @@ const FIELDS: Record<QrType, { k: string; label: string; type?: string; ph?: str
 };
 const DEFAULTS: Record<QrType, Fields> = {
   url: { url: 'https://example.com' },
-  text: { text: 'Hello from ToolNest!' },
+  text: { text: 'Hello from Tuloza!' },
   wifi: { ssid: 'MyHomeWiFi', pass: 'correct-horse-battery', sec: 'WPA', hidden: false },
   email: { to: 'hello@example.com', subject: 'Hi', body: '' },
   phone: { tel: '+15551234567' },

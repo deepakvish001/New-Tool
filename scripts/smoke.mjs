@@ -36,6 +36,8 @@ console.log(`Testing ${slugs.length} tool page(s) on ${base}`);
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+// Block Vite live reload so edits elsewhere don't interrupt a dev-server run.
+if (/localhost|127\.0\.0\.1/.test(base)) await context.routeWebSocket(/.*/, () => {});
 const results = [];
 let next = 0;
 

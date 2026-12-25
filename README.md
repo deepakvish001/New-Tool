@@ -43,7 +43,7 @@ SITE_URL=https://your-domain.com npm run build
 
 `dist/` is plain static files. Any static host works:
 
-- **Vercel (set up):** the Vercel project `toolnest` is linked to this GitHub repository. Every push deploys automatically: pushes to `main` go to production, other branches get preview URLs. `vercel.json` sets caching and security headers. The production domain is used for canonical URLs automatically; set `SITE_URL` once you add a custom domain.
+- **Vercel (set up):** the Vercel project `tuloza` is linked to this GitHub repository. Every push deploys automatically: pushes to `main` go to production, other branches get preview URLs. `vercel.json` sets caching and security headers. The production domain is used for canonical URLs automatically; set `SITE_URL` once you add a custom domain.
 - **Netlify / Cloudflare Pages:** build command `npm run build`, output directory `dist`, and set the `SITE_URL` environment variable.
 - **GitHub Pages / any web server:** upload the contents of `dist/`.
 
@@ -86,12 +86,20 @@ export default textTool({ transform: (s) => s.split('').reverse().join('') });
 
 See [`docs/TOOL_GUIDE.md`](docs/TOOL_GUIDE.md) for every option.
 
+## Kits, search, Hindi and sharing
+
+- **Kits** put several steps on one page: `src/tools/india/kit-exam-form.ts`, `src/tools/business/kit-*.ts`, `src/tools/documents/kit-job-application.ts`. Files starting with `_` are helpers, not tools.
+- **Type-a-job search:** `src/lib/intent.ts` turns a phrase ("photo 20 kb") into a tool plus settings. Settings travel in the address as `?set=key:value` (`src/lib/preset.ts`).
+- **Hindi pages:** add `src/i18n/hi/tools/<slug>.ts` (a `ToolText`, see `src/i18n/types.ts`) and `/hi/tools/<slug>/` is built. Strings shared by many tools live in `src/i18n/hi/common.ts`.
+- **Next step and phone sharing:** a finished file can be handed to another tool (`src/scripts/next-step.ts`), and the installed app receives files from the phone's share menu (`public/sw.js`).
+
 ## Testing
 
 ```bash
 npm run build && npm run preview -- --port 4321 &
 node scripts/smoke.mjs --base http://localhost:4321            # every tool
 node scripts/smoke.mjs --base http://localhost:4321 --category pdf
+node scripts/smoke.mjs --base http://localhost:4321 --prefix /hi/tools/ --slugs image-compress,pdf-merge
 ```
 
 The production build fails if tool metadata is invalid (duplicate slug, missing implementation, unknown icon).

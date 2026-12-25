@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { TOOLS, CATEGORY_MAP, relatedTools, moduleId } from '../tools/registry';
+import type { ToolMeta, FileKind } from '../tools/types';
+import { CHROME, type Lang } from '../i18n/chrome';
+import { HI, hasHindi } from '../i18n/hi';
+import { COMMON } from '../i18n/hi/common';
+
+interface Props {
+  tool: ToolMeta;
+  lang?: Lang;
+}
+const { tool: base, lang = 'en' } = Astro.props;
+const t = CHROME[lang];
+const hi = lang === 'hi' ? HI[base.slug] : undefined;
+// The same tool, with its words in the page's language.
+const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.description, steps: hi.steps, about: hi.about, faq: hi.faq, title: undefined } : base;
+const prefix = lang === 'hi' ? '/hi/tools/' : '/tools/';
+const names = lang === 'hi' ? Object.fromEntries(Object.entries(HI).map(([s, x]) => [s, x.name])) : {};
+const cat = CATEGORY_MAP[tool.category];
+const related = relatedTools(base, 30).filter((x) => lang === 'en' || hasHindi(x.slug)).slice(0, 10);
+const accepts = tool.accepts ?? [];
+const kindNames: Record<FileKind, string> = {
+  image: 'image',
+  pdf: 'PDF',
+  csv: 'CSV',
+  json: 'JSON',
+  zip: 'ZIP',
+  text: 'text',
+  audio: 'audio',
+  video: 'video',
+  svg: 'SVG',
+  font: 'font',
+  docx: 'Word',
+  xlsx: 'Excel',
+  any: '',
+};
+const HI_KIND: Partial<Record<FileKind, string>> = { image: 'फ़ोटो', text: 'टेक्स्ट', audio: 'ऑडियो', video: 'वीडियो', font: 'फ़ॉन्ट' };
+if (lang === 'hi') Object.assign(kindNames, HI_KIND);
+const HI_CAT: Record<string, string> = { images: 'फ़ोटो', pdf: 'PDF', data: 'डेटा', developer: 'डेवलपर', text: 'टेक्स्ट', design: 'डिज़ाइन', files: 'फ़ाइलें', utilities: 'रोज़ के काम', business: 'बिज़नेस', social: 'सोशल', security: 'सुरक्षा', media: 'ऑडियो-वीडियो', india: 'भारत', ai: 'AI', education: 'पढ़ाई', health: 'सेहत', documents: 'कागज़ात', converters: 'कन्वर्टर' };
+const catName = lang === 'hi' ? HI_CAT[cat.id] : cat.name;
+const kindLabel = accepts.filter((k) => k !== 'any').map((k) => kindNames[k]).join(', ');
+const steps =
+  tool.steps ??
+  (accepts.length
+    ? [
+        `Drop your ${kindLabel || ''} file${kindLabel ? '' : 's'} onto the tool, click to choose, or paste with Ctrl+V.`.replace('  ', ' '),
+        'Adjust the options. The result updates right away when possible.',
+        'Download or copy the result. Nothing is uploaded at any step.',
+      ]
+    : [
+        'Type, paste or pick your input in the tool above.',
+        'Adjust the options to get exactly what you need.',
+        'Copy or download the result with one click.',
+      ]);
+const own = tool.faq ?? [];
+const generic = [
+  {
+    q: `Is ${tool.name} free?`,
+    a: `Yes. ${tool.name} is completely free with no sign-up, no limits and no watermarks.`,
+  },
+  {
+    q: accepts.length ? 'Are my files uploaded to a server?' : 'Is my data sent anywhere?',
+    a: accepts.length
+      ? `No. ${tool.name} runs entirely in your browser. Your files are read by this page and processed on your own device; they are never uploaded.`
+      : `No. Everything you type is processed locally in your browser and is never sent to a server.`,
+  },
+  {
+    q: 'Does it work offline and on mobile?',
+    a: 'Yes. After the page has loaded once it keeps working without an internet connection, and it works in modern browsers on phones, tablets and computers.',
+  },
+];
+// Skip a generic question when the tool already answers it.
+const covered = (re: RegExp) => own.some((f) => re.test(f.q));
+const faq = [
+  ...own,
+  ...(lang === 'hi' ? [] : generic).filter((f, i) => !(i === 0 ? covered(/free|cost/i) : i === 1 ? covered(/upload|sent|private|server|store/i) : covered(/offline|mobile|phone/i))),
+];
+const title = lang === 'hi' ? `${tool.name} – मुफ़्त ऑनलाइन टूल` : tool.title ?? `${tool.name}${accepts.length ? ' Online – Free, No Upload' : ' – Free Online Tool'}`;
+const pageUrl = new URL(`${prefix}${tool.slug}/`, Astro.site).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (web browser)',
+    url: pageUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: cat.name, item: new URL(`/${cat.id}/`, Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base lang={lang} alternate={hasHindi(tool.slug) ? { en: `/tools/${tool.slug}/`, hi: `/hi/tools/${tool.slug}/` } : undefined} title={title} description={tool.description} activeCategory={tool.category} jsonLd={jsonLd}>
+  <div class="container" style={`--cat:${cat.color}`}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={lang === 'hi' ? '/hi/' : '/'}>{t.home}</a><span>/</span><a href={`/${cat.id}/`}>{catName}</a><span>/</span><span>{tool.name}</span>
+    </nav>
+    <div class="page-head tool-head">
+      <div class="ph-icon"><Icon name={tool.icon ?? cat.icon} /></div>
+      <div>
+        <h1>{tool.name}</h1>
+        <p class="ph-desc">{tool.description}</p>
+        <ul class="facts">
+          {kindLabel && <li><Icon name="file" /> {t.opens} {kindLabel}</li>}
+          <li><Icon name="shield-check" /> {t.device}</li>
+          <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : t.offline}</li>
+          {tool.requires && <li><Icon name="info" /> {t.needs}: {tool.requires}</li>}
+        </ul>
+      </div>
+      <div class="ph-actions">
+        <button class="icon-btn" type="button" data-fav={tool.slug} aria-pressed="false" title={t.save} aria-label={t.save}><Icon name="star" /></button>
+        <button class="icon-btn" type="button" data-share title={t.copyLink} aria-label={t.copyLink}><Icon name="link" /></button>
+      </div>
+    </div>
+
+    <div id="tool-root" class="tool-root" data-slug={tool.slug} data-module={moduleId(tool)}>
+      <div class="tool-loading"><span class="spinner"></span> {t.loading}</div>
+      <noscript><div class="tk-notice warn" style="margin-top:12px">This tool needs JavaScript. Please enable it in your browser.</div></noscript>
+    </div>
+
+    <div class="next-step" data-next data-one={t.nextOne} data-many={t.nextMany} data-names={JSON.stringify(names)} data-prefix={prefix} hidden>
+      <p data-next-label></p>
+      <div class="task-chips" data-next-list></div>
+    </div>
+    {hi && <script type="application/json" id="tool-dict" set:html={JSON.stringify({ ...COMMON, ...hi.ui }).replace(/</g, '\\u003c')} />}
+
+    <div class="tool-below">
+      <div>
+        <section>
+          <h2>{t.howTo}</h2>
+          <ol class="steps">{steps.map((x) => <li>{x}</li>)}</ol>
+        </section>
+        {tool.about && (
+          <section class="prose">
+            <h2 style="margin-top:0">{t.about}</h2>
+            <p>{tool.about}</p>
+          </section>
+        )}
+        <section class="faq">
+          <h2>{t.questions}</h2>
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      </div>
+      <aside class="rail">
+        <h2>{t.related}</h2>
+        {related.map((r) => {
+          const c = CATEGORY_MAP[r.category];
+          return <a class="rail-link" href={`${prefix}${r.slug}/`} style={`--cat:${c.color}`}><span class="tile tile-sm"><Icon name={r.icon ?? c.icon} /></span>{names[r.slug] ?? r.name}</a>;
+        })}
+        {lang === 'en' && <p style="margin:16px 0 0"><a href={`/${cat.id}/`}>All {cat.name} tools</a></p>}
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { watchOutput } from '../scripts/next-step';
+  import { mountTool } from '../scripts/tool-runner';
+  import { isFavorite, toggleFavorite, pushRecent } from '../lib/storage';
+  import { toast, copyText } from '../lib/ui';
+
+  const root = document.getElementById('tool-root')!;
+  const slug = root.dataset.slug!;
+  if ('prerendering' in document && document.prerendering) document.addEventListener('prerenderingchange', () => pushRecent(slug), { once: true });
+  else pushRecent(slug);
+  const dict = document.getElementById('tool-dict');
+  // On a translated page the translator watches first, so English never flashes by.
+  if (dict) import('../scripts/translate').then((m) => m.translateInside(root, JSON.parse(dict.textContent!))).finally(() => mountTool(root));
+  else mountTool(root);
+  const next = document.querySelector<HTMLElement>('[data-next]')!;
+  watchOutput(next, slug, next.dataset.prefix);
+
+  const fav = document.querySelector<HTMLButtonElement>('[data-fav]');
+  if (fav) {
+    const sync = () => {
+      const on = isFavorite(slug);
+      fav.setAttribute('aria-pressed', String(on));
+      if (document.documentElement.lang === 'en') fav.title = on ? 'Remove from favorites' : 'Add to favorites';
+    };
+    sync();
+    fav.addEventListener('click', () => {
+      const on = toggleFavorite(slug);
+      sync();
+      toast(on ? 'Added to favorites' : 'Removed from favorites');
+    });
+  }
+  document.querySelector('[data-share]')?.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: document.title, url }).catch(() => {});
+    } else {
+      await copyText(url);
+      toast('Link copied');
+    }
+  });
+</script>

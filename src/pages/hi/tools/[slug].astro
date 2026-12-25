@@ -1,0 +1,9 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import { TOOL_MAP } from '../../../tools/registry';
+import { HI } from '../../../i18n/hi';
+export function getStaticPaths() {
+  return Object.keys(HI).map((slug) => ({ params: { slug }, props: { tool: TOOL_MAP[slug] } }));
+}
+---
+<ToolPage tool={Astro.props.tool} lang="hi" />

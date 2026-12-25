@@ -1,0 +1,78 @@
+import type { ToolText } from '../../types';
+
+export default {
+  name: 'BMI कैलकुलेटर',
+  description: 'लंबाई और वज़न से अपना BMI निकालें, cm-kg या फ़ीट-पाउंड में। साथ में देखें कि आपकी लंबाई के लिए सही वज़न कितना है।',
+  steps: [
+    'यूनिट चुनें: cm और kg, या फ़ीट, इंच और पाउंड।',
+    'अपनी लंबाई और वज़न भरें।',
+    'चाहें तो एशियाई / दक्षिण एशियाई लोगों की लिमिट (23 और 27.5) चुनें।',
+    'अपना BMI और अपनी लंबाई के लिए सही वज़न की रेंज देखें।',
+  ],
+  about:
+    'BMI (बॉडी मास इंडेक्स) बताता है कि आपकी लंबाई के हिसाब से वज़न कम है, ठीक है या ज़्यादा। इसका फ़ॉर्मूला है: वज़न (kg) ÷ लंबाई (m)²। यह वयस्कों के लिए एक शुरुआती अंदाज़ा है। इसमें मांसपेशियाँ, उम्र, महिला-पुरुष का फ़र्क या नस्ल नहीं देखी जाती, और यह किसी बीमारी की जाँच नहीं है।',
+  faq: [
+    {
+      q: 'BMI कितना होना चाहिए?',
+      a: 'आम स्केल पर 18.5 से 25 के बीच का BMI ठीक माना जाता है। 25 या उससे ऊपर ज़्यादा वज़न और 30 या उससे ऊपर मोटापा गिना जाता है। एशियाई लिमिट चुनने पर ये सीमाएँ 23 और 27.5 हो जाती हैं।',
+    },
+    {
+      q: 'क्या BMI से पता चलता है कि मैं सेहतमंद हूँ?',
+      a: 'अकेले BMI से नहीं। यह वयस्कों के लिए सिर्फ़ एक शुरुआती अंदाज़ा है। इसमें मांसपेशियाँ और उम्र नहीं गिनी जातीं और यह बीमारी की जाँच नहीं है।',
+    },
+    {
+      q: 'क्या मेरी लंबाई और वज़न कहीं सेव होते हैं?',
+      a: 'नहीं। हिसाब आपके डिवाइस पर ही होता है और यह जानकारी कहीं भेजी नहीं जाती।',
+    },
+  ],
+  keywords: [
+    'बीएमआई कैलकुलेटर',
+    'बीएमआई कैसे निकालें',
+    'लंबाई के अनुसार वजन',
+    'मेरा वजन कितना होना चाहिए',
+    'bmi kaise nikale',
+    'bmi calculator hindi',
+    'height ke hisab se weight',
+    'mera weight kitna hona chahiye',
+    'motapa check',
+    'vajan aur lambai chart',
+  ],
+  ui: {
+    'Metric (cm, kg)': 'cm और kg में',
+    'US (ft, in, lb)': 'फ़ीट, इंच और पाउंड में',
+    'Height (cm)': 'लंबाई (cm)',
+    'Weight (kg)': 'वज़न (kg)',
+    'Height (feet)': 'लंबाई (फ़ीट)',
+    'Height (inches)': 'लंबाई (इंच)',
+    'Weight (lb)': 'वज़न (lb)',
+    'Use Asian / South Asian cut-offs (# and #)': 'एशियाई / दक्षिण एशियाई लिमिट लगाएँ (# और #)',
+    'Your BMI': 'आपका BMI',
+    'Severely underweight': 'वज़न बहुत ही कम है',
+    Underweight: 'वज़न कम है',
+    'Healthy weight': 'सही वज़न',
+    Overweight: 'वज़न ज़्यादा है',
+    'Obese (class I)': 'मोटापा (क्लास I)',
+    'Obese (class II)': 'मोटापा (क्लास II)',
+    'Obese (class III)': 'मोटापा (क्लास III)',
+    'Healthy weight for your height': 'आपकी लंबाई के लिए सही वज़न',
+    '# kg – # kg': '# kg – # kg',
+    'To reach a healthy BMI, gain': 'सही BMI के लिए इतना बढ़ाएँ',
+    'To reach a healthy BMI, lose': 'सही BMI के लिए इतना घटाएँ',
+    'Weight status': 'वज़न की स्थिति',
+    'In the healthy range': 'सही रेंज में है',
+    'BMI Prime': 'BMI प्राइम',
+    'BMI ÷ upper healthy limit': 'BMI ÷ सही रेंज की ऊपरी लिमिट',
+    'Ponderal index': 'पॉन्डरल इंडेक्स',
+    '# kg/m³': '# kg/m³',
+    'BMI = weight (kg) ÷ height (m)². It is a screening measure for adults and does not account for muscle mass, age, sex or ethnicity; it is not a diagnosis.':
+      'BMI = वज़न (kg) ÷ लंबाई (m)²। यह वयस्कों के लिए शुरुआती जाँच का एक पैमाना है। इसमें मांसपेशियाँ, उम्र, महिला-पुरुष का फ़र्क या नस्ल नहीं देखी जाती; यह बीमारी की जाँच नहीं है।',
+    'BMI = weight (kg) ÷ height (m)². It is a screening measure for adults and does not account for muscle mass, age, sex or ethnicity; it is not a diagnosis. Asian cut-offs follow WHO expert consultation guidance.':
+      'BMI = वज़न (kg) ÷ लंबाई (m)²। यह वयस्कों के लिए शुरुआती जाँच का एक पैमाना है। इसमें मांसपेशियाँ, उम्र, महिला-पुरुष का फ़र्क या नस्ल नहीं देखी जाती; यह बीमारी की जाँच नहीं है। एशियाई लिमिट WHO की विशेषज्ञ सलाह के मुताबिक हैं।',
+    Under: 'कम',
+    Healthy: 'सही',
+    Over: 'ज़्यादा',
+    Obese: 'मोटापा',
+    'Enter a realistic height.': 'सही लंबाई भरें।',
+    'Enter a realistic weight.': 'सही वज़न भरें।',
+  },
+} satisfies ToolText;

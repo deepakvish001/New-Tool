@@ -335,7 +335,7 @@ function makeTool(cfg: TrimConfig): ToolMount {
         h('div', null, timeEl, durEl),
       ),
       h('div', { class: 'tk-row', style: 'margin-top:8px' }, setStart, setEnd, selAll),
-      h('div', { class: 'tk-hint', style: 'margin-top:6px' }, 'Drag across the waveform to select, drag the purple handles to adjust. Ctrl + scroll to zoom. Keys: Space play/pause, I / O set start / end at the playhead.'),
+      h('div', { class: 'tk-hint', style: 'margin-top:6px' }, 'Drag across the waveform to select, drag the handles to adjust. Ctrl + scroll to zoom. Keys: Space play/pause, I / O set start / end at the playhead.'),
     );
     const selPanel = panel(
       cfg.ringtone ? 'Ringtone length' : 'Selection',

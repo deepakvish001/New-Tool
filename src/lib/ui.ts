@@ -704,7 +704,14 @@ export async function copyText(text: string) {
   }
 }
 
+/** Tell the page which files were just saved, so it can offer to continue with them in another tool. */
+let quiet = false;
+export function announceOutput(files: File[]) {
+  if (files.length) dispatchEvent(new CustomEvent('tn:output', { detail: files }));
+}
+
 export function downloadBlob(blob: Blob, filename: string) {
+  if (!quiet) announceOutput([new File([blob], filename, { type: blob.type })]);
   const url = URL.createObjectURL(blob);
   const a = h('a', { href: url, download: filename, style: 'display:none' });
   document.body.append(a);
@@ -730,7 +737,11 @@ export async function downloadZip(files: { name: string; data: Blob | ArrayBuffe
     zip.file(name, f.data as any);
   }
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+  quiet = true;
   downloadBlob(blob, zipName);
+  quiet = false;
+  const parts = files.filter((f) => f.data instanceof Blob).map((f) => new File([f.data as Blob], f.name.split('/').pop()!, { type: (f.data as Blob).type }));
+  announceOutput(parts.length ? parts : [new File([blob], zipName, { type: 'application/zip' })]);
 }
 
 // ---------------------------------------------------------------------------

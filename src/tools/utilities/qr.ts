@@ -26,6 +26,7 @@ import {
   segmented,
 } from '../../lib/ui';
 import { injectStyle } from './_kit';
+import { presets } from '../../lib/preset';
 
 injectStyle(
   'qr',
@@ -277,6 +278,13 @@ function qrStudio(types: QrType[], o: { card?: boolean; filename: string }): Too
     const st: Style = { ...styleStore.get() };
     let type: QrType = types[0];
     const values: Record<QrType, Fields> = JSON.parse(JSON.stringify(DEFAULTS));
+    // ?set=type:url,url:https://... opens the studio with that content.
+    const given = presets();
+    if (types.includes(given.type as QrType)) {
+      type = given.type as QrType;
+      const own = FIELDS[type].filter((f) => given[f.k] !== undefined);
+      if (own.length) values[type] = Object.fromEntries(own.map((f) => [f.k, given[f.k]]));
+    }
     let logo: HTMLImageElement | null = null;
     let logoData: string | null = null;
     let matrix: Matrix | null = null;

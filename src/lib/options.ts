@@ -19,6 +19,7 @@ import {
   colorInput,
   type SelectOption,
 } from './ui';
+import { presets } from './preset';
 
 type Base = {
   key: string;
@@ -85,12 +86,30 @@ export function defaultsOf(specs: OptionSpec[]): OptionValues {
   return v;
 }
 
+/** Read settings from the address (?set=key:value) for the options this form has. */
+function fromAddress(specs: OptionSpec[]): OptionValues {
+  const given = presets();
+  const out: OptionValues = {};
+  for (const s of specs) {
+    const raw = given[s.key];
+    if (raw === undefined) continue;
+    if (s.type === 'checkbox') out[s.key] = raw === 'true' || raw === '1';
+    else if (s.type === 'number' || s.type === 'range') {
+      const n = Number(raw);
+      if (Number.isFinite(n)) out[s.key] = Math.min(s.max ?? Infinity, Math.max(s.min ?? -Infinity, n));
+    } else if (s.type === 'select' || s.type === 'segmented') {
+      if (s.options.some((o) => (typeof o === 'string' ? o : o.value) === raw)) out[s.key] = raw;
+    } else out[s.key] = raw;
+  }
+  return out;
+}
+
 export function renderOptions(
   specs: OptionSpec[],
   onChange?: (values: OptionValues, key: string) => void,
   o: { stack?: boolean; initial?: OptionValues } = {},
 ): RenderedOptions {
-  const values: OptionValues = { ...defaultsOf(specs), ...o.initial };
+  const values: OptionValues = { ...defaultsOf(specs), ...o.initial, ...fromAddress(specs) };
   const el = h('div', { class: 'tk-options' + (o.stack ? ' stack' : '') });
   const setters: Record<string, (v: any) => void> = {};
   const wrappers: { spec: OptionSpec; node: HTMLElement }[] = [];

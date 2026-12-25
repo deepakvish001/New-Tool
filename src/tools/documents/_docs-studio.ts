@@ -112,7 +112,7 @@ function style() {
 export const safeName = (s: string, fallback = 'document') =>
   String(s || '').normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').trim().replace(/\s+/g, '-').slice(0, 60) || fallback;
 
-function qrMatrix(text: string) {
+export function qrMatrix(text: string) {
   if (!text.trim()) return null;
   try {
     // "example.com/menu" alone is read as plain text by many scanners, so complete it to a link.
@@ -125,7 +125,7 @@ function qrMatrix(text: string) {
   }
 }
 
-function drawPage(doc: Doc, i: number, k: number): HTMLCanvasElement {
+export function drawPage(doc: Doc, i: number, k: number): HTMLCanvasElement {
   const c = createCanvas(doc.w * k, doc.h * k);
   const g = c.getContext('2d')!;
   g.fillStyle = '#ffffff';
@@ -133,7 +133,7 @@ function drawPage(doc: Doc, i: number, k: number): HTMLCanvasElement {
   doc.pages[i](new CanvasSurf(g, doc.w, doc.h, k));
   return c;
 }
-function makePdf(doc: Doc, only?: number): Blob {
+export function makePdf(doc: Doc, only?: number): Blob {
   const o = doc.w > doc.h ? 'landscape' : 'portrait';
   const pdf = new jsPDF({ unit: 'mm', format: [doc.w, doc.h], orientation: o, compress: true });
   const list = only === undefined ? doc.pages : [doc.pages[only]];
@@ -146,7 +146,7 @@ function makePdf(doc: Doc, only?: number): Blob {
 }
 
 /** Shrink an uploaded picture so drafts stay small. Keeps transparency. */
-async function shrink(f: File): Promise<string> {
+export async function shrink(f: File): Promise<string> {
   const im = await loadImage(f);
   const k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight));
   const c = createCanvas(im.naturalWidth * k, im.naturalHeight * k);

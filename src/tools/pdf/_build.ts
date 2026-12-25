@@ -264,6 +264,9 @@ export function num(v: unknown): number | undefined {
   return v instanceof PDFNumber ? v.asNumber() : undefined;
 }
 
+/** Scripts whose letters join or reorder (Hindi, Bengali, Tamil, Arabic...): the PDF fonts here cannot draw them. */
+export const needsShaping = (s: string) => /[\u0590-\u08ff\u0900-\u0dff\u0e00-\u109f\u1780-\u17ff]/.test(s);
+
 /** Remove characters that the standard 14 fonts (WinAnsi) cannot encode. */
 export function winAnsiSafe(s: string): string {
   return s

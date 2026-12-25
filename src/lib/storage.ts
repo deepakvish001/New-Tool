@@ -50,26 +50,26 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function saveHandoff(files: File[]): Promise<void> {
+export async function saveHandoff(files: File[], key = 'pending'): Promise<void> {
   const db = await openDb();
   await new Promise<void>((res, rej) => {
     const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put({ files, at: Date.now() }, 'pending');
+    tx.objectStore(STORE).put({ files, at: Date.now() }, key);
     tx.oncomplete = () => res();
     tx.onerror = () => rej(tx.error);
   });
   db.close();
 }
 
-export async function takeHandoff(): Promise<File[]> {
+export async function takeHandoff(key = 'pending'): Promise<File[]> {
   try {
     const db = await openDb();
     const value = await new Promise<any>((res, rej) => {
       const tx = db.transaction(STORE, 'readwrite');
       const store = tx.objectStore(STORE);
-      const get = store.get('pending');
+      const get = store.get(key);
       get.onsuccess = () => {
-        store.delete('pending');
+        store.delete(key);
         res(get.result);
       };
       get.onerror = () => rej(get.error);

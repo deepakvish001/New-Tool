@@ -4,6 +4,7 @@ import {
   h, stack, panel, field, input, numberInput, select, segmented, statGrid, table, setChildren, copyButton, button, downloadText, grid2, notice, type SelectOption,
 } from '../../lib/ui';
 import { csv, feetInches, inchFraction, parseNum, show } from './_conv-num';
+import { presets } from '../../lib/preset';
 
 type Row = (string | number)[];
 
@@ -334,8 +335,9 @@ const ringTool: ToolMount = (root) => {
 // ------------------------------------------------------------------ height
 const heightTool: ToolMount = (root) => {
   let last: 'ft' | 'cm' = 'ft';
-  const ft = numberInput({ value: 5, min: 0, max: 9, step: 1, onInput: () => { last = 'ft'; update(); } });
-  const inch_ = input({ value: '7', attrs: { inputmode: 'decimal', autocomplete: 'off' }, onInput: () => { last = 'ft'; update(); } });
+  const given = presets();
+  const ft = numberInput({ value: given.ft ?? 5, min: 0, max: 9, step: 1, onInput: () => { last = 'ft'; update(); } });
+  const inch_ = input({ value: given.inch ?? (given.ft ? '0' : '7'), attrs: { inputmode: 'decimal', autocomplete: 'off' }, onInput: () => { last = 'ft'; update(); } });
   const cm = input({ attrs: { inputmode: 'decimal', autocomplete: 'off' }, onInput: () => { last = 'cm'; update(); } });
   const big = h('div', { class: 'tk-big-result', 'aria-live': 'polite' });
   const sub = h('div', { class: 'tk-hint' });

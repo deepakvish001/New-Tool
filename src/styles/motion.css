@@ -163,3 +163,22 @@ a.dir-cat .count { align-self: start; padding-top: 2px; }
 /* Hold the space while a tool loads so nothing below it jumps into view. */
 .tool-root:not([data-ready]) { min-height: 90vh; }
 .tool-root[data-ready] { animation: page-in 0.22s ease-out; }
+
+/* ---- Language, next step, ready-made jobs ---- */
+.lang-link { padding: 8px 10px; border-radius: var(--radius-sm); color: var(--text-2); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.lang-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+.next-step { margin-top: 16px; padding: 18px 20px; border-radius: 18px; background: var(--accent-soft); animation: rise 0.3s ease-out; }
+.next-step p { margin: 0 0 12px; font-weight: 600; overflow-wrap: anywhere; }
+.next-step .task-chips { justify-content: flex-start; margin: 0; }
+.do-it { background: var(--accent-soft); margin-bottom: 4px; }
+.do-it .p-name { color: var(--accent); }
+html[lang='hi'] { --display: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', var(--font); line-height: 1.6; }
+html[lang='hi'] h1, html[lang='hi'] h2, html[lang='hi'] h3 { letter-spacing: 0; line-height: 1.3; }
+.kits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kit { display: block; padding: 24px; border-radius: 22px; color: var(--text); background: color-mix(in srgb, var(--cat) 11%, var(--surface)); }
+.kit:hover { text-decoration: none; background: color-mix(in srgb, var(--cat) 17%, var(--surface)); }
+.kit .tile { width: 54px; height: 54px; border-radius: 16px; font-size: 27px; }
+.kit h3 { margin: 18px 0 5px; font-size: 1.35rem; }
+.kit p { margin: 0; color: var(--text-2); }
+@media (max-width: 760px) { .kits { grid-template-columns: minmax(0, 1fr); } .kit { padding: 18px; } }
+html[lang='hi'] .header-actions { margin-left: auto; }

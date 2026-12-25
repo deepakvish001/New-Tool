@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 const SITE_URL =
   process.env.SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
-  'https://toolnest.example.com';
+  'https://tuloza.vercel.app';
 
 export default defineConfig({
   site: SITE_URL,

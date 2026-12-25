@@ -100,3 +100,10 @@ if (demos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   );
   demos.forEach((d) => io.observe(d));
 }
+
+// A cancelled page transition is not an error worth reporting.
+for (const ev of ['pagereveal', 'pageswap'])
+  addEventListener(ev, (e: any) => {
+    e.viewTransition?.ready?.catch(() => {});
+    e.viewTransition?.finished?.catch(() => {});
+  });

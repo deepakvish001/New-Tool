@@ -2,6 +2,7 @@
 import type { ToolMount } from '../types';
 import { h, stack, panel, button, select, input, setChildren, persisted, toast, copyText, notice, field } from '../../lib/ui';
 import { injectStyle, parseISODate, longDate } from './_kit';
+import { presets } from '../../lib/preset';
 import { zoneParts, fromZoneWall, zoneOptions, localTz, zoneCity, gmtLabel, tzOffset, pad } from './_time';
 
 injectStyle(
@@ -68,6 +69,16 @@ const tzConverter: ToolMount = (root) => {
   });
   const list = h('div');
   const summary = h('div', { class: 'tk-hint', style: 'font-size:.9rem' });
+  // ?set=time:15:00,from:Asia/Kolkata,to:Asia/Tokyo opens with that question filled in.
+  const given = presets();
+  const known = (z?: string) => !!z && opts.some((o) => (typeof o === 'string' ? o : o.value) === z);
+  if (known(given.from)) {
+    srcSel.value = given.from;
+    const p = zoneParts(now, given.from);
+    dateIn.value = `${p.y}-${pad(p.mo)}-${pad(p.d)}`;
+    timeIn.value = /^\d{2}:\d{2}$/.test(given.time ?? '') ? given.time : `${pad(p.h)}:${pad(p.mi)}`;
+  }
+  if (known(given.to)) st.zones = [given.to, ...st.zones.filter((z) => z !== given.to)];
 
   function instant(): Date | null {
     const d = parseISODate(dateIn.value);

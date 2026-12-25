@@ -527,7 +527,8 @@ const leaseVsBuy = calcTool({
     const b = buyAt(v.years);
     const l = leaseAt(v.years);
     const ys = Array.from({ length: 12 }, (_, k) => k + 1);
-    const cross = ys.find((y) => buyAt(y).net < leaseAt(y));
+    // The first year from which buying stays cheaper: it can be ahead for a year and then fall behind again.
+    const cross = ys.find((y) => ys.every((k) => k < y || buyAt(k).net < leaseAt(k)));
     return {
       results: [
         { label: `Cheaper over ${v.years} years`, value: b.net <= l ? 'Buying' : 'Leasing', big: true, hint: `saves ${cur(Math.abs(b.net - l), c, 0)}` },
@@ -709,7 +710,7 @@ const debtSnowball = rowTool({
         { label: 'Avalanche: debt-free in', value: monthsToText(aval.month), big: true, hint: `${cur(aval.interest, c, 0)} interest` },
         { label: 'Snowball: debt-free in', value: monthsToText(snow.month), hint: `${cur(snow.interest, c, 0)} interest` },
         { label: 'Avalanche saves', value: cur(Math.max(0, save), c, 0), hint: 'in interest' },
-        { label: 'First debt gone', value: `${snow.done[0].name}`, hint: `month ${snow.done[0].month} with snowball, month ${aval.done[0].month} with avalanche` },
+        { label: 'First debt gone', value: `${snow.done[0].name}`, hint: `month ${snow.done[0].month} with snowball. Avalanche clears ${aval.done[0].name} first, in month ${aval.done[0].month}` },
         { label: 'Paid per month', value: cur(minPay + num(v.extra), c, 0) },
       ],
       elements: [

@@ -67,9 +67,12 @@ export default batchImageTool({
     }
     return src;
   },
-  encode: async (out, o) => {
-    const target = Number(o.kb) * KB;
-    if (!(target > 0)) throw new Error('Enter a target size in KB.');
+  encode: async (out, o, _ex, info) => {
+    if (!(Number(o.kb) > 0)) throw new Error('Enter a target size in KB.');
+    // A JPG that is already under the limit must not come out larger than it went in.
+    const file = info.item.file;
+    const small = o.dims === 'auto' && o.fmt === 'jpeg' && /jpe?g$/i.test(file.type) && !(Number(o.minkb) * KB > file.size);
+    const target = small ? Math.min(Number(o.kb) * KB, file.size) : Number(o.kb) * KB;
     const fmt = o.fmt as OutFmt;
     const enc = async (c: HTMLCanvasElement, q: number) => (await encodeCanvas(c, fmt, q, '#ffffff')).blob;
     const canShrink = o.dims !== 'exact';

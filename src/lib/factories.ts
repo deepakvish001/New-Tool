@@ -223,6 +223,8 @@ export interface CalcResult {
   element?: HTMLElement;
   /** Show an error instead of results. */
   error?: string;
+  /** ∞ is a real answer here and not a sign of an empty field. */
+  infinite?: boolean;
 }
 export interface CalcToolConfig {
   fields: OptionSpec[];
@@ -246,7 +248,7 @@ export function calcTool(cfg: CalcToolConfig): ToolMount {
         r = { error: e?.message ?? String(e) };
       }
       if (my !== seq) return;
-      if (r.results?.some((x) => /NaN|Infinity|∞/.test(String(x.value)))) r = { error: 'Fill in every number with a sensible value to see the result.' };
+      if (r.results?.some((x) => (r.infinite ? /NaN|Infinity/ : /NaN|Infinity|∞/).test(String(x.value)))) r = { error: 'Fill in every number with a sensible value to see the result.' };
       if (r.error) return setChildren(resultsBox, notice(r.error, 'warn'));
       const parts: Child[] = [];
       if (r.results?.length) parts.push(statGrid(r.results));

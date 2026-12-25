@@ -331,7 +331,7 @@ const numberFormatter = textTool({
   ],
   transform: (s, o) => {
     const min = Number.isFinite(o.min) ? Math.max(1, o.min) : 1;
-    const out = toWesternDigits(s).replace(/(₹\s?)?(?<![\p{L}\p{N}_.\/:-]|\+\d{1,3}[ -]?|\+(?=\d{11}))(-?)(\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d)|\d+)(\.\d+)?(?![\p{L}\p{N}_\/:]|[-.]\d)/gu, (m, cur: string | undefined, neg: string, a: string, f: string | undefined) => {
+    const out = toWesternDigits(s).replace(/(₹\s?)?(?<![\p{L}\p{N}_.\/:-]|\+\d{1,3}[ -]?|\+\d{1,3}[ -]?\d{2,5}[ -]|\+(?=\d{11}))(-?)(\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d)|\d+)(\.\d+)?(?![\p{L}\p{N}_\/:]|[-.]\d)/gu, (m, cur: string | undefined, neg: string, a: string, f: string | undefined) => {
       let int = a.replace(/,/g, '');
       if (int.length < min) return m;
       int = int.replace(/^0+(?=\d)/, '');

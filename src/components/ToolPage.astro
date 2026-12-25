@@ -33,7 +33,7 @@ const job = task?.text[lang];
 const t = CHROME[lang];
 const hi = lang === 'hi' ? HI[base.slug] : undefined;
 // The same tool, with its words in the page's language.
-const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.description, steps: hi.steps, about: hi.about, faq: hi.faq, title: undefined } : { ...base, about: base.about ?? SEO[base.slug]?.about, steps: base.steps ?? SEO[base.slug]?.steps, faq: base.faq?.length ? base.faq : SEO[base.slug]?.faq, title: SEO[base.slug]?.title ?? base.title };
+const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.description, steps: hi.steps, about: hi.about, faq: hi.faq, title: undefined } : { ...base, about: base.about ?? SEO[base.slug]?.about, steps: base.steps ?? SEO[base.slug]?.steps, faq: (SEO[base.slug]?.faq?.length ?? 0) > (base.faq?.length ?? 0) ? SEO[base.slug]!.faq : base.faq, title: SEO[base.slug]?.title ?? base.title };
 const prefix = lang === 'hi' ? '/hi/tools/' : '/tools/';
 const names = lang === 'hi' ? Object.fromEntries(Object.entries(HI).map(([s, x]) => [s, x.name])) : {};
 const cat = CATEGORY_MAP[tool.category];

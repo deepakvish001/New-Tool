@@ -81,3 +81,57 @@ footer a { color: inherit; font-weight: 600; }
 
 .item.working .num, .item.working .pic, .item.working .btn { opacity: 0.4; transition: opacity 0.2s; }
 .item.working .btn { pointer-events: none; }
+
+.intro { list-style: none; margin: 0; padding: 4px 14px; border-radius: 22px; background: var(--card); }
+.intro li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 11px 0; align-items: baseline; }
+.intro li + li { border-top: 1.5px solid var(--line); }
+.intro b { font: 600 1.02rem 'Baloo 2', Mukta, sans-serif; color: var(--pink-ink); }
+.intro span { color: var(--soft); font-size: 0.92rem; }
+.chips.two { grid-template-columns: repeat(2, 1fr); }
+.chips.two span { min-height: 46px; }
+.item.small { grid-template-columns: 56px 1fr; align-items: center; }
+.item.small .pic { height: 56px; }
+.item.small .sub { margin: 0; }
+.item.small .name { padding-right: 34px; }
+.item.small.move .name, .item.small.move .sub { padding-right: 112px; }
+.moves { position: absolute; top: 8px; right: 46px; display: flex; gap: 4px; }
+.moves .btn { flex: none; width: 34px; min-height: 34px; padding: 0; border-radius: 11px; background: var(--field); font: 600 1rem/1 Mukta, sans-serif; }
+.moves .btn:disabled { opacity: 0.35; cursor: default; }
+.lock { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.lock p { flex: 1 0 100%; margin: 0; font-size: 0.92rem; }
+.lock input { flex: 1; min-width: 0; min-height: 42px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--field); color: var(--text); }
+.lock .btn { flex: none; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; max-height: 264px; overflow: auto; padding: 3px; margin: -3px; }
+.thumbs button { position: relative; height: 88px; padding: 3px; border: 2px solid transparent; border-radius: 12px; background: var(--field); cursor: pointer; display: grid; place-items: center; }
+.thumbs button:hover { border-color: var(--pink-deep); }
+.thumbs canvas { max-width: 100%; max-height: 78px; border-radius: 6px; display: block; }
+.thumbs button span { position: absolute; bottom: 5px; left: 5px; min-width: 22px; padding: 0 5px; border-radius: 7px; background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 600; line-height: 1.5; }
+.thumbs [aria-pressed='true'] { background: var(--pink); border-color: var(--pink-deep); }
+.thumbs [aria-pressed='true'] span { background: var(--pink-deep); color: #fff; }
+@media (prefers-color-scheme: dark) { .thumbs [aria-pressed='true'] span { color: #2b0f1d; } }
+#range { width: 130px; }
+#splits { margin-top: 8px; }
+#go:disabled { opacity: 0.5; cursor: default; }
+#go-hint { margin: 6px 2px 0; }
+#run { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+#run p { margin: 0; }
+progress { grid-row: 2; width: 100%; height: 12px; appearance: none; border: 0; border-radius: 6px; overflow: hidden; background: var(--field); }
+progress::-webkit-progress-bar { background: var(--field); }
+progress::-webkit-progress-value { background: var(--sun); transition: width 0.2s; }
+#cancel { grid-row: 1 / 3; grid-column: 2; }
+#out:empty, #others:empty { display: none; }
+#out .wide { margin-bottom: 8px; }
+.note { margin: 0 0 8px; font-size: 0.9rem; }
+.other { padding: 14px; border-radius: 20px; background: var(--card); position: relative; }
+.other + .other { margin-top: 8px; }
+.other .name { padding-right: 34px; }
+.other .x { top: 8px; right: 8px; background: var(--field); }
+.links { display: grid; gap: 6px; margin-top: 8px; }
+.links a { display: flex; align-items: center; min-height: 42px; padding: 6px 13px; border-radius: 13px; background: var(--field); color: inherit; font: 600 1rem 'Baloo 2', Mukta, sans-serif; text-decoration: none; }
+.links a:hover { background: var(--pink); color: var(--pink-ink); }
+.link { display: grid; place-items: center; text-decoration: none; color: inherit; }
+.note.bad { color: var(--bad); }
+.pic canvas { max-width: 100%; max-height: 100%; display: block; }
+.item.one .pic canvas { max-height: 160px; }
+.pic b { color: #6d2a49; font: 600 1rem 'Baloo 2', sans-serif; }
+.msg { white-space: pre-line; }

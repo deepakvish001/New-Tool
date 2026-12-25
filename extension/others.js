@@ -1,0 +1,56 @@
+// Files this panel does not change itself: which page on the website does. Hindi pages exist for those in HI.
+const SITE = 'https://tuloza.vercel.app';
+const HI = new Set(['video-compress', 'video-to-mp3', 'audio-trimmer', 'ai-speech-to-text', 'docx-to-pdf', 'heic-to-jpg']);
+const NAMES = {
+  'video-compress': ['Make the video smaller', 'वीडियो छोटा करें'],
+  'video-to-mp3': ['Video to MP3', 'वीडियो से MP3'],
+  'video-trim': ['Cut the video', 'वीडियो काटें'],
+  'video-to-gif': ['Video to GIF', 'वीडियो से GIF'],
+  'audio-to-mp3': ['Change to MP3', 'MP3 में बदलें'],
+  'audio-trimmer': ['Cut the audio', 'ऑडियो काटें'],
+  'ai-speech-to-text': ['Speech to text', 'आवाज़ से टेक्स्ट'],
+  'docx-to-pdf': ['Word to PDF', 'Word से PDF'],
+  'excel-to-pdf': ['Excel to PDF', 'Excel से PDF'],
+  'excel-to-csv': ['Excel to CSV', 'Excel से CSV'],
+  'excel-viewer': ['Open and read it', 'खोलकर देखें'],
+  'csv-to-excel': ['CSV to Excel', 'CSV से Excel'],
+  'csv-cleaner': ['Clean up the CSV', 'CSV साफ़ करें'],
+  'pptx-to-pdf': ['PowerPoint to PDF', 'PowerPoint से PDF'],
+  'heic-to-jpg': ['iPhone photo to JPG', 'iPhone फ़ोटो से JPG'],
+  'tiff-to-jpg': ['TIFF to JPG', 'TIFF से JPG'],
+  'zip-browser': ['See what is inside', 'अंदर क्या है देखें'],
+  'text-to-pdf': ['Text to PDF', 'टेक्स्ट से PDF'],
+  'markdown-to-pdf': ['Markdown to PDF', 'Markdown से PDF'],
+  'html-to-pdf': ['HTML to PDF', 'HTML से PDF'],
+  'json-formatter': ['Read and tidy the JSON', 'JSON साफ़ देखें'],
+  'json-to-excel': ['JSON to Excel', 'JSON से Excel'],
+  'xml-formatter': ['Read and tidy the XML', 'XML साफ़ देखें'],
+  'subtitle-editor': ['Edit the subtitles', 'सबटाइटल बदलें'],
+  'file-type-detector': ['Find out what this file is', 'फ़ाइल किस तरह की है जानें'],
+};
+const KINDS = [
+  ['mp4 mov mkv webm avi m4v 3gp mpg mpeg', 'video-compress video-to-mp3 video-trim video-to-gif'],
+  ['mp3 wav m4a ogg oga opus aac flac amr wma', 'audio-to-mp3 audio-trimmer ai-speech-to-text'],
+  ['docx', 'docx-to-pdf'],
+  ['xlsx xls xlsm ods', 'excel-to-pdf excel-to-csv excel-viewer'],
+  ['csv tsv', 'csv-to-excel csv-cleaner'],
+  ['pptx', 'pptx-to-pdf'],
+  ['heic heif hif', 'heic-to-jpg'],
+  ['tif tiff', 'tiff-to-jpg'],
+  ['zip', 'zip-browser'],
+  ['txt', 'text-to-pdf'],
+  ['md markdown', 'markdown-to-pdf'],
+  ['html htm', 'html-to-pdf'],
+  ['json', 'json-formatter json-to-excel'],
+  ['xml', 'xml-formatter'],
+  ['srt vtt', 'subtitle-editor'],
+].map(([ext, tools]) => [ext.split(' '), tools.split(' ')]);
+
+const extension = (name) => /\.([a-z0-9]{1,8})$/i.exec(name)?.[1].toLowerCase() ?? '';
+export const known = (name) => KINDS.some(([ext]) => ext.includes(extension(name)));
+/** Links for a file name: [{ text, href }], and whether the file type is one the site has a tool for. */
+export function toolsFor(name) {
+  const hindi = chrome.i18n.getUILanguage().startsWith('hi');
+  const tools = KINDS.find(([ext]) => ext.includes(extension(name)))?.[1] ?? ['file-type-detector'];
+  return tools.map((s) => ({ text: NAMES[s][hindi ? 1 : 0], href: `${SITE}${hindi && HI.has(s) ? '/hi' : ''}/tools/${s}/` }));
+}

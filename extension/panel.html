@@ -16,7 +16,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
         <span><strong data-t="dropTitle"></strong><small data-t="dropHint"></small></span>
       </button>
-      <input id="file" type="file" accept="image/*" multiple hidden />
+      <input id="file" type="file" multiple hidden />
 
       <section class="ask" id="ask" hidden>
         <p id="ask-text"></p>
@@ -24,27 +24,54 @@
       </section>
       <p class="msg" id="msg" role="alert" hidden></p>
 
+      <ul class="intro" id="intro">
+        <li><b data-t="photo"></b><span data-t="introPhoto"></span></li>
+        <li><b>PDF</b><span data-t="introPdf"></span></li>
+        <li><b data-t="other"></b><span data-t="introOther"></span></li>
+      </ul>
+
       <section id="list" aria-live="polite"></section>
       <button class="btn sun wide" id="all" type="button" hidden></button>
 
-      <form id="form" autocomplete="off">
-        <fieldset>
-          <legend data-t="fileSize"></legend>
-          <div class="chips" id="kbs"></div>
-          <label class="inline"><span data-t="ownLimit"></span><input id="kb" type="number" min="2" max="20000" inputmode="numeric" /><span>KB</span></label>
+      <form id="form" autocomplete="off" hidden>
+        <fieldset id="f-task">
+          <legend data-t="task"></legend>
+          <div class="chips two" id="tasks"></div>
         </fieldset>
-        <fieldset>
+        <fieldset id="f-pages">
+          <legend data-t="whichPages"></legend>
+          <div class="thumbs" id="thumbs"></div>
+          <label class="inline"><span data-t="pageNumbers"></span><input id="range" type="text" inputmode="text" placeholder="1-3, 5" /></label>
+          <div class="seg" id="splits"></div>
+        </fieldset>
+        <fieldset id="f-kb">
+          <legend id="kb-title"></legend>
+          <div class="chips" id="kbs"></div>
+          <label class="inline"><span data-t="ownLimit"></span><input id="kb" type="number" min="2" max="50000" inputmode="numeric" /><span>KB</span></label>
+        </fieldset>
+        <fieldset id="f-fmt">
           <legend data-t="format"></legend>
           <div class="seg" id="fmts"></div>
         </fieldset>
-        <fieldset>
+        <fieldset id="f-paper">
+          <legend data-t="paper"></legend>
+          <div class="seg" id="papers"></div>
+        </fieldset>
+        <fieldset id="f-dims">
           <legend data-t="pixels"></legend>
           <div class="seg" id="dims"></div>
           <label class="inline" id="max-row" hidden><span data-t="longest"></span><input id="max" type="number" min="16" max="10000" /><span>px</span></label>
           <div class="inline" id="exact-row" hidden><label><span class="vh" data-t="width"></span><input id="w" type="number" min="16" max="10000" /></label><span aria-hidden="true">×</span><label><span class="vh" data-t="height"></span><input id="h" type="number" min="16" max="10000" /></label><span>px</span></div>
         </fieldset>
+        <div id="go-row">
+          <button class="btn sun wide" id="go" type="submit"></button>
+          <p class="sub" id="go-hint" hidden></p>
+          <div id="run" hidden><p id="run-text" role="status"></p><progress id="bar" max="1"></progress><button class="btn plain" id="cancel" type="button" data-t="cancel"></button></div>
+        </div>
       </form>
 
+      <section id="out" aria-live="polite"></section>
+      <section id="others" aria-live="polite"></section>
     </main>
     <footer>
       <p data-t="local"></p>

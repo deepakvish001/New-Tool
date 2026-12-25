@@ -4,7 +4,7 @@ import { kindOf } from '../lib/kinds';
 import { loadIndex } from './search';
 
 const NEXT: Record<string, string[]> = {
-  pdf: ['pdf-compress', 'pdf-merge', 'pdf-sign', 'pdf-protect', 'pdf-page-numbers', 'pdf-watermark', 'pdf-to-images', 'pdf-organizer'],
+  pdf: ['pdf-compress', 'pdf-merge', 'pdf-sign', 'pdf-to-word', 'pdf-protect', 'pdf-page-numbers', 'pdf-watermark', 'pdf-to-images', 'pdf-organizer'],
   image: ['image-resizer-kb', 'image-compress', 'image-crop', 'images-to-pdf', 'ai-background-remover', 'image-watermark', 'photo-editor', 'image-convert'],
   csv: ['csv-studio', 'csv-to-excel', 'csv-to-json', 'csv-cleaner'],
   xlsx: ['excel-to-csv', 'excel-to-pdf', 'excel-viewer'],

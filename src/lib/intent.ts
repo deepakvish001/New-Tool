@@ -323,6 +323,7 @@ const TO_PDF: Record<string, [string, string]> = {
 const FROM_PDF: Record<string, [string, string]> = {
   jpg: ['pdf-to-jpg', 'Turn PDF pages into JPG photos'], photo: ['pdf-to-images', 'Turn PDF pages into images'], png: ['pdf-to-png', 'Turn PDF pages into PNG images'],
   webp: ['pdf-to-webp', 'Turn PDF pages into WebP images'], text: ['pdf-to-text', 'Get the text out of a PDF'], html: ['pdf-to-html', 'Turn a PDF into a web page'],
+  docx: ['pdf-to-word', 'Turn a PDF into a Word file'], excel: ['pdf-to-excel', 'Get the tables of a PDF into Excel'],
 };
 const PDF_JOBS: [string, string, string, string][] = [
   // words that must be there | other words allowed | tool | title

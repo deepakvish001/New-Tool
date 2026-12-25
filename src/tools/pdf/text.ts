@@ -12,7 +12,12 @@ async function readPages(files: File[], range: string, progress: (f: number, l: 
 }
 
 const scannedNote = () =>
-  notice('No text layer was found. This PDF is probably a scan (pictures of pages). Run it through an OCR (text recognition) tool first, then try again.', 'warn');
+  h(
+    'div',
+    { class: 'tk-col' },
+    notice('No text was found. This PDF is probably a scan, so its pages are pictures.', 'warn'),
+    h('div', null, h('a', { class: 'tk-btn', href: '/tools/pdf-ocr/' }, 'Read it with Scanned PDF to Text')),
+  );
 
 // ---------------------------------------------------------------------------
 const toText = fileTool({

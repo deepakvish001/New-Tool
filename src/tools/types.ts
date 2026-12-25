@@ -75,6 +75,8 @@ export interface ToolMeta {
   faq?: FaqItem[];
   /** Optional longer paragraph shown under the tool. */
   about?: string;
+  /** Fetches an engine or language data the first time it is used, so it does not work offline right away. */
+  downloads?: boolean;
   /** Needs a browser feature that may be missing (camera, microphone, screen capture...). */
   requires?: string;
 }

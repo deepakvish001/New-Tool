@@ -57,7 +57,7 @@ const kits = [
 const forms: HindiGroup = {
   id: 'india', icon: 'landmark', title: 'एग्ज़ाम और फ़ॉर्म', line: 'फ़ोटो, सिग्नेचर और उम्र सीमा, हर एग्ज़ाम के हिसाब से।', layout: 'live', live: 'exam', ...all('india'),
   art: [['signature-resizer', 'कागज़ की फ़ोटो से साफ़, छोटा सिग्नेचर।'], ['join-photo-signature', 'दोनों एक ही JPG में, तय KB के अंदर।']],
-  links: ['ssc-photo-signature-resizer', 'upsc-photo-signature-resizer', 'ibps-photo-signature-resizer', 'rrb-photo-signature-resizer', 'neet-photo-signature-resizer', 'jee-photo-signature-resizer', 'ctet-photo-signature-resizer', 'pan-card-photo-resizer', 'passport-seva-photo-india', 'photo-with-name-date', 'exam-age-calculator', 'exam-marks-calculator'],
+  links: ['ssc-photo-signature-resizer', 'upsc-photo-signature-resizer', 'ibps-photo-signature-resizer', 'rrb-photo-signature-resizer', 'neet-photo-signature-resizer', 'jee-photo-signature-resizer', 'ctet-photo-signature-resizer', 'pan-card-photo-resizer', 'passport-seva-photo-india', 'photo-with-name-date', 'exam-age-calculator', 'exam-marks-calculator', 'aadhaar-masker', 'id-card-print'],
 };
 const photos: HindiGroup = {
   id: 'images', icon: 'image', title: 'फ़ोटो', line: 'छोटी करें, काटें, बदलें और साफ़ करें।', layout: 'band', ...all('images'),
@@ -67,17 +67,17 @@ const photos: HindiGroup = {
 const pdf: HindiGroup = {
   id: 'pdf', icon: 'file-text', title: 'PDF', line: 'जोड़ें, बाँटें, साइन करें और साइज़ घटाएँ।', layout: 'lead', ...all('pdf'),
   art: [['pdf-merge', 'कई PDF अपने क्रम में लगाएँ और एक फ़ाइल सेव करें।'], ['pdf-sign', 'सिग्नेचर बनाएँ और सही जगह लगाएँ।'], ['pdf-compress', 'ईमेल और फ़ॉर्म के लिए छोटी फ़ाइल।'], ['pdf-to-jpg', 'हर पेज एक फ़ोटो बन जाता है।'], ['images-to-pdf', 'कई फ़ोटो से एक PDF।']],
-  links: ['pdf-size-for-forms', 'pdf-split', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'jpg-to-pdf', 'docx-to-pdf'],
+  links: ['pdf-to-word', 'pdf-to-excel', 'pdf-ocr', 'pdf-size-for-forms', 'pdf-split', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'jpg-to-pdf', 'docx-to-pdf'],
 };
 const money: HindiGroup = {
   id: 'utilities', icon: 'hand-coins', title: 'लोन और बचत', line: 'लोन लेने या पैसा लगाने से पहले पूरा हिसाब देखें।', layout: 'flip', live: 'emi',
   art: [['sip-calculator', 'हर महीने की SIP से कितना बन सकता है।'], ['gold-price-calculator', 'वज़न, मेकिंग चार्ज और GST के साथ पूरा बिल।']],
-  links: ['home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'simple-interest', 'compound-interest'],
+  links: ['byaj-calculator', 'home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'simple-interest', 'compound-interest'],
 };
 const shop: HindiGroup = {
   id: 'business', icon: 'store', title: 'दुकान, GST और टैक्स', line: 'बिल बनाएँ, QR लगाएँ और टैक्स का हिसाब रखें।', layout: 'band', ...all('business'),
   art: [['gst-invoice-generator', 'GSTIN और HSN कोड के साथ।'], ['upi-qr-generator', 'UPI ID और रकम वाला पेमेंट QR।'], ['invoice-generator', 'आपके लोगो वाला सादा बिल।'], ['qr-generator', 'लिंक, Wi-Fi या मेन्यू के लिए।']],
-  links: ['gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
+  links: ['salary-slip-maker', 'gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
 };
 const words: HindiGroup = {
   id: 'text', icon: 'languages', title: 'हिन्दी और टेक्स्ट', line: 'टाइप करें, फ़ॉन्ट बदलें और शब्द गिनें।', layout: 'half', ...all('text'),
@@ -87,17 +87,17 @@ const words: HindiGroup = {
 const papers: HindiGroup = {
   id: 'documents', icon: 'scroll-text', title: 'नौकरी और शादी', line: 'जानकारी भरें, तैयार पेज डाउनलोड करें।', layout: 'half', ...all('documents'),
   art: [['marriage-biodata-maker', 'हिन्दी या अंग्रेज़ी में, फ़ोटो और बॉर्डर के साथ।']],
-  links: ['resume-builder', 'cover-letter-builder', 'wedding-invitation-maker', 'certificate-maker'],
+  links: ['application-writer', 'rent-agreement-maker', 'resume-builder', 'cover-letter-builder', 'wedding-invitation-maker', 'certificate-maker'],
 };
 const daily: HindiGroup = {
   id: 'india', icon: 'calculator', title: 'ज़मीन, बिल और रोज़ का हिसाब', line: 'बीघा, तोला, बिजली का बिल और रोज़ के सवाल।', layout: 'live', live: 'rupees',
   art: [['land-area-converter-india', 'बीघा, कट्ठा और गुंठा से एकड़ और वर्ग फ़ुट।'], ['percentage-calculator', 'छूट, बढ़त और प्रतिशत एक जगह।']],
-  links: ['age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
+  links: ['daily-supply-tracker', 'whatsapp-chat-to-pdf', 'age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
 };
 const shelf: HindiGroup[] = [
   { id: 'education', icon: 'graduation-cap', title: 'पढ़ाई', line: 'नंबर, अटेंडेंस और CGPA।', layout: 'shelf', live: 'marks', ...all('education'), art: [], links: ['attendance-calculator', 'cgpa-to-percentage', 'marks-percentage-calculator'] },
   { id: 'health', icon: 'heart-pulse', title: 'सेहत', line: 'शरीर और खानपान के नंबर।', layout: 'shelf', art: [['water-intake-calculator', 'दिन भर में कितना पानी पीना चाहिए।']], links: ['bmi-calculator', 'bmr-calculator', 'pregnancy-due-date'] },
-  { id: 'media', icon: 'clapperboard', title: 'ऑडियो और वीडियो', line: 'काटें, रिकॉर्ड करें और बदलें।', layout: 'shelf', ...all('media'), art: [['audio-trimmer', 'गाने से रिंगटोन काट लें।']], links: ['voice-recorder', 'video-to-mp3', 'video-compress', 'screen-recorder', 'ai-speech-to-text'] },
+  { id: 'media', icon: 'clapperboard', title: 'ऑडियो और वीडियो', line: 'काटें, रिकॉर्ड करें और बदलें।', layout: 'shelf', ...all('media'), art: [['audio-trimmer', 'गाने से रिंगटोन काट लें।']], links: ['voice-recorder', 'video-to-mp3', 'video-compress', 'screen-recorder', 'video-status-splitter', 'ai-speech-to-text'] },
 ];
 // A Hindi tool that has no place yet goes to the everyday list, so that this page always links to all of them.
 const groups = [forms, photos, pdf, money, shop, words, papers, daily, ...shelf];

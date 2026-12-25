@@ -240,7 +240,7 @@ export default {
     faq: [
       { q: 'Why does the HTML not look like my PDF?', a: 'The aim is clean text with headings, not a copy of the page. To show the page exactly as it is, convert it to images.' },
       { q: 'What happens to numbered lists?', a: 'List lines are recognised, but they all come out as bullet points and the original numbers are dropped. Change ul to ol in the code if the numbers matter.' },
-      { q: 'Nothing was found in my PDF. Why?', a: 'It is most likely a scan, where the page is a photo. It needs text recognition (OCR) before there is any text to convert.' },
+      { q: 'Nothing was found in my PDF. Why?', a: 'It is most likely a scan, where the page is a photo. Read it with Scanned PDF to Text first.' },
     ],
   },
   'pdf-word-counter': {

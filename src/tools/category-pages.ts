@@ -76,7 +76,7 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
     heading: 'Document makers',
     intro: 'Resumes, biodata, invitations, certificates, menus and planners. Pick a layout, fill it in and save a PDF or picture.',
     pictures: ['marriage-biodata-maker', 'resume-builder', 'certificate-maker', 'job-application-kit', 'wedding-invitation-maker', 'calendar-maker'],
-    chips: [{ label: 'Often used', list: ['cover-letter-builder|Cover letter', 'poster-maker|Poster', 'business-card-maker|Business card', 'restaurant-menu-maker|Menu', 'daily-planner-maker|Daily planner'] }],
+    chips: [{ label: 'Often used', list: ['application-writer|Application', 'rent-agreement-maker|Rent agreement', 'salary-slip-maker|Salary slip', 'cover-letter-builder|Cover letter', 'poster-maker|Poster', 'business-card-maker|Business card', 'restaurant-menu-maker|Menu', 'daily-planner-maker|Daily planner'] }],
   },
   files: {
     heading: 'File tools',
@@ -88,7 +88,7 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
     heading: 'Business tools',
     intro: 'Bills, quotes and receipts as PDF. Margins, break-even and cash flow. Ad results, project plans and price tags.',
     pictures: ['shop-kit', 'invoice-generator', 'gst-invoice-generator', 'profit-margin', 'gantt-chart-maker', 'price-tag-maker'],
-    chips: [{ label: 'Often used', list: ['quote-generator|Quotation', 'receipt-generator|Receipt', 'break-even-calculator|Break-even', 'gst-calculator|GST', 'logo-maker|Logo'] }],
+    chips: [{ label: 'Often used', list: ['quote-generator|Quotation', 'receipt-generator|Receipt', 'salary-slip-maker|Salary slip', 'break-even-calculator|Break-even', 'gst-calculator|GST', 'logo-maker|Logo'] }],
   },
   data: {
     heading: 'Data tools',
@@ -233,6 +233,6 @@ export const liveOf = (id: CategoryId, lang: 'en' | 'hi') => (lang === 'hi' ? HI
 export const HI_GROUPS: Record<string, string> = {
   'Exam and form photos': 'एग्ज़ाम और फ़ॉर्म की फ़ोटो', 'Tax and GST': 'टैक्स और GST', 'Loans and EMI': 'लोन और EMI', 'Savings and investing': 'बचत और निवेश', 'Land and measures': 'ज़मीन और नाप', 'Hindi and Indian languages': 'हिन्दी लिखना और बदलना', 'ID and code checks': 'नंबर की जाँच', 'Documents and payments': 'कागज़ात और पेमेंट', 'Time in India and abroad': 'भारत और विदेश का समय',
   'Edit and fix': 'सुधारना और काटना', 'Compress and resize': 'साइज़ कम करना', Convert: 'फ़ॉर्मैट बदलना', 'Remove and extract': 'हटाना और निकालना', 'Combine and lay out': 'कई फ़ोटो एक साथ', 'Icons, stickers and graphics': 'स्टिकर और पासपोर्ट फ़ोटो',
-  'Edit and sign': 'सिग्नेचर और पेज नंबर', 'Organise pages': 'पेज जोड़ना और अलग करना', 'Convert to PDF': 'PDF बनाना', 'Convert from PDF': 'PDF से फ़ोटो', Compress: 'साइज़ कम करना', 'Protect and unlock': 'पासवर्ड लगाना और हटाना',
-  'Loans and savings': 'लोन और बचत', 'Everyday money': 'रोज़ का हिसाब', 'Units and numbers': 'यूनिट और नंबर', 'Date and time': 'तारीख और उम्र', 'QR and barcodes': 'QR और बारकोड', 'Invoices and documents': 'बिल और कागज़ात', 'Profit and pricing': 'कीमत और मुनाफ़ा',
+  'Edit and sign': 'सिग्नेचर और पेज नंबर', 'Organise pages': 'पेज जोड़ना और अलग करना', 'Convert to PDF': 'PDF बनाना', 'Convert from PDF': 'PDF से Word, Excel और फ़ोटो', Compress: 'साइज़ कम करना', 'Protect and unlock': 'पासवर्ड लगाना और हटाना',
+  'Applications and agreements': 'एप्लिकेशन और एग्रीमेंट', 'Loans and savings': 'लोन और बचत', 'Everyday money': 'रोज़ का हिसाब', 'Units and numbers': 'यूनिट और नंबर', 'Date and time': 'तारीख और उम्र', 'QR and barcodes': 'QR और बारकोड', 'Invoices and documents': 'बिल और कागज़ात', 'Profit and pricing': 'कीमत और मुनाफ़ा',
 };

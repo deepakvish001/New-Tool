@@ -135,6 +135,8 @@ const jsonLd = [
   crumbsLd(Astro.site, [[t.home, lang === 'hi' ? '/hi/' : '/'], ...(catPath === '/hi/' ? [] : [[catName, catPath] as [string, string]]), [tool.name, toolPath], ...(job ? [[job.label, here] as [string, string]] : [])]),
   faqLd(faq),
 ];
+// Modules that run on ffmpeg or tesseract, which come from a CDN the first time.
+const FETCHES = new Set(['video-edit', 'video-trim', 'image-to-text']);
 ---
 <Base lang={lang} alternate={hiHere ? { en: enPath, hi: `/hi${enPath}` } : undefined} title={title} rawTitle={raw} description={description} image={cat.id} activeCategory={tool.category} crumbs={crumbs} jsonLd={jsonLd}>
   <div data-c={cat.id}>
@@ -155,7 +157,7 @@ const jsonLd = [
     <ul class="tool-facts">
       {kindLabel && <li><Icon name="file" /> {t.opens} {kindLabel}</li>}
       <li><Icon name="shield-check" /> {t.device}</li>
-      <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : t.offline}</li>
+      <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : tool.downloads || FETCHES.has(tool.module ?? tool.slug) ? t.engine : t.offline}</li>
       {tool.requires && <li><Icon name="info" /> {t.needs}: {tool.requires}</li>}
     </ul>
 

@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { TOOL_MAP, CATEGORY_MAP } from '../../tools/registry';
+import { HI } from '../../i18n/hi';
+
+const GROUPS: [string, string[]][] = [
+  ['एग्ज़ाम और फ़ॉर्म की फ़ोटो', ['exam-form-kit', 'ssc-photo-signature-resizer', 'upsc-photo-signature-resizer', 'ibps-photo-signature-resizer', 'rrb-photo-signature-resizer', 'neet-photo-signature-resizer', 'jee-photo-signature-resizer', 'ctet-photo-signature-resizer', 'pan-card-photo-resizer', 'passport-seva-photo-india', 'signature-resizer', 'join-photo-signature', 'photo-with-name-date', 'exam-age-calculator', 'exam-marks-calculator']],
+  ['फ़ोटो', ['image-resizer-kb', 'image-compress', 'image-resize', 'image-crop', 'image-convert', 'jpg-to-png', 'png-to-jpg', 'heic-to-jpg', 'passport-photo-maker', 'ai-background-remover', 'image-to-text', 'document-scanner', 'whatsapp-sticker-maker', 'photo-grid-printer']],
+  ['PDF', ['pdf-merge', 'pdf-compress', 'pdf-split', 'pdf-sign', 'images-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'pdf-size-for-forms', 'docx-to-pdf']],
+  ['दुकान, GST और टैक्स', ['shop-kit', 'gst-calculator', 'gst-invoice-generator', 'invoice-generator', 'upi-qr-generator', 'qr-generator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'rupees-in-words']],
+  ['लोन और बचत', ['emi-calculator', 'home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'gold-price-calculator', 'simple-interest', 'compound-interest']],
+  ['हिन्दी और टेक्स्ट', ['hindi-typing', 'krutidev-to-unicode', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test']],
+  ['नौकरी, शादी और काग़ज़ात', ['job-application-kit', 'resume-builder', 'cover-letter-builder', 'marriage-biodata-maker', 'wedding-invitation-maker', 'certificate-maker']],
+  ['ज़मीन, हिसाब और रोज़ के काम', ['land-area-converter-india', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'age-calculator', 'percentage-calculator', 'discount-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'number-to-words', 'bike-mileage-calculator', 'password-generator']],
+  ['पढ़ाई और सेहत', ['attendance-calculator', 'marks-percentage-calculator', 'cgpa-to-percentage', 'bmi-calculator', 'bmr-calculator', 'water-intake-calculator', 'pregnancy-due-date']],
+  ['ऑडियो और वीडियो', ['voice-recorder', 'audio-trimmer', 'video-to-mp3', 'video-compress', 'screen-recorder', 'ai-speech-to-text']],
+];
+const groups = GROUPS.map(([name, slugs]) => ({ name, list: slugs.filter((s) => HI[s] && TOOL_MAP[s]) })).filter((g) => g.list.length);
+const all = groups.flatMap((g) => g.list);
+const data = all.map((s) => [s, HI[s].name, HI[s].description, [...HI[s].keywords, TOOL_MAP[s].name].join(' ')]);
+const pageUrl = new URL('/hi/', Astro.site).toString();
+---
+<Base lang="hi" alternate={{ en: '/', hi: '/hi/' }} title={`Tuloza हिन्दी: ${all.length} मुफ़्त ऑनलाइन टूल`} rawTitle description="फ़ोटो का साइज़ कम करें, PDF जोड़ें, GST और EMI निकालें, रिज़्यूमे और बायोडाटा बनाएँ। सब मुफ़्त, फ़ाइल कहीं अपलोड नहीं होती।" jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tuloza', inLanguage: 'hi', url: pageUrl }}>
+  <div class="container">
+    <section class="hero" style="min-height:0">
+      <div class="hero-main">
+        <h1>काम बताइए, टूल हाज़िर है</h1>
+        <p class="lead">हिन्दी या हिंग्लिश में लिखिए। फ़ाइल आपके फ़ोन या कंप्यूटर से बाहर नहीं जाती।</p>
+        <div class="finder">
+          <div class="finder-row"><Icon name="search" /><input type="search" data-hi-find placeholder="फ़ोटो को 50 KB करो" aria-label="आपको क्या काम करना है?" autocomplete="off" spellcheck="false" /></div>
+          <div class="finder-out" data-hi-out aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+    {groups.map((g) => (
+      <section class="section cv">
+        <div class="section-head"><h2>{g.name}</h2></div>
+        <div class="tool-grid">
+          {g.list.map((s) => { const t = TOOL_MAP[s]; const c = CATEGORY_MAP[t.category]; return (
+            <a class="tool-card" href={`/hi/tools/${s}/`} style={`--cat:${c.color}`}>
+              <span class="tile"><Icon name={t.icon ?? c.icon} /></span>
+              <span class="t-body"><span class="t-name">{HI[s].name}</span><span class="t-desc">{HI[s].description}</span></span>
+            </a>
+          ); })}
+        </div>
+      </section>
+    ))}
+    <p class="empty-state" style="margin-top:56px">बाकी 1,200 से ज़्यादा टूल अभी अंग्रेज़ी में हैं। <a href="/all-tools/">सारे टूल देखें</a></p>
+  </div>
+  <script type="application/json" id="hi-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</Base>
+<script>
+  import { understand } from '../../lib/intent';
+  import { presetQuery } from '../../lib/preset';
+  const rows: [string, string, string, string][] = JSON.parse(document.getElementById('hi-data')!.textContent!);
+  const input = document.querySelector<HTMLInputElement>('[data-hi-find]')!;
+  const out = document.querySelector<HTMLElement>('[data-hi-out]')!;
+  const plain = (s: string) => s.toLowerCase().normalize('NFC').replace(/\u093c/g, '');
+  const row = (href: string, name: string, desc: string, job = false) => {
+    const a = document.createElement('a');
+    a.className = 'palette-item' + (job ? ' do-it' : '');
+    a.href = href;
+    const b = document.createElement('span');
+    b.className = 'p-body';
+    for (const [cls, text] of [['p-name', name], ['p-desc', desc]]) {
+      const s = document.createElement('span');
+      s.className = cls;
+      s.style.display = 'block';
+      s.textContent = text;
+      b.append(s);
+    }
+    a.append(b);
+    return a;
+  };
+  const STOP = new Set('ka ki ke ko karo karna kaise me mein se का की के को करो करना करें कैसे में से'.split(' '));
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    out.hidden = !q;
+    if (!q) return;
+    const words = plain(q).split(/\s+/).filter((w) => !STOP.has(w));
+    const hits = rows
+      .map((r) => ({ r, s: words.reduce((n, w) => n + (plain(r[1]).includes(w) ? 3 : plain(r[3]).includes(w) ? 2 : plain(r[2]).includes(w) ? 1 : 0), 0) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 7);
+    const list = understand(q).map((j) => {
+      const known = rows.find((r) => r[0] === j.slug);
+      return row(`${known ? '/hi' : ''}/tools/${j.slug}/${presetQuery(j.set)}`, known ? known[1] : j.title, known ? Object.values(j.set).join(' · ') || known[2] : '', true);
+    });
+    list.push(...hits.map(({ r }) => row(`/hi/tools/${r[0]}/`, r[1], r[2])));
+    if (!list.length) {
+      const p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = 'यह टूल अभी हिन्दी में नहीं मिला। छोटा शब्द लिखकर देखें, जैसे "फ़ोटो" या "लोन"।';
+      out.replaceChildren(p);
+    } else out.replaceChildren(...list);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') out.querySelector('a')?.click();
+  });
+</script>

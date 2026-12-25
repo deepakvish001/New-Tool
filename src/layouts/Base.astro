@@ -78,6 +78,8 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={lang === 'hi' ? '/hi/' : '/'} aria-label={`${SITE.name} home`}><Logo /></a>
+        {lang === 'hi' && <a class="nav-link hide-sm" href="/hi/">सभी हिन्दी टूल</a>}
+        {lang === 'en' && <>
         <button class="nav-link hide-sm" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega">
           Tools <Icon name="chevron-down" class="chev" />
         </button>
@@ -85,7 +87,8 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
         <a class="nav-link hide-sm nav-extra" href="/ai/" aria-current={cur('ai')}>AI</a>
         <a class="nav-link hide-sm nav-extra" href="/documents/" aria-current={cur('documents')}>Documents</a>
         <a class="nav-link hide-sm nav-extra" href="/all-tools/" aria-current={activeNav === 'all' ? 'page' : undefined}>All tools</a>
-        <button class="header-search" type="button" data-open-palette aria-label="Search tools">
+        </>}
+        <button class="header-search" type="button" hidden={lang === 'hi'} data-open-palette aria-label="Search tools">
           <Icon name="search" />
           <span class="label">Search {total} tools</span>
           <kbd class="kbd-hint">Ctrl K</kbd>
@@ -100,7 +103,7 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
           </button>
         </div>
       </div>
-      <nav class="mega" id="mega" aria-label="Tool categories" hidden>
+      {lang === 'en' && <nav class="mega" id="mega" aria-label="Tool categories" hidden>
         <div class="wrap" style="height:auto;display:block">
           <div class="mega-grid">
             {SECTIONS.map((s) => (
@@ -114,11 +117,14 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
             ))}
           </div>
         </div>
-      </nav>
+      </nav>}
     </header>
     <main id="main" class="main"><slot /></main>
     <footer class="site-footer">
       <div class="wrap">
+        {lang === 'hi' ? (
+          <p>मुफ़्त टूल, बिना अकाउंट और बिना वॉटरमार्क। फ़ाइलें आपके डिवाइस पर ही रहती हैं। <a href="/privacy/">प्राइवेसी (अंग्रेज़ी में)</a></p>
+        ) : (
         <div class="footer-grid">
           <div>
             <a class="brand" href="/" aria-label={`${SITE.name} home`}><Logo /></a>
@@ -140,15 +146,24 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
             </ul>
           </div>
         </div>
+        )}
         <p class="footer-note">© {year} {SITE.name}</p>
       </div>
     </footer>
+    {lang === 'en' ? (
     <nav class="mobile-nav" aria-label="Main">
       <a href="/"><Icon name="house" /><span>Home</span></a>
       <a href="/all-tools/"><Icon name="layout-grid" /><span>Browse</span></a>
       <button type="button" data-open-palette><Icon name="search" /><span>Search</span></button>
       <a href="/favorites/"><Icon name="star" /><span>Saved</span></a>
     </nav>
+    ) : (
+    <nav class="mobile-nav" style="grid-template-columns:repeat(3,1fr)" aria-label="मुख्य">
+      <a href="/hi/"><Icon name="house" /><span>होम</span></a>
+      <a href="/favorites/"><Icon name="star" /><span>पसंदीदा</span></a>
+      <a href={alternate?.en ?? '/'}><Icon name="globe" /><span>English</span></a>
+    </nav>
+    )}
     <style is:global>
       [data-theme='light'] .when-dark,
       [data-theme='dark'] .when-light {

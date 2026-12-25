@@ -39,6 +39,11 @@ const india = [
   link('gst-invoice-generator', 'GST invoice'),
   link('rent-receipt-generator', 'Rent receipts for HRA'),
 ].filter((x) => x !== null);
+const kits = [
+  { slug: 'exam-form-kit', title: 'Exam form kit', text: 'Photo, signature and documents, each in the size your form asks for. One ZIP at the end.' },
+  { slug: 'shop-kit', title: 'Shop kit', text: 'Bills with UPI QR, udhaar khata, price tags and the day\'s total, kept on your phone.' },
+  { slug: 'job-application-kit', title: 'Job application kit', text: 'Resume, cover letter and certificates in one PDF, checked before you send it.' },
+].filter((k) => TOOL_MAP[k.slug]);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -84,6 +89,20 @@ const jsonLd = {
       <div class="section-head"><h2>Pick up where you left off</h2><a href="/favorites/">Favorites</a></div>
       <div class="tool-grid" data-mine-grid></div>
     </section>
+
+    {kits.length > 0 && (
+      <section class="section">
+        <div class="section-head"><div><h2>Finish the whole job</h2></div></div>
+        <div class="kits">
+          {kits.map((k) => { const t = TOOL_MAP[k.slug]; return (
+            <a class="kit" href={`/tools/${k.slug}/`} style={`--cat:${CATEGORY_MAP[t.category].color}`}>
+              <span class="tile"><Icon name={t.icon ?? 'circle'} /></span>
+              <h3>{k.title}</h3><p>{k.text}</p>
+            </a>
+          ); })}
+        </div>
+      </section>
+    )}
 
     <section class="section">
       <div class="section-head"><h2>Good places to start</h2><a href="/all-tools/">See all {total}</a></div>

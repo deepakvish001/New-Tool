@@ -76,7 +76,66 @@ const htmlFormatter = textTool({
 });
 
 // ---------------------------------------------------------------------------
-const BLOCK = 'html|head|body|div|p|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|section|article|header|footer|nav|main|aside|h[1-6]|meta|link|title|base|br|hr|form|fieldset|legend|select|option|optgroup|figure|figcaption|blockquote|dl|dt|dd|address|details|summary|dialog|template|noscript|iframe|video|audio|source|track|canvas|svg|!doctype';
+const CSS_HOLD = `"(?:\\\\[\\s\\S]|[^"\\\\])*"|'(?:\\\\[\\s\\S]|[^'\\\\])*'|url\\(\\s*[^"'\\s)](?:\\\\[\\s\\S]|[^)\\\\])*\\)`;
+const CSS_COMMENT = '\\/\\*[\\s\\S]*?(?:\\*\\/|$)';
+
+/** Cut a stylesheet after each top-level rule. */
+function cssStatements(src: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (const m of src.matchAll(new RegExp(`${CSS_COMMENT}|${CSS_HOLD}|\\\\[\\s\\S]|[{};]`, 'gi'))) {
+    if (m[0] === '{') depth++;
+    else if (m[0] === '}') depth = Math.max(0, depth - 1);
+    else if (m[0] !== ';') continue;
+    if (depth || m[0] === '{') continue;
+    out.push(src.slice(from, m.index + 1));
+    from = m.index + 1;
+  }
+  if (src.slice(from).trim()) out.push(src.slice(from));
+  return out;
+}
+
+/** Remove only comments and spaces, for rules csso cannot read. */
+function squeezeCss(src: string, keepLicense: boolean): string {
+  const held: string[] = [];
+  return src
+    .replace(new RegExp(`(${CSS_COMMENT})|${CSS_HOLD}`, 'gi'), (m, comment, at: number) => {
+      if (comment && !(keepLicense && m.startsWith('/*!'))) return /[\s{};:,]/.test(src[at - 1] ?? ' ') || /[\s{};:,]/.test(src[at + m.length] ?? ' ') ? '' : '/**/';
+      return `\u0000${held.push(m) - 1}\u0000`;
+    })
+    .replace(/\s+/g, ' ')
+    .replace(/ ?([{};,]) ?/g, '$1')
+    .replace(/: (?![;}])/g, ':')
+    .replace(/ !important/gi, '!important')
+    .replace(/;+}/g, '}')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)])
+    .trim();
+}
+
+/** csso drops nested rules and media queries like (width >= 600px), so those rules only lose their spaces. */
+async function minifyCss(src: string, opts: { restructure?: boolean; comments?: 'exclamation' | false } = {}): Promise<string> {
+  const mod: any = await import('csso');
+  const csso = mod.minify ? mod : mod.default;
+  const reads = (css: string) => {
+    let ok = true;
+    csso.syntax.parse(css, { onParseError: () => (ok = false) });
+    return ok;
+  };
+  if (reads(src)) return csso.minify(src, opts).css;
+  const parts: { css: string; ok: boolean }[] = [];
+  for (const css of cssStatements(src)) {
+    const ok = reads(css);
+    const last = parts[parts.length - 1];
+    if (last?.ok && ok) last.css += css;
+    else parts.push({ css, ok });
+  }
+  return parts.map((p) => (p.ok ? csso.minify(p.css, opts).css : squeezeCss(p.css, opts.comments !== false))).filter(Boolean).reduce((a, b) => a + (/[^;}]$/.test(a) ? ';' : '') + b, '');
+}
+
+// ---------------------------------------------------------------------------
+// svg, select, iframe, video, audio and canvas sit in a line of text, so the spaces around them stay.
+const BLOCK = 'html|head|body|div|p|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|section|article|header|footer|nav|main|aside|h[1-6]|meta|link|title|base|br|hr|form|fieldset|legend|option|optgroup|figure|figcaption|blockquote|dl|dt|dd|address|details|summary|dialog|template|noscript|source|track|!doctype';
 const BLOCK_RE = new RegExp(`\\s*(<\\/?(?:${BLOCK})\\b[^>]*>)\\s*`, 'gi');
 
 export async function minifyHtml(src: string, o: OptionValues): Promise<string> {
@@ -111,8 +170,7 @@ export async function minifyHtml(src: string, o: OptionValues): Promise<string> 
     const st = /^(<style\b[^>]*>)([\s\S]*?)(<\/style\s*>)$/i.exec(b);
     if (st && o.css && st[2].trim()) {
       try {
-        const csso: any = await import('csso');
-        b = st[1] + (csso.minify ?? csso.default.minify)(st[2]).css + st[3];
+        b = st[1] + (await minifyCss(st[2])) + st[3];
       } catch {
         /* keep */
       }
@@ -207,10 +265,8 @@ const cssMinifier = textTool({
   ],
   transform: async (s, o) => {
     if (!s.trim()) return '';
-    const csso: any = await import('csso');
-    const minify = csso.minify ?? csso.default?.minify;
     try {
-      return minify(s, { restructure: o.restructure, comments: o.comments ? 'exclamation' : false }).css;
+      return await minifyCss(s, { restructure: o.restructure, comments: o.comments ? 'exclamation' : false });
     } catch (e: any) {
       throw new Error(`CSS error${e.line ? ` at line ${e.line}, column ${e.column}` : ''}: ${e.message?.split('\n')[0] ?? e}`);
     }
@@ -242,7 +298,7 @@ const jsFormatter = textTool({
   transform: async (s, o) => {
     if (!s.trim()) return '';
     const b = await beautifier();
-    return b.js(s, {
+    const out: string = b.js(s, {
       ...indentOf(o),
       brace_style: o.brace,
       preserve_newlines: o.preserve,
@@ -254,6 +310,8 @@ const jsFormatter = textTool({
       end_with_newline: true,
       e4x: true,
     });
+    // js-beautify reads the ?: of a TypeScript optional field as a ternary.
+    return out.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`|\/\/.*|\/\*[\s\S]*?\*\/| \? :/g, (m) => (m === ' ? :' ? '?:' : m));
   },
   initial: SAMPLE_JS,
   mono: true,
@@ -266,7 +324,7 @@ const jsMinifier = textTool({
   options: [
     { key: 'compress', label: 'Compress (dead code, constants)', type: 'checkbox', default: true },
     { key: 'mangle', label: 'Shorten variable names', type: 'checkbox', default: true },
-    { key: 'module', label: 'ES module', type: 'checkbox', default: true, hint: 'Allows top-level names to be shortened' },
+    { key: 'module', label: 'ES module', type: 'checkbox', hint: 'Used by itself when the code has import or export. Unused top-level code is removed.' },
     { key: 'comments', label: 'Keep license comments (/*! … */, @license)', type: 'checkbox', default: true },
     { key: 'drop', label: 'Remove console.* calls', type: 'checkbox' },
     { key: 'ecma', label: 'Output syntax', type: 'select', options: [{ value: '2020', label: 'ES2020+' }, { value: '2015', label: 'ES2015' }, { value: '5', label: 'ES5' }], default: '2020' },
@@ -274,13 +332,20 @@ const jsMinifier = textTool({
   transform: async (s, o) => {
     if (!s.trim()) return '';
     const { minify } = await import('terser');
-    try {
-      const r = await minify(s, {
+    const run = (module: boolean) =>
+      minify(s, {
         compress: o.compress ? { drop_console: o.drop, passes: 2 } : false,
         mangle: o.mangle,
-        module: o.module,
+        module,
         ecma: Number(o.ecma) as any,
         format: { comments: o.comments ? 'some' : false },
+      });
+    try {
+      const isModule = o.module || /(?:^|[;}])\s*(?:import(?:\s+[\w$]|\s*[{*"'])|export(?:\s+[\w$]|\s*[{*]))/m.test(s);
+      // Code with a top-level await and no import or export only parses as a module.
+      const r = await run(isModule).catch((e) => {
+        if (isModule) throw e;
+        return run(true);
       });
       return r.code ?? '';
     } catch (e: any) {

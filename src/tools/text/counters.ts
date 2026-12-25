@@ -19,13 +19,17 @@ function live(o: { sample?: string; rows?: number; placeholder?: string; render:
   return (root, ctx) => {
     const ta = textarea({ rows: o.rows ?? 10, placeholder: o.placeholder ?? 'Type or paste your text here…', value: o.sample ?? '' });
     const out = h('div', { class: 'tk-col' });
-    const run = () => setChildren(out, ...o.render(ta.value));
-    ta.addEventListener('input', debounce(run, 120));
-    const [fi, ob] = openTextButton((t) => ((ta.value = t), run()));
+    // A text box turns Windows line endings into plain ones, so an opened file keeps its own text until it is edited.
+    let file: string | null = null;
+    const run = () => setChildren(out, ...o.render(file ?? ta.value));
+    const set = (t: string, own: string | null = null) => ((ta.value = t), (file = own), run());
+    const later = debounce(run, 120);
+    ta.addEventListener('input', () => ((file = null), later()));
+    const [fi, ob] = openTextButton((t) => set(t, t));
     root.append(
       stack(
         panel(
-          { title: o.title ?? 'Your text', actions: [o.sample ? button('Sample', { size: 'sm', variant: 'ghost', onClick: () => ((ta.value = o.sample!), run()) }) : null, fi, ob, button('', { size: 'sm', variant: 'ghost', icon: 'x', title: 'Clear', onClick: () => ((ta.value = ''), run(), ta.focus()) })].filter(Boolean) as HTMLElement[] },
+          { title: o.title ?? 'Your text', actions: [o.sample ? button('Sample', { size: 'sm', variant: 'ghost', onClick: () => set(o.sample!) }) : null, fi, ob, button('', { size: 'sm', variant: 'ghost', icon: 'x', title: 'Clear', onClick: () => (set(''), ta.focus()) })].filter(Boolean) as HTMLElement[] },
           ta,
           o.extraControls ? h('div', { style: 'margin-top:10px' }, o.extraControls) : null,
         ),
@@ -33,7 +37,7 @@ function live(o: { sample?: string; rows?: number; placeholder?: string; render:
       ),
     );
     (root as any)._rerun = run;
-    if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then((t) => ((ta.value = t), run()));
+    if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then((t) => set(t, t));
     else run();
   };
 }
@@ -68,7 +72,7 @@ const analyzer = live({
         { label: 'Avg. word length', value: ws.length ? fmt(r.chars / ws.length, 1) + ' chars' : '—' },
         { label: 'Avg. sentence length', value: ss.length ? fmt(ws.length / ss.length, 1) + ' words' : '—' },
         { label: 'Reading time', value: fmtTime(ws.length / 238) },
-        { label: 'Speaking time', value: fmtTime(ws.length / 140) },
+        { label: 'Speaking time', value: fmtTime(ws.length / 130) },
         { label: 'Lexical density', value: fmt(lexical * 100, 1) + '%' },
       ]),
       panel(
@@ -298,6 +302,8 @@ const wordFreq: ToolMount = (root, ctx) => {
 };
 
 // --- duplicate words ------------------------------------------------------------------------------
+// The same word two or more times in a row: "the the", "very very very".
+const DOUBLED = /\b([\p{L}\p{N}'’]+)(?:\s+\1)+\b/giu;
 const dupWords: ToolMount = (root, ctx) => {
   const minCount = input({ type: 'number', value: '2', attrs: { min: 2, style: 'max-width:90px' }, onInput: () => (root as any)._rerun?.() });
   const stop = checkbox('Ignore common words', { checked: true, onChange: () => (root as any)._rerun?.() });
@@ -307,7 +313,7 @@ const dupWords: ToolMount = (root, ctx) => {
     render: (t) => {
       const doubles: [number, number][] = [];
       const examples: string[] = [];
-      for (const m of t.matchAll(/\b([\p{L}\p{N}'’]+)(\s+)(\1)\b/giu)) {
+      for (const m of t.matchAll(DOUBLED)) {
         doubles.push([m.index!, m.index! + m[0].length]);
         examples.push(m[0].replace(/\s+/g, ' '));
       }
@@ -319,7 +325,7 @@ const dupWords: ToolMount = (root, ctx) => {
       }
       const min = Math.max(2, Number(minCount.value) || 2);
       const rep = [...counts].filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]);
-      const fixed = t.replace(/\b([\p{L}\p{N}'’]+)(\s+)(\1)\b/giu, '$1');
+      const fixed = t.replace(DOUBLED, '$1');
       return [
         statGrid([
           { label: 'Doubled words ("the the")', value: fmt(doubles.length), big: true },

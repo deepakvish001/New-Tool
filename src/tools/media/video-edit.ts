@@ -147,7 +147,8 @@ const rotate = videoEditTool({
     { key: 'fv', label: 'Flip vertically', type: 'checkbox', default: false },
     { key: 'audio', label: 'Keep sound', type: 'checkbox', default: true },
   ],
-  previewStyle: (o) => `rotate(${o.rot}deg) scale(${o.fh ? -1 : 1}, ${o.fv ? -1 : 1})${o.rot === '90' || o.rot === '270' ? ' scale(.6)' : ''}`,
+  // Same order as the export: turn first, then flip.
+  previewStyle: (o) => `scale(${o.fh ? -1 : 1}, ${o.fv ? -1 : 1}) rotate(${o.rot}deg)${o.rot === '90' || o.rot === '270' ? ' scale(.6)' : ''}`,
   plan: (v, o) => {
     const t = { rotate: Number(o.rot) as 0 | 90 | 180 | 270, flipH: o.fh, flipV: o.fv };
     if (!t.rotate && !t.flipH && !t.flipV) throw new Error('Choose a rotation or flip.');

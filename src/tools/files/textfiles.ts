@@ -313,7 +313,7 @@ const dataUri = fileTool({
   hint: 'Images, fonts, SVG, audio… · nothing is uploaded',
   options: [
     { key: 'mime', label: 'MIME type', type: 'text', default: '', placeholder: 'auto-detect', mono: true },
-    { key: 'svgUrl', label: 'Use URL-encoding for SVG/text (smaller than Base64)', type: 'checkbox', default: true },
+    { key: 'svgUrl', label: 'Use URL-encoding for SVG (smaller than Base64)', type: 'checkbox', default: true },
   ],
   run: async (files, o) => {
     const f = files[0];
@@ -322,11 +322,13 @@ const dataUri = fileTool({
     const det = detectBytes(head);
     let mime = String(o.mime || '').trim() || (det.by !== 'unknown' && !det.mime.startsWith('text/plain') ? det.mime.split(';')[0] : '') || f.type || 'application/octet-stream';
     if (/\.svg$/i.test(f.name) || det.ext === 'svg') mime = 'image/svg+xml';
-    const isText = /^text\/|svg\+xml|json|javascript|xml/.test(mime);
     let uri: string;
-    if (o.svgUrl && isText) {
+    // Only SVG may be shortened like this. Other text files are encoded byte for byte, so nothing in them changes.
+    const urlEncoded = o.svgUrl && mime === 'image/svg+xml';
+    if (urlEncoded) {
       const text = await f.text();
-      const enc = encodeURIComponent(text.replace(/\s+/g, ' ').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%22/g, "'");
+      let enc = encodeURIComponent(text.replace(/\s+/g, ' ').trim()).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/');
+      if (!text.includes("'")) enc = enc.replace(/%22/g, "'");
       uri = `data:${mime};charset=utf-8,${enc}`;
     } else {
       const raw = await readDataURL(f);
@@ -354,7 +356,7 @@ const dataUri = fileTool({
       stats: [
         { label: 'Data URI length', value: `${uri.length.toLocaleString('en-US')} chars`, big: true },
         { label: 'Original size', value: formatBytes(f.size) },
-        { label: 'Overhead', value: `${overhead >= 0 ? '+' : ''}${overhead}%`, hint: isText && o.svgUrl ? 'URL-encoded' : 'Base64 adds about 33%' },
+        { label: 'Overhead', value: `${overhead >= 0 ? '+' : ''}${overhead}%`, hint: urlEncoded ? 'URL-encoded' : 'Base64 adds about 33%' },
         { label: 'MIME type', value: mime },
       ],
       element: h(

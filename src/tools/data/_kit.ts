@@ -3,6 +3,7 @@
  * Small UI pieces that the global kit does not have, plus a scoped stylesheet.
  */
 import { h, button, icon, toast, copyText, type Child } from '../../lib/ui';
+import { toJson } from './_json';
 
 const injected = new Set<string>();
 /** Inject a stylesheet once per page. */
@@ -155,7 +156,7 @@ export function meter(frac: number, kind: '' | 'warn' | 'bad' = '') {
 
 /** Escape a CSV cell. */
 export function csvCell(v: unknown, delim = ',', quoteAll = false): string {
-  const s = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  const s = v === null || v === undefined ? '' : typeof v === 'object' ? toJson(v) : String(v);
   if (delim === '\t' && !quoteAll) return /[\t\r\n]/.test(s) || s.startsWith('"') ? '"' + s.replace(/"/g, '""') + '"' : s;
   if (quoteAll || s.includes(delim) || /["\r\n]/.test(s) || /^\s|\s$/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
   return s;
@@ -168,11 +169,13 @@ injectCss(
   `
 .dt-ed{display:flex;border:1px solid var(--border);border-radius:9px;background:var(--surface);overflow:hidden;min-height:200px}
 .dt-ed:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
-.dt-ed-gut{flex:0 0 auto;min-width:42px;padding:10px 8px 10px 6px;text-align:right;font-family:var(--mono);font-size:.86rem;line-height:1.5;color:var(--text-3);background:var(--surface-2);border-right:1px solid var(--border);overflow:hidden;white-space:pre;user-select:none;position:relative}
+.dt-ed-gut{flex:0 0 auto;min-width:42px;padding:10px 8px 10px 6px;text-align:right;font-family:var(--mono);font-size:.86rem;line-height:1.5;color:var(--text-3);background:var(--surface-2);border-right:1px solid var(--border);overflow:hidden;white-space:pre;-webkit-user-select:none;user-select:none;position:relative}
 .dt-ed-gut .err{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--danger) 22%,transparent);pointer-events:none}
 .dt-ed textarea{flex:1;border:0 !important;box-shadow:none !important;border-radius:0;resize:vertical;min-height:inherit;line-height:1.5 !important;white-space:pre;overflow:auto;background:var(--surface)}
 .dt-ed textarea:focus{box-shadow:none}
 .dt-ed textarea[readonly]{background:var(--surface-2)}
+/* iPhones zoom the page when a smaller text box is tapped. Layers that must line up change together. */
+@supports (-webkit-touch-callout:none){.dt-ed-gut,.dt-ed textarea{font-size:16px !important}}
 `,
 );
 
@@ -225,7 +228,7 @@ export function codeEditor(o: { value?: string; rows?: number; placeholder?: str
     }
   });
   queueMicrotask(() => (countLines(), sync()));
-  if ('ResizeObserver' in window) new ResizeObserver(() => sync()).observe(ta);
+  if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(sync)).observe(ta);
   return {
     el,
     ta,

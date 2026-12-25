@@ -5,6 +5,8 @@ import { cropToRatio } from './_a-presets';
 import { chips } from './_a-ui';
 
 const KB = 1024;
+/** Shortcut buttons under the options; they follow the target, also one typed by hand or set by the page. */
+let targets: ReturnType<typeof chips> | null = null;
 
 export default batchImageTool({
   options: [
@@ -36,15 +38,18 @@ export default batchImageTool({
       hint: 'Most forms only accept JPG.',
     },
   ],
+  onChange: (key, v) => {
+    if (key === 'kb' && targets) targets.value = String(v.kb);
+  },
   sideExtra: (api) =>
     h(
       'div',
       { class: 'tk-field' },
       h('span', { class: 'tk-label' }, 'Common targets'),
-      chips(
+      (targets = chips(
         [10, 20, 30, 50, 100, 200, 500, 1000].map((k) => ({ value: String(k), label: k >= 1000 ? `${k / 1000} MB` : `${k} KB` })),
-        { value: '50', onChange: (v) => api.set('kb', Number(v), true) },
-      ),
+        { value: String(api.values.kb), onChange: (v) => api.set('kb', Number(v), true) },
+      )),
     ),
   process: (src, o, info) => {
     if (o.dims === 'exact') {

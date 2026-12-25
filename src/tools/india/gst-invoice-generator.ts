@@ -22,6 +22,7 @@ import { STATE_OPTIONS, STATES, validateGSTIN } from './_validators';
 import { rupeesInWords } from './_words';
 import { inr } from './_fin';
 import { buildUpiUri, VPA_RE } from './_upi';
+import { pictureText } from '../pdf/_textpic';
 
 const GST_RATES = ['0', '0.25', '3', '5', '12', '18', '28', '40'];
 const UNITS = ['Nos', 'Pcs', 'Kg', 'g', 'Ltr', 'm', 'Box', 'Set', 'Hrs', 'Days', 'Month', 'Job'];
@@ -243,6 +244,9 @@ const mount: ToolMount = (root) => {
     if (!c.lines.length) throw new Error('Add at least one item.');
     const [{ jsPDF }, { default: autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')]);
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    // Hindi and other letters the PDF fonts do not have are drawn as pictures.
+    const allText = JSON.stringify([v, items]);
+    if (/[^\u0000-ÿ–—‘’“”•…]/.test(allText)) await pictureText(doc, allText);
     const W = doc.internal.pageSize.getWidth();
     const M = 12;
     const accent: [number, number, number] = [55, 48, 163];
@@ -285,7 +289,7 @@ const mount: ToolMount = (root) => {
       doc.text(k, W - M - 62, y + i * 5);
       doc.setTextColor(20);
       doc.setFont('helvetica', 'bold');
-      doc.text(val, W - M, y + i * 5, { align: 'right' });
+      doc.text(val, W - M - doc.getTextWidth(val), y + i * 5);
     });
     y = Math.max(y + 5 + sLines.length * 4.2, y + meta.length * 5) + 4;
 
@@ -428,12 +432,14 @@ const mount: ToolMount = (root) => {
     }
     // Signature box (right)
     doc.setFont('helvetica', 'bold');
-    doc.text(`For ${v.sName}`, W - M, blockY + 3, { align: 'right' });
+    const forName = `For ${v.sName}`;
+    doc.text(forName, W - M - doc.getTextWidth(forName), blockY + 3);
     doc.setFont('helvetica', 'normal');
     doc.setDrawColor(180);
     doc.line(W - M - 55, blockY + 24, W - M, blockY + 24);
     doc.setFontSize(8);
-    doc.text(v.sign ? `${v.sign} (Authorised signatory)` : 'Authorised signatory', W - M, blockY + 28, { align: 'right' });
+    const signed = v.sign ? `${v.sign} (Authorised signatory)` : 'Authorised signatory';
+    doc.text(signed, W - M - doc.getTextWidth(signed), blockY + 28);
     y = blockY + Math.max(41, 12 + bank.length * 4.2);
     if (String(v.terms || '').trim()) {
       doc.setFontSize(8.5);
@@ -518,7 +524,7 @@ const mount: ToolMount = (root) => {
       panel('Items', itemsBox),
       h('div', { class: 'tk-grid-2' }, panel('Payment & notes', extra.el), panel('Summary', summary, h('div', { style: 'margin-top:12px' }, warnings), h('div', { class: 'tk-row', style: 'margin-top:12px' }, dl, pv), h('div', { style: 'margin-top:10px' }, remember))),
       previewWrap,
-      notice('Your invoice is created entirely in your browser; nothing is uploaded. The PDF uses “Rs.” because standard PDF fonts have no ₹ symbol, and supports English (Latin) text. Check GST rates and invoice rules (Rule 46 of the CGST Rules) for your business.', 'info'),
+      notice('Your invoice is created entirely in your browser; nothing is uploaded. The PDF uses “Rs.” because standard PDF fonts have no ₹ symbol. Hindi and other scripts are printed as pictures, so they cannot be selected. Check GST rates and invoice rules (Rule 46 of the CGST Rules) for your business.', 'info'),
     ),
   );
   renderItems();

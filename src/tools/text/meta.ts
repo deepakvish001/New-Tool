@@ -388,7 +388,7 @@ export default defineTools('text', [
   {
     slug: 'extract-numbers',
     name: 'Number Extractor',
-    description: 'Extract all numbers from text, including decimals, negatives and 1,234 style numbers, with an optional sum.',
+    description: 'Extract all numbers from text, including decimals, negatives and amounts like 1,234 or 1,50,000, with an optional sum.',
     icon: 'binary',
     module: 'extract',
     keywords: ['find numbers', 'extract digits', 'sum numbers in text'],
@@ -509,7 +509,7 @@ export default defineTools('text', [
     slug: 'fancy-text-generator',
     steps: ['Type your text in the box.', 'Browse the styles or filter by group (bold, cursive, bubbles…).', 'Click a style to copy it.', 'Paste it into your bio, post, chat or game name.'],
     name: 'Fancy Text Generator',
-    description: 'Turn text into 40 copy-and-paste styles: bold, italic, cursive, gothic, bubble, small caps, upside down and more.',
+    description: 'Turn text into 42 copy-and-paste styles: bold, italic, cursive, gothic, bubble, small caps, upside down and more.',
     icon: 'sparkles',
     module: 'fancy',
     keywords: ['font generator', 'instagram fonts', 'cool text', 'stylish text', 'unicode fonts', 'aesthetic text', 'bio fonts'],

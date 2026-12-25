@@ -46,7 +46,7 @@ let audio: AudioContext | null = null;
 function ensureAudio() {
   try {
     audio ??= new AudioContext();
-    if (audio.state === 'suspended') void audio.resume();
+    if (audio.state !== 'running') void audio.resume();
   } catch {
     audio = null;
   }
@@ -345,8 +345,7 @@ const timer: ToolMount = (root, ctx) => {
     notify(`${name} finished`, 'Time is up!');
     playSound(st.sound);
     if (st.repeat && st.sound !== 'none') {
-      let n = 0;
-      ringing = setInterval(() => (++n > 40 ? stopAlarm() : playSound(st.sound)), 1500);
+      ringing = setInterval(() => playSound(st.sound), 1500);
     }
     setChildren(
       alarmBox,

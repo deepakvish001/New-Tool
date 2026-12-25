@@ -2,6 +2,7 @@
 import type { ToolMount } from '../types';
 import { h, stack, panel, button, textarea, checkbox, select, debounce, setChildren, table, copyText, toast, downloadText, readText, fmt } from '../../lib/ui';
 import { injectCss, openTextButton } from '../data/_kit';
+import { joinerNeeded } from './_text';
 
 injectCss(
   'ws-vis',
@@ -70,8 +71,12 @@ const mount: ToolMount = (root, ctx) => {
   const cZw = checkbox('Remove zero-width characters', { checked: true, onChange: () => run() });
   const cOdd = checkbox('Unusual spaces → normal space', { checked: true, onChange: () => run() });
   const out = textarea({ rows: 6, mono: true, readonly: true });
+  // A text box turns Windows line endings into plain ones, so the original text and the result are kept here.
+  let source: string | null = SAMPLE;
+  let cleaned = '';
+  const set = (t: string) => ((ta.value = t), (source = t), run());
   function run() {
-    const t = ta.value;
+    const t = source ?? ta.value;
     const frag = document.createDocumentFragment();
     const c = new Map<number, number>();
     const lines = t.split('\n');
@@ -101,19 +106,21 @@ const mount: ToolMount = (root, ctx) => {
     setChildren(counts, c.size ? table(['Character', 'Code', 'Count'], [...c].sort((a, b) => b[1] - a[1]).map(([k, n]) => [NAMES[k] ?? '?', 'U+' + k.toString(16).toUpperCase().padStart(4, '0'), fmt(n)])) : h('div', { class: 'tk-hint' }, 'No whitespace found.'));
     // clean
     let r = t;
-    if (cZw.input.checked) r = r.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '');
+    if (cZw.input.checked) r = r.replace(/[\u200b\u200e\u200f\u2060\ufeff\u00ad]/g, '').replace(/[\u200c\u200d]/g, (c, i, all) => (joinerNeeded(all, i) ? c : ''));
     if (cOdd.input.checked) r = r.replace(/[\u00a0 \u2000-\u200a\u202f\u205f\u3000\u3164\u2800]/g, ' ');
     if (cTabs.value !== 'keep') r = r.replace(/\t/g, ' '.repeat(Number(cTabs.value)));
     r = r.replace(/\r\n?/g, '\n');
     if (cTrail.input.checked) r = r.replace(/[ \t]+$/gm, '');
     if (cEol.value === 'crlf' || (cEol.value === 'keep' && /\r\n/.test(t))) r = r.replace(/\n/g, '\r\n');
+    cleaned = r;
     out.value = r;
   }
-  ta.addEventListener('input', debounce(run, 120));
-  const [fi, ob] = openTextButton((t) => ((ta.value = t), run()));
+  const later = debounce(run, 120);
+  ta.addEventListener('input', () => ((source = null), later()));
+  const [fi, ob] = openTextButton(set);
   root.append(
     stack(
-      panel({ title: 'Text', actions: [button('Sample', { size: 'sm', variant: 'ghost', onClick: () => ((ta.value = SAMPLE), run()) }), fi, ob, button('', { size: 'sm', variant: 'ghost', icon: 'x', title: 'Clear', onClick: () => ((ta.value = ''), run()) })] }, ta),
+      panel({ title: 'Text', actions: [button('Sample', { size: 'sm', variant: 'ghost', onClick: () => set(SAMPLE) }), fi, ob, button('', { size: 'sm', variant: 'ghost', icon: 'x', title: 'Clear', onClick: () => set('') })] }, ta),
       panel(
         { title: 'Visualized', actions: [trail] },
         view,
@@ -121,13 +128,13 @@ const mount: ToolMount = (root, ctx) => {
       ),
       panel('Whitespace characters found', counts),
       panel(
-        { title: 'Cleaned text', actions: [button('Copy', { size: 'sm', icon: 'copy', onClick: () => copyText(out.value).then(() => toast('Copied')) }), button('Download', { size: 'sm', icon: 'download', onClick: () => downloadText(out.value, 'cleaned.txt') })] },
+        { title: 'Cleaned text', actions: [button('Copy', { size: 'sm', icon: 'copy', onClick: () => copyText(cleaned).then(() => toast('Copied')) }), button('Download', { size: 'sm', icon: 'download', onClick: () => downloadText(cleaned, 'cleaned.txt') })] },
         h('div', { class: 'tk-options', style: 'margin-bottom:10px' }, h('div', { class: 'tk-field' }, cTabs), h('div', { class: 'tk-field' }, cEol), h('div', { class: 'tk-field is-check' }, cTrail), h('div', { class: 'tk-field is-check' }, cZw), h('div', { class: 'tk-field is-check' }, cOdd)),
         out,
       ),
     ),
   );
-  if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then((t) => ((ta.value = t), run()));
+  if (ctx.handoff.length) readText(ctx.handoff.splice(0)[0]).then(set);
   run();
 };
 export default mount;

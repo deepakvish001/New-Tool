@@ -16,9 +16,19 @@ let shared: AudioContext | null = null;
 export function audioCtx(): AudioContext {
   if (!AC) throw new Error('Your browser does not support the Web Audio API.');
   if (!shared || shared.state === 'closed') shared = new AC({ latencyHint: 'interactive' });
-  if (shared.state === 'suspended') void shared.resume().catch(() => {});
+  // iPhones also report "interrupted", for example after a phone call.
+  if (shared.state !== 'running') void shared.resume().catch(() => {});
   return shared;
 }
+/**
+ * Wait until an audio context runs. Firefox never answers when the computer has no sound output, and iPhones
+ * may not while a call is open, so give up after a moment instead of hanging. Returns whether it runs.
+ */
+export async function startAudio(ac: AudioContext): Promise<boolean> {
+  await Promise.race([ac.resume().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
+  return ac.state === 'running';
+}
+export const NO_SOUND = 'Your browser could not start its sound output, so the sound of this video cannot be read. Connect speakers or headphones, or turn the sound off in the settings, and try again.';
 /** Close the shared context when the tool unmounts. */
 export function releaseAudioOn(signal: AbortSignal) {
   signal.addEventListener('abort', () => {
@@ -566,7 +576,7 @@ export async function encodeOpus(input: AudioBuffer, kbps = 128, api: EncodeApi 
   head[9] = nch;
   new DataView(head.buffer).setUint16(10, preSkip, true);
   new DataView(head.buffer).setUint32(12, input.sampleRate, true);
-  const vendor = new TextEncoder().encode('Tuloza');
+  const vendor = new TextEncoder().encode('WebCodecs');
   const tags = new Uint8Array(8 + 4 + vendor.length + 4);
   tags.set(new TextEncoder().encode('OpusTags'), 0);
   new DataView(tags.buffer).setUint32(8, vendor.length, true);

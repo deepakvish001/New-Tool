@@ -1,7 +1,7 @@
 /** Math calculators: percentages, ratios, averages, primes, GCD/LCM, factorials, powers, logs, modulo, quadratics, fractions, roman numerals. */
 import { calcTool, textTool, type CalcResult } from '../../lib/factories';
 import { h, fmt, pct } from '../../lib/ui';
-import { isNum, dataTable, col, parseNumbers, bigText, injectStyle } from './_kit';
+import { isNum, dataTable, col, parseNumbers, joinThousands, bigText, injectStyle } from './_kit';
 import { formatResult } from './_expr';
 
 const bad = (msg: string): CalcResult => ({ error: msg });
@@ -285,7 +285,9 @@ function median(sorted: number[]) {
 const average = calcTool({
   fields: [{ key: 'nums', label: 'Numbers (separated by commas, spaces or new lines)', type: 'textarea', rows: 6, default: '12, 15, 15, 18, 21, 24, 30' }],
   compute: ({ nums }) => {
-    const xs = parseNumbers(nums);
+    const text = joinThousands(String(nums));
+    const joined = text !== String(nums);
+    const xs = parseNumbers(text);
     if (!xs.length) return bad('Enter some numbers.');
     const n = xs.length;
     const sum = xs.reduce((a, b) => a + b, 0);
@@ -311,7 +313,7 @@ const average = calcTool({
         { label: 'Harmonic mean', value: isNum(harm) ? f(harm) : '—' },
         { label: 'Std. deviation (population)', value: f(Math.sqrt(variance)) },
       ],
-      note: `Sorted: ${s.slice(0, 60).map((x) => f(x)).join(', ')}${n > 60 ? ' …' : ''}`,
+      note: `${joined ? 'Commas inside a number, as in 1,500, were read as thousands separators. ' : ''}Sorted: ${s.slice(0, 60).map((x) => f(x)).join(', ')}${n > 60 ? ' …' : ''}`,
     };
   },
 });
@@ -333,7 +335,8 @@ const weighted = calcTool({
     String(data)
       .split('\n')
       .forEach((line, i) => {
-        const nums = parseNumbers(line.replace(/%/g, ''));
+        const grouped = parseNumbers(joinThousands(line.replace(/%/g, '')));
+        const nums = grouped.length > 1 ? grouped : parseNumbers(line.replace(/%/g, ''));
         if (nums.length < 2) return;
         const label = line.replace(/[-+]?\d[\d.,%\s]*$/, '').replace(/[,;:\t]+\s*$/, '').trim() || `Item ${i + 1}`;
         rows.push({ label, v: nums[nums.length - 2], w: nums[nums.length - 1] });
@@ -609,7 +612,7 @@ const logarithm = calcTool({
     const r = Math.log(v.x) / Math.log(b);
     return {
       results: [
-        { label: `log${v.base === 'e' ? '' : '_' + bName}${v.base === 'e' ? ' ln' : ''}(${f(v.x)})`, value: f(r, 14), big: true },
+        { label: `${v.base === 'e' ? 'ln' : 'log_' + bName}(${f(v.x)})`, value: f(r, 14), big: true },
         { label: 'ln(x)', value: f(Math.log(v.x), 12) },
         { label: 'log₁₀(x)', value: f(Math.log10(v.x), 12) },
         { label: 'log₂(x)', value: f(Math.log2(v.x), 12) },

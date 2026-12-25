@@ -334,6 +334,17 @@ const countdown: ToolMount = (root, ctx) => {
   const extra = h('div', { class: 'tk-hint', style: 'text-align:center' });
   const done = h('div');
   let fired = false;
+  // Sound is only allowed after a tap, so get it ready on the first one.
+  let ac: AudioContext | null = null;
+  const unlock = () => {
+    try {
+      ac ??= new AudioContext();
+      if (ac.state !== 'running') void ac.resume();
+    } catch {
+      /* audio not available */
+    }
+  };
+  root.addEventListener('click', unlock);
   function target(): Date | null {
     const d = parseISODate(dateIn.value);
     const m = /^(\d{2}):(\d{2})/.exec(timeIn.value || '00:00');
@@ -370,16 +381,16 @@ const countdown: ToolMount = (root, ctx) => {
       fired = true;
       setChildren(done, notice(`${nameIn.value || 'The countdown'} has arrived!`, 'success'));
       try {
-        const ac = new AudioContext();
+        const ctx = (ac ??= new AudioContext());
         [0, 0.25, 0.5].forEach((dt) => {
-          const o = ac.createOscillator();
-          const g = ac.createGain();
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
           o.frequency.value = 880;
-          g.gain.setValueAtTime(0.2, ac.currentTime + dt);
-          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dt + 0.2);
-          o.connect(g).connect(ac.destination);
-          o.start(ac.currentTime + dt);
-          o.stop(ac.currentTime + dt + 0.22);
+          g.gain.setValueAtTime(0.2, ctx.currentTime + dt);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dt + 0.2);
+          o.connect(g).connect(ctx.destination);
+          o.start(ctx.currentTime + dt);
+          o.stop(ctx.currentTime + dt + 0.22);
         });
       } catch {
         /* audio not available */

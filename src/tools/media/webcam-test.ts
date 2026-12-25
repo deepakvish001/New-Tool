@@ -2,7 +2,7 @@
  * Webcam Test: preview, resolution and frame rate (reported + measured), capabilities, mirror, snapshot.
  */
 import type { ToolMount } from '../types';
-import { h, stack, panel, button, notice, checkbox, select, kv, setChildren, icon, statGrid, downloadBlob, canvasToBlob } from '../../lib/ui';
+import { h, stack, panel, button, notice, checkbox, select, kv, setChildren, icon, statGrid, downloadBlob, canvasToBlob, toggleFullscreen } from '../../lib/ui';
 import { deviceSelect, hasGetUserMedia, mediaError, stopStream, unsupportedNotice } from './_rec';
 import { ensureStyle } from './_style';
 
@@ -132,7 +132,7 @@ const mount: ToolMount = (root, ctx) => {
       downloadBlob(await canvasToBlob(c), `webcam-test-${video.videoWidth}x${video.videoHeight}.png`);
     },
   });
-  const fsBtn = button('Fullscreen', { icon: 'fullscreen', onClick: () => void stage.requestFullscreen?.().catch(() => {}) });
+  const fsBtn = button('Fullscreen', { icon: 'fullscreen', onClick: () => toggleFullscreen(stage) });
   const sync = () => {
     setChildren(startBtn, icon(stream ? 'square' : 'video'), h('span', null, stream ? 'Stop camera' : 'Test my camera'));
     snapBtn.disabled = fsBtn.disabled = !stream;

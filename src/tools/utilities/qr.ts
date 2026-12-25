@@ -24,6 +24,7 @@ import {
   copyText,
   debounce,
   segmented,
+  copyImage,
 } from '../../lib/ui';
 import { injectStyle } from './_kit';
 import { presets } from '../../lib/preset';
@@ -138,7 +139,7 @@ const FIELDS: Record<QrType, { k: string; label: string; type?: string; ph?: str
 };
 const DEFAULTS: Record<QrType, Fields> = {
   url: { url: 'https://example.com' },
-  text: { text: 'Hello from Tuloza!' },
+  text: { text: 'Hello!' },
   wifi: { ssid: 'MyHomeWiFi', pass: 'correct-horse-battery', sec: 'WPA', hidden: false },
   email: { to: 'hello@example.com', subject: 'Hi', body: '' },
   phone: { tel: '+15551234567' },
@@ -456,7 +457,7 @@ function qrStudio(types: QrType[], o: { card?: boolean; filename: string }): Too
                   img.onload = () => {
                     f.contentWindow!.focus();
                     f.contentWindow!.print();
-                    setTimeout(() => f.remove(), 2000);
+                    setTimeout(() => f.remove(), 60_000); // phones print later than they answer
                   };
                   img.src = url;
                   doc.body.append(img);
@@ -557,8 +558,7 @@ function qrStudio(types: QrType[], o: { card?: boolean; filename: string }): Too
       onClick: async () => {
         if (!matrix) return;
         try {
-          const blob = await canvasToBlob(drawCanvas(matrix, st, 1024, logo));
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          await copyImage(canvasToBlob(drawCanvas(matrix, st, 1024, logo)));
           toast('QR code copied as an image');
         } catch {
           toast('Your browser does not allow copying images', 'error');

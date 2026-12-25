@@ -146,7 +146,7 @@ export default defineTools('images', [
   {
     slug: 'image-optimizer',
     name: 'Image Optimizer',
-    description: 'One-click WebP conversion with smart quality: each image gets the smallest size that still looks the same.',
+    description: 'Make images smaller for websites: WebP with a quality picked for each image, and very large pictures scaled down.',
     icon: 'gauge',
     accepts: ['image'],
     keywords: ['optimize images', 'webp converter', 'website speed', 'page speed', 'smart compression', 'squoosh'],
@@ -294,7 +294,7 @@ export default defineTools('images', [
   {
     slug: 'image-compare',
     name: 'Image Compare',
-    description: 'Compare two images with a slider, side by side, onion skin or a difference view that highlights changed pixels.',
+    description: 'Compare two images with a slider, side by side, as an overlay, by blinking or in a difference view that marks changed pixels.',
     icon: 'git-compare',
     accepts: ['image'],
     keywords: ['compare images', 'image diff', 'spot the difference', 'before after', 'visual diff'],

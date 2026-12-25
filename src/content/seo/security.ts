@@ -73,7 +73,7 @@ export default {
   },
   'pin-generator': {
     about:
-      'People tend to pick birth years, 1234 or a repeated digit, and thieves try those first. This tool draws PINs of 4, 5, 6, 8, 10 or 12 digits at random and, with "Avoid weak PINs" ticked, skips well-known ones, straight sequences, repeated patterns and 4-digit years from 1900 to 2099. You can also ask for no repeated digits, or make up to 5,000 PINs at once for lockers, doors or member cards.',
+      'People tend to pick birth years, 1234 or a repeated digit, and thieves try those first. This tool draws PINs of 4 to 12 digits at random and, with "Avoid weak PINs" ticked, skips well-known ones, straight sequences, repeated patterns and 4-digit years from 1900 to 2099. You can also ask for no repeated digits, or make up to 5,000 PINs at once for lockers, doors or member cards.',
     steps: [
       'Choose the PIN length your card, phone or lock accepts.',
       'Leave "Avoid weak PINs" ticked, and tick "No repeated digits" only if the system demands it.',

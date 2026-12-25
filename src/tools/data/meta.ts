@@ -486,7 +486,7 @@ export default defineTools('data', [
   // ---------------------------------------------------------------- mock data
   {
     slug: 'mock-data-generator',
-    steps: ['Choose a dataset (users, orders, products…) and how many rows you need.', 'Pick the output format: JSON, CSV, SQL, TypeScript, JSON Lines or XML.', 'Set a seed to get the same data every time, or press Regenerate.', 'Copy or download the result.'],
+    steps: ['Choose a dataset (users, orders, products…) and how many rows you need.', 'Pick the output format: JSON, CSV, SQL, TypeScript, JSON Lines or XML.', 'Keep the seed to get the same data every time, or clear it and press Regenerate for new data.', 'Copy or download the result.'],
     module: 'mock',
     name: 'Mock Data Generator',
     description: 'Generate realistic fake users, orders, products, employees or transactions as JSON, CSV, SQL, TypeScript or XML.',

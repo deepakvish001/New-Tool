@@ -40,9 +40,18 @@ const mount: ToolMount = (root, ctx) => {
   });
 
   function setItems(next: PathFile[]) {
-    // Drop exact duplicates (same path)
-    const seen = new Set<string>();
-    items = next.filter((x) => (seen.has(x.path) ? false : (seen.add(x.path), true)));
+    // The same file added twice is dropped; a different file with the same name gets a number.
+    const seen = new Map<string, File>();
+    items = [];
+    for (const x of next) {
+      let path = x.path;
+      let k = 2;
+      const same = () => seen.get(path)?.size === x.file.size && seen.get(path)?.lastModified === x.file.lastModified;
+      while (seen.has(path) && !same()) path = x.path.replace(/(\.[^./]*)?$/, (ext) => ` (${k++})${ext}`);
+      if (seen.has(path)) continue;
+      seen.set(path, x.file);
+      items.push({ ...x, path });
+    }
     list.setItems(items);
     const total = items.reduce((s, x) => s + x.file.size, 0);
     stats.update([

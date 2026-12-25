@@ -15,7 +15,7 @@ export default {
     faq: [
       { q: 'Will my exact brand color be in the scale?', a: 'Yes, if "Keep my exact color in the scale" is ticked, which is the default. It lands on the step closest to its own lightness, which is not always 500. Changing hue shift or saturation moves it off the exact value.' },
       { q: 'What is the difference between a tint and a shade?', a: 'A tint is a color made lighter, a shade is one made darker. In a 50 to 950 scale the low numbers are tints and the high numbers are shades.' },
-      { q: 'Which steps should I use for text and backgrounds?', a: 'A common starting point is 50 or 100 for soft backgrounds, 500 or 600 for buttons and 800 or 900 for text. Hover over a swatch to read its contrast ratio against white and black.' },
+      { q: 'Which steps should I use for text and backgrounds?', a: 'A common starting point is 50 or 100 for soft backgrounds, 500 or 600 for buttons and 800 or 900 for text. Swatches marked AA are dark enough for white text, or for use as text on white. Hover over any swatch to read its contrast ratio against white and black.' },
     ],
   },
   'color-name-finder': {
@@ -73,13 +73,13 @@ export default {
       'Fourteen repeating patterns, from dots, stripes and checks to hexagons, scales and a blueprint grid. Set the colors, tile size, line thickness, rotation and opacity, or make the background transparent and lay the pattern over something else. The SVG stays sharp at any print size, the PNG goes up to 8000 px, and there is a single tile for design apps that repeat it themselves. Use it for packaging, slide backgrounds, scrapbook paper or a website.',
     faq: [
       { q: 'Is the pattern really seamless?', a: 'The single tile is, so its edges line up when repeated. A full-size PNG is cut at the size you choose, which can fall in the middle of a tile. To repeat a pattern, use the SVG tile.' },
-      { q: 'Why does the CSS version ignore my rotation?', a: 'A repeated CSS background tile cannot simply be turned. Rotation works in the SVG and PNG downloads. For slanted stripes in pure CSS, use the CSS pattern generator.' },
+      { q: 'Does rotation work in the CSS version?', a: 'Yes. A turned tile cannot be repeated by CSS, so the code then holds an SVG that fills the whole element and repeats the pattern inside. For slanted stripes without any SVG, use the CSS pattern generator.' },
       { q: 'Which file do I need for printing?', a: 'SVG if the print shop or your software accepts it, since it has no fixed resolution. Otherwise a PNG at 300 pixels per inch of the printed size.' },
     ],
   },
   'css-pattern-generator': {
     about:
-      'Backgrounds made only of CSS gradients, so there is no image to load. Sixteen patterns are ready, among them polka dots, diagonal stripes, checkerboard, graph paper, lined paper and zigzag. Change the two colors, the size and the opacity, then paste the few lines into any selector. The code uses ordinary linear, radial and conic gradients. If you need an SVG or PNG file for print or a design app, use the pattern generator with downloads.',
+      'Backgrounds made only of CSS gradients, so there is no image to load. Sixteen patterns are ready, among them polka dots, diagonal stripes, checkerboard, bricks, plus signs, graph paper and zigzag. Change the two colors, the size and the opacity, then paste the few lines into any selector. The code uses ordinary linear, radial and conic gradients. If you need an SVG or PNG file for print or a design app, use the pattern generator with downloads.',
     faq: [
       { q: 'Do CSS patterns slow down a page?', a: 'Hardly. The rule is a few hundred bytes and the browser draws it, so no request is needed. Very small sizes on a huge area take slightly more work to paint.' },
       { q: 'How do I put a pattern behind the whole page?', a: 'Move the declarations from .pattern to body. Lower "Pattern opacity" first so that text on top stays easy to read.' },
@@ -108,7 +108,7 @@ export default {
   'gradient-text-generator': {
     title: 'CSS Gradient Text Generator',
     about:
-      'Color a heading with a gradient that shows through the letters. Type your own text, choose two or three colors and an angle, and adjust size, weight and font until it reads well. The CSS uses background-clip: text, and the letters stay real text that can be selected and searched. "Animated shimmer" makes the colors slide across, and the code turns that off for visitors who ask their device for less motion. The Tailwind line covers a simple left-to-right version without the animation.',
+      'Color a heading with a gradient that shows through the letters. Type your own text, choose two or three colors and an angle, and adjust size, weight and font until it reads well. The letters stay real text that can be selected and searched. "Animated shimmer" makes the colors slide across, and the code turns that off for visitors who ask their device for less motion. The Tailwind classes use the same colors and angle, and with the shimmer they come with a few lines for your CSS file.',
     faq: [
       { q: 'Why is my gradient text invisible on some pages?', a: 'The letters are transparent and only the background gives them color. If another rule removes that background, nothing is left to see. Keep the background and background-clip lines together on the same element.' },
       { q: 'Does it work in all browsers?', a: 'Current browsers support it, and the code includes the -webkit- line for older ones. Check the lightest color against your page background, because that end of the word is where text becomes hard to read.' },

@@ -4,7 +4,7 @@
  * are fractions of the canvas, sizes are "units" where 1 unit = 1px at a 1000px short side.
  */
 import type { ToolContext } from '../types';
-import { h, panel, stack, sideLayout, setChildren, button, select, segmented, checkbox, field, busy, downloadBlob, canvasToBlob, createCanvas, toast, pickFiles, loadImage, icon, canEncode, type Child } from '../../lib/ui';
+import { h, panel, stack, sideLayout, setChildren, button, select, segmented, checkbox, field, busy, downloadBlob, canvasToBlob, createCanvas, toast, pickFiles, loadImage, icon, canEncode, type Child, withFilter } from '../../lib/ui';
 import { renderOptions, type OptionSpec } from '../../lib/options';
 import { ensureStyles } from '../design/_css';
 import { paintGradient, defaultGradient, GRADIENT_PRESETS, gradientCss, type Gradient } from '../design/_gradient';
@@ -343,9 +343,8 @@ function drawBg(g: CanvasRenderingContext2D, bg: Bg, W: number, H: number) {
     const dy = (H - dh) * (bg.py / 100);
     g.save();
     if (bg.blur > 0) {
-      g.filter = `blur(${(bg.blur * Math.min(W, H)) / 1000}px)`;
       // overdraw edges so blur doesn't fade to transparent
-      g.drawImage(img, dx - 20, dy - 20, dw + 40, dh + 40);
+      withFilter(g, `blur(${(bg.blur * Math.min(W, H)) / 1000}px)`, (x) => x.drawImage(img, dx - 20, dy - 20, dw + 40, dh + 40));
     } else g.drawImage(img, dx, dy, dw, dh);
     g.restore();
   }

@@ -202,7 +202,7 @@ const mount: ToolMount = (root, ctx) => {
     return files;
   }
   function readme(p: Record<string, any>) {
-    const lines = ['App icons generated with Tuloza (all processing done in your browser).', ''];
+    const lines = ['App icons, ready to copy into your project.', ''];
     if (p.ios) lines.push('ios/AppIcon.appiconset  -> drag into Assets.xcassets in Xcode (replace the existing AppIcon).');
     if (p.android) lines.push('android/res              -> copy the folders into app/src/main/res of your Android project.', 'android/playstore-icon.png -> 512 x 512 icon for the Google Play listing.');
     if (p.mac) lines.push('macos/AppIcon.appiconset -> drag into Assets.xcassets of your macOS target.');

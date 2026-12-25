@@ -38,7 +38,7 @@ export default {
     'Within state (CGST + SGST)': 'राज्य के अंदर (CGST + SGST)',
     'Other state (IGST)': 'दूसरे राज्य में (IGST)',
     'Compensation cess (%)': 'कंपनसेशन सेस (%)',
-    'Usually #. Applies only to a few goods (e.g. tobacco).': 'आमतौर पर #। यह सिर्फ़ कुछ ही सामान (जैसे तंबाकू) पर लगता है।',
+    'Leave at #. It ended on # February # and matters only for older bills.': '# ही रहने दें। यह # फ़रवरी # से बंद हो गया है; सिर्फ़ पुराने बिलों के लिए काम का है।',
     'Quantity (optional)': 'संख्या (ज़रूरी नहीं)',
     'Multiplies the amount (price per unit × quantity).': 'रकम को इससे गुणा किया जाता है (एक पीस की कीमत × संख्या)।',
     'Total with GST': 'GST के साथ कुल',
@@ -61,7 +61,7 @@ export default {
     'Enter a valid GST rate.': 'सही GST दर डालें।',
     'Formula — add GST: GST = amount × rate ÷ #. Remove GST: taxable value = amount × # ÷ (# + rate). Within a state the GST is split equally into CGST and SGST (UTGST in union territories); for supplies to another state the full amount is IGST.':
       'फ़ॉर्मूला — GST जोड़ना: GST = रकम × दर ÷ #। GST हटाना: टैक्सेबल रकम = रकम × # ÷ (# + दर)। राज्य के अंदर GST आधा-आधा CGST और SGST में बँटता है (केंद्र शासित प्रदेशों में UTGST); दूसरे राज्य में सप्लाई पर पूरी रकम IGST होती है।',
-    'Since # September # most goods and services use the #% and #% slabs, with #% for luxury and sin goods; #% (rough diamonds) and #% (gold, silver) remain. Check the current rate for your HSN/SAC code on the GST portal.':
-      '# सितंबर # से ज़्यादातर सामान और सेवाओं पर #% और #% के स्लैब लगते हैं, और लग्ज़री व नुकसानदेह सामान (sin goods) पर #%; #% (कच्चे हीरे) और #% (सोना, चाँदी) अब भी लागू हैं। अपने HSN/SAC कोड की मौजूदा दर GST पोर्टल पर देख लें।',
+    'Since # September # most goods and services use the #% and #% slabs, with #% for luxury and sin goods; #% (rough diamonds) and #% (gold, silver) remain. #% and #% are here for older bills. Check the current rate for your HSN/SAC code on the GST portal.':
+      '# सितंबर # से ज़्यादातर सामान और सेवाओं पर #% और #% के स्लैब लगते हैं, और लग्ज़री व नुकसानदेह सामान (sin goods) पर #%; #% (कच्चे हीरे) और #% (सोना, चाँदी) अब भी लागू हैं। #% और #% यहाँ पुराने बिलों के लिए हैं। अपने HSN/SAC कोड की मौजूदा दर GST पोर्टल पर देख लें।',
   },
 } satisfies ToolText;

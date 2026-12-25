@@ -1,6 +1,6 @@
 /** Compress PDF: lossless optimisation, image recompression, or full rasterisation. */
 import { fileTool } from '../../lib/factories';
-import { h, formatBytes, notice, table } from '../../lib/ui';
+import { h, formatBytes, notice, table, withFilter } from '../../lib/ui';
 import { PdfSource, saveLib, PDFDocument, PL } from './_doc';
 import { collectGarbage } from './_build';
 import { forEachImage } from './_images';
@@ -71,8 +71,7 @@ async function recompressImages(src: PdfSource, doc: PDFDocument, dpi: number, q
       c.height = Math.max(1, Math.round(img.height * scale));
       const g = c.getContext('2d')!;
       g.imageSmoothingQuality = 'high';
-      if (gray) g.filter = 'grayscale(1)';
-      g.drawImage(full, 0, 0, c.width, c.height);
+      withFilter(g, gray ? 'grayscale(1)' : 'none', (t) => t.drawImage(full, 0, 0, c.width, c.height));
       full.width = full.height = 0;
       const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', quality));
       c.width = c.height = 0;
@@ -112,11 +111,7 @@ async function rasterize(src: PdfSource, dpi: number, quality: number, gray: boo
     const page = await src.page(i);
     const vp = page.getViewport({ scale: 1 });
     const c = await src.render(i, { scale: dpi / 72, intent: 'print' });
-    if (gray) {
-      const g = c.getContext('2d')!;
-      g.filter = 'grayscale(1)';
-      g.drawImage(c, 0, 0);
-    }
+    if (gray) withFilter(c.getContext('2d')!, 'grayscale(1)', (t) => t.drawImage(c, 0, 0));
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', quality));
     c.width = c.height = 0;
     if (!blob) throw new Error('Your browser could not encode the page image.');

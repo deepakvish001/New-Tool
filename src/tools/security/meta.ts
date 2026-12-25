@@ -178,7 +178,7 @@ export default defineTools('security', [
   {
     slug: 'bcrypt-generator',
     name: 'Bcrypt Hash Generator',
-    description: 'Hash passwords with bcrypt at any cost factor and check a password against an existing bcrypt hash.',
+    description: 'Hash passwords with bcrypt at a cost factor from 4 to 15 and check a password against an existing bcrypt hash.',
     icon: 'hash',
     module: 'bcrypt',
     also: ['developer'],

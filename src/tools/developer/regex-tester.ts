@@ -31,9 +31,11 @@ export const HL_CSS = `.dv-hl{position:relative;border:1px solid var(--border-st
 .dv-hl-back mark{color:transparent;background:color-mix(in srgb,var(--accent) 30%,transparent);border-radius:3px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
 .dv-hl-back mark.alt{background:color-mix(in srgb,#0ea5e9 30%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,#0ea5e9 50%,transparent)}
 .dv-hl-back mark.zero{display:inline-block;width:2px;height:1.2em;vertical-align:text-bottom;margin-right:-2px;background:var(--danger);box-shadow:none}
+/* iPhones zoom the page when a smaller text box is tapped. Layers that must line up change together. */
+@supports (-webkit-touch-callout:none){.dv-hl-back,.dv-hl-ta{font-size:16px !important}}
 .dv-re-row{display:flex;align-items:center;gap:0;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);padding:0 10px}
 .dv-re-row:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
-.dv-re-row .slash{font-family:var(--mono);font-size:18px;color:var(--text-3);user-select:none}
+.dv-re-row .slash{font-family:var(--mono);font-size:18px;color:var(--text-3);-webkit-user-select:none;user-select:none}
 .dv-re-row input{border:0!important;box-shadow:none!important;background:transparent!important;font-family:var(--mono);font-size:16px;padding:11px 6px;flex:1;min-width:0;outline:none;color:var(--text)}
 .dv-re-row .fl{font-family:var(--mono);font-size:16px;color:var(--accent);min-width:1ch}
 .dv-flags{display:flex;flex-wrap:wrap;gap:6px}

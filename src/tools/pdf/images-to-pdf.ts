@@ -37,6 +37,7 @@ const CSS = `
 .pdfx-icard .pdfx-iacts{position:absolute;top:10px;right:10px;display:flex;gap:4px}
 .pdfx-icard .pdfx-iacts button{width:26px;height:26px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(20,20,30,.72);color:#fff;cursor:pointer;font-size:13px;padding:0}
 .pdfx-icard .pdfx-num{position:absolute;top:10px;left:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:.74rem;font-weight:700;display:grid;place-items:center}
+.pdfx-icard .pdfx-imove{display:flex;justify-content:space-between}
 .pdfx-layout-prev{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .pdfx-layout-prev canvas{border:1px solid var(--border);border-radius:4px;box-shadow:var(--shadow-sm);background:#fff}
 `;
@@ -117,6 +118,13 @@ function make(defaultAccept: string, label: string): ToolMount {
     }
 
     let dragFrom = -1;
+    function move(i: number, to: number) {
+      items.splice(to, 0, items.splice(i, 1)[0]);
+      render();
+      // Keep the keyboard focus on the same image, so the arrow can be pressed again.
+      const [prev, next] = list.children[to].querySelectorAll<HTMLButtonElement>('.pdfx-imove button');
+      (next.disabled || (to < i && !prev.disabled) ? prev : next).focus();
+    }
     function render() {
       work.hidden = !items.length;
       drop.classList.toggle('compact', items.length > 0);
@@ -138,6 +146,12 @@ function make(defaultAccept: string, label: string): ToolMount {
               h('button', { type: 'button', title: 'Remove', 'aria-label': 'Remove', onClick: () => (URL.revokeObjectURL(it.url), items.splice(i, 1), render()) }, icon('x')),
             ),
             h('div', { class: 'pdfx-icap' }, h('span', { title: it.file.name }, it.file.name), h('span', null, `${it.w}×${it.h}`)),
+            h(
+              'div',
+              { class: 'pdfx-imove' },
+              button('', { size: 'sm', variant: 'ghost', icon: 'arrow-left', title: 'Move earlier', disabled: i === 0, onClick: () => move(i, i - 1) }),
+              button('', { size: 'sm', variant: 'ghost', icon: 'arrow-right', title: 'Move later', disabled: i === items.length - 1, onClick: () => move(i, i + 1) }),
+            ),
           );
           card.addEventListener('dragstart', (e) => {
             dragFrom = i;
@@ -386,7 +400,7 @@ function make(defaultAccept: string, label: string): ToolMount {
             button('Clear', { size: 'sm', variant: 'ghost', icon: 'trash', onClick: () => (items.forEach((i) => URL.revokeObjectURL(i.url)), (items = []), render()) }),
           ],
         },
-        h('div', { class: 'tk-hint', style: 'margin-bottom:10px' }, 'Drag to reorder. Each image becomes one page.'),
+        h('div', { class: 'tk-hint', style: 'margin-bottom:10px' }, 'Drag or use the arrows to reorder. Each image becomes one page.'),
         list,
       ),
       panel(

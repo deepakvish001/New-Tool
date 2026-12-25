@@ -203,7 +203,7 @@ const cssPlayground: ToolMount = (root, ctx) => {
   const previewWrap = h('div', { class: 'dv-pg-preview', style: 'height:520px' }, sb.frame);
   sb.frame.style.background = 'transparent';
   function run() {
-    sb.run(buildDocument({ token: sb.token, html: htmlEd.value, css: `html,body{background:transparent}\n${cssEd.value}`, network: true, title: 'CSS playground' }));
+    sb.run(buildDocument({ token: sb.token, html: htmlEd.value, css: cssEd.value, network: true, title: 'CSS playground' }));
   }
   root.append(
     stack(

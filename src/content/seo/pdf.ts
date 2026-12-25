@@ -127,7 +127,7 @@ export default {
       'Print DRAFT, CONFIDENTIAL, a name or your logo across the pages of a PDF. Text or image can sit diagonally in the centre, straight, tiled over the page or in one corner. Set the size as a share of the page width, the opacity and the angle, and watch the live preview. Choose Behind content to keep the text easy to read. On scanned pages use Over content, because the scan would cover a watermark that sits behind it.',
     faq: [
       { q: 'Can the watermark be removed again?', a: 'It is drawn into the page, so a normal reader cannot switch it off, but someone with PDF editing software may still take it out. Treat it as a label, not as protection.' },
-      { q: 'Can I write the watermark in Hindi?', a: 'Not as typed text. Save the Hindi words as a PNG picture with a transparent background and add it as an image watermark.' },
+      { q: 'Can I write the watermark in Hindi?', a: 'Yes. Type the Hindi words, or an amount with the ₹ sign, and check the live preview. They are drawn as a sharp picture in the colour you chose.' },
       { q: 'How do I leave the cover page clean?', a: 'Set Pages to All except the first, or choose Custom range and type the pages you want.' },
     ],
   },
@@ -181,7 +181,7 @@ export default {
   },
   'pdf-form-filler': {
     about:
-      'Fill a PDF that has real form fields without hunting for them on the page. Every text box, tick box, dropdown and radio group is listed by page, and the preview shows where the selected field sits. Press Save filled PDF when you are done. Turn on flattening if the answers must stay as they are. Type in English letters: Hindi letters and the ₹ sign are saved as question marks, so write Rs instead.',
+      'Fill a PDF that has real form fields without hunting for them on the page. Every text box, tick box, dropdown and radio group is listed by page, and the preview shows where the selected field sits. Press Save filled PDF when you are done. Turn on flattening if the answers must stay as they are. Hindi answers and the ₹ sign are saved as real text and shown in the field. Fields you do not touch stay exactly as they were.',
     steps: [
       'Open the PDF form. The fields appear as a list, grouped by page.',
       'Click a field to see its place in the preview, then type, tick or choose your answer.',
@@ -396,7 +396,7 @@ export default {
       'Put phone photos of a form, bill, certificate or homework into one PDF, one photo per page. Drag the photos into order, turn any that lie on their side, and choose A4 or another paper size, or let each page take the shape of its photo. The JPG data goes in without being compressed again. If the PDF comes out too large, tick Compress images and lower the quality until it fits.',
     steps: [
       'Add your JPG photos. They become pages in the order shown.',
-      'Drag to reorder, use A→Z to sort by name, and turn photos with the arrows on each one.',
+      'Drag to reorder or press the arrows under a photo, use A→Z to sort by name, and turn photos that lie on their side.',
       'Choose page size, orientation, margin and placement, and watch the small preview.',
       'Type a file name and press Convert to PDF.',
     ],
@@ -417,7 +417,7 @@ export default {
   },
   'text-to-pdf': {
     about:
-      'Type or paste plain text, or open a .txt, .log or .md file, and save it as a PDF with real, searchable text. Choose the paper, margins, font style and size from 9 to 18 points. Long lines wrap by themselves. For program output, logs or tables lined up with spaces, tick Keep exact spacing. It handles Latin, Greek and Cyrillic letters. Hindi and other Indian scripts and the ₹ sign are not printed, so check the preview.',
+      'Type or paste plain text, or open a .txt, .log or .md file, and save it as a PDF with real, searchable text. Choose the paper, margins, line spacing, font style and size from 9 to 18 points. Long lines wrap by themselves. For program output, logs or tables lined up with spaces, tick Keep exact spacing. Hindi, other Indian scripts and the ₹ sign are drawn as sharp pictures, so they print well but cannot be searched or copied from the PDF.',
     steps: [
       'Replace the sample text with your own, or press Open file.',
       'Set page size, margins, font and font size. Tick Keep exact spacing for logs and code.',
@@ -425,18 +425,18 @@ export default {
       'Press Create PDF and download the file.',
     ],
     faq: [
-      { q: 'Can I make a Hindi PDF from text?', a: 'Not with this tool, because its fonts have no Devanagari letters. Paste the text into Markdown to PDF and use Print / Save as PDF, which lets your browser draw the letters.' },
+      { q: 'Can I make a Hindi PDF from text?', a: 'Yes. Paste the Hindi text and check the preview. The letters go into the PDF as pictures, so the page prints well, but the Hindi words cannot be searched or copied. If you need that, paste the text into Markdown to PDF and use Print / Save as PDF.' },
       { q: 'How do I make bold text or headings?', a: 'Plain text has no formatting. Markdown to PDF turns lines that begin with # into headings and words between ** into bold.' },
     ],
   },
   'markdown-to-pdf': {
     about:
-      'Write notes, a README or a report in Markdown on the left and see it formatted next to it. Headings, lists, tables, quotes, links and code blocks are supported. There are two ways to save. Download PDF builds a clean file with selectable text. Print / Save as PDF opens the browser’s print window, which can draw every script and keeps the exact fonts of the preview. Use the second one for Hindi text or the ₹ sign.',
+      'Write notes, a README or a report in Markdown on the left and see it formatted next to it. Headings, lists, tables, quotes, links and code blocks are supported. There are two ways to save. Download PDF builds a clean file with selectable text. Print / Save as PDF opens the browser’s print window, which can draw every script and keeps the exact fonts of the preview. In the first one, Hindi letters and the ₹ sign are placed as pictures that cannot be searched.',
     steps: [
       'Paste your Markdown over the sample, or press Open file and choose an .md file.',
       'Set page size, orientation, margins and font.',
       'Read through the preview and correct the Markdown on the left.',
-      'Press Download PDF, or Print / Save as PDF for Hindi and other scripts.',
+      'Press Download PDF, or Print / Save as PDF if Hindi text must stay searchable.',
     ],
     faq: [
       { q: 'Why are the images missing from my PDF?', a: 'Pictures linked from a website or a folder are not fetched for Download PDF. Only images embedded in the text itself as data are included. Print / Save as PDF can show the ones that have a full web address.' },
@@ -449,18 +449,18 @@ export default {
     steps: [
       'Drop a .docx file. A preview appears next to it.',
       'Set page size, margins and font. The document’s own fonts are not used.',
-      'Press Download PDF for a file with selectable text, or Print / Save as PDF for Hindi and other scripts.',
+      'Press Download PDF for a file with selectable text, or Print / Save as PDF if Hindi text must stay searchable.',
       'Open the PDF and check page breaks, tables and pictures.',
     ],
     faq: [
       { q: 'Can I convert an old .doc file?', a: 'Not directly. Open it in a word processor, save it as .docx and convert that file.' },
-      { q: 'My document has Hindi text. Will it work?', a: 'Use the Print / Save as PDF button. Your browser then draws the letters with its own fonts. Download PDF stops with a message when it finds Hindi, and it leaves out the ₹ sign.' },
+      { q: 'My document has Hindi text. Will it work?', a: 'Yes, with both buttons. Download PDF places Hindi letters and the ₹ sign as sharp pictures, which cannot be searched or copied. Print / Save as PDF lets your browser write them with its own fonts.' },
       { q: 'How do I keep the exact Word layout?', a: 'If the layout must match to the line, as with a designed resume, export the PDF from the program you wrote it in. This tool suits documents that are mostly text and tables.' },
     ],
   },
   'pptx-to-pdf': {
     about:
-      'Make a PDF of a .pptx presentation, one page per slide, when you want to share or print slides without the slide program. Text boxes, pictures, tables, basic shapes and theme colours are drawn in their places. Plain background colours are kept, but gradient and picture backgrounds are not. Charts and SmartArt are left out, and you are told how many. Fonts are replaced by a standard one, so line breaks can move. Hindi text and the ₹ sign are not printed. Previews of the first 12 slides appear below the result.',
+      'Make a PDF of a .pptx presentation, one page per slide, to share or print slides without the slide program. Text boxes, pictures, tables, basic shapes and theme colours are drawn in their places. Plain background colours are kept, but gradient and picture backgrounds are not. Charts and SmartArt are left out, and you are told how many. Fonts are replaced by a standard one, so line breaks can move. Hindi text and the ₹ sign become pictures. Previews of the first 12 slides appear below the result.',
     steps: [
       'Drop a .pptx file. Conversion starts by itself.',
       'Read any message about charts or diagrams that were left out.',
@@ -475,7 +475,7 @@ export default {
   },
   'html-to-pdf': {
     about:
-      'Paste HTML, or open an .html file, and turn it into a PDF. It suits invoices, email templates and reports that a program produced as HTML. There are three buttons for three needs. Download PDF gives a simple layout with selectable text. Print / Save as PDF keeps inline styles and works for any language. Exact look saves a picture of the preview. JavaScript is removed first. Pictures linked from other websites do not appear in Download PDF or Exact look.',
+      'Paste HTML, or open an .html file, and turn it into a PDF. It suits invoices, email templates and reports that a program produced as HTML. There are three buttons for three needs. Download PDF gives a simple layout with selectable text. Print / Save as PDF keeps your CSS and works for any language. Exact look saves a picture of the preview. JavaScript is removed first. Pictures linked from other websites do not appear in Download PDF or Exact look.',
     steps: [
       'Paste your HTML over the sample, or press Open file.',
       'Set page size, orientation and margins, and check the preview.',
@@ -484,13 +484,13 @@ export default {
     ],
     faq: [
       { q: 'Can I enter a web address?', a: 'No, the tool needs the HTML itself. In your browser, save the page as an .html file and open that, or use the print function of the browser on the page.' },
-      { q: 'Why does my CSS not show up in the PDF?', a: 'Download PDF uses its own simple styling. The other two buttons follow the preview, which keeps inline styles but drops a style block in the head or at the very top of the code. Move that block below the first element.' },
+      { q: 'Why does my CSS not show up in the PDF?', a: 'Download PDF uses its own simple styling. The other two buttons follow the preview, which applies inline styles and style blocks. A stylesheet in a separate file is not loaded, so paste its rules into a style block.' },
       { q: 'Why are pictures missing?', a: 'Download PDF and Exact look only include images embedded in the HTML as data URLs. Print / Save as PDF can show linked images too, as long as you are online.' },
     ],
   },
   'excel-to-pdf': {
     about:
-      'Turn an Excel, ODS or CSV file into neat tables that anyone can read or print. Tick the sheets you want. The header row repeats on every page, and a sheet with more than six columns switches to landscape. Wide tables can shrink to fit, or continue on extra pages with the first column repeated. You get the values as they are displayed, not the charts, cell colours or merged cells. The ₹ sign and Hindi text are not printed.',
+      'Turn an Excel, ODS or CSV file into neat tables that anyone can read or print. Tick the sheets you want. The header row repeats on every page, and a sheet with more than six columns switches to landscape. Wide tables can shrink to fit, or continue on extra pages with the first column repeated. You get the values as they are displayed, not the charts, cell colours or merged cells. Hindi text and the ₹ sign are drawn as pictures.',
     steps: [
       'Drop an .xlsx, .xls, .ods, .csv or .tsv file.',
       'Untick the sheets you do not need.',
@@ -499,8 +499,8 @@ export default {
     ],
     faq: [
       { q: 'How do I fit all columns on one page?', a: 'Keep Wide tables on Shrink to fit, choose Landscape and use A3 if the text gets too small. You can also set a font size yourself, from 6 to 11 points.' },
-      { q: 'Why is the ₹ sign missing from my amounts?', a: 'The font used for the PDF has no rupee sign, so it is left out. Change the cell format to Rs or a plain number and convert again.' },
-      { q: 'Are formulas and charts included?', a: 'Formulas appear as their results, the way the sheet shows them. Dates in the default short format come out month first, such as 1/15/24, so choose dd/mm/yyyy in the sheet if that matters. Charts, pictures and colours are left out.' },
+      { q: 'Does it work with Hindi names and ₹ amounts?', a: 'Yes. The PDF fonts have no Hindi letters or rupee sign, so these are drawn as small sharp pictures in the cell. They print well, but searching the PDF for a Hindi name finds nothing. The digits of an amount stay normal text.' },
+      { q: 'Are formulas and charts included?', a: 'Formulas appear as their results, the way the sheet shows them. Dates in the default short format come out as 2024-01-15, so choose dd/mm/yyyy in the sheet if you prefer that. Charts, pictures and colours are left out.' },
     ],
   },
   'latex-editor': {

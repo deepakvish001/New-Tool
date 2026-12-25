@@ -1,7 +1,9 @@
 /**
  * images-a shared UI bits: injected styles (prefix ia-), compare slider, small widgets.
  */
-import { h, setChildren, type Child } from '../../lib/ui';
+import { h, setChildren, matchesAccept, toast, type Child } from '../../lib/ui';
+import { filesFromDataTransfer } from '../files/_fs';
+import { IMAGE_ACCEPT } from './_a-decode';
 
 const CSS = `
 .ia-compare{position:relative;display:inline-block;max-width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 2px 12px rgba(0,0,0,.12)}
@@ -190,4 +192,22 @@ export function fieldRow(label: string | Child, control: Child, hint?: string): 
 
 export function clearEl(el: Element) {
   setChildren(el);
+}
+
+/** Let a drop zone take whole folders too: every image inside is handed over. */
+export function allowFolders(drop: HTMLElement, onFiles: (files: File[]) => void) {
+  drop.addEventListener(
+    'drop',
+    async (e) => {
+      const dt = e.dataTransfer;
+      if (!dt || ![...dt.items].some((i) => i.webkitGetAsEntry?.()?.isDirectory)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      drop.classList.remove('dragover');
+      const files = (await filesFromDataTransfer(dt)).map((x) => x.file).filter((f) => matchesAccept(f, IMAGE_ACCEPT));
+      if (files.length) onFiles(files);
+      else toast('No images found in that folder', 'error');
+    },
+    true,
+  );
 }

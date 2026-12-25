@@ -1,7 +1,7 @@
 /** PDF Screenshot, Presentation Mode, Compare PDFs, Extract Images and Grayscale PDF. */
 import type { ToolMount, ToolContext } from '../types';
 import { fileTool } from '../../lib/factories';
-import { h, stack, panel, dropzone, button, setChildren, segmented, range, select, icon, notice, toast, downloadBlob, formatBytes, busy, statGrid, debounce, tabs, fmt } from '../../lib/ui';
+import { h, stack, panel, dropzone, button, setChildren, segmented, range, select, icon, notice, toast, downloadBlob, formatBytes, busy, statGrid, debounce, tabs, fmt, copyImage } from '../../lib/ui';
 import { PdfSource, PDFDocument, PL, saveLib } from './_doc';
 import { forEachImage } from './_images';
 import { pageText } from './_pdfjs';
@@ -55,7 +55,7 @@ function pager(count: number, onChange: (i: number) => void) {
 // Screenshot
 // ---------------------------------------------------------------------------
 const SHOT_CSS = `
-.pdfx-shot{position:relative;display:inline-block;max-width:100%;user-select:none;touch-action:none;cursor:crosshair}
+.pdfx-shot{position:relative;display:inline-block;max-width:100%;-webkit-user-select:none;user-select:none;touch-action:none;cursor:crosshair}
 .pdfx-shot canvas{display:block;max-width:100%;height:auto;box-shadow:0 2px 14px rgba(0,0,0,.18)}
 .pdfx-shot .pdfx-sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(10,10,30,.45);pointer-events:none}
 .pdfx-shot-wrap{display:flex;justify-content:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;max-height:75vh}
@@ -149,9 +149,7 @@ const screenshot: ToolMount = (root, ctx) => {
           try {
             const prevFmt = fmtSel;
             fmtSel = 'png';
-            const b = await capture();
-            fmtSel = prevFmt;
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
+            await copyImage(capture().finally(() => (fmtSel = prevFmt)));
             toast('Image copied to the clipboard');
           } catch {
             toast('Your browser blocked clipboard access. Use Download instead.', 'error');
@@ -704,7 +702,7 @@ const grayscale = fileTool({
   intro: notice('Each page is redrawn as a grayscale image. This is reliable for every kind of PDF, but text becomes part of the image and can no longer be selected or searched.', 'info'),
   options: [
     { key: 'dpi', label: 'Resolution', type: 'select', options: [{ value: '100', label: '100 DPI (small)' }, { value: '150', label: '150 DPI (good)' }, { value: '200', label: '200 DPI' }, { value: '300', label: '300 DPI (print)' }], default: '150' },
-    { key: 'quality', label: 'JPEG quality', type: 'range', min: 40, max: 95, default: 80, unit: '%' },
+    { key: 'quality', label: 'JPEG quality', type: 'range', min: 40, max: 95, default: 80, unit: '%', showIf: (v) => !v.bw },
     { key: 'bw', label: 'Pure black & white (no grey, best for text documents)', type: 'checkbox', default: false },
     { key: 'contrast', label: 'Contrast boost', type: 'range', min: 0, max: 60, default: 0, unit: '%' },
   ],

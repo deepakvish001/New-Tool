@@ -47,7 +47,7 @@ const hraFields: OptionSpec[] = [
   { key: 'basic', label: 'Basic salary + DA (₹ per year)', type: 'number', default: 600000, min: 0, hint: 'Also used to cap employer NPS (14% new / 10% old).' },
   { key: 'hraReceived', label: 'HRA received (₹ per year)', type: 'number', default: 240000, min: 0 },
   { key: 'rent', label: 'Rent paid (₹ per year)', type: 'number', default: 240000, min: 0 },
-  { key: 'metro', label: 'Living in Delhi, Mumbai, Kolkata or Chennai (50% of basic)', type: 'checkbox', default: false },
+  { key: 'metro', label: 'Living in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (50% of basic)', type: 'checkbox', default: false, hint: 'Bengaluru, Hyderabad, Pune and Ahmedabad count since 1 April 2026. For FY 2025-26, tick this only for the first four.' },
 ];
 
 const both: OptionSpec[] = [
@@ -183,7 +183,7 @@ const mount: ToolMount = (root) => {
         { title: 'Side-by-side comparison', actions: [downloadButton('CSV', () => [['Item', 'New regime', 'Old regime'], ...csvRows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n'), 'income-tax-comparison.csv', 'text/csv')] },
         table(['', 'New regime', 'Old regime'], csvRows),
       ),
-      slabPanel(nw, 'New regime slabs (FY 2025-26)'),
+      slabPanel(nw, 'New regime slabs (FY 2026-27 and 2025-26)'),
       slabPanel(od, `Old regime slabs (${v.age === 'super' ? '80+' : v.age === 'senior' ? '60–79' : 'below 60'})`),
       panel('What reduced your taxable income', deductionTable(nw, od)),
       hra && input.hraReceived > 0
@@ -202,6 +202,7 @@ const mount: ToolMount = (root) => {
         h(
           'ul',
           { style: 'margin:0;padding-left:18px;color:var(--text-2);font-size:.88rem;line-height:1.6' },
+          h('li', null, 'Rates are the same for FY 2025-26 and FY 2026-27. From 1 April 2026 the Income-tax Act 2025 applies: the new regime is section 202 and the rebate is section 156. The old numbers are shown because they are widely known.'),
           h('li', null, 'New regime (115BAC): 0–4L nil, 4–8L 5%, 8–12L 10%, 12–16L 15%, 16–20L 20%, 20–24L 25%, above 24L 30%. Standard deduction ₹75,000.'),
           h('li', null, 'Rebate u/s 87A: new regime up to ₹60,000 when taxable income ≤ ₹12,00,000, with marginal relief just above ₹12 lakh (tax never exceeds the income above ₹12 lakh). Old regime up to ₹12,500 when taxable income ≤ ₹5,00,000.'),
           h('li', null, 'Old regime: 0–2.5L nil (3L for 60–79, 5L for 80+), up to 5L 5%, 5–10L 20%, above 10L 30%. Standard deduction ₹50,000.'),
@@ -218,7 +219,7 @@ const mount: ToolMount = (root) => {
     'div',
     { class: 'tk-col' },
     panel('You', forms[0].el),
-    panel('Income (FY 2025-26)', forms[1].el),
+    panel('Income (FY 2026-27 or 2025-26)', forms[1].el),
     panel({ title: 'HRA (old regime)' }, forms[2].el),
     panel({ title: 'Deductions (old regime only)' }, forms[3].el),
     panel('Both regimes', forms[4].el),

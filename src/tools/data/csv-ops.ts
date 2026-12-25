@@ -6,6 +6,7 @@ import { h, stack, panel, button, select, input, checkbox, notice, setChildren, 
 import { csvSource, csvResult, parseCsv, toCsv, columnTypes, isNumType, isMissing, toNumber, SAMPLE_CSV, fileBase, DELIMS, type Table } from './_csv';
 import { numSummary, type ColType } from './_csvcore';
 import { chipPicker, chipActions, meter, injectCss, csvCell } from './_kit';
+import { joinerNeeded } from '../text/_text';
 import { sparkHist } from './_chart';
 import Papa from 'papaparse';
 
@@ -215,7 +216,7 @@ function titleCase(s: string) {
   return s.toLowerCase().replace(/(^|[\s\-_/(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 }
 function headerCase(s: string, mode: string) {
-  const words = s.trim().replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const words = s.trim().replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}\p{M}\u200c\u200d]+/u).filter(Boolean);
   if (mode === 'snake') return words.join('_').toLowerCase();
   if (mode === 'camel') return words.map((w, i) => (i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase())).join('');
   if (mode === 'title') return words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
@@ -274,7 +275,7 @@ const cleaner = csvOp({
     let rows = t.rows.map((r) =>
       r.map((c) => {
         let s = c;
-        if (v.nonPrint) s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200b-\u200d\u2060\ufeff]/g, '');
+        if (v.nonPrint) s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d]/g, (c, i, all) => (joinerNeeded(all, i) ? c : ''));
         if (v.quotes) s = s.replace(/[‘’‚′]/g, "'").replace(/[“”„″]/g, '"');
         if (v.collapse) s = s.replace(/[ \t\u00a0]{2,}/g, ' ');
         if (v.trim) s = s.trim();

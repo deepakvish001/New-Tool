@@ -61,8 +61,8 @@ const mount: ToolMount = (root) => {
       scaleEl,
       list.map(({ step, color }) => {
         const hx = toHex(color);
-        const ink = readableOn(color);
         const cw = contrastRatio(color, WHITE);
+        const ink = cw >= 4.5 ? '#ffffff' : readableOn(color);
         const cb = contrastRatio(color, BLACK);
         return h(
           'button',
@@ -73,7 +73,7 @@ const mount: ToolMount = (root) => {
             title: `${hx} · ${cw.toFixed(2)}:1 on white · ${cb.toFixed(2)}:1 on black — click to copy`,
             onClick: async () => (await copyText(hx), toast(`Copied ${hx}`)),
           },
-          h('i', { style: { background: hx, color: ink } }, ink === '#ffffff' ? (cw >= 4.5 ? 'AA' : '') : cb >= 4.5 ? 'AA' : ''),
+          h('i', { style: { background: hx, color: ink } }, cw >= 4.5 ? 'AA' : ''),
           h('b', null, String(step)),
           h('span', null, hx),
         );
@@ -93,7 +93,7 @@ const mount: ToolMount = (root) => {
     stack(
       sideLayout(
         panel('Base color', field1.el, h('div', { style: 'margin-top:14px' }, opts.el)),
-        h('div', { class: 'tk-col' }, panel('Scale (click a swatch to copy)', scaleEl, h('div', { class: 'tk-hint', style: 'margin-top:10px' }, '“AA” marks shades where black or white text reaches a 4.5:1 contrast ratio.')), code.el),
+        h('div', { class: 'tk-col' }, panel('Scale (click a swatch to copy)', scaleEl, h('div', { class: 'tk-hint', style: 'margin-top:10px' }, '“AA” marks shades dark enough for white text on them, or as text on white (contrast of 4.5:1 or more).')), code.el),
       ),
     ),
   );

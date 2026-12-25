@@ -33,7 +33,7 @@ export default {
   'file-type-detector': {
     title: 'File Type Checker: Identify Unknown Files',
     about:
-      'Someone sends "document.dat", or a photo that no app will open. Add the files here and the table shows what each one is, its MIME type and the extension it should have. A mismatch such as a PDF saved as .jpg is marked "should be .pdf", so you can rename it and open it. Several files can be checked together and the result saved as CSV. Text is harder to pin down than binary formats, so a plain text file is accepted under any extension.',
+      'Someone sends "document.dat", or a photo that no app will open. Add the files here and the table shows what each one is, its MIME type and the extension it should have. A mismatch such as a PDF saved as .jpg is marked "should be .pdf", so you can rename it and open it. Several files can be checked together and the result saved as CSV. A web page or text saved as .jpg or .pdf is marked too. Otherwise text is accepted under any extension.',
     steps: [
       'Drop all the files you are unsure about. They are checked at once.',
       'Compare the "Detected type" and "Expected extension" columns.',
@@ -69,7 +69,7 @@ export default {
     faq: [
       { q: 'Why is my ZIP almost as big as the original files?', a: 'Photos, videos, music and most PDFs are already compressed, so a ZIP can only bundle them. To make them smaller, compress the images or the PDF first.' },
       { q: 'Can I put a password on the ZIP?', a: 'No, this tool makes ordinary ZIP files without encryption. Use a desktop archive program if you need a password.' },
-      { q: 'What happens to two files with the same name?', a: 'If you pick them one by one from different places, only the first is kept. Add their folders instead, and both stay because their paths differ.' },
+      { q: 'What happens to two files with the same name?', a: 'Both are kept: the second gets a number, such as report (2).pdf. Only the same file added twice is skipped. Files from different folders keep their names, because their paths differ.' },
     ],
   },
   'batch-rename': {
@@ -183,7 +183,7 @@ export default {
       'Read the result, then press the Download button.',
     ],
     faq: [
-      { q: 'Can it join .part1.rar and .part2.rar files?', a: 'No. Each RAR volume has its own header, so placing them end to end does not give a working archive. Keep all the parts in one folder and open the first one in a program that supports RAR.' },
+      { q: 'Can it join .part1.rar and .part2.rar files?', a: 'No, and the tool tells you so when you add them. Each RAR volume has its own header, so placing them end to end does not give a working archive. Keep all the parts in one folder and open the first one in a program that supports RAR.' },
       { q: 'Can I merge two PDFs or two MP4 files with it?', a: 'No. It puts bytes end to end, which only works for pieces cut from one file. PDFs and videos need a merge tool made for that format.' },
       { q: 'The joined file does not open. Why?', a: 'Most often a part is missing or the order is wrong. All parts except the last should be the same size, so compare the sizes in the list.' },
     ],
@@ -225,12 +225,12 @@ export default {
       'Embeds a small file directly into HTML, CSS or Markdown, so the page needs no separate request for it. Drop an icon, font or sound and copy the data: URI, or one of the ready snippets such as an img tag or an @font-face rule. Base64 makes the text about a third longer than the file. For SVG the tool uses URL-encoding instead, which often stays shorter. Keep this for files of a few kilobytes: large ones slow the page down, and anything over 25 MB is refused.',
     steps: [
       'Drop one file. The data URI is built immediately.',
-      'Leave "MIME type" empty to detect it. Untick the URL-encoding option for any text file that is not an SVG.',
+      'Leave "MIME type" empty to detect it. The URL-encoding option only affects SVG files.',
       'Copy the URI itself, or copy the HTML, CSS or Markdown snippet below the preview.',
     ],
     faq: [
       { q: 'Should I use a data URI or a normal image file?', a: 'A data URI suits a tiny icon used once. For photos, or pictures shared by several pages, link the file, because the browser can cache it separately.' },
-      { q: 'Why should I untick URL-encoding for JSON, CSV or text files?', a: 'That option is meant for SVG: it collapses line breaks and swaps double quotes for single ones. With it off the file is Base64-encoded and stays exactly as it was.' },
+      { q: 'What does URL-encoding change in my SVG?', a: 'Line breaks become spaces and double quotes may become single ones, which looks the same and is shorter. Untick it to get the file byte for byte as Base64, the way every other file type is encoded.' },
       { q: 'Do data URIs work in emails?', a: 'Not reliably. Several mail apps block images embedded this way, so use an attached or hosted image in emails.' },
     ],
   },

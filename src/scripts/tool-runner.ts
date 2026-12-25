@@ -50,7 +50,9 @@ export async function mountTool(root: HTMLElement) {
     root.innerHTML = '';
     const cleanup = await mount(root, ctx);
     root.dataset.ready = '1';
-    addEventListener('pagehide', () => {
+    addEventListener('pagehide', (e) => {
+      // Kept in memory: Back brings the page back as it was, so the tool must stay alive.
+      if (e.persisted) return;
       controller.abort();
       if (typeof cleanup === 'function') cleanup();
     });

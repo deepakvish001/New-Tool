@@ -6,27 +6,12 @@ import { staticGrid } from './_grid';
 import { parseCsv, toCsv, typed, columnTypes, isNumType } from './_csv';
 import { parseJson } from './_json';
 import { jsonToRows } from './_convert';
+import { xlsx, isTextFile, readBook, sheetRows } from './_xlsx';
 
 const XL_ACCEPT = '.xlsx,.xlsm,.xlsb,.xls,.ods,.fods,.numbers,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.oasis.opendocument.spreadsheet';
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-const xlsx = () => import('xlsx');
-
-async function readBook(f: File) {
-  const XLSX = await xlsx();
-  const buf = await f.arrayBuffer();
-  try {
-    return XLSX.read(buf, { type: 'array', cellDates: true });
-  } catch (e: any) {
-    if (/password|encrypt/i.test(String(e?.message))) throw new Error('This workbook is password protected. Remove the password in Excel first.');
-    throw new Error('Could not read this file as a spreadsheet: ' + (e?.message ?? e));
-  }
-}
-async function sheetRows(wb: any, name: string, raw = false): Promise<string[][]> {
-  const XLSX = await xlsx();
-  const ws = wb.Sheets[name];
-  const aoa = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, raw, defval: '', blankrows: false, dateNF: 'yyyy-mm-dd' });
-  return aoa.map((r) => r.map((v) => (v instanceof Date ? v.toISOString().replace(/T00:00:00\.000Z$/, '').replace(/\.000Z$/, 'Z') : v === null || v === undefined ? '' : String(v))));
-}
+/** Excel writes TRUE and FALSE in capitals. */
+const csvRows = (rows: unknown[][]) => rows.map((r) => r.map((v) => (typeof v === 'boolean' ? String(v).toUpperCase() : v)));
 const safeSheet = (s: string) => s.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31).trim() || 'Sheet';
 
 // --- Viewer ----------------------------------------------------------------------------
@@ -52,7 +37,7 @@ const viewer: ToolMount = (root, ctx) => {
       const body = h('div', { class: 'tk-col' });
       const info = h('div', { class: 'tk-hint' });
       const show = async (name: string) => {
-        const rows = await sheetRows(wb, name);
+        const rows = (await sheetRows(wb, name, true)) as string[][];
         const width = Math.max(0, ...rows.map((r) => r.length));
         const letters = Array.from({ length: width }, (_, j) => colLetter(j));
         const t = { headers: letters, rows: rows.map((r) => Array.from({ length: width }, (_, j) => r[j] ?? '')) };
@@ -65,8 +50,8 @@ const viewer: ToolMount = (root, ctx) => {
           h(
             'div',
             { class: 'tk-row' },
-            button('Download sheet as CSV', { size: 'sm', icon: 'download', onClick: () => downloadBlob(new Blob([toCsv({ headers: [], rows }, { header: false })], { type: 'text/csv' }), `${baseName(f.name)}-${safeSheet(name)}.csv`) }),
-            button('As JSON', { size: 'sm', icon: 'download', onClick: () => downloadBlob(new Blob([JSON.stringify(rowsToObjects(rows), null, 2)], { type: 'application/json' }), `${baseName(f.name)}-${safeSheet(name)}.json`) }),
+            button('Download sheet as CSV', { size: 'sm', icon: 'download', onClick: async () => downloadBlob(new Blob([toCsv({ headers: [], rows: csvRows(await sheetRows(wb, name)) }, { header: false })], { type: 'text/csv' }), `${baseName(f.name)}-${safeSheet(name)}.csv`) }),
+            button('As JSON', { size: 'sm', icon: 'download', onClick: async () => downloadBlob(new Blob([JSON.stringify(rowsToObjects(rows, typedRows(f, await sheetRows(wb, name))), null, 2)], { type: 'application/json' }), `${baseName(f.name)}-${safeSheet(name)}.json`) }),
             info,
           ),
           g,
@@ -93,10 +78,13 @@ function colLetter(j: number) {
   }
   return s;
 }
-function rowsToObjects(rows: string[][], typedCells = true) {
-  if (!rows.length) return [];
-  const hs = rows[0].map((x, i) => String(x).trim() || `Column ${i + 1}`);
-  return rows.slice(1).map((r) => Object.fromEntries(hs.map((k, i) => [k, typedCells ? typed(r[i] ?? '', { booleans: true }) : (r[i] ?? '')])));
+/** Cells of a workbook have a type of their own; in a text file it is guessed. */
+const typedRows = (f: File, rows: unknown[][]) => (isTextFile(f) ? rows.map((r) => r.map((c) => typed(String(c)))) : rows);
+/** First row of the shown text as keys, the values from the other rows. */
+function rowsToObjects(shown: unknown[][], values: unknown[][]) {
+  if (!shown.length) return [];
+  const hs = shown[0].map((x, i) => String(x).trim() || `Column ${i + 1}`);
+  return values.slice(1).map((r) => Object.fromEntries(hs.map((k, i) => [k, r[i] ?? ''])));
 }
 
 // --- Excel -> CSV ------------------------------------------------------------------------
@@ -109,6 +97,7 @@ const excelToCsv = fileTool({
     { key: 'sheets', label: 'Sheets', type: 'select', options: [{ value: 'all', label: 'All sheets (one CSV each)' }, { value: 'first', label: 'First sheet only' }], default: 'all' },
     { key: 'delim', label: 'Delimiter', type: 'select', options: [{ value: ',', label: 'Comma' }, { value: ';', label: 'Semicolon' }, { value: '\t', label: 'Tab' }], default: ',' },
     { key: 'bom', label: 'Add UTF-8 BOM (for Excel)', type: 'checkbox', default: false },
+    { key: 'shown', label: 'Write values as the sheet shows them (rounded, with symbols)', type: 'checkbox', default: false },
   ],
   run: async (files, o, api) => {
     const f = files[0];
@@ -119,11 +108,11 @@ const excelToCsv = fileTool({
     let total = 0;
     let preview: HTMLElement | null = null;
     for (const n of names) {
-      const rows = await sheetRows(wb, n);
+      const rows = csvRows(await sheetRows(wb, n, o.shown));
       total += rows.length;
       const text = (o.bom ? '\ufeff' : '') + toCsv({ headers: [], rows }, { header: false, delimiter: o.delim });
       out.push({ name: names.length > 1 ? `${baseName(f.name)}-${safeSheet(n)}.csv` : `${baseName(f.name)}.csv`, blob: new Blob([text], { type: 'text/csv;charset=utf-8' }) });
-      if (!preview && rows.length) preview = panel(`Preview: ${n}`, staticGrid(rows[0].map((x, i) => String(x || colLetter(i))), rows.slice(1, 2000), { height: 320 }));
+      if (!preview && rows.length) preview = panel(`Preview: ${n}`, staticGrid(rows[0].map((x, i) => String(x || colLetter(i))), rows.slice(1, 2000).map((r) => r.map(String)), { height: 320 }));
     }
     return { files: out, zipName: `${baseName(f.name)}-csv.zip`, stats: [{ label: 'Sheets', value: names.length }, { label: 'Rows', value: fmt(total) }], element: preview ?? undefined };
   },
@@ -145,8 +134,9 @@ const excelToJson = fileTool({
     api.progress(null, 'Reading workbook…');
     const wb = await readBook(f);
     const conv = async (n: string) => {
-      const rows = await sheetRows(wb, n);
-      return o.shape === 'arrays' ? rows.map((r) => (o.typed ? r.map((c) => typed(c)) : r)) : rowsToObjects(rows, o.typed);
+      const shown = await sheetRows(wb, n, true);
+      const rows = o.typed ? typedRows(f, await sheetRows(wb, n)) : shown;
+      return o.shape === 'arrays' ? rows : rowsToObjects(shown, rows);
     };
     let v: unknown;
     if (o.sheets === 'first') v = await conv(wb.SheetNames[0]);
@@ -161,6 +151,14 @@ const excelToJson = fileTool({
 });
 
 // --- CSV -> Excel ---------------------------------------------------------------------------
+/** SheetJS cannot write frozen panes, so the first row of every sheet is frozen in the finished file. */
+async function freezeHeaders(book: ArrayBuffer): Promise<ArrayBuffer> {
+  const { default: JSZip } = await import('jszip');
+  const zip = await JSZip.loadAsync(book);
+  for (const f of zip.file(/^xl\/worksheets\/sheet\d+\.xml$/))
+    zip.file(f.name, (await f.async('string')).replace(/(<sheetView [^>]*?)\/>/, '$1><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft"/></sheetView>'));
+  return zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE' });
+}
 const csvToExcel = fileTool({
   accept: '.csv,.tsv,.txt,text/csv,text/plain',
   multiple: true,
@@ -187,7 +185,6 @@ const csvToExcel = fileTool({
       const ws = XLSX.utils.aoa_to_sheet(aoa);
       if (o.bold) {
         ws['!cols'] = t.headers.map((x, j) => ({ wch: Math.min(50, Math.max(8, x.length + 2, ...t.rows.slice(0, 200).map((r) => (r[j] ?? '').length + 1))) }));
-        ws['!views'] = [{ state: 'frozen', ySplit: 1 } as any];
         ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t.rows.length, c: Math.max(0, t.headers.length - 1) } }) };
       }
       let name = safeSheet(baseName(files[i].name));
@@ -195,7 +192,8 @@ const csvToExcel = fileTool({
       used.add(name.toLowerCase());
       XLSX.utils.book_append_sheet(wb, ws, name);
     }
-    const out = XLSX.write(wb, { type: 'array', bookType: 'xlsx', compression: true });
+    let out = XLSX.write(wb, { type: 'array', bookType: 'xlsx', compression: true });
+    if (o.bold) out = await freezeHeaders(out);
     const name = (o.name.trim() || (files.length === 1 ? baseName(files[0].name) : 'workbook')).replace(/\.xlsx$/i, '') + '.xlsx';
     return { files: [{ name, blob: new Blob([out], { type: XLSX_MIME }) }], stats: [{ label: 'Sheets', value: files.length }, { label: 'Rows', value: fmt(rowsTotal) }] };
   },
@@ -225,7 +223,7 @@ const jsonToExcel: ToolMount = (root, ctx) => {
       const parts: HTMLElement[] = [];
       for (const [n, data] of sheets) {
         const t = jsonToRows(data, { flatten: flatten.input.checked });
-        const ws = XLSX.utils.aoa_to_sheet([t.headers, ...t.rows]);
+        const ws = XLSX.utils.aoa_to_sheet([t.headers, ...t.rows.map((r) => r.map((v) => (typeof v === 'bigint' ? String(v) : v)))]);
         ws['!cols'] = t.headers.map((x) => ({ wch: Math.max(8, Math.min(40, x.length + 4)) }));
         XLSX.utils.book_append_sheet(wb, ws, safeSheet(n));
         parts.push(panel(`Sheet: ${n} (${t.rows.length} rows)`, staticGrid(t.headers, t.rows.map((r) => r.map((c) => (c === null || c === undefined ? '' : String(c)))), { height: 240 })));

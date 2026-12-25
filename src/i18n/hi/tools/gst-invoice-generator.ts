@@ -127,8 +127,8 @@ export default {
     'Round off': 'राउंड ऑफ़',
     'Grand total': 'कुल जोड़',
     'Remember my business, bank details and items on this device': 'मेरे बिज़नेस, बैंक और आइटम की जानकारी इस डिवाइस पर याद रखें',
-    'Your invoice is created entirely in your browser; nothing is uploaded. The PDF uses “Rs.” because standard PDF fonts have no ₹ symbol, and supports English (Latin) text. Check GST rates and invoice rules (Rule # of the CGST Rules) for your business.':
-      'आपका इनवॉइस पूरी तरह आपके ब्राउज़र में बनता है; कुछ भी अपलोड नहीं होता। PDF में “Rs.” लिखा आता है क्योंकि आम PDF फ़ॉन्ट में ₹ का निशान नहीं होता, और इसमें सिर्फ़ अंग्रेज़ी (Latin) अक्षर चलते हैं। अपने बिज़नेस के लिए GST की दरें और इनवॉइस के नियम (CGST Rules का Rule #) ज़रूर जाँच लें।',
+    'Your invoice is created entirely in your browser; nothing is uploaded. The PDF uses “Rs.” because standard PDF fonts have no ₹ symbol. Hindi and other scripts are printed as pictures, so they cannot be selected. Check GST rates and invoice rules (Rule # of the CGST Rules) for your business.':
+      'आपका इनवॉइस पूरी तरह आपके ब्राउज़र में बनता है; कुछ भी अपलोड नहीं होता। PDF में “Rs.” लिखा आता है क्योंकि आम PDF फ़ॉन्ट में ₹ का निशान नहीं होता। हिंदी और दूसरी लिपियाँ तस्वीर के रूप में छपती हैं, इसलिए उन्हें सिलेक्ट नहीं किया जा सकता। अपने बिज़नेस के लिए GST की दरें और इनवॉइस के नियम (CGST Rules का Rule #) ज़रूर जाँच लें।',
     'Your GSTIN is empty. A tax invoice must show the supplier’s GSTIN.': 'आपका GSTIN खाली है। टैक्स इनवॉइस पर बेचने वाले का GSTIN होना ज़रूरी है।',
     'Your GSTIN state code does not match the state you selected.': 'आपके GSTIN का राज्य कोड आपके चुने हुए राज्य से मेल नहीं खाता।',
     'Some items have no HSN/SAC code (required for most registered businesses).': 'कुछ आइटम में HSN/SAC कोड नहीं है (ज़्यादातर रजिस्टर्ड बिज़नेस के लिए यह ज़रूरी है)।',

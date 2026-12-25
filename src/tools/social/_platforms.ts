@@ -124,7 +124,7 @@ export const LIMITS: Limit[] = [
   { id: 'threads', name: 'Threads', limit: 500, count: 'chars' },
   { id: 'bluesky', name: 'Bluesky', limit: 300, count: 'graphemes' },
   { id: 'mastodon', name: 'Mastodon (default)', limit: 500, count: 'chars', note: 'Links count as 23 characters.' },
-  { id: 'instagram', name: 'Instagram caption', limit: 2200, count: 'chars', fold: 125, hashtags: 30 },
+  { id: 'instagram', name: 'Instagram caption', limit: 2200, count: 'chars', fold: 125, hashtags: 5 },
   { id: 'facebook', name: 'Facebook post', limit: 63206, count: 'chars', fold: 477 },
   { id: 'linkedin', name: 'LinkedIn post', limit: 3000, count: 'chars', fold: 210 },
   { id: 'linkedin-headline', name: 'LinkedIn headline', limit: 220, count: 'chars' },

@@ -12,7 +12,7 @@ export default {
   description: 'तीन में से सबसे कम रकम वाले नियम से जानें कि आपके हाउस रेंट अलाउंस (HRA) का कितना हिस्सा टैक्स-फ़्री है।',
   steps: [
     'हर महीने की बेसिक सैलरी, DA और मिलने वाला HRA डालें।',
-    'हर महीने का किराया डालें और बताएँ कि आप दिल्ली, मुंबई, कोलकाता या चेन्नई में रहते हैं या नहीं।',
+    'हर महीने का किराया डालें और बताएँ कि आप दिल्ली, मुंबई, कोलकाता, चेन्नई, बेंगलुरु, हैदराबाद, पुणे या अहमदाबाद में रहते हैं या नहीं।',
     'चुनें कि इस साल कितने महीने किराए के मकान में रहे।',
     'देखें कि कितना HRA टैक्स-फ़्री है और कितने पर टैक्स लगेगा।',
   ],
@@ -30,18 +30,19 @@ export default {
     'Dearness allowance counted for retirement (₹ per month)': 'रिटायरमेंट में गिना जाने वाला महँगाई भत्ता (DA) (₹ हर महीने)',
     'HRA received (₹ per month)': 'मिला हुआ HRA (₹ हर महीने)',
     'Rent paid (₹ per month)': 'दिया हुआ किराया (₹ हर महीने)',
-    'Living in Delhi, Mumbai, Kolkata or Chennai': 'दिल्ली, मुंबई, कोलकाता या चेन्नई में रहते हैं',
+    'Living in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad': 'दिल्ली, मुंबई, कोलकाता, चेन्नई, बेंगलुरु, हैदराबाद, पुणे या अहमदाबाद में रहते हैं',
+    'Bengaluru, Hyderabad, Pune and Ahmedabad count since # April #. For FY #-#, tick this only for the first four.': 'बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद # अप्रैल # से गिने जाते हैं। FY #-# के लिए सिर्फ़ पहले चार शहरों पर टिक करें।',
     'Months in rented house this year': 'इस साल कितने महीने किराए पर रहे',
     '# months': '# महीने',
     'HRA exemption (# months)': 'HRA की छूट (# महीने)',
     'Taxable HRA': 'टैक्स लगने वाला HRA',
     'Exemption per month': 'हर महीने की छूट',
-    'Exempt HRA = least of (#) actual HRA, (#) rent − #% of basic + DA, (#) #% of basic + DA in Delhi, Mumbai, Kolkata, Chennai or #% elsewhere.':
-      'टैक्स-फ़्री HRA = इनमें से सबसे कम: (#) असल में मिला HRA, (#) किराया − (बेसिक + DA) का #%, (#) दिल्ली, मुंबई, कोलकाता, चेन्नई में (बेसिक + DA) का #% या बाकी जगह #%।',
+    'Exempt HRA = least of (#) actual HRA, (#) rent − #% of basic + DA, (#) #% of basic + DA in the eight cities named above or #% elsewhere.':
+      'टैक्स-फ़्री HRA = इनमें से सबसे कम: (#) असल में मिला HRA, (#) किराया − (बेसिक + DA) का #%, (#) ऊपर लिखे आठ शहरों में (बेसिक + DA) का #% या बाकी जगह #%।',
     ...Object.fromEntries(
       Object.entries(LIMITS).map(([en, hi]) => [
-        `Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. The limiting factor here is the ${en}. HRA exemption (section #(#A)) is available only in the old tax regime. If your rent exceeds ₹# lakh a year, your employer needs your landlord’s PAN.`,
-        `${DISCLAIMER} यहाँ छूट की लिमिट ${hi} तय हुई है। HRA की छूट (धारा #(#A)) सिर्फ़ पुरानी टैक्स रिजीम में मिलती है। साल का किराया ₹# लाख से ज़्यादा हो तो कंपनी को आपके मकान मालिक का PAN देना होता है।`,
+        `Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. The limiting factor here is the ${en}. HRA exemption (section #(#A) of the # Act, Schedule III of the Income-tax Act #) is available only in the old tax regime. If your rent exceeds ₹# lakh a year, your employer needs your landlord’s PAN.`,
+        `${DISCLAIMER} यहाँ छूट की लिमिट ${hi} तय हुई है। HRA की छूट (धारा #(#A), # का पुराना एक्ट; इनकम-टैक्स एक्ट # में Schedule III) सिर्फ़ पुरानी टैक्स रिजीम में मिलती है। साल का किराया ₹# लाख से ज़्यादा हो तो कंपनी को आपके मकान मालिक का PAN देना होता है।`,
       ]),
     ),
     'The three limits (lowest one is exempt)': 'तीनों लिमिट (सबसे कम वाली पर छूट)',

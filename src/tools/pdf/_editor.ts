@@ -6,7 +6,8 @@
 import type { ToolContext } from '../types';
 import { h, button, icon, setChildren, dropzone, toast, select, colorInput, range, busy, pickFiles, loadImage, formatBytes, debounce, type Child } from '../../lib/ui';
 import { PdfSource, PDFDocument, PL, saveLib } from './_doc';
-import { assemble, drawUpright, uprightMatrix, winAnsiSafe, needsShaping } from './_build';
+import { assemble, drawUpright, uprightMatrix, plainText, needsPicture, drawPicture } from './_build';
+import { hindiFont, type PicFont } from './_textpic';
 import { thumbImage, newKey, type PageRef } from './_thumbs';
 import { signatureDialog, type SigImage } from './_sigpad';
 import { PDF_ACCEPT, resultPanel, showError, plural, outName, injectCss, PAPER } from './_ui';
@@ -155,6 +156,8 @@ const FAMILY_CSS: Record<Family, string> = {
 /** Baseline offset from the top of a CSS line box (line-height 1.2), as a fraction of font size. */
 const BASELINE: Record<Family, number> = { Helvetica: 0.9465, Times: 0.9375, Courier: 0.8665 };
 
+const PIC_FAMILY: Record<Family, PicFont['family']> = { Helvetica: 'sans', Times: 'serif', Courier: 'mono' };
+
 const TOOL_INFO: Record<ToolId, { label: string; icon: string; title: string }> = {
   select: { label: '', icon: 'move', title: 'Select and move (V)' },
   text: { label: 'Text', icon: 'type', title: 'Add text (T)' },
@@ -212,28 +215,6 @@ function arrowHead(x1: number, y1: number, x2: number, y2: number, sw: number) {
 // ---------------------------------------------------------------------------
 // Vector export
 // ---------------------------------------------------------------------------
-/** Text in Hindi and other joined scripts goes into the PDF as a sharp picture drawn by the browser. */
-async function textPicture(doc: PDFDocument, o: Obj) {
-  const size = o.size ?? 14;
-  const k = 4;
-  const lines = (o.text ?? '').split('\n');
-  const key = o.family ?? 'Helvetica';
-  const css = `${o.italic ? 'italic ' : ''}${o.bold ? '700 ' : ''}${size}px ${/Times/.test(key) ? 'serif' : /Courier/.test(key) ? 'monospace' : 'sans-serif'}`;
-  const c = document.createElement('canvas');
-  const g = c.getContext('2d')!;
-  g.font = css;
-  const w = Math.max(1, ...lines.map((l) => g.measureText(l).width)) + 4;
-  const h = lines.length * size * 1.2 + size * 0.5;
-  c.width = Math.ceil(w * k);
-  c.height = Math.ceil(h * k);
-  g.scale(k, k);
-  g.font = css;
-  g.fillStyle = o.color ?? '#000000';
-  lines.forEach((l, i) => g.fillText(l, 0, size * (1 + 1.2 * i)));
-  const blob = await new Promise<Blob>((r) => c.toBlob((b) => r(b!), 'image/png'));
-  return { im: await doc.embedPng(await blob.arrayBuffer()), w, h };
-}
-
 export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdPage, images: Map<string, SigImage>, cache: { fonts: Map<string, PL.PDFFont>; imgs: Map<string, PL.PDFImage> }) {
   const font = async (o: Obj) => {
     const k = fontKey(o);
@@ -254,10 +235,9 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
   // Pre-embed resources (async) before entering the synchronous drawing block.
   const fonts = new Map<Obj, PL.PDFFont>();
   const imgs = new Map<Obj, PL.PDFImage>();
-  const shaped = new Map<Obj, { im: PL.PDFImage; w: number; h: number }>();
+  if (ep.objs.some((o) => o.type === 'text')) await hindiFont();
   for (const o of ep.objs) {
-    if (o.type === 'text' && needsShaping(o.text ?? '')) shaped.set(o, await textPicture(doc, o));
-    else if (o.type === 'text') fonts.set(o, await font(o));
+    if (o.type === 'text') fonts.set(o, await font(o));
     if (o.type === 'image' && o.img) {
       const im = await img(o.img);
       if (im) imgs.set(o, im);
@@ -273,18 +253,16 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
       const op = o.opacity ?? 1;
       switch (o.type) {
         case 'text': {
-          const pic = shaped.get(o);
-          if (pic) {
-            pdfPage.drawImage(pic.im, { x: X(o.x), y: Y(o.y + pic.h), width: pic.w * sx, height: pic.h * sy, opacity: op });
-            break;
-          }
           const f = fonts.get(o)!;
           const size = (o.size ?? 14) * sy;
           const lines = (o.text ?? '').split('\n');
           lines.forEach((line, k) => {
-            const t = winAnsiSafe(line);
+            const t = plainText(line);
             if (!t.trim()) return;
-            pdfPage.drawText(t, { x: X(o.x), y: Y(o.y) - size * (BASELINE[o.family ?? 'Helvetica'] + 1.2 * k), size, font: f, color: hexRgb(o.color ?? '#000000'), opacity: op });
+            const at = { x: X(o.x), y: Y(o.y) - size * (BASELINE[o.family ?? 'Helvetica'] + 1.2 * k), size, opacity: op };
+            // Hindi, the rupee sign and other letters the PDF fonts do not have go in as a sharp picture.
+            if (needsPicture(t)) drawPicture(pdfPage, t, { family: PIC_FAMILY[o.family ?? 'Helvetica'], bold: o.bold, italic: o.italic }, { ...at, color: o.color ?? '#000000' });
+            else pdfPage.drawText(t, { ...at, font: f, color: hexRgb(o.color ?? '#000000') });
           });
           break;
         }
@@ -388,7 +366,6 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
         F: 4,
         Open: false,
         M: PL.PDFString.fromDate(new Date()),
-        T: PL.PDFHexString.fromText('Tuloza'),
       });
       pdfPage.node.addAnnot(doc.context.register(annot));
     }

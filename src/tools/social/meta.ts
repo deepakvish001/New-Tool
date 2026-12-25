@@ -178,7 +178,7 @@ export default defineTools('social', [
     name: 'Hashtag Counter',
     description: 'Count, list and de-duplicate the hashtags in your caption and check them against each platform’s limits.',
     icon: 'tally-5',
-    keywords: ['count hashtags', 'instagram 30 hashtags', 'duplicate hashtags', 'hashtag limit', 'hashtag checker'],
+    keywords: ['count hashtags', 'instagram 5 hashtags', 'duplicate hashtags', 'hashtag limit', 'hashtag checker'],
     isNew: true,
   },
   // ---------------------------------------------------------------- links
@@ -201,7 +201,7 @@ export default defineTools('social', [
   {
     slug: 'youtube-thumbnail-downloader',
     name: 'YouTube Thumbnail Downloader',
-    description: 'Paste a YouTube video link to see and save its thumbnail in every available size, from small to full HD.',
+    description: 'Paste a YouTube video link to see and save its thumbnail in every available size, from small to HD (1280×720).',
     icon: 'image',
     keywords: ['youtube thumbnail grabber', 'download thumbnail', 'maxresdefault', 'video thumbnail', 'yt thumbnail'],
     also: ['images'],

@@ -1,6 +1,6 @@
 /** Chance, scoring and reaction tools. */
 import type { ToolMount } from '../types';
-import { fmt, h, stack, panel, notice, statGrid, setChildren, input, numberInput, textarea, segmented, select, field, persisted, button, copyButton, toast, checkbox, downloadButton } from '../../lib/ui';
+import { fmt, h, stack, panel, notice, statGrid, setChildren, input, numberInput, textarea, segmented, select, field, persisted, button, copyButton, toast, checkbox, downloadButton, toggleFullscreen } from '../../lib/ui';
 import { dataTable, todayISO, isoDate, parseISODate, injectStyle, PALETTE } from './_kit';
 import { daysBetween, pad } from './_time';
 import { randInt, num, svg } from './_money-ui';
@@ -8,11 +8,11 @@ import { randInt, num, svg } from './_money-ui';
 injectStyle(
   'money-fun',
   `
-.mf-coin{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#5b3d00;background:radial-gradient(circle at 35% 30%,#ffe9a3,#f0b429 60%,#c98a12);border:6px solid #d79a1c;box-shadow:var(--shadow);user-select:none;cursor:pointer}
+.mf-coin{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#5b3d00;background:radial-gradient(circle at 35% 30%,#ffe9a3,#f0b429 60%,#c98a12);border:6px solid #d79a1c;box-shadow:var(--shadow);-webkit-user-select:none;user-select:none;cursor:pointer}
 .mf-coin.t{color:#33384a;background:radial-gradient(circle at 35% 30%,#fff,#c9ced8 60%,#98a0ae);border-color:#a9b0bd}
 .mf-coin.spin{animation:mf-spin .7s ease-out}
 @keyframes mf-spin{0%{transform:rotateY(0)}50%{transform:rotateY(900deg) scale(1.15)}100%{transform:rotateY(1800deg)}}
-.mf-pad{width:100%;min-height:260px;border:0;border-radius:var(--radius-lg);font:inherit;font-weight:700;font-size:1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;color:#fff;background:#4b5bd6;padding:16px;text-align:center}
+.mf-pad{width:100%;min-height:260px;border:0;border-radius:var(--radius-lg);font:inherit;font-weight:700;font-size:1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;color:#fff;background:#4b5bd6;padding:16px;text-align:center}
 .mf-pad small{font-weight:500;font-size:.95rem;opacity:.95}
 .mf-pad.wait{background:#c43131}
 .mf-pad.go{background:#15803d}
@@ -452,7 +452,7 @@ const scoreboard: ToolMount = (root) => {
       actions: [
         button('Undo', { size: 'sm', icon: 'undo-2', onClick: () => { const p = undo.pop(); if (p) { teams = JSON.parse(p); render(); } else toast('Nothing to undo'); } }),
         button('New game', { size: 'sm', variant: 'ghost', icon: 'rotate-ccw', onClick: () => act(() => teams.forEach((t) => { t.pts = 0; t.sets = 0; })) }),
-        button('Full screen', { size: 'sm', variant: 'ghost', icon: 'maximize', onClick: () => { if (document.fullscreenElement) void document.exitFullscreen(); else wrap.requestFullscreen?.().catch(() => toast('Full screen is not available', 'error')); } }),
+        button('Full screen', { size: 'sm', variant: 'ghost', icon: 'maximize', onClick: () => toggleFullscreen(wrap) }),
       ],
     },
     box,
@@ -534,6 +534,13 @@ const chess: ToolMount = (root, ctx) => {
   }
   function press(i: number) {
     if (over()) return;
+    // iPhones only allow sound that was made ready during a tap.
+    try {
+      ac ??= new AudioContext();
+      if (ac.state !== 'running') void ac.resume();
+    } catch {
+      /* no audio */
+    }
     if (turn === -1) {
       turn = 1 - i;
       running = true;

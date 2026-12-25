@@ -15,9 +15,12 @@ import {
   popGraphicsState,
   concatTransformationMatrix,
   PDFHexString,
+  drawObject,
+  setGraphicsState,
 } from '@cantoo/pdf-lib';
 import type { PageRef } from './_thumbs';
 import type { PdfSource } from './_doc';
+import { picCss, picture, type Pic, type PicFont } from './_textpic';
 
 export interface Box {
   x: number;
@@ -264,18 +267,55 @@ export function num(v: unknown): number | undefined {
   return v instanceof PDFNumber ? v.asNumber() : undefined;
 }
 
-/** Scripts whose letters join or reorder (Hindi, Bengali, Tamil, Arabic...): the PDF fonts here cannot draw them. */
-export const needsShaping = (s: string) => /[\u0590-\u08ff\u0900-\u0dff\u0e00-\u109f\u1780-\u17ff]/.test(s);
+export { needsShaping } from './_textpic';
 
-/** Remove characters that the standard 14 fonts (WinAnsi) cannot encode. */
-export function winAnsiSafe(s: string): string {
+/** Plain forms of characters the standard 14 fonts (WinAnsi) do not have. */
+export function plainText(s: string): string {
   return s
     .replace(/[‘’‚′]/g, "'")
     .replace(/[“”„″]/g, '"')
     .replace(/[–—−]/g, (c) => (c === '—' ? '—' : '-'))
     .replace(/ /g, ' ')
-    .replace(/[\t]/g, '    ')
-    .replace(/[^ -~ -ÿ€—…•™ŒœŠšŸŽžƒˆ˜†‡‰‹›]/g, '?');
+    .replace(/[\t]/g, '    ');
+}
+
+/** True when the text has letters the standard 14 fonts cannot draw: use drawPicture() for it. */
+export const needsPicture = (s: string) => /[^ -~ -ÿ€—…•™ŒœŠšŸŽžƒˆ˜†‡‰‹›]/.test(s);
+
+const picRefs = new WeakMap<PDFDocument, Map<string, { pic: Pic; ref: PDFRef }>>();
+
+/** One line of text as a picture in the document; the same text is stored only once. */
+export function textPicture(doc: PDFDocument, text: string, f: PicFont, size: number, color: string) {
+  let cache = picRefs.get(doc);
+  if (!cache) picRefs.set(doc, (cache = new Map()));
+  const key = `${picCss(f, size)}|${color}|${text}`;
+  let hit = cache.get(key);
+  if (!hit) {
+    const pic = picture(text, f, size, color);
+    const { width, height } = pic.canvas;
+    const { data } = pic.canvas.getContext('2d')!.getImageData(0, 0, width, height);
+    const rgb = new Uint8Array(width * height * 3);
+    const alpha = new Uint8Array(width * height);
+    for (let i = 0; i < alpha.length; i++) {
+      rgb.set(data.subarray(i * 4, i * 4 + 3), i * 3);
+      alpha[i] = data[i * 4 + 3];
+    }
+    const ctx = doc.context;
+    const image = (bytes: Uint8Array, dict: object) => ctx.register(ctx.flateStream(bytes, { Type: 'XObject', Subtype: 'Image', Width: width, Height: height, BitsPerComponent: 8, ...dict }));
+    const SMask = image(alpha, { ColorSpace: 'DeviceGray' });
+    cache.set(key, (hit = { pic, ref: image(rgb, { ColorSpace: 'DeviceRGB', SMask }) }));
+  }
+  return hit;
+}
+
+/** Draw a line of text as a picture, with the baseline starting at (x, y). */
+export function drawPicture(page: PDFPage, text: string, f: PicFont, o: { x: number; y: number; size: number; color: string; opacity?: number; rotate?: number }) {
+  const { pic, ref } = textPicture(page.doc, text, f, o.size, o.color);
+  const name = page.node.newXObject('TextPic', ref);
+  const a = ((o.rotate ?? 0) * Math.PI) / 180;
+  const ops = [pushGraphicsState(), concatTransformationMatrix(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), o.x, o.y), concatTransformationMatrix(pic.w, 0, 0, pic.h, -pic.left, pic.up - pic.h), drawObject(name), popGraphicsState()];
+  if ((o.opacity ?? 1) < 1) ops.splice(1, 0, setGraphicsState(page.node.newExtGState('GS', page.doc.context.obj({ Type: 'ExtGState', ca: o.opacity }))));
+  page.pushOperators(...ops);
 }
 
 /** Write a flat outline (bookmarks) pointing at the given pages. */

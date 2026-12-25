@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, setChildren, dropzone, loadImage, field, select, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, baseName, sideLayout } from '../../lib/ui';
+import { h, panel, stack, setChildren, dropzone, loadImage, field, select, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, baseName, sideLayout, withFilter } from '../../lib/ui';
 import { renderOptions } from '../../lib/options';
 import { ensureStyles } from '../design/_css';
 
@@ -55,8 +55,8 @@ function draw(g: CanvasRenderingContext2D, S: number, st: St, v: Record<string, 
     const sc = base * st.zoom;
     g.translate(R + st.panX * photoR * 2, R + st.panY * photoR * 2);
     g.rotate((v.rotate * Math.PI) / 180);
-    if (v.grayscale) g.filter = 'grayscale(1)';
-    g.drawImage(st.img, (-iw * sc) / 2, (-ih * sc) / 2, iw * sc, ih * sc);
+    const img = st.img;
+    withFilter(g, v.grayscale ? 'grayscale(1)' : 'none', (x) => x.drawImage(img, (-iw * sc) / 2, (-ih * sc) / 2, iw * sc, ih * sc));
   }
   g.restore();
 }

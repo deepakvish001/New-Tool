@@ -111,7 +111,7 @@ export default {
     ],
     faq: [
       { q: 'Does the 2,200 character limit include hashtags?', a: 'Yes, everything in the caption counts, including spaces and the invisible characters. The counter under the text shows how many are left.' },
-      { q: 'How many hashtags should I keep?', a: 'Instagram now limits posts to five, while the switch in this tool only cuts at the older limit of 30. Shorten the list yourself and keep the tags that describe the post most exactly.' },
+      { q: 'How many hashtags should I keep?', a: 'Instagram limits posts and reels to five. With the switch on, the first five are kept and the rest are left out, so put the tags that describe the post best at the front, or untick it to keep all of them.' },
       { q: 'I see a strange box on the empty lines. Why?', a: 'A few older phones cannot draw the invisible character. Switch to the Hangul filler, or to a single dot, which shows up the same everywhere.' },
     ],
   },
@@ -128,7 +128,7 @@ export default {
   'hashtag-formatter': {
     title: 'Text to Hashtags Converter',
     about:
-      'Write phrases separated by commas or on new lines, and each one becomes a hashtag: street food, mumbai rains turns into #StreetFood #MumbaiRains. Spaces and punctuation are dropped, since a hashtag ends at the first one. Capital letters at each word start make long tags easier to read and help screen readers. Short forms suffer from that: upsc exam or UPSC exam both give #UpscExam, so use the uppercase or lowercase style for them. Hindi and other scripts work too.',
+      'Write phrases separated by commas or on new lines, and each one becomes a hashtag: street food, mumbai rains turns into #StreetFood #MumbaiRains. Spaces and punctuation are dropped, since a hashtag ends at the first one. Capital letters at each word start make long tags easier to read and help screen readers. Short forms typed in capitals stay that way: UPSC exam gives #UPSCExam, while upsc exam gives #UpscExam. Hindi and other scripts work too.',
     steps: [
       'Type or paste phrases, one per line or with commas between them.',
       'Choose a style such as #CamelCase or #lowercase.',
@@ -159,7 +159,7 @@ export default {
   },
   'hashtag-counter': {
     about:
-      'Paste a caption or a list of tags to see how many hashtags it holds, which ones repeat and how many characters they use. Upper and lower case count as the same tag. Below, two boxes give you the unique tags and your caption without the repeats. The platform check compares your number with common guidelines. Limits change: Instagram now allows only five tags per post, although the check still lists the earlier 30, so read that row with care.',
+      'Paste a caption or a list of tags to see how many hashtags it holds, which ones repeat and how many characters they use. Upper and lower case count as the same tag. Below, two boxes give you the unique tags and your caption without the repeats. The platform check compares your number with each platform’s limit or common advice: Instagram takes five tags per post, and YouTube ignores all of them when there are more than 60. Limits change, so look in the app when it matters.',
     steps: [
       'Paste your caption or hashtag list into the box.',
       'Look at the totals and at the highlighted tags, which appear more than once.',

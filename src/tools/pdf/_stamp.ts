@@ -7,7 +7,8 @@ import { h, stack, panel, dropzone, button, setChildren, formatBytes, icon, busy
 import { renderOptions, type OptionSpec, type OptionValues } from '../../lib/options';
 import { PdfSource, PDFDocument, PL, saveLib, pdfBlob } from './_doc';
 import { openPdfjs, renderPage } from './_pdfjs';
-import { extractPages, drawUpright, winAnsiSafe, needsShaping } from './_build';
+import { extractPages, drawUpright, plainText, needsPicture, drawPicture } from './_build';
+import { hindiFont, picWidth, type PicFont } from './_textpic';
 import { PDF_ACCEPT, resultPanel, showError, plural, outName, parsePages, injectCss, type OutFile } from './_ui';
 
 export interface StampCtx {
@@ -90,7 +91,13 @@ export function placeText(pos: string, W: number, H: number, tw: number, size: n
   return { x, y };
 }
 
-export async function embedFont(doc: PDFDocument, name: string) {
+/** A standard font that draws Hindi, the rupee sign and other missing letters as a picture. */
+export interface StampFont {
+  widthOfTextAtSize(text: string, size: number): number;
+  draw(page: PL.PDFPage, text: string, o: { x: number; y: number; size: number; color: string; opacity?: number; rotate?: number }): void;
+}
+
+export async function embedFont(doc: PDFDocument, name: string): Promise<StampFont> {
   const map: Record<string, PL.StandardFonts> = {
     Helvetica: PL.StandardFonts.Helvetica,
     'Helvetica-Bold': PL.StandardFonts.HelveticaBold,
@@ -99,12 +106,16 @@ export async function embedFont(doc: PDFDocument, name: string) {
     Courier: PL.StandardFonts.Courier,
     'Courier-Bold': PL.StandardFonts.CourierBold,
   };
-  return doc.embedFont(map[name] ?? PL.StandardFonts.Helvetica);
-}
-
-export function safe(s: string): string {
-  if (needsShaping(s)) throw new Error('Hindi and other Indian scripts cannot be printed here yet. Please type this text in English letters.');
-  return winAnsiSafe(s);
+  const font = await doc.embedFont(map[name] ?? PL.StandardFonts.Helvetica);
+  await hindiFont();
+  const f: PicFont = { family: /Times/.test(name) ? 'serif' : /Courier/.test(name) ? 'mono' : 'sans', bold: /Bold/.test(name) };
+  return {
+    widthOfTextAtSize: (t, size) => (needsPicture(t) ? picWidth(t, f) * size : font.widthOfTextAtSize(t, size)),
+    draw: (page, t, o) => {
+      if (needsPicture(t)) drawPicture(page, t, f, o);
+      else page.drawText(t, { ...o, font, color: hexToRgb(o.color), rotate: PL.degrees(o.rotate ?? 0) });
+    },
+  };
 }
 
 /** Stamp one document. */

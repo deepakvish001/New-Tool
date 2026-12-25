@@ -3,7 +3,7 @@
 import type { ToolMount } from '../types';
 import { h, stack, panel, button, select, input, checkbox, notice, setChildren, statGrid, copyText, toast, downloadText, debounce, formatBytes, fmt, readText, tabs, textarea } from '../../lib/ui';
 import { codeEditor, errorSnippet, openTextButton, injectCss } from './_kit';
-import { parseAst, printAst, astToValue, stats, duplicateKeys, jsonToTs, jsonSchema, SAMPLE_JSON, type JsonError, type Node } from './_json';
+import { parseAst, printAst, astToValue, toJson, stats, duplicateKeys, jsonToTs, jsonSchema, SAMPLE_JSON, type JsonError, type Node } from './_json';
 import { jsonTree, searchJson, pathString, copyPathButtons } from './_jsontree';
 import { jsonToRows, toYaml, toXml, toToml } from './_convert';
 import { toCsv } from './_csv';
@@ -116,7 +116,7 @@ const mount: ToolMount = (root, ctx) => {
       const { JSONPath } = await import('jsonpath-plus');
       const res = JSONPath({ path: q, json: value as any, wrap: true, eval: 'safe' }) as unknown[];
       qInfo.textContent = `${res.length} result${res.length === 1 ? '' : 's'}`;
-      qOut.value = JSON.stringify(res, null, 2);
+      qOut.value = toJson(res, 2);
     } catch (e: any) {
       qInfo.textContent = 'Query error: ' + e.message;
       qOut.value = '';
@@ -157,7 +157,7 @@ const mount: ToolMount = (root, ctx) => {
       else if (t === 'xml') cOut.value = await toXml(value);
       else if (t === 'toml') cOut.value = await toToml(value);
       else if (t === 'ts') cOut.value = jsonToTs(value, { root: 'Root' });
-      else cOut.value = JSON.stringify(jsonSchema(value, { formats: true, required: true }), null, 2);
+      else cOut.value = toJson(jsonSchema(value, { formats: true, required: true }), 2);
     } catch (e: any) {
       cOut.value = '';
       setChildren(cErr, notice(e.message, 'warn'));

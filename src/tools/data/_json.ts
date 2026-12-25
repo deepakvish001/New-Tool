@@ -251,8 +251,10 @@ export function astToValue(node: Node): unknown {
       return node.i.map(astToValue);
     case 's':
       return node.v;
-    case 'n':
-      return Number(node.raw);
+    case 'n': {
+      const n = Number(node.raw);
+      return Math.abs(n) > Number.MAX_SAFE_INTEGER && /^-?\d+$/.test(node.raw) ? BigInt(node.raw) : n;
+    }
     case 'b':
       return node.v;
     case 'z':
@@ -260,14 +262,25 @@ export function astToValue(node: Node): unknown {
   }
 }
 
-/** Parse to a JS value with a precise error. Uses the fast native parser when possible. */
+/**
+ * Parse to a JS value with a precise error. Uses the fast native parser when possible.
+ * Whole numbers too long for a JS number come back as BigInt, so write the value with toJson().
+ */
 export function parseJson(text: string, lenient = false): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    /* fall through: precise error message, or lenient parsing */
-  }
+  if (!/(?:^|[\s:,[])-?\d{16,}(?=[\s,\]}]|$)/.test(text))
+    try {
+      return JSON.parse(text);
+    } catch {
+      /* fall through: precise error message, or lenient parsing */
+    }
   return astToValue(parseAst(text, lenient));
+}
+
+/** JSON.stringify that also writes BigInt values, as plain numbers. */
+export function toJson(v: unknown, indent = 0): string {
+  let big = false;
+  const s = JSON.stringify(v, (_k, x) => (typeof x === 'bigint' ? ((big = true), `\ue0ff${x}\ue0ff`) : x), indent);
+  return big ? s.replace(/"\ue0ff(-?\d+)\ue0ff"/g, '$1') : s;
 }
 
 export interface FormatOpts {
@@ -404,7 +417,7 @@ const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 export const pathKey = (base: string, k: string | number) =>
   typeof k === 'number' ? `${base}[${k}]` : IDENT.test(k) ? `${base}.${k}` : `${base}[${JSON.stringify(k)}]`;
 
-export const typeOf = (v: unknown): string => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
+export const typeOf = (v: unknown): string => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v === 'bigint' ? 'number' : typeof v);
 
 // --- flatten ----------------------------------------------------------------------
 export function flatten(v: unknown, o: { sep?: string; arrays?: 'index' | 'bracket' | 'keep'; maxDepth?: number } = {}): Record<string, unknown> {
@@ -560,7 +573,7 @@ export function jsonSchema(value: unknown, o: { draft?: '2020-12' | '07'; requir
     const groups = new Map<string, unknown[]>();
     for (const v of vals) {
       let t = typeOf(v);
-      if (t === 'number' && Number.isInteger(v)) t = 'integer';
+      if (t === 'number' && (typeof v === 'bigint' || Number.isInteger(v))) t = 'integer';
       if (!groups.has(t)) groups.set(t, []);
       groups.get(t)!.push(v);
     }
@@ -599,7 +612,7 @@ export function jsonSchema(value: unknown, o: { draft?: '2020-12' | '07'; requir
       const fm = vs.map((v) => fmtOf(v as string));
       if (fm[0] && fm.every((f) => f === fm[0])) s.format = fm[0];
     }
-    if (o.examples && t !== 'null' && t !== 'boolean') s.examples = [...new Set(vs.map((v) => JSON.stringify(v)))].slice(0, 3).map((v) => JSON.parse(v));
+    if (o.examples && t !== 'null' && t !== 'boolean') s.examples = [...new Set(vs.map((v) => toJson(v)))].slice(0, 3).map((v) => parseJson(v));
     return s;
   }
   const body = schemaFor([value]);
@@ -620,7 +633,7 @@ export interface Change {
 export function diffJson(a: unknown, b: unknown, o: { arrayByIndex?: boolean; ignoreCase?: boolean; tolerance?: number } = {}): Change[] {
   const out: Change[] = [];
   const same = (x: unknown, y: unknown) => {
-    if (typeof x === 'number' && typeof y === 'number' && o.tolerance) return Math.abs(x - y) <= o.tolerance;
+    if (typeOf(x) === 'number' && typeOf(y) === 'number' && o.tolerance) return Math.abs(Number(x) - Number(y)) <= o.tolerance;
     if (typeof x === 'string' && typeof y === 'string' && o.ignoreCase) return x.toLowerCase() === y.toLowerCase();
     return x === y;
   };
@@ -667,7 +680,7 @@ export function canonical(v: unknown): unknown {
 }
 
 export const preview = (v: unknown, max = 80) => {
-  const s = v === undefined ? 'undefined' : JSON.stringify(v);
+  const s = v === undefined ? 'undefined' : toJson(v);
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 };
 

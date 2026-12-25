@@ -3,7 +3,7 @@ import { renderOptions } from '../../lib/options';
 import type { ToolMount } from '../types';
 import { decodeImage, IMAGE_ACCEPT, type Decoded } from './_a-decode';
 import { ctx2d, encodeCanvas, toCanvas, FMT, type OutFmt } from './_a-img';
-import { ensureStyles, fieldRow } from './_a-ui';
+import { ensureStyles, allowFolders, fieldRow } from './_a-ui';
 
 interface Item {
   file: File;
@@ -185,23 +185,25 @@ const mount: ToolMount = (root, ctx) => {
         }
       }),
   });
+  const add = async (files: File[]) => {
+    for (const f of files) {
+      try {
+        items.push({ file: f, dec: await decodeImage(f) });
+      } catch (e: any) {
+        toast(`${f.name}: ${e?.message ?? e}`, 'error', 3500);
+      }
+    }
+    refresh();
+  };
   const drop = dropzone({
     accept: IMAGE_ACCEPT,
     multiple: true,
     ctx,
     label: 'Drop images (or a whole folder of photos) here',
     hint: 'Add as many as you like · Images never leave your device',
-    onFiles: async (files) => {
-      for (const f of files) {
-        try {
-          items.push({ file: f, dec: await decodeImage(f) });
-        } catch (e: any) {
-          toast(`${f.name}: ${e?.message ?? e}`, 'error', 3500);
-        }
-      }
-      refresh();
-    },
+    onFiles: add,
   });
+  allowFolders(drop, add);
   function refresh() {
     workspace.hidden = !items.length;
     drop.classList.toggle('compact', items.length > 0);

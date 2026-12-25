@@ -2,7 +2,7 @@
  * Webcam Photo: countdown, mirror, filters, burst, flash; gallery with PNG/JPG download and ZIP.
  */
 import type { ToolMount } from '../types';
-import { h, stack, panel, button, notice, checkbox, select, segmented, setChildren, icon, persisted, sleep, downloadBlob, downloadZip, canvasToBlob, busy } from '../../lib/ui';
+import { h, stack, panel, button, notice, checkbox, select, segmented, setChildren, icon, persisted, sleep, downloadBlob, downloadZip, canvasToBlob, busy, withFilter } from '../../lib/ui';
 import { deviceSelect, hasGetUserMedia, mediaError, stopStream, unsupportedNotice } from './_rec';
 import { ensureStyle } from './_style';
 
@@ -18,42 +18,6 @@ const FILTERS: { id: string; label: string; css: string }[] = [
   { id: 'fade', label: 'Faded', css: 'contrast(.85) saturate(.7) brightness(1.1)' },
   { id: 'invert', label: 'Invert', css: 'invert(1)' },
 ];
-const canvasFilter = (() => {
-  try {
-    const g = document.createElement('canvas').getContext('2d') as any;
-    if (!g || !('filter' in g)) return false;
-    g.filter = 'grayscale(1)';
-    return g.filter === 'grayscale(1)';
-  } catch {
-    return false;
-  }
-})();
-
-/** Pixel fallback for browsers without canvas filters (grayscale, sepia, invert only). */
-function pixelFilter(c: HTMLCanvasElement, id: string) {
-  const g = c.getContext('2d')!;
-  const d = g.getImageData(0, 0, c.width, c.height);
-  const p = d.data;
-  for (let i = 0; i < p.length; i += 4) {
-    const r = p[i],
-      gg = p[i + 1],
-      b = p[i + 2];
-    if (id === 'invert') {
-      p[i] = 255 - r;
-      p[i + 1] = 255 - gg;
-      p[i + 2] = 255 - b;
-    } else if (id === 'sepia' || id === 'vintage' || id === 'warm') {
-      p[i] = Math.min(255, r * 0.393 + gg * 0.769 + b * 0.189);
-      p[i + 1] = Math.min(255, r * 0.349 + gg * 0.686 + b * 0.168);
-      p[i + 2] = Math.min(255, r * 0.272 + gg * 0.534 + b * 0.131);
-    } else if (id === 'bw' || id === 'noir') {
-      const y = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
-      p[i] = p[i + 1] = p[i + 2] = y;
-    }
-  }
-  g.putImageData(d, 0, 0);
-}
-
 const mount: ToolMount = (root, ctx) => {
   ensureStyle();
   if (!hasGetUserMedia()) return void root.append(stack(unsupportedNotice('camera access (getUserMedia)')));
@@ -115,7 +79,7 @@ const mount: ToolMount = (root, ctx) => {
   const filterPills = h(
     'div',
     { class: 'mx-pills' },
-    FILTERS.filter((f) => canvasFilter || ['none', 'bw', 'sepia', 'invert'].includes(f.id)).map((f) =>
+    FILTERS.map((f) =>
       h('button', { type: 'button', dataset: { id: f.id }, 'aria-pressed': String(f.id === filter), onClick: () => { filter = f.id; save(); applyPreview(); } }, f.label),
     ),
   );
@@ -161,13 +125,11 @@ const mount: ToolMount = (root, ctx) => {
     const c = h('canvas', { width: w, height: hh });
     const g = c.getContext('2d')!;
     const f = FILTERS.find((x) => x.id === filter)!;
-    if (canvasFilter && f.css !== 'none') (g as any).filter = f.css;
     if (mirror.input.checked) {
       g.translate(w, 0);
       g.scale(-1, 1);
     }
-    g.drawImage(video, 0, 0, w, hh);
-    if (!canvasFilter && f.id !== 'none') pixelFilter(c, f.id);
+    withFilter(g, f.css, (t) => t.drawImage(video, 0, 0, w, hh));
     const fmt = fmtSel.value === 'png' ? 'image/png' : 'image/jpeg';
     return canvasToBlob(c, fmt, 0.92);
   }

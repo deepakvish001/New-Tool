@@ -35,7 +35,7 @@ const toText = fileTool({
       else parts.push(t);
     }
     const text = parts.join(o.sep === 'ff' ? '\n\f' : '\n\n');
-    const words = (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
+    const words = (text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’-]*/gu) ?? []).length;
     src.destroy();
     const empty = !text.replace(/--- Page \d+ ---/g, '').trim();
     return {
@@ -173,7 +173,7 @@ const wordCounter = fileTool({
     for (let i = 0; i < src.pageCount; i++) {
       api.progress(i / src.pageCount, `Counting page ${i + 1}…`);
       const t = await pageText(await src.page(i));
-      const w = t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? [];
+      const w = t.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’-]*/gu) ?? [];
       const s = t.split(/[.!?।]+(?:\s|$)/).filter((x) => x.trim()).length;
       words += w.length;
       chars += [...t].length;

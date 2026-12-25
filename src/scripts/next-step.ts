@@ -34,7 +34,7 @@ export function watchOutput(box: HTMLElement, slug: string, prefix = '/tools/') 
         a.textContent = names[s] ?? idx.bySlug[s].name;
         a.addEventListener('click', async (ev) => {
           ev.preventDefault();
-          await saveHandoff(files);
+          await saveHandoff(files).catch(() => {}); // no storage: the tool still opens, without the file
           location.href = a.getAttribute('href') + '?handoff=1';
         });
         return a;

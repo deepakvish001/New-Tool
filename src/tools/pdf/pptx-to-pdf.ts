@@ -7,6 +7,7 @@ import type { ToolMount } from '../types';
 import { h, stack, panel, dropzone, button, setChildren, busy, formatBytes, icon, notice, baseName } from '../../lib/ui';
 import type { jsPDF } from 'jspdf';
 import { useUnicodeFont, needsUnicode } from './_typeset';
+import { needsShaping, pictureText } from './_textpic';
 import { openPdfjs, renderPage } from './_pdfjs';
 import { resultPanel, showError, plural, injectCss } from './_ui';
 
@@ -247,6 +248,15 @@ function drawText(ctx: Ctx, txBody: Element, f: Frame, phType: string | null, fa
   if (anchor === 'ctr') y = f.y + tIns + (inner - total) / 2;
   else if (anchor === 'b') y = f.y + f.h - bIns - total;
   for (const l of lines) {
+    if (l.segs.some((s) => needsShaping(s.text))) {
+      // Join the words of a Hindi or Arabic line: fewer pictures, and right-to-left words stay in order.
+      l.segs = l.segs.reduce<Line['segs']>((a, s) => {
+        const p = a[a.length - 1];
+        if (p && p.size === s.size && p.bold === s.bold && p.italic === s.italic && p.color === s.color) a[a.length - 1] = { ...p, text: p.text + s.text, w: p.w + s.w };
+        else a.push(s);
+        return a;
+      }, []);
+    }
     const lineW = l.segs.reduce((a, s) => a + s.w, 0);
     let x = f.x + lIns + l.indent;
     if (l.align === 'ctr') x = f.x + lIns + (width - lineW) / 2;
@@ -425,6 +435,7 @@ async function convert(file: File, progress: (s: string) => void) {
   let allText = '';
   for (const p of slidePaths) allText += (await zip.file(p)?.async('string'))?.replace(/<[^>]+>/g, ' ') ?? '';
   const font = needsUnicode(allText) ? await useUnicodeFont(doc) : 'helvetica';
+  await pictureText(doc, allText);
   const ctx: Ctx = { zip, theme, doc, font, images: new Map() };
   let skipped = 0;
   for (let i = 0; i < slidePaths.length; i++) {

@@ -20,7 +20,7 @@ export default {
       'Get to know a CSV before you work with it. Every column gets a card with its type, how many cells are filled and how many values are different. Number columns add the lowest, highest, mean, median, standard deviation, quartiles, outliers and a small histogram, while text columns show their most common values. An overview counts empty cells and repeated rows, and a table shows which number columns move together. It answers "what is in this file?" in one look.',
     steps: ['Drop a CSV or paste the data. The sample shows what to expect.', 'Check Delimiter and First row is header if the columns look wrong.', 'Read the Overview, then the card of each column.', 'With two or more number columns, look at the correlation table at the bottom.'],
     faq: [
-      { q: 'Why is my amount column shown as text?', a: 'A currency sign or commas in the Indian style, as in 1,50,000, stops the values from being read as numbers. Remove them first, for example with Find & Replace, and load the data again.' },
+      { q: 'Why is my amount column shown as text?', a: 'Amounts such as 1,50,000 or ₹2,000 are read as numbers. Words in some cells, different currencies in one column, or codes with a leading zero make a column text.' },
       { q: 'How are outliers found?', a: 'With the 1.5 × IQR rule: values far below the first quartile or far above the third are listed. They are not always mistakes, so look at the row before you delete anything.' },
       { q: 'What counts as empty?', a: 'Blank cells and markers such as NA, N/A, null, None, - and ?.' },
     ],
@@ -41,7 +41,7 @@ export default {
       'Turn a sheet of numbers into a picture for a report or a slide. Nine chart types are available: bar, horizontal bar, stacked bar, line, area, pie, doughnut, histogram and scatter. Rows with the same label are combined for you, by sum, average, count, minimum or maximum. With 12 rows of monthly sales for two regions, for example, the month axis shows six bars with both regions added up. Download the chart as PNG, with or without a background.',
     steps: ['Drop a CSV or paste your data.', 'Pick a Chart type, the column for the X axis and one or more value columns.', 'Choose how rows with the same X are combined, and set Order and Title.', 'Press PNG, or PNG (transparent) for a coloured slide.'],
     faq: [
-      { q: 'Why can I not pick my amount column under Values?', a: 'Only number columns are offered. Remove currency signs and commas in the 1,50,000 style, then load the data again.' },
+      { q: 'Why can I not pick my amount column under Values?', a: 'Only number columns are offered. Amounts such as 1,50,000 or ₹2,000 are fine, but a column that mixes in words or different currencies counts as text.' },
       { q: 'Why are some categories missing from the chart?', a: 'The first 50 are drawn by default. Raise Max categories, or sort by Largest first so that the small ones are the ones left out.' },
       { q: 'Which chart should I use?', a: 'Line for change over time, bar to compare groups, pie for a few parts of one whole, scatter to see whether two numbers are related.' },
     ],
@@ -118,7 +118,7 @@ export default {
     faq: [
       { q: 'Why does Excel show odd characters for names?', a: 'Excel may guess the wrong encoding when you double click a CSV. The Excel-friendly option adds a mark at the start of the file that tells it to use UTF-8.' },
       { q: 'Records have different keys. What happens?', a: 'Every key found in any record gets a column, and records without it have an empty cell there.' },
-      { q: 'What happens to very long ID numbers?', a: 'Numbers above about 16 digits lose their last digits when they are read. Make sure such IDs are in quotes in the JSON, so that they are treated as text.' },
+      { q: 'What happens to very long ID numbers?', a: 'Whole numbers of any length keep every digit in the CSV. A spreadsheet may still round them when it opens the file, so import that column as text.' },
     ],
   },
   'tsv-to-csv': {
@@ -176,8 +176,8 @@ export default {
       'Load a spreadsheet into a database without an import tool. The CSV becomes a CREATE TABLE statement, with a type chosen for each column from its values, and INSERT statements in batches. Names and strings are quoted the way MySQL, PostgreSQL, SQLite, SQL Server or Oracle expects, so a value like It\'s does not break the script. Read the column types before you run it: they are a good guess from your data, not a finished design.',
     steps: ['Paste the CSV or press Open.', 'Set the Table name and the SQL dialect.', 'Choose Rows per INSERT, and whether to add CREATE TABLE or a transaction.', 'Check the column types, then copy the SQL or download the .sql file.'],
     faq: [
-      { q: 'What happens to codes such as 001001?', a: 'A column of only digits is treated as a number, so leading zeros are lost. Put a letter in front of every code, such as C001001, and remove it in the database afterwards.' },
-      { q: 'What about dates like 15/01/2024?', a: 'The column becomes a DATE but the values are written as they are, and most databases expect 2024-01-15. Change the format in your sheet before converting.' },
+      { q: 'What happens to codes such as 001001?', a: 'They keep their zeros. If a value in the column starts with a zero, or is a phone number with a plus sign, the column gets a text type and the values are written in quotes.' },
+      { q: 'What about dates like 15/01/2024?', a: 'They are stored as text, because most databases expect 2024-01-15. Dates in that order become a DATE column, and with a time, such as 2024-01-15 10:30, a type that keeps the time.' },
       { q: 'How many rows should one INSERT have?', a: '100 is a safe start. SQL Server allows at most 1,000 rows in one INSERT with VALUES.' },
     ],
   },
@@ -233,7 +233,7 @@ export default {
     faq: [
       { q: 'How do I open a .json file?', a: 'Press Open and choose it. A JSON file is plain text, so a text editor shows it too, only without the folding.' },
       { q: 'Can I edit values in the tree?', a: 'No, the tree is for reading. Change the text in the JSON input and the tree follows.' },
-      { q: 'Why do the last digits of a long ID look wrong?', a: 'Numbers with more than about 16 digits are rounded when a browser reads them. The input text still has the real value, and IDs written in quotes are not affected.' },
+      { q: 'Are very long ID numbers shown correctly?', a: 'Yes. Whole numbers keep every digit in the tree and in Copy value, even beyond the 16 digits where many programs start to round.' },
     ],
   },
   'json-schema': {
@@ -265,6 +265,7 @@ export default {
     faq: [
       { q: 'What happens to comments in my YAML?', a: 'They are lost, since JSON has no comments. Keep your original file if the notes matter.' },
       { q: 'Why did version 1.10 become 1.1?', a: 'Without quotes, YAML reads it as a number. Write "1.10" in quotes for versions, PIN codes and other values that only look like numbers.' },
+      { q: 'Are anchors and merge keys (<<) resolved?', a: 'Yes. A block such as <<: *defaults in a Docker Compose file is merged, so the JSON has the full settings in every place.' },
       { q: 'Are yes and no turned into true and false?', a: 'No, they stay text here, as in YAML 1.2. Some older programs do read them as true and false, so quote them to be safe.' },
     ],
   },
@@ -352,10 +353,10 @@ export default {
   'xml-to-json': {
     about:
       'Read an RSS feed, a SOAP reply or an old export as JSON. Elements become keys, repeated elements become a list, and attributes are kept under names that start with @_, so <price currency="INR">350</price> gives both the value and the currency. If the XML is broken, you see the line and column of the first problem. Comments and the XML declaration are left out of the result.',
-    steps: ['Paste the XML or press Open.', 'Keep or drop attributes, and change their prefix if you like.', 'Untick Convert numbers & booleans if the data has codes or long numbers.', 'Copy the JSON or download it.'],
+    steps: ['Paste the XML or press Open.', 'Keep or drop attributes, and change their prefix if you like.', 'Untick Convert numbers & booleans if every value should stay text.', 'Copy the JSON or download it.'],
     faq: [
       { q: 'Why is one item an object and several items a list?', a: 'XML does not say which elements can repeat, so a single one is not put in a list. Tick Always use arrays to get the same shape each time.' },
-      { q: 'Why did 007 become 7 and +91 lose its plus?', a: 'Values that look like numbers are converted. Untick Convert numbers & booleans and everything stays text.' },
+      { q: 'What happens to 007 or +919820012345?', a: 'They stay text, as does a number too long to be stored exactly. Other numbers are converted, so 1.50 becomes 1.5. Untick Convert numbers & booleans to keep everything as written.' },
       { q: 'What is #text in the output?', a: 'It holds the text of an element that also has attributes, because the two need separate keys.' },
     ],
   },
@@ -394,7 +395,7 @@ export default {
   'excel-viewer': {
     title: 'XLSX and XLS Viewer: Open Excel Files',
     about:
-      'Someone sent you a spreadsheet and you have no Excel at hand. Drop the file to read it, with each sheet as a tab and the usual A, B, C column letters. It opens .xlsx, .xls, .xlsm, .xlsb, .ods and .csv. You see the values as they were formatted, such as 25.6% or 15/01/2024, but not colours, charts or pictures. Dates in the default short format appear month first, as 1/15/24. A formula shows its last saved result. Any sheet can be saved as CSV or JSON.',
+      'Someone sent you a spreadsheet and you have no Excel at hand. Drop the file to read it, with each sheet as a tab and the usual A, B, C column letters. It opens .xlsx, .xls, .xlsm, .xlsb, .ods and .csv. You see the values as they were formatted, such as 25.6% or 15/01/2024, but not colours, charts or pictures. Dates in the default short format appear as 2024-01-15. A formula shows its last saved result. Any sheet can be saved as CSV or JSON.',
     faq: [
       { q: 'Can I open a file that has a password?', a: 'No. Open it in Excel with the password, take the password off and try again.' },
       { q: 'Can I edit cells here?', a: 'No, this page is for reading. Download the sheet as CSV and edit it in CSV Studio if you need changes.' },
@@ -404,11 +405,11 @@ export default {
   'excel-to-csv': {
     title: 'Excel (XLSX) to CSV Converter',
     about:
-      'A workbook can hold many sheets, a CSV only one table, so each sheet becomes its own file and several are packed in a ZIP. Pick comma, semicolon or tab as the separator, and add a UTF-8 mark if the CSV will be opened in Excel again. Older .xls files and .ods from LibreOffice work too. The CSV has the values as shown in the cells: a formula gives its result, and colours and column widths are left out.',
+      'A workbook can hold many sheets, a CSV only one table, so each sheet becomes its own file and several are packed in a ZIP. Pick comma, semicolon or tab as the separator, and add a UTF-8 mark if the CSV will be opened in Excel again. Older .xls files and .ods from LibreOffice work too. The CSV has the full values: 1234.5678 even if the cell shows 1,234.57, and dates as 2024-01-15. A formula gives its result, and colours are left out.',
     steps: ['Drop the workbook or click to choose it.', 'Choose all sheets or only the first one.', 'Set the Delimiter, and tick the BOM option for Excel.', 'Press Convert to CSV, check the preview and download.'],
     faq: [
-      { q: 'Why are my numbers rounded or written with commas?', a: 'You get what the cell displays. If a cell shows 1,234.57 for 1234.5678, change its format to General in Excel before converting to keep all decimals.' },
-      { q: 'Why are my dates written as 1/15/24?', a: 'A date in the default short format of Excel comes out month first. Give the column a fixed format such as dd/mm/yyyy or yyyy-mm-dd in Excel, save the file and convert again.' },
+      { q: 'Can I keep the rounding and the ₹ or % signs?', a: 'Yes. Tick Write values as the sheet shows them. Without it a cell that shows 25% gives 0.25, which other programs can calculate with.' },
+      { q: 'Why are my dates written as 2024-01-15?', a: 'With the year first nobody can mix up day and month, and the dates sort correctly. For dd/mm/yyyy, give the cells that format in Excel and tick Write values as the sheet shows them.' },
       { q: 'What happens to empty rows?', a: 'Rows without any value are skipped, so row numbers in the CSV can differ from the sheet.' },
       { q: 'Can I convert several workbooks at once?', a: 'One workbook at a time. All its sheets are converted together.' },
     ],
@@ -416,7 +417,7 @@ export default {
   'csv-to-excel': {
     title: 'CSV to Excel (XLSX) Converter',
     about:
-      'Opening a CSV directly in Excel can drop leading zeros or garble Hindi and accented names. Make a proper .xlsx here and that does not happen: numbers are stored as numbers, while codes such as 011001 stay text. Add several CSV files and each becomes a sheet named after its file. Columns are set to a fitting width and the header row gets filter buttons, so the sheet is ready to use.',
+      'Opening a CSV directly in Excel can drop leading zeros or garble Hindi and accented names. Make a proper .xlsx here and that does not happen: numbers are stored as numbers, while codes such as 011001 stay text. Add several CSV files and each becomes a sheet named after its file. Columns are set to a fitting width, and the header row has filter buttons and stays in view while you scroll.',
     steps: ['Drop one or more CSV files and put them in the order you want the sheets.', 'Leave Store numbers as numbers on, unless every cell should stay text.', 'Enter a Workbook name if you like.', 'Press Create Excel file and download it.'],
     faq: [
       { q: 'Why can I not add up a column with values like 1,250?', a: 'Commas inside a value keep it as text. In Excel, select the column and replace the comma with nothing to get numbers.' },
@@ -429,7 +430,7 @@ export default {
       'Keep data in a spreadsheet and use it in code. The first row gives the keys and each row below becomes an object, for example {"id": 1, "name": "Asha"}. Choose the first sheet only, or all sheets as one object with the sheet names as keys. Rows can also be plain arrays. It works well for product lists, translations and test data that a colleague maintains in Excel.',
     steps: ['Drop the Excel or ODS file.', 'Choose Objects or Arrays, and the first sheet or all of them.', 'Untick Pretty print for a compact file.', 'Press Convert to JSON, then copy the text or download it.'],
     faq: [
-      { q: 'Why is a price a string like "1,234.57" in the JSON?', a: 'The value is taken as the cell shows it, and a comma, a currency sign or a percent sign makes it text. Set the column to General in Excel to get a plain number.' },
+      { q: 'Do I get rounded numbers or the full value?', a: 'The full value. A cell that shows 1,234.57 gives 1234.5678, and 25% gives 0.25. Untick Keep numbers & booleans typed to get the text as the sheet shows it.' },
       { q: 'What if the table does not start in the first row?', a: 'The first row with any value is used for the keys. Delete title rows above the header before you convert.' },
       { q: 'How do I get nested objects?', a: 'The output is flat. Name the columns with dots, such as address.city, save the sheet as CSV and use CSV to JSON with the option for nested headers.' },
     ],
@@ -452,7 +453,7 @@ export default {
       'Paste a column of marks, prices or measurements and get the full summary: count, sum, mean, median, mode, range, variance and standard deviation in both the sample and the population form. Below that are quartiles, IQR, skewness, kurtosis, geometric and harmonic mean, outliers and the sorted list. The histogram shows the shape that the figures alone hide. For 10, 12, 14 and 16, the mean and the median are both 13 and there is no mode.',
     faq: [
       { q: 'Why is there no mode for my numbers?', a: 'The mode is the value that appears most often. If each value occurs once, there is none. If several values tie, up to five of them are listed.' },
-      { q: 'Why is 1,234 counted as two numbers?', a: 'A comma separates values by default. Tick Commas are thousands separators to read it as one number. It covers the 1,234,567 style, so write 1,50,000 as 150000.' },
+      { q: 'Why is 1,234 counted as two numbers?', a: 'A comma separates values by default. Tick Commas are thousands separators to read it as one number. It covers 1,234,567 as well as 1,50,000.' },
       { q: 'When is the median better than the mean?', a: 'When a few values are far from the rest. One very high salary lifts the mean a lot but hardly moves the median.' },
     ],
   },

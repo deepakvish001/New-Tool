@@ -56,7 +56,7 @@ export default defineTools('media', [
     description: 'Add a smooth fade in at the start and fade out at the end of any audio file. Choose the length and curve.',
     icon: 'trending-up',
     accepts: ['audio'],
-    keywords: ['fade in', 'fade out', 'crossfade', 'smooth ending', 'volume ramp'],
+    keywords: ['fade in', 'fade out', 'smooth ending', 'volume ramp'],
     module: 'audio-effects',
   },
   {

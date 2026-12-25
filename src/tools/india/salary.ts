@@ -15,7 +15,7 @@ const hra = calcTool({
     { key: 'da', label: 'Dearness allowance counted for retirement (₹ per month)', type: 'number', default: 0, min: 0 },
     { key: 'hra', label: 'HRA received (₹ per month)', type: 'number', default: 20000, min: 0 },
     { key: 'rent', label: 'Rent paid (₹ per month)', type: 'number', default: 18000, min: 0 },
-    { key: 'metro', label: 'Living in Delhi, Mumbai, Kolkata or Chennai', type: 'checkbox', default: false },
+    { key: 'metro', label: 'Living in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad', type: 'checkbox', default: false, hint: 'Bengaluru, Hyderabad, Pune and Ahmedabad count since 1 April 2026. For FY 2025-26, tick this only for the first four.' },
     { key: 'months', label: 'Months in rented house this year', type: 'range', min: 1, max: 12, default: 12, unit: ' months' },
   ],
   compute: (v) => {
@@ -43,9 +43,9 @@ const hra = calcTool({
       },
       element: box(
         !v.rent ? h('div', { class: 'tk-hint' }, 'No rent paid means no HRA exemption: all HRA is taxable.') : null,
-        disclaimer(`The limiting factor here is the ${which}. HRA exemption (section 10(13A)) is available only in the old tax regime. If your rent exceeds ₹1 lakh a year, your employer needs your landlord’s PAN.`),
+        disclaimer(`The limiting factor here is the ${which}. HRA exemption (section 10(13A) of the 1961 Act, Schedule III of the Income-tax Act 2025) is available only in the old tax regime. If your rent exceeds ₹1 lakh a year, your employer needs your landlord’s PAN.`),
       ),
-      note: 'Exempt HRA = least of (1) actual HRA, (2) rent − 10% of basic + DA, (3) 50% of basic + DA in Delhi, Mumbai, Kolkata, Chennai or 40% elsewhere.',
+      note: 'Exempt HRA = least of (1) actual HRA, (2) rent − 10% of basic + DA, (3) 50% of basic + DA in the eight cities named above or 40% elsewhere.',
     };
   },
 });
@@ -100,24 +100,25 @@ const salary = calcTool({
       type: 'select',
       options: [
         { value: 'full', label: '12% of basic (employee + employer)' },
-        { value: 'capped', label: 'Capped at ₹1,800 a month each' },
+        { value: 'capped', label: 'Capped at ₹3,000 a month each' },
         { value: 'none', label: 'No PF' },
       ],
       default: 'full',
+      hint: '12% of the ₹25,000 wage ceiling is ₹3,000. Before 17 September 2026 the cap was ₹1,800.',
     },
     { key: 'grat', label: 'CTC includes gratuity (4.81% of basic)', type: 'checkbox', default: true },
     { key: 'pt', label: 'Professional tax (₹ per year)', type: 'number', default: 2400, min: 0, max: 2500 },
     { key: 'other', label: 'Other deductions (₹ per month)', type: 'number', default: 0, min: 0, hint: 'e.g. health insurance premium, meal card' },
     { key: 'regime', label: 'Tax regime', type: 'segmented', options: [{ value: 'new', label: 'New' }, { value: 'old', label: 'Old' }], default: 'new' },
     { key: 'rent', label: 'Rent paid (₹ per month)', type: 'number', default: 15000, min: 0, showIf: (v) => v.regime === 'old' },
-    { key: 'metro', label: 'Metro city (50% HRA rule)', type: 'checkbox', default: false, showIf: (v) => v.regime === 'old' },
+    { key: 'metro', label: 'Living in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (50% HRA rule)', type: 'checkbox', default: false, showIf: (v) => v.regime === 'old' },
     { key: 'c80', label: 'Other 80C investments (₹ per year)', type: 'number', default: 50000, min: 0, showIf: (v) => v.regime === 'old', hint: 'Your PF is added automatically.' },
     { key: 'd80', label: '80D health insurance (₹ per year)', type: 'number', default: 0, min: 0, showIf: (v) => v.regime === 'old' },
   ],
   compute: (v) => {
     if (!pos(v.ctc)) return { error: 'Enter your annual CTC.' };
     const basic = (v.ctc * v.basicPct) / 100;
-    const pfEach = v.pf === 'full' ? basic * 0.12 : v.pf === 'capped' ? Math.min(basic * 0.12, 1800 * 12) : 0;
+    const pfEach = v.pf === 'full' ? basic * 0.12 : v.pf === 'capped' ? Math.min(basic * 0.12, 3000 * 12) : 0;
     const grat = v.grat ? basic * 0.0481 : 0;
     const gross = v.ctc - pfEach - grat;
     if (gross < basic) return { error: 'Basic salary is too high for this CTC. Lower the basic %.' };
@@ -180,7 +181,7 @@ const salary = calcTool({
           { label: 'PF (yours + employer)', value: pfEach * 2, color: COLORS.invested },
           { label: 'Gratuity, PT & other', value: grat + pt + other, color: COLORS.returns },
         ]),
-        disclaimer('Salary structures differ between employers. Tax uses FY 2025-26 slabs with the standard deduction; bonuses, perquisites and reimbursements are not modelled.'),
+        disclaimer('Salary structures differ between employers. Tax uses the slabs and standard deduction of FY 2026-27, which are the same as for FY 2025-26; bonuses, perquisites and reimbursements are not modelled.'),
       ),
       note: 'Gross salary = CTC − employer PF − gratuity. In-hand = gross − your PF − professional tax − income tax − other deductions.',
     };

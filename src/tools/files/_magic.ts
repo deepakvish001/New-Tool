@@ -149,7 +149,7 @@ const RULES: Rule[] = [
   T('Blender file', 'blend', 'application/x-blender', 'Data', [tx(0, 'BLENDER')]),
   T('KeePass database', 'kdbx', 'application/x-keepass2', 'Data', [hx(0, '03d9a29a')]),
   T('BitTorrent file', 'torrent', 'application/x-bittorrent', 'Data', [tx(0, 'd8:announce')]),
-  T('Tuloza encrypted file', 'enc', 'application/octet-stream', 'Data', [tx(0, 'TNENC')]),
+  T('Password-encrypted file (TNENC)', 'enc', 'application/octet-stream', 'Data', [tx(0, 'TNENC')]),
   T('PGP/GPG encrypted or signed', 'gpg', 'application/pgp-encrypted', 'Data', [tx(0, '-----BEGIN PGP')], { alt: ['asc', 'pgp', 'sig'] }),
   T('PEM certificate or key', 'pem', 'application/x-pem-file', 'Text', [tx(0, '-----BEGIN ')], { alt: ['crt', 'cer', 'key', 'pub', 'csr'] }),
   T('OpenSSH private key', 'key', 'application/x-pem-file', 'Text', [tx(0, '-----BEGIN OPENSSH')], { alt: ['pem', ''] }),
@@ -242,6 +242,10 @@ export async function detectFile(f: Blob): Promise<Detection> {
   return detectBytes(new Uint8Array(await f.slice(0, SNIFF_BYTES).arrayBuffer()));
 }
 
+/** Extensions of formats that are never plain text, so text inside one means a wrong name. */
+const neverText = (name: string, ext: string) =>
+  /^(pdf|docx?|xlsx?|pptx?|odt|ods|odp|epub|exe|dll|msi|apk)$/.test(ext) || (/^(Image|Video|Audio|Archive|Font)$/.test(categoryOfName(name)) && ext !== 'svg' && ext !== 'ts');
+
 /** Does the file name's extension agree with the detected type? */
 export function extensionMatches(fileName: string, d: Detection): boolean | null {
   const m = /\.([^./\\]+)$/.exec(fileName);
@@ -249,7 +253,8 @@ export function extensionMatches(fileName: string, d: Detection): boolean | null
   if (d.by === 'unknown') return null;
   if (!d.ext && !d.alt) return null;
   const ok = [d.ext, ...(d.alt ?? [])].map((x) => x.toLowerCase());
-  if (d.category === 'Text' && d.by === 'text') return true;
+  // Text files have countless extensions, so any is fine except one of a binary format (an error page saved as photo.jpg).
+  if (d.category === 'Text' && d.by === 'text') return ok.includes(ext) || !neverText(fileName, ext);
   return ok.includes(ext);
 }
 

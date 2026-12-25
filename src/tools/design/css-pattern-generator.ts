@@ -76,13 +76,15 @@ const PATTERNS: Record<string, { name: string; css: (p: P) => string[] }> = {
   cross: {
     name: 'Plus signs',
     css: ({ fg, bg, s }) => {
-      const t = n3(Math.max(2, s * 0.08));
+      const t = Math.max(2, s * 0.08);
+      const [a, b, gap] = [n3((s - t) / 2), n3((s + t) / 2), n3(s * 0.25)];
+      // Lines through the middle of each tile, cut off by a frame in the background color.
+      const frame = `${bg} ${gap}px, transparent ${gap}px calc(100% - ${gap}px), ${bg} 0`;
+      const line = `transparent ${a}px, ${fg} ${a}px ${b}px, transparent 0`;
       return [
         `background-color: ${bg};`,
-        `background-image: linear-gradient(${fg} ${t}px, transparent ${t}px), linear-gradient(90deg, ${fg} ${t}px, transparent ${t}px);`,
+        `background-image: linear-gradient(90deg, ${frame}), linear-gradient(${frame}), linear-gradient(90deg, ${line}), linear-gradient(${line});`,
         `background-size: ${s}px ${s}px;`,
-        `background-position: ${n3(s / 2 - Number(t) / 2)}px ${n3(s / 2 - Number(t) / 2)}px;`,
-        `/* tip: combine with a mask for isolated plus signs */`,
       ];
     },
   },
@@ -94,9 +96,9 @@ const PATTERNS: Record<string, { name: string; css: (p: P) => string[] }> = {
     name: 'Bricks',
     css: ({ fg, bg, s }) => [
       `background-color: ${bg};`,
-      `background-image: linear-gradient(${fg} 2px, transparent 2px), linear-gradient(90deg, ${fg} 2px, transparent 2px);`,
-      `background-size: ${s * 2}px ${s}px, ${s * 2}px ${s * 2}px;`,
-      `background-position: 0 0, 0 0;`,
+      `background-image: linear-gradient(${fg} 2px, transparent 2px), conic-gradient(from 270deg at 2px ${s}px, ${fg} 90deg, transparent 0), conic-gradient(from 270deg at 2px ${s}px, ${fg} 90deg, transparent 0);`,
+      `background-size: ${s * 2}px ${s}px, ${s * 2}px ${s * 2}px, ${s * 2}px ${s * 2}px;`,
+      `background-position: 0 0, 0 0, ${s}px ${s}px;`,
     ],
   },
   scales: {

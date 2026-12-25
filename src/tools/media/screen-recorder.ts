@@ -4,7 +4,7 @@
  */
 import type { ToolMount } from '../types';
 import { h, stack, panel, button, notice, checkbox, select, setChildren, icon, persisted, sleep } from '../../lib/ui';
-import { audioCtx, hasMediaRecorder, releaseAudioOn } from './_audio';
+import { audioCtx, hasMediaRecorder, releaseAudioOn, startAudio } from './_audio';
 import { videoFormats, defaultFormat } from './_video';
 import { LevelMeter, Recorder, deviceSelect, hasDisplayMedia, mediaError, recTimer, stopStream, takesList, unsupportedNotice } from './_rec';
 import { ensureStyle } from './_style';
@@ -146,7 +146,7 @@ const mount: ToolMount = (root, ctx) => {
       if (sources.length === 1 && sources[0] === display) audioTracks.push(...display.getAudioTracks());
       else if (sources.length) {
         ac = new AudioContext();
-        await ac.resume().catch(() => {});
+        await startAudio(ac);
         const dest = ac.createMediaStreamDestination();
         for (const s of sources) ac.createMediaStreamSource(s).connect(dest);
         audioTracks.push(...dest.stream.getAudioTracks());

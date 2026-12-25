@@ -536,7 +536,7 @@ export default {
       'One quality number does not suit all pictures. This tool tests several settings for each image, compares the result with the original and keeps the lowest quality that stays close to it. A plain product shot usually ends at a lower quality than a landscape full of leaves. Output is WebP by default, or AVIF or JPG. Images wider or taller than 2560 px are also scaled down unless you set Maximum size to Keep dimensions, so check that for print files.',
     faq: [
       { q: 'What is the difference to the image compressor?', a: 'The compressor uses the quality you set for all files. This one measures each file and picks its own value, which saves you from testing by hand.' },
-      { q: 'Can a file come out larger?', a: 'Yes, if the original was already compressed hard. Look at the Result column and keep the original where the new file is not smaller.' },
+      { q: 'Can a file come out larger?', a: 'Not at the same dimensions: if the new file is not smaller, you get the original back unchanged, in its old format and with hidden data such as the place where a photo was taken. Untick Keep the original when it is already smaller if you need every file as WebP.' },
       { q: 'Why did I get PNG files instead of WebP?', a: 'Your browser cannot write WebP, so the tool saved PNG instead. Choose JPG as the format, or use another browser.' },
     ],
   },
@@ -547,7 +547,7 @@ export default {
     faq: [
       { q: 'How do I make all images the same size without stretching them?', a: 'Turn off Keep aspect ratio, enter the size and choose Fill and crop, or Fit inside and pad to keep the whole picture with a coloured border.' },
       { q: 'How many images can I load?', a: 'There is no fixed limit, but every photo takes memory. On a phone, work in groups of 20 or so; a computer can handle far more.' },
-      { q: 'My iPhone photos became huge PNG files. Why?', a: 'HEIC cannot be written by browsers, so Same as input falls back to PNG. Set Output format to JPG.' },
+      { q: 'Which format do my iPhone HEIC photos get?', a: 'JPG, because browsers cannot write HEIC. Set Output format to PNG if you want to edit the photos further.' },
     ],
   },
   'batch-convert': {

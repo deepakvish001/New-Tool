@@ -19,7 +19,7 @@ export default {
     },
     {
       q: 'मेरे बिज़नेस की जानकारी कहाँ सेव होती है?',
-      a: 'सिर्फ़ इसी डिवाइस पर, आपके ब्राउज़र के अंदर, ताकि अगला इनवॉइस जल्दी बन जाए। कुछ भी अपलोड नहीं होता। सेव नहीं करना हो तो “मेरी जानकारी इस डिवाइस पर याद रखें” से टिक हटा दें।',
+      a: 'सिर्फ़ इसी डिवाइस पर, आपके ब्राउज़र के अंदर, ताकि अगला इनवॉइस जल्दी बन जाए। कुछ भी अपलोड नहीं होता। “मेरी जानकारी इस डिवाइस पर याद रखें” से टिक हटाते ही सेव करना बंद हो जाता है और पहले से सेव जानकारी व अधूरे इनवॉइस मिट जाते हैं।',
     },
     {
       q: 'क्या अलग-अलग आइटम पर अलग टैक्स दर लगा सकते हैं?',
@@ -84,8 +84,6 @@ export default {
     'Your details are saved only in this browser.': 'आपकी जानकारी सिर्फ़ इसी ब्राउज़र में सेव होती है।',
     'Your details are saved only in this browser. Rupee amounts appear as "Rs." in the PDF because standard PDF fonts have no ₹ sign.':
       'आपकी जानकारी सिर्फ़ इसी ब्राउज़र में सेव होती है। PDF में रुपये की रकम “Rs.” के साथ दिखती है क्योंकि आम PDF फ़ॉन्ट में ₹ का निशान नहीं होता।',
-    'Some characters (such as Indic, Arabic, Chinese scripts or emoji) cannot be shown by the PDF font and may appear blank. Use Latin letters for those fields.':
-      'कुछ अक्षर (जैसे हिंदी और दूसरी भारतीय लिपियाँ, अरबी, चीनी या इमोजी) PDF के फ़ॉन्ट में नहीं दिखते और खाली आ सकते हैं। उन जगहों पर अंग्रेज़ी (Latin) अक्षरों में लिखें।',
     'Some special characters may not appear correctly in the PDF.': 'कुछ ख़ास अक्षर PDF में शायद ठीक से न दिखें।',
   },
 } satisfies ToolText;

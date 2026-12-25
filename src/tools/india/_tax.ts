@@ -1,5 +1,6 @@
 /**
- * Indian income tax engine for FY 2025-26 (AY 2026-27), resident individuals.
+ * Indian income tax engine for FY 2025-26 (AY 2026-27) and FY 2026-27 (tax year 2026-27), resident individuals.
+ * Finance Act 2026 left the rates as they were; section numbers below are those of the 1961 Act.
  * New regime (section 115BAC) and old regime, rebate u/s 87A (with marginal relief in the new regime),
  * surcharge with marginal relief, 4% health & education cess, rounding u/s 288A/288B.
  */

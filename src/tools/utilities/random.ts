@@ -226,7 +226,7 @@ const randomName = generatorTool({
       const set = NAME_SETS[pick(keys)];
       const g = o.gender === 'any' ? (randInt(2) ? 'male' : 'female') : o.gender;
       const first = pick(set[g as 'male' | 'female'].split(' '));
-      const last = pick(set.last.split(' '));
+      const last = pick(set.last.split(' ')).replace('_', ' ');
       const name = o.part === 'first' ? first : o.part === 'last' ? last : `${first} ${last}`;
       if (o.unique && out.has(name)) continue;
       out.add(name);

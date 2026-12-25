@@ -4,7 +4,7 @@ import { ensureStyles } from '../design/_css';
 import { youtubeId } from './_youtube';
 
 const SIZES: { key: string; label: string; w: number; h: number }[] = [
-  { key: 'maxresdefault', label: 'Full HD (max resolution)', w: 1280, h: 720 },
+  { key: 'maxresdefault', label: 'HD (max resolution)', w: 1280, h: 720 },
   { key: 'sddefault', label: 'Standard', w: 640, h: 480 },
   { key: 'hqdefault', label: 'High quality', w: 480, h: 360 },
   { key: 'mqdefault', label: 'Medium (16:9)', w: 320, h: 180 },

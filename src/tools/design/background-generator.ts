@@ -1,3 +1,4 @@
+import { withFilter } from '../../lib/ui';
 import { canvasGenerator } from './_canvas-gen';
 import { rng } from './_css';
 import { parseColor, toHex, mixOklab, randomColor, rotateHue, toOklch, fromOklch, type RGBA } from './_color';
@@ -92,7 +93,6 @@ export default canvasGenerator({
         g.fillStyle = pal[0];
         g.fillRect(0, 0, w, hh);
         const blur = (v.softness / 100) * minSide * 0.12;
-        g.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
         for (let i = 0; i < v.count; i++) {
           const c = pal[1 + (i % (pal.length - 1))];
           const x = r() * w;
@@ -102,12 +102,14 @@ export default canvasGenerator({
           const cc = col(c);
           grd.addColorStop(0, toHex({ ...cc, a: 0.95 }, true));
           grd.addColorStop(1, toHex({ ...cc, a: 0 }, true));
-          g.fillStyle = grd;
-          g.beginPath();
-          g.ellipse(x, y, rad * (0.8 + r() * 0.5), rad * (0.8 + r() * 0.5), r() * Math.PI, 0, Math.PI * 2);
-          g.fill();
+          const [rx, ry, turn] = [rad * (0.8 + r() * 0.5), rad * (0.8 + r() * 0.5), r() * Math.PI];
+          withFilter(g, blur > 0.5 ? `blur(${blur}px)` : 'none', (t) => {
+            t.fillStyle = grd;
+            t.beginPath();
+            t.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+            t.fill();
+          });
         }
-        g.filter = 'none';
         break;
       }
       case 'waves': {
@@ -135,14 +137,17 @@ export default canvasGenerator({
         g.fillRect(0, 0, w, hh);
         const blur = (v.softness / 100) * minSide * 0.04;
         for (let i = 0; i < v.count; i++) {
-          g.filter = blur > 0.5 && r() < 0.6 ? `blur(${blur * r()}px)` : 'none';
+          const soft = blur > 0.5 && r() < 0.6 ? `blur(${blur * r()}px)` : 'none';
           const c = col(pal[1 + (i % (pal.length - 1))]);
-          g.fillStyle = toHex({ ...c, a: 0.35 + r() * 0.5 }, true);
-          g.beginPath();
-          g.arc(r() * w, r() * hh, minSide * (0.03 + r() * 0.22), 0, Math.PI * 2);
-          g.fill();
+          const fill = toHex({ ...c, a: 0.35 + r() * 0.5 }, true);
+          const [x, y, rad] = [r() * w, r() * hh, minSide * (0.03 + r() * 0.22)];
+          withFilter(g, soft, (t) => {
+            t.fillStyle = fill;
+            t.beginPath();
+            t.arc(x, y, rad, 0, Math.PI * 2);
+            t.fill();
+          });
         }
-        g.filter = 'none';
         break;
       }
       case 'lowpoly': {

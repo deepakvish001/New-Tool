@@ -38,7 +38,7 @@ const toY = (y: number) => PAD_Y + (1 - y) * W;
 const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'bezier',
-    css: `.bz-svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none}
+    css: `.bz-svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .bz-h{cursor:grab}
 .bz-track{position:relative;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
 .bz-ball{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:8px}

@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, setChildren, dropzone, loadImage, checkbox, select, field, button, busy, downloadBlob, downloadZip, canvasToBlob, createCanvas, toast, baseName, colorInput, sideLayout, segmented, canEncode, range } from '../../lib/ui';
+import { h, panel, stack, setChildren, dropzone, loadImage, checkbox, select, field, button, busy, downloadBlob, downloadZip, canvasToBlob, createCanvas, toast, baseName, colorInput, sideLayout, segmented, canEncode, range, withFilter } from '../../lib/ui';
 import { ensureStyles } from '../design/_css';
 import { SIZES, type PlatformSize } from './_platforms';
 
@@ -34,9 +34,7 @@ function render(st: State, size: PlatformSize, W: number, H: number): HTMLCanvas
   } else {
     if (st.mode === 'blur') {
       const s = Math.max(W / iw, H / ih) * 1.1;
-      g.filter = `blur(${Math.round(Math.min(W, H) / 22)}px) brightness(0.85)`;
-      g.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
-      g.filter = 'none';
+      withFilter(g, `blur(${Math.round(Math.min(W, H) / 22)}px) brightness(0.85)`, (x) => x.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s));
     } else {
       g.fillStyle = st.color;
       g.fillRect(0, 0, W, H);

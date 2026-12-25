@@ -230,7 +230,7 @@ const secret = generatorTool({
       stats: [
         { label: 'Random bits', value: o.bits, big: true },
         { label: 'Length', value: `${keys[0].length} characters` },
-        { label: 'Same as', value: o.format === 'hex' ? `openssl rand -hex ${bytes}` : `openssl rand -base64 ${bytes}` },
+        { label: 'Same as', value: { hex: `openssl rand -hex ${bytes}`, b32: `openssl rand ${bytes} | base32`, b64: `openssl rand -base64 ${bytes}` }[o.format as string] ?? `openssl rand -base64 ${bytes} | tr '+/' '-_' | tr -d '=\\n'` },
       ],
     };
   },
@@ -297,7 +297,7 @@ export function weakPin(p: string): string | null {
 
 const pin = generatorTool({
   options: [
-    { key: 'len', label: 'PIN length', type: 'segmented', options: ['4', '5', '6', '8', '10', '12'].map((v) => ({ value: v, label: `${v} digits` })), default: '6' },
+    { key: 'len', label: 'PIN length', type: 'segmented', options: ['4', '5', '6', '7', '8', '9', '10', '11', '12'].map((v) => ({ value: v, label: `${v} digits` })), default: '6' },
     { key: 'avoid', label: 'Avoid weak PINs (1234, 0000, years, patterns)', type: 'checkbox', default: true },
     { key: 'unique', label: 'No repeated digits', type: 'checkbox', default: false },
     { key: 'count', label: 'How many', type: 'number', default: 10, min: 1, max: 5000 },

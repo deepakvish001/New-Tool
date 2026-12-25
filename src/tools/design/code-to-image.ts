@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, sideLayout, setChildren, textarea, select, field, input, checkbox, range, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, readText, persisted, debounce, segmented } from '../../lib/ui';
+import { h, panel, stack, sideLayout, setChildren, textarea, select, field, input, checkbox, range, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, readText, persisted, debounce, segmented, copyImage } from '../../lib/ui';
 import { ensureStyles } from './_css';
 import { defaultGradient, paintGradient, gradientCss, GRADIENT_PRESETS, type Gradient } from './_gradient';
 
@@ -352,9 +352,7 @@ const mount: ToolMount = (root, ctx) => {
     onClick: () =>
       busy(cp, async () => {
         try {
-          const c = await render(Number(scale.value[0]));
-          const blob = await canvasToBlob(c);
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          await copyImage(render(Number(scale.value[0])).then((c) => canvasToBlob(c)));
           toast('Image copied to clipboard');
         } catch {
           toast('Your browser blocked copying images. Use Download instead.', 'error', 3500);

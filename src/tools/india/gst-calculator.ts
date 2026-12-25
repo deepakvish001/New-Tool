@@ -35,7 +35,7 @@ const fields: OptionSpec[] = [
     ],
     default: 'intra',
   },
-  { key: 'cess', label: 'Compensation cess (%)', type: 'number', default: 0, min: 0, max: 300, step: 0.01, hint: 'Usually 0. Applies only to a few goods (e.g. tobacco).' },
+  { key: 'cess', label: 'Compensation cess (%)', type: 'number', default: 0, min: 0, max: 300, step: 0.01, hint: 'Leave at 0. It ended on 1 February 2026 and matters only for older bills.' },
   { key: 'qty', label: 'Quantity (optional)', type: 'number', default: 1, min: 0, step: 1, hint: 'Multiplies the amount (price per unit × quantity).' },
 ];
 
@@ -100,7 +100,7 @@ const mount: ToolMount = (root) => {
         'p',
         { class: 'tk-hint', style: 'margin:0' },
         'Formula — add GST: GST = amount × rate ÷ 100. Remove GST: taxable value = amount × 100 ÷ (100 + rate). Within a state the GST is split equally into CGST and SGST (UTGST in union territories); for supplies to another state the full amount is IGST. ',
-        'Since 22 September 2025 most goods and services use the 5% and 18% slabs, with 40% for luxury and sin goods; 0.25% (rough diamonds) and 3% (gold, silver) remain. Check the current rate for your HSN/SAC code on the GST portal.',
+        'Since 22 September 2025 most goods and services use the 5% and 18% slabs, with 40% for luxury and sin goods; 0.25% (rough diamonds) and 3% (gold, silver) remain. 12% and 28% are here for older bills. Check the current rate for your HSN/SAC code on the GST portal.',
       ),
     );
   }

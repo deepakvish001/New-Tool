@@ -337,6 +337,11 @@ function parseFormBody(r: Req): [string, string][] | undefined {
   return [...new URLSearchParams(r.body).entries()];
 }
 
+const hasRepeats = (f: [string, string][]) => new Set(f.map(([k]) => k)).size < f.length;
+/** An object, or a list of pairs when a field name is used twice. */
+const formLiteral = (f: [string, string][]) => (hasRepeats(f) ? `[\n${f.map((p) => `  [${js(p[0])}, ${js(p[1])}]`).join(',\n')}\n]` : JSON.stringify(Object.fromEntries(f), null, 2));
+const pyPairs = (f: [string, string][]) => (hasRepeats(f) ? `[\n${f.map(([k, v]) => `    (${py(k)}, ${py(v)}),`).join('\n')}\n]` : pyLiteral(Object.fromEntries(f)));
+
 function indentLines(s: string, pad: string) {
   return s.split('\n').map((l, i) => (i ? pad + l : l)).join('\n');
 }
@@ -419,7 +424,7 @@ function gFetch(r: Req, node = false): string {
     lines.push('');
     bodyExpr = 'form';
   } else if (jsonBody !== undefined) bodyExpr = `JSON.stringify(${indentLines(JSON.stringify(jsonBody, null, 2), '  ')})`;
-  else if (r.body !== null) bodyExpr = parseFormBody(r) ? `new URLSearchParams(${indentLines(JSON.stringify(Object.fromEntries(parseFormBody(r)!), null, 2), '  ')})` : js(r.body);
+  else if (r.body !== null) bodyExpr = parseFormBody(r) ? `new URLSearchParams(${indentLines(formLiteral(parseFormBody(r)!), '  ')})` : js(r.body);
   const opts: string[] = [];
   if (r.method !== 'GET' || bodyExpr) opts.push(`  method: ${js(r.method)},`);
   if (hs.length) opts.push(`  headers: ${jsHeaders(hs, '  ')},`);
@@ -445,7 +450,7 @@ function gAxios(r: Req): string {
     lines.push('');
     data = 'form';
   } else if (jsonBody !== undefined) data = indentLines(JSON.stringify(jsonBody, null, 2), '  ');
-  else if (r.body !== null) data = parseFormBody(r) ? `new URLSearchParams(${indentLines(JSON.stringify(Object.fromEntries(parseFormBody(r)!), null, 2), '  ')})` : js(r.body);
+  else if (r.body !== null) data = parseFormBody(r) ? `new URLSearchParams(${indentLines(formLiteral(parseFormBody(r)!), '  ')})` : js(r.body);
   const o: string[] = [`  method: ${js(r.method.toLowerCase())},`, `  url: ${js(r.url)},`];
   if (hs.length) o.push(`  headers: ${jsHeaders(hs, '  ')},`);
   if (data) o.push(`  data: ${data},`);
@@ -473,18 +478,18 @@ function gPython(r: Req): string {
     const files = r.multipart.filter((f) => f.file);
     const fields = r.multipart.filter((f) => !f.file);
     if (fields.length) {
-      lines.push(`data = ${pyLiteral(Object.fromEntries(fields.map((f) => [f.name, f.value])))}`, '');
+      lines.push(`data = ${pyPairs(fields.map((f) => [f.name, f.value]))}`, '');
       args.push('data=data');
     }
     if (files.length) {
-      lines.push(`files = {\n${files.map((f) => `    ${py(f.name)}: open(${py(f.file!)}, 'rb'),`).join('\n')}\n}`, '');
+      lines.push(`files = [\n${files.map((f) => `    (${py(f.name)}, open(${py(f.file!)}, 'rb')),`).join('\n')}\n]`, '');
       args.push('files=files');
     }
   } else if (jsonBody !== undefined) {
     lines.push(`json_data = ${pyLiteral(jsonBody)}`, '');
     args.push('json=json_data');
   } else if (formBody) {
-    lines.push(`data = ${pyLiteral(Object.fromEntries(formBody))}`, '');
+    lines.push(`data = ${pyPairs(formBody)}`, '');
     args.push('data=data');
   } else if (r.body !== null) {
     lines.push(`data = ${py(r.body)}`, '');

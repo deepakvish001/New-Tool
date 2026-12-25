@@ -19,6 +19,13 @@ const NAV: K[][] = [
   [['gap', ''], ['ArrowUp', '↑'], ['gap', '']],
   [['ArrowLeft', '←'], ['ArrowDown', '↓'], ['ArrowRight', '→']],
 ];
+const NUMPAD: K[][] = [
+  [['NumLock', 'Num'], ['NumpadDivide', '/'], ['NumpadMultiply', '*'], ['NumpadSubtract', '-']],
+  [['Numpad7', '7'], ['Numpad8', '8'], ['Numpad9', '9'], ['NumpadAdd', '+']],
+  [['Numpad4', '4'], ['Numpad5', '5'], ['Numpad6', '6']],
+  [['Numpad1', '1'], ['Numpad2', '2'], ['Numpad3', '3'], ['NumpadEnter', '↵']],
+  [['Numpad0', '0', 2], ['NumpadDecimal', '.']],
+];
 const LOCATION = ['Standard', 'Left', 'Right', 'Numpad'];
 
 const mount: ToolMount = (root, ctx) => {
@@ -29,7 +36,7 @@ const mount: ToolMount = (root, ctx) => {
 .dv-kb{display:flex;gap:18px;--u:clamp(26px,3.4vw,44px);width:max-content}
 .dv-kb-main,.dv-kb-nav{display:flex;flex-direction:column;gap:5px}
 .dv-kb-row{display:flex;gap:5px}
-.dv-key{height:var(--u);border:1px solid var(--border-strong);border-bottom-width:3px;border-radius:7px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-2);user-select:none;transition:background .08s,transform .08s;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.dv-key{height:var(--u);border:1px solid var(--border-strong);border-bottom-width:3px;border-radius:7px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-2);-webkit-user-select:none;user-select:none;transition:background .08s,transform .08s;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .dv-key.gap{border:0;background:transparent}
 .dv-key.seen{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
 .dv-key.down{background:var(--accent);color:var(--accent-ink);transform:translateY(2px);border-bottom-width:1px}
@@ -49,7 +56,7 @@ const mount: ToolMount = (root, ctx) => {
         return el;
       })),
     );
-  const kb = h('div', { class: 'dv-kb' }, h('div', { class: 'dv-kb-main' }, mk(ROWS)), h('div', { class: 'dv-kb-nav' }, mk(NAV)));
+  const kb = h('div', { class: 'dv-kb' }, h('div', { class: 'dv-kb-main' }, mk(ROWS)), h('div', { class: 'dv-kb-nav' }, mk(NAV)), h('div', { class: 'dv-kb-nav' }, mk(NUMPAD)));
   const bigKey = h('div', { class: 'dv-kb-key' }, '?');
   const info = h('div', { class: 'tk-col', style: 'gap:8px;flex:1;min-width:260px' });
   const mods = h('div', { class: 'dv-mods' });

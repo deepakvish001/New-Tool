@@ -98,6 +98,7 @@ export default batchImageTool({
   fixedFormat: true,
   defaultFormat: 'webp',
   quality: false,
+  keepSmaller: 'any-format',
   showBg: false,
   previewMode: 'encoded',
   compare: true,

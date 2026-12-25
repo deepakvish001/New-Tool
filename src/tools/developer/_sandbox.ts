@@ -54,7 +54,27 @@ function send(type, args) {
   console[m] = function(){ send(m, arguments); try { orig.apply(console, arguments); } catch (e) {} };
 });
 var counts = {}, timers = {};
-console.table = function(data){ send('log', [data]); };
+console.table = function(data, only){
+  if (data === null || typeof data !== 'object') return send('log', [data]);
+  var rows = data instanceof Map ? Array.from(data.entries()) : Array.isArray(data) || data instanceof Set ? Array.from(data).map(function(v, i){ return [i, v]; }) : Object.keys(data).map(function(k){ return [k, data[k]]; });
+  var cols = [], plain = false;
+  rows.forEach(function(r){
+    if (r[1] !== null && typeof r[1] === 'object') Object.keys(r[1]).forEach(function(k){ if (cols.indexOf(k) < 0) cols.push(k); });
+    else plain = true;
+  });
+  if (Array.isArray(only)) cols = cols.filter(function(c){ return only.indexOf(c) >= 0; });
+  cols = cols.slice(0, 20);
+  var cell = function(v){ return fmt(v, 1).replace(/\s+/g, ' ').slice(0, 60); };
+  var grid = [['(index)'].concat(cols, plain ? ['Value'] : [])].concat(rows.slice(0, 200).map(function(r){
+    var o = r[1] !== null && typeof r[1] === 'object';
+    return [String(r[0])].concat(cols.map(function(c){ return o && c in r[1] ? cell(r[1][c]) : ''; }), plain ? [o ? '' : cell(r[1])] : []);
+  }));
+  var wide = grid[0].map(function(_, c){ return Math.max.apply(null, grid.map(function(r){ return r[c].length; })); });
+  var lines = grid.map(function(r){ return r.map(function(s, c){ return s + ' '.repeat(wide[c] - s.length); }).join(' | '); });
+  lines.splice(1, 0, wide.map(function(w){ return '-'.repeat(w); }).join('-+-'));
+  if (rows.length > 200) lines.push('… ' + (rows.length - 200) + ' more rows');
+  send('log', [lines.join('\n')]);
+};
 console.dir = function(o){ send('log', [o]); };
 console.clear = function(){ try { parent.postMessage({ __tn: T, type: 'clear', text: '' }, '*'); } catch (e) {} };
 console.assert = function(c){ if (!c) send('error', ['Assertion failed:'].concat(Array.prototype.slice.call(arguments, 1))); };
@@ -66,6 +86,7 @@ window.alert = function(m){ send('info', ['[alert] ' + String(m)]); };
 window.confirm = function(m){ send('info', ['[confirm] ' + String(m) + ' → false']); return false; };
 window.prompt = function(m){ send('info', ['[prompt] ' + String(m) + ' → null']); return null; };
 window.addEventListener('error', function(e){
+  if (e.error && /playground\.js/.test(e.error.stack)) return send('error', ['Uncaught', e.error]);
   var where = e.filename && /playground\.js/.test(e.filename) ? ' (line ' + e.lineno + ':' + e.colno + ')' : (e.lineno ? ' (line ' + e.lineno + ')' : '');
   send('error', ['Uncaught ' + (e.error ? (e.error.name || 'Error') + ': ' + e.error.message : e.message) + where]);
 });
@@ -75,8 +96,16 @@ window.addEventListener('message', function(e){
   try { var r = (0, eval)(e.data.evalCode + '\n//# sourceURL=playground.js'); send('result', [r]); } catch (err) { send('error', [err]); }
 });
 window.__tnRun = function(code) {
-  try { (0, eval)(code + '\n//# sourceURL=playground.js'); }
+  // Only reads the code: a syntax error is caught here, before anything runs.
+  try { (0, eval)('throw 0;' + code + '\n//# sourceURL=playground.js'); }
   catch (err) {
+    if (err === 0) {
+      // A real script, so that the console can still read top-level let, const and class names.
+      var s = document.createElement('script');
+      s.textContent = code + '\n//# sourceURL=playground.js';
+      document.body.appendChild(s).remove();
+      return;
+    }
     if (err && err.name === 'SyntaxError' && /await|module/.test(err.message)) {
       try { (0, eval)('(async () => {' + code + '\n})().catch(function(e){ console.error(e); })\n//# sourceURL=playground.js'); return; }
       catch (err2) { send('error', [err2]); return; }

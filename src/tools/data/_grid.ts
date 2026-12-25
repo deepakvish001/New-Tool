@@ -22,7 +22,7 @@ injectCss(
 .dt-gc.empty{color:var(--text-3)}
 .dt-gc.sel{outline:2px solid var(--accent);outline-offset:-2px}
 .dt-gc.loading{color:var(--text-3)}
-.dt-gh{position:relative;flex:0 0 auto;padding:0 22px 0 10px;font-weight:650;color:var(--text-2);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border);box-sizing:border-box;cursor:pointer;user-select:none;background:var(--surface-2)}
+.dt-gh{position:relative;flex:0 0 auto;padding:0 22px 0 10px;font-weight:650;color:var(--text-2);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none;background:var(--surface-2)}
 .dt-gh:hover{color:var(--text)}
 .dt-gh .dt-gh-type{display:block;font-size:.66rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;line-height:1}
 .dt-gh .dt-gh-sort{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:.8rem}

@@ -8,13 +8,13 @@ const mount: ToolMount = (root, ctx) => {
   const top = h('div', { class: 'tk-col' });
   function update() {
     const t = ta.value;
-    const words = t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? [];
+    const words = t.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’-]*/gu) ?? [];
     const chars = [...t].length;
     const noSpace = [...t.replace(/\s/g, '')].length;
     const sentences = t.split(/[.!?।]+(?:\s|$)/).filter((s) => s.trim()).length;
     const paragraphs = t.split(/\n\s*\n/).filter((s) => s.trim()).length;
-    const minutes = words.length / 230;
-    const speak = words.length / 140;
+    const minutes = words.length / 238;
+    const speak = words.length / 130;
     const freq = new Map<string, number>();
     for (const w of words) {
       const k = w.toLowerCase();

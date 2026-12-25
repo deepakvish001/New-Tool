@@ -13,7 +13,7 @@ Dates use YYYY-MM-DD format.`;
 
 export function buildRegex(find: string, o: { regex: boolean; caseSensitive: boolean; whole: boolean; escapes: boolean; multiline: boolean }): RegExp {
   let src = o.regex ? find : escapeRegExp(o.escapes ? unescape(find) : find);
-  if (o.whole) src = `(?<![\\p{L}\\p{N}_])(?:${src})(?![\\p{L}\\p{N}_])`;
+  if (o.whole) src = `(?<![\\p{L}\\p{N}\\p{M}_])(?:${src})(?![\\p{L}\\p{N}\\p{M}_])`;
   const flags = 'g' + (o.caseSensitive ? '' : 'i') + (o.multiline ? 'm' : '');
   try {
     return new RegExp(src, flags + 'u');

@@ -1,5 +1,5 @@
 /** Exam form kit: one uploaded picture per slot. Decoding, automatic crop, rendering to the exact size and the pass/fail checks. */
-import { clamp, createCanvas } from '../../lib/ui';
+import { clamp, createCanvas, withFilter } from '../../lib/ui';
 import { decodeImage, decodedToCanvas } from '../images/_a-decode';
 import { alphaBounds, cropCanvas, ctx2d, resizeHQ } from '../images/_a-img';
 import { colorKey, composeOver, detectBorderColor, extractInk, toHex } from '../images/_a-bg';
@@ -231,14 +231,9 @@ function draw(s: Shot, text: StripText): HTMLCanvasElement {
   g.fillStyle = edge;
   g.fillRect(0, 0, W, H);
   g.imageSmoothingQuality = 'high';
-  if (photo && v.bright) g.filter = `brightness(${100 + v.bright}%)`;
-  if (v.lock) g.drawImage(resizeHQ(c, W, PH), 0, 0);
-  else {
-    const k = Math.min(W / c.width, PH / c.height);
-    const t = resizeHQ(c, Math.max(1, c.width * k), Math.max(1, c.height * k));
-    g.drawImage(t, Math.round((W - t.width) / 2), Math.round((PH - t.height) / 2));
-  }
-  g.filter = 'none';
+  const k = Math.min(W / c.width, PH / c.height);
+  const fitted = v.lock ? resizeHQ(c, W, PH) : resizeHQ(c, Math.max(1, c.width * k), Math.max(1, c.height * k));
+  withFilter(g, photo && v.bright ? `brightness(${100 + v.bright}%)` : 'none', (t) => t.drawImage(fitted, Math.round((W - fitted.width) / 2), Math.round((PH - fitted.height) / 2)));
   if (strip) drawStrip(g, 0, PH, W, strip, lines);
   return o;
 }

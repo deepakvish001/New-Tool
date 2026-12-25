@@ -127,11 +127,14 @@ const joiner: ToolMount = (root, ctx) => {
   const nameIn = input({ value: '', placeholder: 'joined-file' });
   const hashIn = input({ placeholder: 'Optional: expected SHA-256 (or drop the .sha256 file)', mono: true });
   const out = h('div', { class: 'tk-col' });
+  const rarNote = h('div');
   const prog = progressBar();
   prog.hidden = true;
 
   const natural = (a: File, b: File) => a.name.localeCompare(b.name, undefined, { numeric: true });
   const guessName = (n: string) => n.replace(/\.(\d{1,5}|part\d+|p\d+)$/i, '').replace(/\.part\d+(\.[^.]+)$/i, '$1');
+  /** RAR volumes each have their own header: glued together they do not open. */
+  const isRar = (f: File) => /\.part\d+\.rar$|\.r\d\d$/i.test(f.name);
 
   function render() {
     setChildren(
@@ -207,7 +210,8 @@ const joiner: ToolMount = (root, ctx) => {
     label: 'Drop all the parts (file.001, file.002, …)',
     hint: 'Add the .sha256 file too and the result is verified automatically · nothing is uploaded',
     onFiles: async (fs) => {
-      for (const f of fs) {
+      const rar = fs.some(isRar);
+      for (const f of fs.filter((x) => !isRar(x))) {
         if (/\.sha256$/i.test(f.name) && f.size < 10000) {
           const t = await readText(f);
           expected = t.match(/[0-9a-f]{64}/i)?.[0]?.toLowerCase() ?? '';
@@ -217,12 +221,13 @@ const joiner: ToolMount = (root, ctx) => {
       }
       parts.sort(natural);
       if (!nameIn.value && parts[0]) nameIn.value = guessName(parts[0].name);
-      drop.classList.add('compact');
+      drop.classList.toggle('compact', parts.length > 0);
       setChildren(out);
+      setChildren(rarNote, rar ? notice('These are RAR volumes. They cannot be joined end to end: keep all of them in one folder and open the first one in a program that supports RAR.', 'warn') : null);
       render();
     },
   });
-  root.append(stack(drop, workspace, notice('Joining just concatenates the parts in order — no data is re-encoded, so it is instant even for gigabytes.', 'info')));
+  root.append(stack(drop, rarNote, workspace, notice('Joining just concatenates the parts in order — no data is re-encoded, so it is instant even for gigabytes.', 'info')));
 };
 
 export default {

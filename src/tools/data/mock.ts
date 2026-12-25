@@ -5,7 +5,7 @@ import { h, stack, panel, button, select, input, setChildren, notice, fmt, debou
 import { Faker, DATASETS, makeRecord, type DatasetId } from './_mockdata';
 import { toCsv, typed } from './_csv';
 import { toSql, DIALECTS, type Dialect } from './_convert';
-import { jsonToTs, parseJson } from './_json';
+import { jsonToTs, parseJson, toJson } from './_json';
 import { staticGrid } from './_grid';
 import { injectCss } from './_kit';
 
@@ -407,7 +407,7 @@ const mockJson: ToolMount = (root) => {
     setChildren(err);
     try {
       const t = parseJson(tpl.value, true);
-      outTa.value = JSON.stringify(fillTemplate(t, new Faker(seed.value || String(Date.now()), locale.value as any)), null, 2);
+      outTa.value = toJson(fillTemplate(t, new Faker(seed.value || String(Date.now()), locale.value as any)), 2);
     } catch (e: any) {
       outTa.value = '';
       setChildren(err, notice(e.message, 'error'));

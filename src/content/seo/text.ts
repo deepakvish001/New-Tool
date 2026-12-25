@@ -4,11 +4,11 @@ export default {
   // ---------------------------------------------------------------- counters
   'word-counter': {
     about:
-      'Paste an essay, an assignment, a cover letter or an article and the totals change with every key you press. You see words, characters with and without spaces, sentences, paragraphs and average word length. Reading time is worked out at 230 words a minute and speaking time at 140, so a 700 word speech shows as 5 minutes. A short list of the words you use most sits below the numbers, which helps you notice a word that has crept in too often.',
+      'Paste an essay, an assignment, a cover letter or an article and the totals change with every key you press. You see words, characters with and without spaces, sentences, paragraphs and average word length. Reading time is worked out at 238 words a minute and speaking time at 130, so a 650 word speech shows as 5 minutes. A short list of the words you use most sits below the numbers, which helps you notice a word that has crept in too often.',
     steps: ['Click the box under Your text and type, or paste what you have already written.', 'Read the totals in the Statistics panel. They change as you edit.', 'Look at Top words to spot a word you lean on too much.', 'Press Clear before you paste the next piece.'],
     faq: [
       { q: 'Do hyphens and apostrophes split a word?', a: 'No. "well-known" and "don\'t" each count as one word. Other editors may count such cases differently, so a small gap between two totals is normal.' },
-      { q: 'How many words make a five minute speech?', a: 'About 700 at the 140 words a minute used here. If you speak slowly or pause for slides, aim for fewer.' },
+      { q: 'How many words make a five minute speech?', a: 'About 650 at the 130 words a minute used here. If you speak slowly or pause for slides, aim for fewer.' },
       { q: 'Does it count numbers as words?', a: 'Yes. A number such as 2024 counts as one word, and so does a mix such as 5th.' },
     ],
   },
@@ -64,7 +64,7 @@ export default {
   'line-counter': {
     about:
       'Count the lines in a list, a log, a poem or a piece of code. The total is split into empty and filled lines, and you also see how many are unique, which line is the longest, how long the average line is and how many lines end in stray spaces. It is a quick way to check that a list of 500 names really has 500 names and no repeats before you import it.',
-    steps: ['Paste your lines, or press Open to count the lines in a text file.', 'Use Non-empty lines for a list and Lines for a whole file.', 'Compare Unique lines with Non-empty lines. If they differ, something is repeated.'],
+    steps: ['Paste your lines, or press Open to count the lines in a text file.', 'Use Non-empty lines for a list and Lines for a whole file.', 'Compare Unique lines with Non-empty lines. If they differ, something is repeated.', 'To see whether a file has Windows or Unix line endings, load it with Open. Pasted text always shows Unix.'],
     faq: [
       { q: 'Why is the total one more than I expected?', a: 'If the text ends with a line break, the empty line after it is counted. Non-empty lines leaves it out.' },
       { q: 'Does a long line that wraps on my screen count twice?', a: 'No. Only real line breaks count, however narrow the box is.' },
@@ -87,7 +87,7 @@ export default {
     steps: ['Paste your text over the sample or press Open.', 'Look for the highlighted pairs under Doubled words.', 'Set Show words used at least to 3 or more for a long text.', 'Press Copy fixed text to take the version without doubles.'],
     faq: [
       { q: 'Will it break correct phrases like "had had"?', a: 'It cannot tell a slip from a correct pair, so "had had" is highlighted too. Read the highlights before you copy the fixed text.' },
-      { q: 'What if a word appears three times in a row?', a: 'One pass removes one copy, so "very very very" becomes "very very". Paste the fixed text back and copy once more.' },
+      { q: 'What if a word appears three times in a row?', a: 'All the extra copies go at once, so "very very very" becomes "very". It counts as one doubled word in the total.' },
       { q: 'Does it catch doubles across a line break?', a: 'Yes. "of" at the end of one line and "of" at the start of the next is found.' },
     ],
   },
@@ -133,7 +133,7 @@ export default {
       'Give headlines, book titles and video names proper capitals. In the Smart style, short words such as "of", "the", "and" or "to" stay lowercase unless they come first, last or after a colon. So "the lord of the rings: the return of the king" becomes "The Lord of the Rings: The Return of the King". Choose Capitalize every word if your style guide wants that. You can paste many titles, one on each line.',
     faq: [
       { q: 'Which small words stay lowercase?', a: 'Articles, short joining words and common short prepositions, for example a, an, the, and, or, of, in, on, to, with, from. They still get a capital at the start or end of a title.' },
-      { q: 'Why did some words stay in capitals?', a: 'A word of up to six capital letters is taken for an abbreviation like NASA and kept. If your title is typed fully in capitals, convert it to lowercase first and then paste it here.' },
+      { q: 'Why did some words stay in capitals?', a: 'A word of up to six capital letters is taken for an abbreviation like NASA and kept. In a line typed fully in capitals the tool cannot tell them apart, so "HOW TO COOK RICE" becomes "How to Cook Rice", and an abbreviation in such a line has to be put back by hand.' },
       { q: 'Does it follow APA or Chicago style exactly?', a: 'Not to the letter. The guides disagree on longer prepositions such as "between", so check those words against the guide you must follow.' },
     ],
   },
@@ -222,7 +222,7 @@ export default {
       'Text copied from a PDF, a chat or a web page often brings extra spaces, blank lines and characters you cannot see. This tool fixes several of those in one pass. By default it trims each line, collapses repeated spaces, removes empty lines and deletes invisible characters. You can also strip HTML, emoji, punctuation or numbers, drop repeated lines, sort them, change the case or join everything into one paragraph. The counter shows how many lines went.',
     steps: ['Paste the messy text in the input, or press Open to load a file.', 'Tick what you want gone in the Options panel. The first few are already on.', 'Compare Lines before and Lines after, then copy or download the result.'],
     faq: [
-      { q: 'Why did a family or profession emoji split into two?', a: 'Those emoji are held together by an invisible joiner, which Remove invisible characters deletes. Untick that option if the text has such emoji, or Hindi words that need a joiner.' },
+      { q: 'Does it break family emoji or Hindi words?', a: 'No. The hidden joiners that hold such emoji and some Hindi letters together are kept. Other invisible characters are deleted.' },
       { q: 'What does Remove non-ASCII do?', a: 'It deletes everything outside plain English letters, digits and symbols. Hindi text, accents, ₹ and emoji all disappear, so use it only for systems that cannot accept them.' },
       { q: 'How do I turn broken PDF lines into one paragraph?', a: 'Tick Join lines into one paragraph. All lines become a single block, so do it one paragraph at a time.' },
     ],
@@ -357,8 +357,8 @@ export default {
     steps: ['Paste the text that misbehaves, or press Open to load the file.', 'Look for coloured marks in Visualized. Point at one to see its name.', 'Read the table to see how many of each there are.', 'Choose what to do with tabs under Cleaned text, then copy the result.'],
     faq: [
       { q: 'What do CRLF and LF mean?', a: 'They are two ways to end a line. Windows files usually have CRLF, and Linux and Mac files have LF.' },
-      { q: 'Can I see here which line ending a file uses?', a: 'No. A browser text box turns every line ending into LF, so ¶ is all you will see. Open a CSV in CSV Validator to read its real line endings, because that tool checks the file itself.' },
-      { q: 'Can cleaning harm Hindi text or emoji?', a: 'It can. Some Hindi words and combined emoji use a zero-width joiner. Untick Remove zero-width characters for such text.' },
+      { q: 'Can I see here which line ending a file uses?', a: 'Yes, if you load the file with Open. A Windows line ending then shows as ␍¶ and a Unix one as ¶. Text that you paste or edit in the box always has LF, because browsers change it.' },
+      { q: 'Can cleaning harm Hindi text or emoji?', a: 'No. The zero-width joiners inside Hindi words and combined emoji stay where they are. Only those that do nothing are removed.' },
     ],
   },
 
@@ -412,7 +412,7 @@ export default {
       'Pull the figures out of a message, a bill or a report and add them up if you like. "Rent 12,500 and power 1,840.50" gives 12500 and 1840.50, and Append sum & average adds the total 14340.5 below. You can keep whole numbers only or decimals only, and remove the commas or keep them as written. It is a fast way to total amounts sent in a chat without typing each one into a calculator.',
     steps: ['Paste the text that contains the numbers.', 'Pick All numbers, Whole numbers only or Decimals only.', 'Tick Append sum & average to get the count, total, average, lowest and highest.', 'Copy the list or the total.'],
     faq: [
-      { q: 'Does it read amounts written as 1,50,000?', a: 'Not as one number. Only commas in groups of three are understood, so 1,50,000 is split into 1 and 50000. Remove the commas with Find & Replace before you add such amounts.' },
+      { q: 'Does it read amounts written as 1,50,000?', a: 'Yes, as 150000, and 1,234,567 works too. In a list written without spaces, such as 10,20,300, untick the grouping option so that each number counts on its own.' },
       { q: 'Why are there negative numbers in my list?', a: 'A hyphen right before a digit is read as a minus sign, so a date like 2025-03-14 or a range like 10-12 gives negative values. Take those out before you use the sum.' },
       { q: 'Why is there more in the list than the amounts I wanted?', a: 'Every number counts, including dates, order numbers and list numbering. Paste only the part of the text with the amounts.' },
     ],
@@ -490,7 +490,7 @@ export default {
   },
   'markdown-formatter': {
     about:
-      'Files edited by several people end up with mixed bullets, uneven tables and lists numbered 1, 1, 1. This tool brings them to one style. It uses a single bullet character, changes underlined headings to #, adds a missing space after #, counts ordered lists again, lines up table columns and reduces extra blank lines to one. Text inside code blocks is not reformatted, except that tabs become four spaces. Most fixes have their own switch, so you can keep the changes in your project small.',
+      'Files edited by several people end up with mixed bullets, uneven tables and lists numbered 1, 1, 1. This tool brings them to one style. It uses a single bullet character, changes underlined headings to #, adds a missing space after #, counts ordered lists again, lines up table columns and reduces extra blank lines to one. Tabs become four spaces, but text inside fenced code blocks is not changed. Most fixes have their own switch, so you can keep the changes in your project small.',
     steps: ['Paste your Markdown or press Open.', 'Choose the bullet marker and untick any fix you do not want.', 'Copy the tidy version or download formatted.md.'],
     faq: [
       { q: 'Will formatting change how my page looks?', a: 'It should look the same, apart from places where the old Markdown was broken, such as #Heading without a space. Those start to work. A numbered list that began at 5 will start at 1, unless you untick Renumber ordered lists.' },
@@ -605,7 +605,7 @@ export default {
     about:
       'Job applications, product names and usernames sometimes arrive in letters like 𝐁𝐨𝐥𝐝 or Ⓑⓤⓑⓑⓛⓔ. They look fine but cannot be searched, sorted or read out properly. Paste them here and you get ordinary letters back, from bold, italic, script, gothic, bubble, square, small caps, superscript and wide styles. Strikethrough lines and glitch marks are removed too. Tick the first option for text that was written upside down.',
     faq: [
-      { q: 'Will it remove real accents, as in café?', a: 'No, é and ñ stay. For the same reason a glitch mark that happens to form a real accented letter, such as à, may stay behind, so read the result once.' },
+      { q: 'Will it remove real accents, as in café?', a: 'No, é and ñ stay, also in text that was struck through or underlined. In glitch text with piles of marks on a letter, all marks on it go, a real accent included.' },
       { q: 'Why is my text now all in small letters?', a: 'Some styles, such as small caps and black squares, have only one set of letters. They come back as small letters, because the original case is not known.' },
       { q: 'Does it work on a photo of fancy text?', a: 'No, it needs text you can select and copy. Text inside an image has to be read with an OCR tool first.' },
     ],

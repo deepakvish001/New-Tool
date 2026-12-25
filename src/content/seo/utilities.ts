@@ -243,7 +243,7 @@ export default {
   'split-bill': {
     title: 'Bill Splitter: Equal or by What Each Had',
     about:
-      'An equal split is quick: ₹2,400 of food with 5% tax and 10% tip for four people is ₹690 each. When one person had only a coffee, switch to "By what each person had" and write one line per person, like "Asha: 180, 90". A line named "Shared" is divided between everyone. Tax and tip then follow what each person ate, and delivery or service fees are shared equally. Write amounts without commas inside the number, since a comma separates two items.',
+      'An equal split is quick: ₹2,400 of food with 5% tax and 10% tip for four people is ₹690 each. When one person had only a coffee, switch to "By what each person had" and write one line per person, like "Asha: 180, 90". A line named "Shared" is divided between everyone. Tax and tip then follow what each person ate, and delivery or service fees are shared equally. A comma separates two items, except in an amount such as 1,500.',
     steps: [
       'Choose "Equally" or "By what each person had".',
       'Enter the subtotal and people, or one line per person: name, colon, amounts.',
@@ -272,7 +272,7 @@ export default {
   'vat-calculator': {
     title: 'VAT Calculator: Add or Remove VAT, Sales Tax',
     about:
-      'Works in both directions. Choose "Excludes tax" to add tax to a net price, or "Includes tax" to pull it out of a total: ₹1,180 including 18% is ₹1,000 plus ₹180. The list holds common VAT and GST rates for several countries, and for Indian rates the tax is also shown as two equal CGST and SGST halves. Governments change their rates and many goods have special ones, so check yours and use "Custom rate" when it is not in the list.',
+      'Works in both directions. Choose "Excludes tax" to add tax to a net price, or "Includes tax" to pull it out of a total: ₹1,180 including 18% is ₹1,000 plus ₹180. The list holds common VAT and GST rates for several countries, and for the Indian rates of 5, 18 and 40% the tax is also shown as two equal CGST and SGST halves. Governments change their rates and many goods have special ones, so check yours and use "Custom rate" when it is not in the list.',
   },
   'salary-calculator': {
     title: 'Salary Converter: Hourly, Monthly, Yearly',
@@ -395,7 +395,7 @@ export default {
   'average-calculator': {
     title: 'Mean, Median and Mode Calculator',
     about:
-      'Paste a list and get the mean, median, mode, range, sum, count, geometric and harmonic mean and the population standard deviation. Looking at more than one matters. For 20, 22, 25, 25 and 200 the mean is 58.4, though nobody in the list is near it, while the median is 25. Separate numbers with commas, spaces or new lines. Because a comma is a separator, write 1500 and not 1,500, or it will be read as two numbers.',
+      'Paste a list and get the mean, median, mode, range, sum, count, geometric and harmonic mean and the population standard deviation. Looking at more than one matters. For 20, 22, 25, 25 and 200 the mean is 58.4, though nobody in the list is near it, while the median is 25. Separate numbers with commas, spaces or new lines. Amounts such as 1,500 or 1,50,000 are read as one number when a space or a new line stands between the entries.',
     faq: [
       { q: 'When should I use the median instead of the mean?', a: 'When a few values are far from the rest, as with incomes or house prices. The median is the middle value and does not move much because of them.' },
       { q: 'What does it mean when there is no mode?', a: 'Every number appears only once. If several numbers are tied for the most appearances, all of them are listed.' },
@@ -678,7 +678,7 @@ export default {
       'When it rings, press "Stop alarm".',
     ],
     faq: [
-      { q: 'How long does the alarm ring?', a: 'With "Keep ringing until I stop it" switched on it repeats for about a minute, then goes quiet. With it off, the sound plays once.' },
+      { q: 'How long does the alarm ring?', a: 'With "Keep ringing until I stop it" switched on it repeats until you press Stop alarm or start the timer again. With it off, the sound plays once.' },
       { q: 'Why did I hear no sound?', a: 'Check the volume, the silent switch on an iPhone and whether the tab is muted. Browsers also allow sound only after you have pressed something on the page, so start the timer with a click.' },
       { q: 'What happens if I reload the page?', a: 'A running timer continues with the right time left, because the end time is stored in your browser.' },
     ],

@@ -232,7 +232,7 @@ const mount: ToolMount = (root, ctx) => {
   const breaks = checkbox('Line breaks as <br>', { checked: p.breaks, onChange: () => (savePrefs(), render()) });
   const savePrefs = () => prefs.set({ view: view.value, sync: syncChk.input.checked, breaks: breaks.input.checked });
   const title = () => (ta.value.match(/^#\s+(.+)$/m)?.[1] ?? 'document').trim();
-  const fname = () => title().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'document';
+  const fname = () => title().toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'document';
   const fi = h('input', { type: 'file', accept: '.md,.markdown,.txt,text/markdown,text/plain', style: 'display:none' }) as HTMLInputElement;
   fi.addEventListener('change', async () => {
     const f = fi.files?.[0];

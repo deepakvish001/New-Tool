@@ -4,7 +4,7 @@ import {
   h, stack, panel, grid2, row, input, tabs, textarea, table, statGrid, notice, badge, copyButton, downloadButton, setChildren, debounce, fmt, pct, type Child,
 } from '../../lib/ui';
 import type { ToolMount } from '../types';
-import { words, easeLabel, STOP_WORDS, fmtTime, paragraphs, graphemes } from './_text';
+import { words, joinerNeeded, easeLabel, STOP_WORDS, fmtTime, paragraphs, graphemes } from './_text';
 import { bar, checkTool, highlight, linesOf, sentenceSpans, stripMarks, type Mark } from './_words-ui';
 import { ANAGRAM_WORDS, CLICHES, IRREGULAR, NOT_PARTICIPLES, POWER_WORDS } from './_words-lists';
 
@@ -236,13 +236,7 @@ function findHidden(t: string, o: any): Hidden[] {
     const at = i;
     i += ch.length;
     if (!name) continue;
-    if (o.scripts && (cp === 0x200d || cp === 0x200c)) {
-      const before = [...t.slice(Math.max(0, at - 4), at)].pop() ?? '';
-      const prev = before === '\ufe0f' ? '\u{1F3F3}' : before;
-      const next = String.fromCodePoint(t.codePointAt(i) ?? 32);
-      if (/\p{Extended_Pictographic}|\p{Emoji_Modifier}/u.test(prev) && /\p{Extended_Pictographic}/u.test(next)) continue;
-      if (/[\u0600-\u0dff\u0e00-\u109f\u1780-\u18af]/.test(prev)) continue; // needed for Indic, Persian and similar scripts
-    }
+    if (o.scripts && (cp === 0x200d || cp === 0x200c) && joinerNeeded(t, at)) continue;
     if (o.scripts && keepFlags.some(([a, b]) => at >= a && at < b)) continue;
     if (!o.nbsp && cp === 0xa0) continue;
     out.push({ index: at, cp, name });
@@ -269,7 +263,7 @@ function textStats(t: string): [string, number, number][] {
     ['Letters per word', has ? r.chars / w.length : 0, 2],
     ['Flesch reading ease', has ? r.fleschEase : 0, 1],
     ['Flesch-Kincaid grade', has ? r.fkGrade : 0, 1],
-    ['Reading time (minutes at 230 wpm)', w.length / 230, 1],
+    ['Reading time (minutes at 238 wpm)', w.length / 238, 1],
   ];
 }
 const compareStats: ToolMount = (root) => {

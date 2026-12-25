@@ -225,7 +225,7 @@ export function donutChart(
     svg,
     h(
       'div',
-      { class: 'tk-col', style: 'gap:8px;flex:1 1 160px' },
+      { class: 'tk-col', style: 'gap:8px;flex:1 1 200px;min-width:0' },
       segments.map((seg, i) =>
         h(
           'div',
@@ -474,6 +474,17 @@ export function yearly(rows: AmortRow[], perYear = 12) {
     out[y].balance = r.balance;
   });
   return out;
+}
+
+/**
+ * "1,500" and "1,50,000" as one number. A comma can also separate two numbers, so it is only taken out when
+ * the text separates its numbers in another way (spaces, new lines, ";") and every inner comma groups digits.
+ */
+export function joinThousands(text: string): string {
+  const parts = text.split(/([\s;]+)/);
+  const inner = parts.filter((p) => /\d,\d/.test(p));
+  if (!inner.length || parts.length < 3 || !inner.every((p) => /^[^\d,]*\d{1,3}(,\d{2})*,\d{3}(\.\d+)?[^\d]*$|^[^\d,]*\d{1,3}(,\d{3})+(\.\d+)?[^\d]*$/.test(p))) return text;
+  return parts.map((p) => p.replace(/(\d),(?=\d)/g, '$1')).join('');
 }
 
 /** Parse numbers from free text (commas, spaces, new lines). */

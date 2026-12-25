@@ -153,7 +153,7 @@ export default {
   'nps-calculator': {
     title: 'NPS Calculator: Monthly Pension & Corpus',
     about:
-      'Estimate two things at once: the corpus at retirement and the pension it could pay. ₹5,000 a month from age 30 to 60 at 10% builds about ₹1.14 crore from ₹18 lakh of your own money. If 40% of it buys an annuity at 6%, the pension is about ₹22,800 a month and the rest is a lump sum. You can raise the contribution each year, change the annuity share and test a lower return. NPS is linked to the market, so try 8% as well.',
+      'Estimate two things at once: the corpus at retirement and the pension it could pay. ₹5,000 a month from age 30 to 60 at 10% builds about ₹1.14 crore from ₹18 lakh of your own money. If 20% of it buys an annuity at 6%, the pension is about ₹11,400 a month and about ₹91 lakh is a lump sum. You can raise the contribution each year, change the annuity share and test a lower return. NPS is linked to the market, so try 8% as well.',
     steps: [
       'Enter your monthly contribution, current age and retirement age.',
       'Set the return you expect and any yearly increase in the contribution.',
@@ -161,7 +161,7 @@ export default {
       'Compare the lump sum with the monthly pension.',
     ],
     faq: [
-      { q: 'How much of the NPS corpus must go into an annuity?', a: 'PFRDA sets the minimum. It differs between government and other subscribers, and the rules have been changed over time. 40% is only the starting value here, so look up the current rule and enter it.' },
+      { q: 'How much of the NPS corpus must go into an annuity?', a: 'At 60 or later, at least 20% in private and self-opened accounts and 40% for government staff, under the PFRDA rules of December 2025. Smaller amounts can be taken out more freely, for example in full up to ₹8 lakh. Leaving early needs 80%.' },
       { q: 'What if I start ten years later?', a: 'You lose the years that grow the most. ₹5,000 a month from age 40 instead of 30 gives about ₹38 lakh instead of ₹1.14 crore at the same 10%.' },
       { q: 'Is the monthly pension taxable?', a: 'Yes, annuity income is added to your income in the year you receive it. The figure on this page is before tax.' },
     ],
@@ -169,7 +169,7 @@ export default {
   'epf-calculator': {
     title: 'PF Calculator: EPF Balance at Retirement',
     about:
-      'Your salary slip shows the monthly PF cut, but not what it becomes. Enter basic pay, age, current balance and expected raise to see the final amount. The employer pays 12% too, though part of it goes to the pension scheme (EPS) and not into your PF. Choose how that split works for you. On a basic of ₹30,000 the employer adds ₹1,101 a month to PF if 8.33% goes to EPS, or ₹2,350 if EPS is capped at ₹1,250. The interest rate is declared by EPFO each year.',
+      'Enter basic pay, age, current balance and expected raise to see the final amount. The employer pays 12% too, though part of it goes to the pension scheme (EPS) and not into your PF. On a basic of ₹30,000 the employer adds ₹1,101 a month to PF if 8.33% goes to EPS, or ₹1,518 if EPS stops at its limit. That limit rose from ₹1,250 to about ₹2,083 a month on 17 September 2026. EPFO declares the interest rate each year.',
     steps: [
       'Enter monthly basic + DA, your age and the balance from your EPF passbook.',
       'Set the yearly salary increase and check the interest rate.',
@@ -177,7 +177,7 @@ export default {
       'Read the corpus, split into your share, the employer\'s share and interest.',
     ],
     faq: [
-      { q: 'Which employer share option should I choose?', a: 'Look at a recent entry in your EPF passbook. If the pension column shows ₹1,250, choose the capped option. If it is 8.33% of your full basic pay, choose the first one.' },
+      { q: 'Which employer share option should I choose?', a: 'Look at a recent entry in your EPF passbook. If the pension column stops at about ₹2,083 (₹1,250 before 17 September 2026), keep the first option. If it is 8.33% of your full basic pay, choose the second one.' },
       { q: 'Does the total include my EPS pension?', a: 'No. EPS money pays a monthly pension under its own rules and is not part of this balance.' },
       { q: 'Should I enter gross salary or basic?', a: 'Basic plus dearness allowance only. HRA and most other allowances are left out. Entering gross salary makes the result far too high.' },
     ],
@@ -188,14 +188,14 @@ export default {
       'If you live on rent and use the old tax regime, part of your HRA is tax-free. The exempt part is the lowest of three amounts: the HRA you receive, the rent minus 10% of basic + DA, and 50% or 40% of basic + DA depending on the city. With a basic of ₹50,000, HRA of ₹20,000 and rent of ₹18,000, the rent rule is the lowest: ₹13,000 a month is exempt and ₹7,000 is taxed. All three amounts are shown, so you can see which one limits you.',
     steps: [
       'Enter basic salary, DA, HRA received and rent, all per month.',
-      'Tick the city box if you live in one of the four cities it names.',
+      'Tick the city box if you live in one of the eight cities it names.',
       'Set how many months you lived on rent this year.',
       'Compare the three limits. The lowest is your exemption.',
     ],
     faq: [
       { q: 'Can I claim HRA in the new tax regime?', a: 'No, the exemption belongs to the old regime. Compare your total tax in both with the income tax calculator, because a large HRA claim is one of the main reasons to stay with the old one.' },
       { q: 'Can I pay rent to my parents and claim HRA?', a: 'Yes, if they own the home and you really pay them, ideally by bank transfer and with rent receipts. They have to declare that rent as their income.' },
-      { q: 'Which cities count for the 50% limit?', a: 'The box on this page covers Delhi, Mumbai, Kolkata and Chennai, and everything else is worked out at 40%. Lists like this can be revised, so confirm with your payroll team for the year you are filing.' },
+      { q: 'Which cities count for the 50% limit?', a: 'Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad and Bengaluru, under rule 279 of the Income-tax Rules 2026. The last four were added on 1 April 2026, so a return for FY 2025-26 still counts them at 40%. Every other place is 40%.' },
     ],
   },
   'gratuity-calculator': {
@@ -210,7 +210,7 @@ export default {
   'salary-in-hand-calculator': {
     title: 'In-Hand Salary Calculator from CTC',
     about:
-      'An offer of ₹12 lakh does not mean ₹1 lakh a month. CTC includes the employer\'s PF and usually gratuity, and your own PF and tax are cut after that. With basic at 40% of CTC, full PF and the new regime, ₹12 lakh comes to about ₹88,300 in hand each month, with no income tax. Change the basic percentage, PF rule, professional tax and regime to match your offer letter. The breakup table can be saved as CSV. Tax follows the FY 2025-26 slabs.',
+      'An offer of ₹12 lakh does not mean ₹1 lakh a month. CTC includes the employer\'s PF and usually gratuity, and your own PF and tax are cut after that. With basic at 40% of CTC, full PF and the new regime, ₹12 lakh comes to about ₹88,300 in hand each month, with no income tax. Change the basic percentage, PF rule, professional tax and regime to match your offer letter. The breakup table can be saved as CSV. Tax follows the FY 2026-27 slabs.',
     steps: [
       'Enter the yearly CTC and the basic percentage from your offer letter.',
       'Choose the PF rule and whether gratuity is part of the CTC.',

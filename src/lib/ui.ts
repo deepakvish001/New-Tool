@@ -584,6 +584,7 @@ export function matchesAccept(file: File, accept?: string): boolean {
     .some((a) => {
       if (a === '*' || a === '*/*') return true;
       if (a.startsWith('.')) return name.endsWith(a);
+      if (a === 'image/*' && /\.hei[cf]$/.test(name)) return true; // iPhone photos often arrive without a type
       if (a.endsWith('/*')) return type.startsWith(a.slice(0, -1));
       return type === a;
     });
@@ -668,10 +669,48 @@ export function dropzone(o: DropzoneOpts): HTMLElement {
 /** Programmatically open a file picker. */
 export function pickFiles(accept?: string, multiple = false): Promise<File[]> {
   return new Promise((resolve) => {
-    const inp = h('input', { type: 'file', accept, multiple });
-    inp.addEventListener('change', () => resolve([...(inp.files ?? [])]));
+    const inp = h('input', { type: 'file', accept, multiple, style: 'display:none' });
+    const done = (files: File[]) => {
+      inp.remove();
+      resolve(files);
+    };
+    inp.addEventListener('change', () => done([...(inp.files ?? [])]));
+    inp.addEventListener('cancel', () => done([]));
+    // iPhones can drop an input that is not in the page while the photo picker is open.
+    document.body.append(inp);
     inp.click();
   });
+}
+
+// ---------------------------------------------------------------------------
+// Full screen
+// ---------------------------------------------------------------------------
+const filled = new WeakMap<HTMLElement, () => void>();
+/** Show an element on the full screen, or leave it. iPhones have no full screen API: there it fills the page. */
+export function toggleFullscreen(el: HTMLElement) {
+  if (document.fullscreenElement) return void document.exitFullscreen();
+  if (el.requestFullscreen) return void el.requestFullscreen().catch(() => toast('Full screen is not available here', 'error'));
+  if (filled.has(el)) return filled.get(el)!();
+  const css = el.style.cssText;
+  const overflow = document.body.style.overflow;
+  const close = button('', { icon: 'x', title: 'Close full screen', attrs: { style: 'position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:1001' } });
+  const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave();
+  const leave = () => {
+    el.style.cssText = css;
+    document.body.style.overflow = overflow;
+    document.removeEventListener('keydown', onKey);
+    close.remove();
+    filled.delete(el);
+    dispatchEvent(new Event('resize'));
+  };
+  filled.set(el, leave);
+  close.addEventListener('click', leave);
+  document.addEventListener('keydown', onKey);
+  document.body.style.overflow = 'hidden';
+  Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: '1000', width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', margin: '0', borderRadius: '0', overflow: 'auto', boxSizing: 'border-box', paddingTop: 'calc(52px + env(safe-area-inset-top))' });
+  if (!el.style.background && getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') el.style.background = 'var(--surface)';
+  document.body.append(close);
+  dispatchEvent(new Event('resize'));
 }
 
 // ---------------------------------------------------------------------------
@@ -704,6 +743,18 @@ export async function copyText(text: string) {
   }
 }
 
+/**
+ * Copy an image. The picture is handed over as a promise because Safari only allows clipboard
+ * access straight from the tap, not after waiting for the picture to be drawn.
+ */
+export async function copyImage(png: Blob | Promise<Blob>): Promise<void> {
+  if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+    Promise.resolve(png).catch(() => {});
+    throw new Error('Copying images is not supported in this browser');
+  }
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+}
+
 /** Tell the page which files were just saved, so it can offer to continue with them in another tool. */
 let quiet = false;
 export function announceOutput(files: File[]) {
@@ -717,7 +768,8 @@ export function downloadBlob(blob: Blob, filename: string) {
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  // Phones ask before they save: keep the file long enough for a slow answer.
+  setTimeout(() => URL.revokeObjectURL(url), 180_000);
 }
 
 export function downloadText(text: string, filename: string, mime = 'text/plain;charset=utf-8') {
@@ -761,8 +813,66 @@ export function readDataURL(f: Blob): Promise<string> {
   });
 }
 
-/** Load an image from a File/Blob/URL. Rejects for undecodable files. */
-export function loadImage(src: Blob | string): Promise<HTMLImageElement> {
+/** Any browser can handle a canvas of this many pixels. Phones can fail above it. */
+const SAFE_AREA = 4096 * 4096;
+let knownGood = SAFE_AREA;
+let knownBad = Infinity;
+/** Whether a canvas of this size can really be drawn on (iPhones silently refuse very large ones). */
+export function canvasFits(w: number, hgt: number): boolean {
+  w = Math.floor(w);
+  hgt = Math.floor(hgt);
+  const area = w * hgt;
+  if (area <= knownGood) return true;
+  if (area >= knownBad) return false;
+  const c = document.createElement('canvas');
+  let ok = false;
+  try {
+    c.width = w;
+    c.height = hgt;
+    const g = c.getContext('2d', { willReadFrequently: true })!;
+    g.fillRect(w - 1, hgt - 1, 1, 1);
+    ok = g.getImageData(w - 1, hgt - 1, 1, 1).data[3] === 255;
+  } catch {
+    /* too large */
+  }
+  c.width = c.height = 0;
+  if (ok) knownGood = area;
+  else if (Math.max(w, hgt) < 16000) knownBad = area;
+  return ok;
+}
+
+/**
+ * Load an image from a File/Blob/URL. Rejects for undecodable files. A photo with more pixels than
+ * this device can edit is replaced by a smaller copy, and the visitor is told.
+ */
+export async function loadImage(src: Blob | string): Promise<HTMLImageElement> {
+  const img = await decodeImg(src).catch(async (e) => decodeImg(await heicToPng(src, e)));
+  const w = img.naturalWidth;
+  const hgt = img.naturalHeight;
+  if (typeof src === 'string' || !w || !hgt || src.type === 'image/svg+xml' || canvasFits(w, hgt)) return img;
+  const k = Math.sqrt((SAFE_AREA * 0.98) / (w * hgt));
+  const c = createCanvas(w * k, hgt * k);
+  const g = c.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const small = await canvasToBlob(c, src.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', 0.95);
+  toast(`This picture is too large for your device, so it was reduced from ${w} × ${hgt} to ${c.width} × ${c.height}.`, 'info', 6000);
+  c.width = c.height = 0;
+  URL.revokeObjectURL(img.src);
+  return decodeImg(small);
+}
+/** iPhone HEIC photos open by themselves only in Safari; other browsers need a decoder. Rethrows for any other file. */
+async function heicToPng(src: Blob | string, error: unknown): Promise<Blob> {
+  if (typeof src === 'string') throw error;
+  const box = new TextDecoder('latin1').decode(await src.slice(4, 12).arrayBuffer());
+  if (!/^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1|mif2)$/.test(box)) throw error;
+  const mod: any = await import('heic2any');
+  const out = await (mod.default ?? mod)({ blob: src, toType: 'image/png' }).catch(() => {
+    throw error;
+  });
+  return Array.isArray(out) ? out[0] : out;
+}
+function decodeImg(src: Blob | string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {
     const img = new Image();
     const url = typeof src === 'string' ? src : URL.createObjectURL(src);
@@ -797,6 +907,155 @@ export function canvasToBlob(canvas: HTMLCanvasElement, type = 'image/png', qual
   return new Promise((res, rej) =>
     canvas.toBlob((b) => (b ? res(b) : rej(new Error('Could not encode image'))), type, quality),
   );
+}
+
+/** Safari has no filter on canvas contexts. */
+export const hasCanvasFilter = typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
+
+/**
+ * Draw with a CSS filter such as "grayscale(1) contrast(1.4)" or "blur(8px)". Uses the canvas filter
+ * where the browser has one and does the same sums on the pixels where it has not (Safari).
+ * `draw` gets the context to draw on.
+ */
+export function withFilter(g: CanvasRenderingContext2D, filter: string, draw: (g: CanvasRenderingContext2D) => void) {
+  if (!filter || filter === 'none') return draw(g);
+  if (hasCanvasFilter) {
+    g.filter = filter;
+    draw(g);
+    g.filter = 'none';
+    return;
+  }
+  const W = g.canvas.width;
+  const H = g.canvas.height;
+  // A blur also mixes in what lies just outside the canvas, so draw a wider picture, and a smaller one to keep it quick.
+  const blur = Number(/blur\(\s*([\d.]+)/.exec(filter)?.[1] ?? 0);
+  const pad = Math.ceil(blur * 3);
+  const k = Math.min(8, Math.max(1, blur / 2.5));
+  const c = createCanvas((W + 2 * pad) / k, (H + 2 * pad) / k);
+  const t = c.getContext('2d')!;
+  t.setTransform(new DOMMatrix([1 / k, 0, 0, 1 / k, pad / k, pad / k]).multiply(g.getTransform()));
+  t.imageSmoothingEnabled = g.imageSmoothingEnabled;
+  t.imageSmoothingQuality = g.imageSmoothingQuality;
+  t.fillStyle = g.fillStyle;
+  t.strokeStyle = g.strokeStyle;
+  t.lineWidth = g.lineWidth;
+  t.font = g.font;
+  t.textAlign = g.textAlign;
+  t.textBaseline = g.textBaseline;
+  draw(t);
+  const out = filterCanvas(c, filter, blur / k);
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(out, -pad, -pad, c.width * k, c.height * k);
+  g.restore();
+}
+
+/** CSS filter functions on the pixels of a canvas. Color steps change `c`; a larger blur returns a new, smaller canvas. */
+function filterCanvas(c: HTMLCanvasElement, filter: string, blur: number): HTMLCanvasElement {
+  // Each step is a 3x3 matrix plus an offset, as in the CSS Filter Effects standard.
+  const steps: { m: number[]; o: number }[] = [];
+  for (const [, name, arg] of filter.matchAll(/([a-z-]+)\(\s*([-\d.]*)/g)) {
+    const pct = new RegExp(`${name}\\([^)]*%`).test(filter);
+    const v = arg === '' ? 1 : Number(arg) / (pct ? 100 : 1);
+    if (name === 'brightness') steps.push({ m: [v, 0, 0, 0, v, 0, 0, 0, v], o: 0 });
+    else if (name === 'contrast') steps.push({ m: [v, 0, 0, 0, v, 0, 0, 0, v], o: 127.5 * (1 - v) });
+    else if (name === 'invert') steps.push({ m: [1 - 2 * v, 0, 0, 0, 1 - 2 * v, 0, 0, 0, 1 - 2 * v], o: 255 * v });
+    else if (name === 'grayscale' || name === 'saturate') {
+      const s = name === 'saturate' ? v : 1 - Math.min(1, v);
+      const [r, gr, b] = [0.2126 * (1 - s), 0.7152 * (1 - s), 0.0722 * (1 - s)];
+      steps.push({ m: [r + s, gr, b, r, gr + s, b, r, gr, b + s], o: 0 });
+    } else if (name === 'sepia') {
+      const s = 1 - Math.min(1, v);
+      const mix = (a: number, one: number) => a * (1 - s) + one * s;
+      steps.push({ m: [mix(0.393, 1), mix(0.769, 0), mix(0.189, 0), mix(0.349, 0), mix(0.686, 1), mix(0.168, 0), mix(0.272, 0), mix(0.534, 0), mix(0.131, 1)], o: 0 });
+    } else if (name === 'hue-rotate') {
+      const a = (Number(arg) * Math.PI) / 180;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      steps.push({
+        m: [
+          0.213 + cos * 0.787 - sin * 0.213, 0.715 - cos * 0.715 - sin * 0.715, 0.072 - cos * 0.072 + sin * 0.928,
+          0.213 - cos * 0.213 + sin * 0.143, 0.715 + cos * 0.285 + sin * 0.14, 0.072 - cos * 0.072 - sin * 0.283,
+          0.213 - cos * 0.213 - sin * 0.787, 0.715 - cos * 0.715 + sin * 0.715, 0.072 + cos * 0.928 + sin * 0.072,
+        ],
+        o: 0,
+      });
+    }
+  }
+  if (steps.length) {
+    const t = c.getContext('2d')!;
+    const img = t.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    const cl = (x: number) => (x < 0 ? 0 : x > 255 ? 255 : x);
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      let r = d[i];
+      let gr = d[i + 1];
+      let b = d[i + 2];
+      for (const { m, o } of steps) {
+        const r2 = cl(m[0] * r + m[1] * gr + m[2] * b + o);
+        const g2 = cl(m[3] * r + m[4] * gr + m[5] * b + o);
+        b = cl(m[6] * r + m[7] * gr + m[8] * b + o);
+        r = r2;
+        gr = g2;
+      }
+      d[i] = r;
+      d[i + 1] = gr;
+      d[i + 2] = b;
+    }
+    t.putImageData(img, 0, 0);
+  }
+  if (blur < 0.3) return c;
+  // Blur a reduced copy: three box passes are close to a Gaussian, and the reduction keeps it quick.
+  let k = Math.max(1, blur / 2.5);
+  let s = c;
+  while (k >= 2) {
+    const n = createCanvas(Math.ceil(s.width / 2), Math.ceil(s.height / 2));
+    const t = n.getContext('2d')!;
+    t.imageSmoothingQuality = 'high';
+    t.drawImage(s, 0, 0, n.width, n.height);
+    s = n;
+    k /= 2;
+    blur /= 2;
+  }
+  const t = s.getContext('2d')!;
+  const { width: w, height: hgt } = s;
+  const img = t.getImageData(0, 0, w, hgt);
+  const px = new Float32Array(img.data);
+  for (let i = 0; i < px.length; i += 4) for (let j = 0; j < 3; j++) px[i + j] *= px[i + 3] / 255;
+  // Box widths for three passes with the wanted standard deviation (outside the canvas is transparent).
+  const ideal = Math.sqrt(4 * blur * blur + 1);
+  const lo = Math.max(1, Math.floor(ideal) - (Math.floor(ideal) % 2 ? 0 : 1));
+  const small = Math.round((12 * blur * blur - 3 * lo * lo - 12 * lo - 9) / (-4 * lo - 4));
+  const tmp = new Float32Array(Math.max(w, hgt));
+  const line = (start: number, step: number, n: number, size: number) => {
+    const r = (size - 1) / 2;
+    let sum = 0;
+    for (let i = 0; i <= Math.min(r, n - 1); i++) sum += px[start + i * step];
+    for (let i = 0; i < n; i++) {
+      tmp[i] = sum / size;
+      if (i + r + 1 < n) sum += px[start + (i + r + 1) * step];
+      if (i - r >= 0) sum -= px[start + (i - r) * step];
+    }
+    for (let i = 0; i < n; i++) px[start + i * step] = tmp[i];
+  };
+  for (let pass = 0; pass < 3; pass++) {
+    const size = pass < small ? lo : lo + 2;
+    if (size < 2) continue;
+    for (let j = 0; j < 4; j++) {
+      for (let y = 0; y < hgt; y++) line(y * w * 4 + j, 4, w, size);
+      for (let x = 0; x < w; x++) line(x * 4 + j, w * 4, hgt, size);
+    }
+  }
+  for (let i = 0; i < px.length; i += 4) {
+    const a = px[i + 3];
+    for (let j = 0; j < 3; j++) img.data[i + j] = a > 0 ? (px[i + j] * 255) / a : 0;
+    img.data[i + 3] = a;
+  }
+  t.putImageData(img, 0, 0);
+  return s;
 }
 
 /** Whether the browser can encode a MIME type with canvas.toBlob (e.g. image/webp, image/avif). */

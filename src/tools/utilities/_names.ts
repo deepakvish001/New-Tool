@@ -52,7 +52,7 @@ export const NAME_SETS: Record<string, NameSet> = {
     label: 'Italian',
     male: 'Leonardo Francesco Alessandro Lorenzo Mattia Andrea Gabriele Riccardo Tommaso Edoardo Matteo Giuseppe Antonio Marco Luca Giovanni Davide Federico Pietro Simone Stefano Paolo Roberto Salvatore Nicola Fabio Vincenzo Daniele Emanuele Massimo',
     female: 'Sofia Aurora Giulia Ginevra Alice Beatrice Emma Vittoria Ludovica Chiara Martina Francesca Sara Giorgia Anna Elena Valentina Federica Alessia Camilla Elisa Silvia Paola Laura Bianca Noemi Gaia Arianna Rebecca Viola',
-    last: 'Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco Bruno Gallo Conti De Luca Mancini Costa Giordano Rizzo Lombardi Moretti Barbieri Fontana Santoro Mariani Rinaldi Caruso Ferrara Galli Martini Leone',
+    last: 'Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco Bruno Gallo Conti De_Luca Mancini Costa Giordano Rizzo Lombardi Moretti Barbieri Fontana Santoro Mariani Rinaldi Caruso Ferrara Galli Martini Leone',
   },
   ja: {
     label: 'Japanese',

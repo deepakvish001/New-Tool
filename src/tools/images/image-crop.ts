@@ -110,7 +110,7 @@ const mount: ToolMount = (root, ctx) => {
       out = w < out.width ? resizeHQ(out, w, hh) : toCanvas(out, w, hh);
     }
     const f = fmtOfFile(file);
-    const fmt: OutFmt = v.fmt === 'same' ? (f === 'jpeg' || f === 'png' || f === 'webp' ? f : 'png') : v.fmt;
+    const fmt: OutFmt = v.fmt === 'same' ? (f === 'jpeg' || f === 'png' || f === 'webp' ? f : /\.(heic|heif|hif)$/i.test(file?.name ?? '') ? 'jpeg' : 'png') : v.fmt;
     const enc = await encodeCanvas(out, fmt, v.q / 100);
     return { blob: enc.blob, name: `${baseName(file.name)}-cropped.${FMT[enc.fmt].ext}` };
   }

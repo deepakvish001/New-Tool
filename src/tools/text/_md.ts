@@ -48,7 +48,7 @@ export function slugAnchor(text: string): string {
     .trim()
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
-    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/[^\p{L}\p{M}\p{Nd}\p{Nl}\p{Pc}\s-]/gu, '')
     .replace(/\s/g, '-');
 }
 

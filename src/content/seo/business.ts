@@ -26,9 +26,9 @@ export default {
   'bill-generator': {
     title: 'Bill Maker: Cash Memo & Shop Bill PDF',
     about:
-      'Made for a counter sale or a small job where a full invoice would be too much. Type the customer name, the items and the prices, and the bill shows the subtotal, tax, amount paid and balance left, with room for a signature. The amount in words is the total, or the balance if part has been paid. Set Currency to INR for rupees with lakh commas. Two things to know: rupee amounts print as "Rs." in the PDF, and Hindi or other Indian scripts may come out blank there, so write names in English letters.',
+      'Made for a counter sale or a small job where a full invoice would be too much. Type the customer name, the items and the prices, and the bill shows the subtotal, tax, amount paid and balance left, with room for a signature. The amount in words is the total, or the balance if part has been paid. It opens in INR with lakh commas, and you can pick another currency. In the PDF, rupee amounts print as "Rs.", and Hindi names are printed as pictures, so they cannot be selected.',
     steps: [
-      'Choose INR or another currency, then fill in your shop under "From" and the customer.',
+      'Keep INR or choose another currency, then fill in your shop under "From" and the customer.',
       'Add items with quantity and unit price. Pick one tax rate, a rate per line or no tax.',
       'If the customer paid only part, enter it in "Amount paid" and the balance appears.',
       'Press Print for a paper copy or Download PDF to send it.',
@@ -37,7 +37,7 @@ export default {
   'expense-report': {
     title: 'Expense Claim & Reimbursement Form PDF',
     about:
-      'Back from a work trip? Enter each bill with its date, a category such as Travel, Meals or Lodging, a short description and the amount. If your employer gave you cash in advance, type it in "Less advance received" and the report shows what is still to be reimbursed. The PDF has a signature line and a box for the purpose of the spending. Attach the original receipts separately. Your name here shares its saved details with the invoice pages, so check the sender on your next invoice.',
+      'Back from a work trip? Enter each bill with its date, a category such as Travel, Meals or Lodging, a short description and the amount. If your employer gave you cash in advance, type it in "Less advance received" and the report shows what is still to be reimbursed. The PDF has a signature line and a box for the purpose of the spending. Attach the original receipts separately. Your name is saved separately from the business on your invoices, so it does not change the sender there.',
     steps: [
       'Put your name under "Employee" and the person or department it goes to under "Submitted to".',
       'Press "Add expense" for each bill and fill in date, category, description and amount.',

@@ -561,7 +561,7 @@ function exportData(m: any): Blob {
     const conv = (j: number, v: string) => {
       if (nt[j]) {
         const n = toNumber(v);
-        return Number.isNaN(n) ? (v === '' ? null : v) : n;
+        return Number.isNaN(n) ? (v === '' ? null : v) : Math.abs(n) > Number.MAX_SAFE_INTEGER ? v : n; // long IDs keep every digit
       }
       if (types[j] === 'boolean') return /^(true|yes)$/i.test(v.trim()) ? true : /^(false|no)$/i.test(v.trim()) ? false : v;
       return v;

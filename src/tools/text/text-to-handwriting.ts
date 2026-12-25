@@ -65,7 +65,7 @@ function renderPages(text: string, o: Opts, seed: number): HTMLCanvasElement[] {
   const size = o.size * (o.font === 'kalam' ? 0.82 : 1);
   const lineH = Math.round(o.size * o.spacing);
   const top = 150;
-  const left = o.paper === 'ruled' ? 170 + o.margin : 90 + o.margin;
+  const left = o.paper === 'ruled' || o.paper === 'yellow' ? 170 + o.margin : 90 + o.margin;
   const right = PAPER.w - 90;
   const width = right - left;
   const linesPerPage = Math.floor((PAPER.h - top - 90) / lineH);

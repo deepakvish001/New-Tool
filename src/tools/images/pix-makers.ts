@@ -32,7 +32,7 @@ import { encodeAs } from './_pix-editor';
 
 const FONTS: Record<string, string> = {
   modern: '"Inter Variable", system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
-  display: '"Bricolage Grotesque Variable", "Trebuchet MS", system-ui, sans-serif',
+  display: '"Anek", "Trebuchet MS", system-ui, sans-serif',
   serif: 'Georgia, "Times New Roman", serif',
   mono: '"JetBrains Mono Variable", "Courier New", monospace',
   impact: 'Impact, "Arial Narrow Bold", "Arial Black", sans-serif',

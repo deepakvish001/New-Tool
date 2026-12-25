@@ -81,7 +81,7 @@ function printCanvas(c: HTMLCanvasElement) {
   img.onload = () => {
     frame.contentWindow!.focus();
     frame.contentWindow!.print();
-    setTimeout(() => frame.remove(), 1000);
+    setTimeout(() => frame.remove(), 60_000); // phones print later than they answer
   };
   img.src = url;
   doc.body.append(img);

@@ -110,10 +110,10 @@ export default {
   'unicode-converter': {
     title: 'Unicode Escape and Unescape Converter',
     about:
-      'Writes characters outside ASCII as escapes that survive any file encoding: ₹ becomes \\u20b9. Pick the style of your target, such as \\uXXXX for JavaScript, JSON, Java and C#, the \\U form for Python, &#x...; for HTML, or CSS escapes. Plain letters stay as they are unless you untick that option. In the other direction it reads all these styles at once, so a log line full of \\u0939 becomes readable.',
+      'Writes characters outside ASCII as escapes that survive any file encoding: ₹ becomes \\u20b9. Pick the style of your target, such as \\uXXXX for JavaScript, JSON, Java and C#, the \\U form for Python, &#x...; for HTML, or CSS escapes. Plain letters stay as they are unless you untick that option. In the other direction it reads these styles at once, so a log line full of \\u0939 becomes readable. CSS escapes have their own box.',
     faq: [
       { q: 'Why does an emoji become two \\u codes?', a: 'JSON and older JavaScript escapes hold only four hex digits, so characters above U+FFFF are written as a pair. The \\u{XXXXX} option gives one code, but JSON does not accept it.' },
-      { q: 'Why did decoding change my Windows path?', a: 'A backslash followed by letters a to f or digits is read as a CSS escape, so C:\\data is altered. Decode only the part that contains real escapes.' },
+      { q: 'Why are my CSS escapes not decoded?', a: 'A CSS escape such as \\2615 looks like part of a Windows path, so C:\\data would be damaged. Tick "Read CSS escapes" when your text comes from a stylesheet.' },
       { q: 'Do I need escapes in a JSON file?', a: 'No. JSON is UTF-8, so हिंदी can stand there directly. Escapes help only when some program on the way breaks non-English text.' },
     ],
   },
@@ -243,7 +243,7 @@ export default {
   },
   'fetch-generator': {
     about:
-      'Writes the JavaScript for an HTTP request, with method, headers, body and response handling in place. A JSON body is wrapped in JSON.stringify, a form body in URLSearchParams, and file uploads use FormData without a Content-Type header, because the browser has to add that itself. A timeout becomes AbortSignal.timeout. You can also paste a curl command with "Import cURL" and get the same request as fetch code, or switch the language to Node.js.',
+      'Writes the JavaScript for an HTTP request, with method, headers, body and response handling in place. A JSON body is wrapped in JSON.stringify, a form body in URLSearchParams (repeated fields included), and file uploads use FormData without a Content-Type header, because the browser has to add that itself. A timeout becomes AbortSignal.timeout. You can also paste a curl command with "Import cURL" and get the same request as fetch code, or switch the language to Node.js.',
     steps: [
       'Set the method and URL, or press "Import cURL" to fill the form from a command.',
       'Add headers, body and auth in their tabs, and a timeout under "Options".',
@@ -508,21 +508,21 @@ export default {
   'yaml-formatter': {
     title: 'YAML Validator and Formatter',
     about:
-      'Finds the line and column where a YAML file breaks, then writes valid YAML again with even indentation. Typical catches are a tab used for indenting, the same key twice, or a colon inside an unquoted value, as in title: Notes: part 2. The file is read and written anew, so comments disappear, anchors get new names and some quotes change. Work on a copy if the comments matter, or use the page only as a checker and fix the original by hand.',
+      'Finds the line and column where a YAML file breaks, then writes valid YAML again with even indentation. Typical catches are a tab used for indenting, the same key twice, or a colon inside an unquoted value, as in title: Notes: part 2. Numbers, dates, anchors and merge keys stay as you typed them. Comments disappear and some quotes change, so work on a copy if the comments matter, or use the page only as a checker and fix the original by hand.',
     steps: [
       'Paste the YAML or open a .yaml or .yml file. Several documents separated by --- are fine.',
       'If there is an error, go to the line it names and correct it.',
       'Set the indent, quotes and line width, then copy or download the result.',
     ],
     faq: [
-      { q: 'What changes besides the spacing?', a: 'Comments are lost, because a YAML parser throws them away, and anchors get new names. A merge key (<<) is written in quotes and may stop merging, so do not replace files that use it.' },
-      { q: 'Why was a number in my file changed?', a: 'An unquoted value such as 0123 is read as a number and loses its zero, and very long numbers lose their last digits. Put quotes around IDs, PIN codes and version numbers before you format.' },
+      { q: 'What changes besides the spacing?', a: 'Comments are lost, because a YAML parser throws them away. Quotes that are not needed are removed, and the others follow your choice. Values, anchors (&name) and merge keys (<<) are kept.' },
+      { q: 'Are leading zeros and long numbers safe?', a: 'Here, yes: 0123, 1.10 and a 20-digit ID come out as you typed them. The program that reads the file may still treat them as numbers and drop digits, so put quotes around IDs, PIN codes and version numbers.' },
       { q: 'Does it check Kubernetes or Docker Compose rules?', a: 'No, only the YAML syntax. A wrong field name passes, so also run the check of the program that reads the file.' },
     ],
   },
   'xml-formatter': {
     about:
-      'Indents XML that arrived as one long line, such as a SOAP reply, an export from accounting software, a sitemap or an SVG. Invalid XML stops with the line and column of the mistake unless you turn that check off. Comments, CDATA and processing instructions are kept. Beautify and Minify both trim the spaces around text, which is fine for data files. In documents where text and tags are mixed, such as XHTML, that can join or separate words, so compare before you replace the original.',
+      'Indents XML that arrived as one long line, such as a SOAP reply, an export from accounting software, a sitemap or an SVG. Invalid XML stops with the line and column of the mistake unless you turn that check off. Comments, CDATA and processing instructions are kept. Spaces around a single value are trimmed, which is fine for data files. Where text and tags are mixed, as in <p>Hello <b>big</b> world</p>, the element stays on one line and the spaces between the words are kept.',
     steps: [
       'Paste the XML or open an .xml, .svg, .rss, .xsd or .plist file.',
       'Choose "Beautify" or "Minify", and the indent.',
@@ -558,7 +558,7 @@ export default {
   },
   'html-minifier': {
     about:
-      'Makes an HTML file smaller by removing comments and extra spaces, shortening attributes such as checked="checked", and compressing the CSS and JavaScript inside the page. Text in <pre> and <textarea> stays as it is, and the size after gzip is shown, since that is what visitors download. Open the result once before you publish it. Spaces next to inline icons, dropdowns and videos can disappear, which moves a label closer to its icon.',
+      'Makes an HTML file smaller by removing comments and extra spaces, shortening attributes such as checked="checked", and compressing the CSS and JavaScript inside the page. Text in <pre> and <textarea> stays as it is, and the size after gzip is shown, since that is what visitors download. Spaces between a label and an inline icon, dropdown or video stay, so nothing moves together. Open the result once before you publish it.',
     steps: [
       'Paste the HTML or open the file.',
       'Leave all boxes ticked, or untick one if a part of the page breaks.',
@@ -566,7 +566,7 @@ export default {
     ],
     faq: [
       { q: 'How much does minifying HTML save?', a: 'It depends on how many comments and indents there are, and you see the number for your own file. If your server already uses gzip or Brotli, the real saving for visitors is smaller.' },
-      { q: 'Why did some of my styles vanish?', a: 'The compressor for <style> blocks does not know nested CSS rules or media queries written like (width >= 600px) and drops them. Untick "Minify <style> CSS" if you use those.' },
+      { q: 'Is modern CSS in a <style> block safe?', a: 'Yes. Nested rules and media queries written like (width >= 600px) are kept. Untick "Minify <style> CSS" if you want the styles left exactly as they are.' },
       { q: 'Are conditional comments kept?', a: 'Yes. Comments that start with <!--[if, and those that start with <!--!, stay in the file.' },
     ],
   },
@@ -580,15 +580,15 @@ export default {
   },
   'css-minifier': {
     about:
-      'Compresses a stylesheet by more than its spaces: #ffffff becomes #fff, margin:0px 0px 0px 0px becomes margin:0, and rules with the same content are merged. The original, minified and gzipped sizes appear below the output. Comments that start with /*! stay, which keeps licence notes in place. Compare the result with your source if you write modern CSS, since nested rules and range media queries are not supported and are left out.',
+      'Compresses a stylesheet by more than its spaces: #ffffff becomes #fff, margin:0px 0px 0px 0px becomes margin:0, and rules with the same content are merged. The original, minified and gzipped sizes appear below the output. Comments that start with /*! stay, which keeps licence notes in place. Modern CSS works too: nested rules and range media queries are kept, though in those rules only spaces and comments are removed.',
     steps: [
       'Paste the CSS or open a .css file.',
       'Untick "Restructure" if the order of overlapping rules is delicate.',
       'Check the savings, download styles.min.css and keep the original for editing.',
     ],
     faq: [
-      { q: 'Is nested CSS supported?', a: 'No. A rule nested inside another, such as &:hover inside .card, is dropped from the output. Turn the nesting into normal rules first, for example with your build tool.' },
-      { q: 'Why is my media query missing?', a: 'The range form, @media (width >= 600px), is not understood and is removed. Write it as (min-width: 600px) and it is kept.' },
+      { q: 'Is nested CSS supported?', a: 'Yes. A rule nested inside another, such as &:hover inside .card, stays as you wrote it. A rule with nesting only loses its spaces and comments, so it shrinks a little less than plain rules do.' },
+      { q: 'Does it understand @media (width >= 600px)?', a: 'Yes. Media queries in the range form are kept. Colors and zeros inside such a block are not shortened, only the spaces and comments go.' },
       { q: 'What does "Restructure" do?', a: 'It joins rules that share declarations and removes values that are overwritten later. If something looks different on your page, switch it off and compare again.' },
     ],
   },
@@ -598,20 +598,20 @@ export default {
     faq: [
       { q: 'Can it restore the original variable names?', a: 'No. A minifier throws the names away. Only a source map, if the site publishes one, brings them back.' },
       { q: 'Does formatting change how the code runs?', a: 'It changes only spaces and line breaks, unless you choose to decode escapes in strings. Test the code before you replace a working file.' },
-      { q: 'Does it work for TypeScript?', a: 'You can open .ts files and most code comes out well, but the formatter was made for JavaScript. An optional field such as b?: number can get extra spaces.' },
+      { q: 'Does it work for TypeScript?', a: 'You can open .ts files and most code comes out well, but the formatter was made for JavaScript. Optional fields such as b?: number are kept, but an interface written on one line is not split into lines.' },
     ],
   },
   'js-minifier': {
     about:
-      'Shrinks JavaScript with Terser: it removes spaces and comments, shortens local names and works out what it can in advance, so add(2, 3) may end up as 5. A syntax error is reported with its line and column. Watch the "ES module" box, which is on by default: a function that nothing in the file calls is then treated as dead code and removed. Untick it for a classic script whose functions are called from HTML or from other files.',
+      'Shrinks JavaScript with Terser: it removes spaces and comments, shortens local names and works out what it can in advance, so add(2, 3) may end up as 5. A syntax error is reported with its line and column. Functions and variables at the top of a plain script keep their names, so onclick attributes and other files can still use them. In a file with import or export, or with "ES module" ticked, unused top-level code is removed.',
     steps: [
       'Paste the script or open a .js file. TypeScript and JSX must be compiled first.',
-      'Untick "ES module" if other scripts or onclick attributes use your functions.',
+      'Tick "ES module" only if no other script or onclick attribute uses your functions.',
       'Tick "Remove console.* calls" for production if you like.',
       'Check the savings, download script.min.js and test the page with it.',
     ],
     faq: [
-      { q: 'Why is the output empty, or why is my function gone?', a: 'With "ES module" ticked, code that is neither exported nor used counts as unused. Untick the box, or export the function.' },
+      { q: 'Why is the output empty, or why is my function gone?', a: 'In a module, code that is neither exported nor used counts as unused. A file is read as a module if it has import or export, or if "ES module" is ticked. Untick the box, or export the function.' },
       { q: 'Can someone still read my minified code?', a: 'Yes. A formatter makes the structure readable again. Minifying saves bytes and does not protect secrets or keys.' },
       { q: 'Will ES5 output make my code run in old browsers?', a: 'Not by itself. That option decides how Terser writes its own output, and modern syntax in your source is not converted.' },
     ],
@@ -628,7 +628,7 @@ export default {
       'Test the tablet and phone widths and another background, then download the page.',
     ],
     faq: [
-      { q: 'Can I use web fonts or images from other sites?', a: 'Yes. Images work with their full https address, and a font works with a <link> tag in the HTML box. An @import line in the CSS box is ignored by the preview.' },
+      { q: 'Can I use web fonts or images from other sites?', a: 'Yes. Images work with their full https address, and a font works with a <link> tag in the HTML box or an @import line at the top of the CSS box.' },
       { q: 'Why does 100vh not fit my real screen?', a: 'In the preview 100vh is the height of the preview frame, not of your screen. Download the file and open it to see the real size.' },
       { q: 'Will my code be here tomorrow?', a: 'It is saved in this browser, so it is there unless you clear the site data or use a private window. Download the file to be sure.' },
     ],
@@ -636,7 +636,7 @@ export default {
   'javascript-playground': {
     title: 'Run JavaScript Online with Console',
     about:
-      'Write a few lines of JavaScript, press Run and read the output in a console next to the editor. Top-level await works, errors come with a line number, and ready examples show array methods, classes, async code, dates and maps. After a run you can type more expressions into the console, which sees your functions and var variables, but not let and const. The code runs in a closed sandbox without network access, so fetch calls fail, and there is no visible page.',
+      'Write a few lines of JavaScript, press Run and read the output in a console next to the editor. Top-level await works, errors come with a line number, and ready examples show array methods, classes, async code, dates and maps. After a run you can type more expressions into the console, which sees your functions and variables. Only code with a top-level await keeps its variables to itself. The code runs in a closed sandbox without network access, so fetch calls fail, and there is no visible page.',
     steps: [
       'Type your code, or choose one from "Examples".',
       'Press "Run", or Ctrl+Enter on a keyboard.',
@@ -781,7 +781,7 @@ export default {
   'keyboard-tester': {
     title: 'Keyboard Test: Check Every Key Online',
     about:
-      'Press every key and watch it light up on the drawn keyboard. Keys you have pressed stay coloured, so a dead key on a laptop you repaired or want to buy used is easy to spot. Developers see the values their code receives: event.key, event.code, keyCode, location and modifiers, with a log of the last 50 events. The drawing is a US layout without a number pad. Number pad keys still appear in the "Last key" panel and in the log.',
+      'Press every key and watch it light up on the drawn keyboard. Keys you have pressed stay coloured, so a dead key on a laptop you repaired or want to buy used is easy to spot. Developers see the values their code receives: event.key, event.code, keyCode, location and modifiers, with a log of the last 50 events. The drawing is a US layout with a number pad. On other layouts the keys light up by their position.',
     steps: [
       'Click once on the page, then press the keys row by row.',
       'Look for keys that stay uncoloured, or that show a value you did not expect.',
@@ -887,7 +887,7 @@ export default {
   },
   'dotenv-to-json': {
     about:
-      'Converts a .env file to JSON and back, for example to move settings into a cloud console that wants JSON. It understands comments, the word export, single and double quotes, and values over several lines. DB__HOST and DB__PORT can become one nested object with host and port. Values stay text unless you ask for numbers and booleans. If a name appears twice the last one wins, and lines that are not NAME=value are skipped without a message, so compare the number of entries.',
+      'Converts a .env file to JSON and back, for example to move settings into a cloud console that wants JSON. It understands comments, the word export, single and double quotes, and values over several lines. DB__HOST and DB__PORT can become one nested object with host and port. Values stay text unless you ask for numbers and booleans. If a name appears twice the last one wins, and lines that are not NAME=value are skipped and listed under the result.',
     steps: [
       'Choose ".env → JSON" or "JSON → .env" and paste the content or open the file.',
       'Decide on type conversion, nesting and ${VARIABLE} expansion.',
@@ -895,7 +895,7 @@ export default {
     ],
     faq: [
       { q: 'Why did part of my password disappear?', a: 'In an unquoted value a space followed by # starts a comment. Put the value in quotes, as in PASS="abc #123".' },
-      { q: 'What does "Expand ${VARIABLES}" do?', a: 'It replaces ${NAME} with a value set earlier in the same file. Names that are not in the file become empty, because the page cannot see your system variables.' },
+      { q: 'What does "Expand ${VARIABLES}" do?', a: 'It replaces ${NAME} with a value set earlier in the same file. Names that are not in the file become empty, because the page cannot see your system variables. Values in single quotes are left alone, as in a shell.' },
       { q: 'How are nested objects written in .env?', a: 'The names are joined with the separator, so {"db":{"host":"x"}} becomes DB__HOST=x. Lists are written as JSON text in one value.' },
     ],
   },

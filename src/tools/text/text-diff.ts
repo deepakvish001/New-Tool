@@ -13,8 +13,8 @@ injectCss(
 .td-view{border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:70vh;background:var(--surface)}
 .td-table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.82rem;line-height:1.55;table-layout:fixed}
 .td-table td{padding:0 8px;vertical-align:top;white-space:pre-wrap;word-break:break-word}
-.td-table td.ln{width:48px;text-align:right;color:var(--text-3);user-select:none;background:var(--surface-2);border-right:1px solid var(--border);font-size:.74rem;padding-top:1px}
-.td-table td.sg{width:18px;text-align:center;user-select:none;color:var(--text-3)}
+.td-table td.ln{width:48px;text-align:right;color:var(--text-3);-webkit-user-select:none;user-select:none;background:var(--surface-2);border-right:1px solid var(--border);font-size:.74rem;padding-top:1px}
+.td-table td.sg{width:18px;text-align:center;-webkit-user-select:none;user-select:none;color:var(--text-3)}
 .td-table tr.del td.tx,.td-table td.tx.del{background:color-mix(in srgb,var(--danger) 11%,transparent)}
 .td-table tr.add td.tx,.td-table td.tx.add{background:color-mix(in srgb,var(--success) 12%,transparent)}
 .td-table tr.del td.sg{color:var(--danger)}

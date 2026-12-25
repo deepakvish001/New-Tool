@@ -13,6 +13,7 @@ import {
   toast,
   baseName,
   createCanvas,
+  copyImage,
 } from '../../lib/ui';
 
 export type OutFormat = 'png' | 'jpeg' | 'webp';
@@ -45,12 +46,9 @@ export async function encodeCanvas(c: HTMLCanvasElement, fmt: OutFormat, quality
 }
 
 /** Copy a canvas to the clipboard as PNG (where supported). */
-export async function copyCanvas(c: HTMLCanvasElement): Promise<boolean> {
+export async function copyCanvas(c: HTMLCanvasElement | Promise<HTMLCanvasElement>): Promise<boolean> {
   try {
-    const CI = (window as any).ClipboardItem;
-    if (!CI || !navigator.clipboard?.write) throw new Error('unsupported');
-    const blob = await canvasToBlob(c, 'image/png');
-    await navigator.clipboard.write([new CI({ 'image/png': blob })]);
+    await copyImage(Promise.resolve(c).then((x) => canvasToBlob(x, 'image/png')));
     toast('Image copied to clipboard');
     return true;
   } catch {
@@ -107,7 +105,7 @@ export function exportControls(o: { sameAs?: boolean; value?: OutFormat | 'same'
 export function compareView() {
   let pos = 50;
   const stage = h('div', {
-    style: 'position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none;cursor:ew-resize;user-select:none',
+    style: 'position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none;cursor:ew-resize;-webkit-user-select:none;user-select:none',
   });
   const afterHolder = h('div', { style: 'line-height:0' });
   const beforeHolder = h('div', { style: 'position:absolute;inset:0;line-height:0;pointer-events:none' });

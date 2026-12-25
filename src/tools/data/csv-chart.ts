@@ -1,6 +1,6 @@
 // CSV Charts: bar, line, area, pie, doughnut, histogram and scatter charts from CSV data.
 import type { ToolMount } from '../types';
-import { h, stack, panel, button, select, input, checkbox, setChildren, notice, downloadBlob, fmt, toast } from '../../lib/ui';
+import { h, stack, panel, button, select, input, checkbox, setChildren, notice, downloadBlob, fmt, toast, copyImage } from '../../lib/ui';
 import { csvSource, columnTypes, isNumType, toNumber, isMissing, fileBase, type Table } from './_csv';
 import { numSummary, type ColType } from './_csvcore';
 import { makeChart, chartPng, PALETTE } from './_chart';
@@ -227,7 +227,7 @@ const mount: ToolMount = (root, ctx) => {
         {
           title: 'Chart',
           actions: [
-            button('Copy image', { size: 'sm', icon: 'copy', onClick: async () => { if (!chart) return; try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': await chartPng(chart) })]); toast('Chart copied'); } catch { toast('Copying images is not supported here', 'error'); } } }),
+            button('Copy image', { size: 'sm', icon: 'copy', onClick: async () => { if (!chart) return; try { await copyImage(chartPng(chart)); toast('Chart copied'); } catch { toast('Copying images is not supported here', 'error'); } } }),
             button('PNG', { size: 'sm', variant: 'primary', icon: 'download', onClick: async () => chart && downloadBlob(await chartPng(chart), fileBase(data, '-chart') + '.png') }),
             button('PNG (transparent)', { size: 'sm', icon: 'download', onClick: async () => chart && downloadBlob(await new Promise<Blob>((r) => chart!.canvas.toBlob((b) => r(b!), 'image/png')), fileBase(data, '-chart') + '.png') }),
           ],

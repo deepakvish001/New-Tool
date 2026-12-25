@@ -1,5 +1,5 @@
 /** Exam form kit: certificates and marksheets. Pages from pictures or PDFs become one PDF, or JPGs, under a KB limit. */
-import { canvasToBlob, createCanvas } from '../../lib/ui';
+import { canvasToBlob, createCanvas, withFilter } from '../../lib/ui';
 import { ctx2d, resizeHQ } from '../images/_a-img';
 import { encodeToRange, kb, rotate90, safeBand } from './_exam-engine';
 import { openPicture, type Check } from './_kit-exam-img';
@@ -113,8 +113,7 @@ async function sheets(d: Doc, dpi: number, live: () => boolean): Promise<Sheet[]
       const g = ctx2d(c);
       g.fillStyle = '#ffffff';
       g.fillRect(0, 0, c.width, c.height);
-      if (d.look !== 'color') g.filter = d.look === 'scan' ? 'grayscale(1) brightness(1.18) contrast(1.45)' : 'grayscale(1)';
-      g.drawImage(src, 0, 0);
+      withFilter(g, d.look === 'color' ? 'none' : d.look === 'scan' ? 'grayscale(1) brightness(1.18) contrast(1.45)' : 'grayscale(1)', (t) => t.drawImage(src, 0, 0));
       out.push({ c, ...size });
     }
     return out;

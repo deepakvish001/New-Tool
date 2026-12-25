@@ -142,11 +142,20 @@ export async function renderPage(page: PDFPageProxy, o: RenderOpts = {}): Promis
   canvas.height = Math.max(1, Math.round(vp.height));
   // pdf.js uses an opaque context when given `canvas`; pass a context for transparent output.
   const transparent = !!o.background && /rgba?\(.*,\s*0(\.0+)?\)\s*$|transparent/i.test(o.background);
+  // ENABLE_FORMS would leave the answers of a form out of the picture, because pdf.js expects a page to lay its own
+  // text boxes on top. And notes and stamps that are not marked for printing are still part of what people see: ask
+  // for those too when drawing for print, except hidden ones (flags 2 and 32).
+  let mode = o.annotations === false ? pdfjs.AnnotationMode.DISABLE : pdfjs.AnnotationMode.ENABLE;
+  const storage = (page as any)._transport?.annotationStorage;
+  if (o.annotations !== false && o.intent === 'print' && storage) {
+    mode = pdfjs.AnnotationMode.ENABLE_STORAGE;
+    for (const a of await page.getAnnotations({ intent: 'any' })) if (!((a.annotationFlags ?? 0) & 34)) storage.setValue(a.id, { noPrint: false });
+  }
   const task = page.render({
     ...(transparent ? { canvas: null, canvasContext: canvas.getContext('2d')! } : { canvas }),
     viewport: vp,
     background: o.background ?? 'rgb(255,255,255)',
-    annotationMode: o.annotations === false ? pdfjs.AnnotationMode.DISABLE : pdfjs.AnnotationMode.ENABLE_FORMS,
+    annotationMode: mode,
     intent: o.intent ?? 'display',
   } as any);
   const onAbort = () => task.cancel();

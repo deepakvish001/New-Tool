@@ -269,12 +269,13 @@ async function build(k: Kit, parts: Part[], o: { progress: (f: number, label: st
 
   const { PDFDocument } = await pdf();
   const { addOutline } = await import('../pdf/_build');
+  const { copyWhole } = await import('../pdf/_whole');
   const join = async () => {
     await say(0.92, 'Joining the pages');
     const out = await PDFDocument.create();
     const marks: { title: string; ref: any }[] = [];
     for (const [i, m] of made.entries()) {
-      const pages = await out.copyPages(await PDFDocument.load(m.b, { updateMetadata: false }), Array.from({ length: each[i].pages }, (_, n) => n));
+      const pages = await copyWhole(out, await PDFDocument.load(m.b, { updateMetadata: false }), Array.from({ length: each[i].pages }, (_, n) => n));
       pages.forEach((p) => out.addPage(p));
       if (pages[0]) marks.push({ title: parts[i].title, ref: pages[0].ref });
     }

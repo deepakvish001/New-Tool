@@ -3,6 +3,7 @@ import type { ToolMount } from '../types';
 import { h, stack, panel, dropzone, button, setChildren, formatBytes, icon, busy, toast, checkbox, input, progressBar } from '../../lib/ui';
 import { PdfSource, PDFDocument, saveLib } from './_doc';
 import { addOutline } from './_build';
+import { copyWhole } from './_whole';
 import type { PDFRef } from '@cantoo/pdf-lib';
 import { thumbImage } from './_thumbs';
 import { PDF_ACCEPT, resultPanel, showError, plural, parsePages, injectCss } from './_ui';
@@ -219,7 +220,7 @@ const mount: ToolMount = (root, ctx) => {
         cache.set(it.src, doc);
       }
       const idx = pagesFor(it);
-      const pages = await outDoc.copyPages(doc, idx);
+      const pages = await copyWhole(outDoc, doc, idx);
       pages.forEach((p, j) => {
         outDoc.addPage(p);
         if (j === 0) bookmarks.push({ title: it.src.name.replace(/\.pdf$/i, ''), ref: p.ref });

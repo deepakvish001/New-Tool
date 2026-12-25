@@ -3,6 +3,7 @@ import { h, notice, input, button, checkbox, select, toast, segmented, range } f
 import { pdfEditor, type EditorApi } from './_editor';
 import { PL, type PDFDocument } from './_doc';
 import { collectGarbage, drawUpright, plainText } from './_build';
+import { forgetPages } from './_whole';
 import { embedFont } from './_stamp';
 import { charSpan } from './_pdfjs';
 import { plural } from './_ui';
@@ -99,6 +100,16 @@ const redact = (() => {
               count++;
             }
           }
+          // Answers typed into a form are not part of the page text: cover the whole box.
+          for (const a of (await page.getAnnotations()) as any[]) {
+            const said = [a.fieldValue, a.contentsObj?.str, ...(a.textContent ?? [])].flat().filter((x) => typeof x === 'string').join('\n');
+            re.lastIndex = 0;
+            if (!said || a.hidden || !re.test(said)) continue;
+            const [m0, m1, m2, m3, m4, m5] = vp.transform;
+            const [xa, ya, xb, yb] = [0, 2].flatMap((k) => [a.rect[k] * m0 + a.rect[k + 1] * m2 + m4, a.rect[k] * m1 + a.rect[k + 1] * m3 + m5]);
+            ed.addObj(pi, { type: 'redact', x: Math.min(xa, xb) - 1, y: Math.min(ya, yb) - 1, w: Math.abs(xa - xb) + 2, h: Math.abs(ya - yb) + 2 });
+            count++;
+          }
         }
         ed.commit();
         ed.refresh();
@@ -158,7 +169,8 @@ const redact = (() => {
       const targets = ed.pages.map((p, i) => (p.objs.some((o) => o.type === 'redact') ? i : -1)).filter((i) => i >= 0);
       if (!targets.length) throw new Error('Draw at least one redaction box first.');
       const original = doc.getPages();
-      const dead = new Set<string>();
+      // Answers, bookmarks and tags of a redacted page would still tell what was on it.
+      const dead = forgetPages(doc, targets.map((i) => original[ed.pages[i].index!]));
       for (const i of targets) {
         const ep = ed.pages[i];
         const c = await ed.src.render(ep.index!, { scale: dpi / 72, annotations: true, intent: 'print', rotation: ep.rotation });
@@ -175,12 +187,8 @@ const redact = (() => {
         const pageIndex = doc.getPages().indexOf(original[ep.index!]);
         const np = doc.insertPage(pageIndex, [ep.w, ep.h]);
         np.drawImage(img, { x: 0, y: 0, width: ep.w, height: ep.h });
-        dead.add(original[ep.index!].ref.toString());
         doc.removePage(pageIndex + 1);
       }
-      // Structure trees and page labels can still mention removed text.
-      doc.catalog.delete(PL.PDFName.of('StructTreeRoot'));
-      doc.catalog.delete(PL.PDFName.of('MarkInfo'));
       if (scrub) {
         delete (doc.context.trailerInfo as any).Info;
         doc.catalog.delete(PL.PDFName.of('Metadata'));

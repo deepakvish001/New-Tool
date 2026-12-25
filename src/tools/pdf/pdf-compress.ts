@@ -3,7 +3,7 @@ import { fileTool } from '../../lib/factories';
 import { h, formatBytes, notice, table, withFilter } from '../../lib/ui';
 import { PdfSource, saveLib, PDFDocument, PL } from './_doc';
 import { collectGarbage } from './_build';
-import { forEachImage } from './_images';
+import { drawnSizes, forEachImage } from './_images';
 import { resultPanel, outName, PDF_ACCEPT, plural, type OutFile } from './_ui';
 
 const { PDFName, PDFRawStream, PDFRef, PDFArray } = PL;
@@ -40,7 +40,7 @@ export function optimizeStructure(doc: PDFDocument, o: { stripMeta?: boolean } =
 async function recompressImages(src: PdfSource, doc: PDFDocument, dpi: number, quality: number, gray: boolean, api: { progress: (f: number | null, l?: string) => void }) {
   let replaced = 0;
   let saved = 0;
-  const pageMax = new Map<number, number>();
+  const sizes = await drawnSizes(src, (f, l) => api.progress(f * 0.3, l));
   await forEachImage(
     src,
     async (img) => {
@@ -49,7 +49,10 @@ async function recompressImages(src: PdfSource, doc: PDFDocument, dpi: number, q
       const stream = doc.context.lookup(ref);
       if (!(stream instanceof PDFRawStream)) return;
       const d = stream.dict;
-      if (d.get(PDFName.of('SMask')) || d.get(PDFName.of('Mask')) || d.get(PDFName.of('ImageMask'))) return;
+      if (d.get(PDFName.of('Mask')) || d.get(PDFName.of('ImageMask'))) return;
+      // A soft mask (see-through edges) keeps working with the new image, unless the colours were prepared for it.
+      const soft = d.lookup(PDFName.of('SMask'));
+      if (soft instanceof PDFRawStream && soft.dict.get(PDFName.of('Matte'))) return;
       const bpc = d.lookup(PDFName.of('BitsPerComponent'));
       if (bpc instanceof PL.PDFNumber && bpc.asNumber() < 8) return;
       const filter = d.get(PDFName.of('Filter'));
@@ -57,12 +60,8 @@ async function recompressImages(src: PdfSource, doc: PDFDocument, dpi: number, q
       if (filters.some((f) => f === PDFName.of('JBIG2Decode') || f === PDFName.of('CCITTFaxDecode'))) return;
       const oldSize = stream.contents.length;
       if (oldSize < 12 * 1024) return;
-      let maxPt = pageMax.get(img.page);
-      if (maxPt === undefined) {
-        const inf = await src.pageInfo(img.page);
-        maxPt = Math.max(inf.width, inf.height);
-        pageMax.set(img.page, maxPt);
-      }
+      const maxPt = sizes.get(`${img.ref.num} ${img.ref.gen}`);
+      if (!maxPt) return;
       const maxPx = Math.max(64, Math.round((maxPt / 72) * dpi));
       const scale = Math.min(1, maxPx / Math.max(img.width, img.height));
       const full = img.toCanvas(true);
@@ -90,11 +89,13 @@ async function recompressImages(src: PdfSource, doc: PDFDocument, dpi: number, q
       if (interp) dict.Interpolate = interp;
       const oc = d.get(PDFName.of('OC'));
       if (oc) dict.OC = oc;
+      const mask = d.get(PDFName.of('SMask'));
+      if (mask) dict.SMask = mask;
       doc.context.assign(ref, doc.context.stream(bytes, dict));
       replaced++;
       saved += oldSize - bytes.length;
     },
-    { progress: (f, l) => api.progress(f * 0.9, l) },
+    { progress: (f, l) => api.progress(0.3 + f * 0.6, l) },
   );
   return { replaced, saved };
 }

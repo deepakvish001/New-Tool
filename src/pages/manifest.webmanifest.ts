@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../site.config';
+const icon = (name: string) => [{ src: `/shortcut-${name}.png`, sizes: '192x192', type: 'image/png' }];
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
       name: `${SITE.name} – Free Online Tools`,
       short_name: SITE.name,
       description: SITE.description,
+      id: '/',
       start_url: '/',
       scope: '/',
       display: 'standalone',
@@ -15,7 +17,7 @@ export const GET: APIRoute = () =>
         { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
       // Android: "Share to Tuloza" from the gallery, WhatsApp, a file manager... Handled in public/sw.js.
       share_target: {
@@ -33,9 +35,12 @@ export const GET: APIRoute = () =>
       file_handlers: [
         { action: '/', accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.heic'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'], 'application/json': ['.json'] } },
       ],
+      // Long press on the app icon. The Android app (android/) has the same four.
       shortcuts: [
-        { name: 'Search tools', url: '/all-tools/' },
-        { name: 'Favorites', url: '/favorites/' },
+        { name: 'Photo to 50 KB', url: '/tools/image-resizer-kb/50kb/', icons: icon('photo') },
+        { name: 'Merge PDF', url: '/tools/pdf-merge/', icons: icon('pdf') },
+        { name: 'GST calculator', url: '/tools/gst-calculator/', icons: icon('gst') },
+        { name: 'Exam form kit', url: '/tools/exam-form-kit/', icons: icon('exam') },
       ],
     }),
     { headers: { 'Content-Type': 'application/manifest+json' } },

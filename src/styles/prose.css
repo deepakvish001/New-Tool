@@ -53,7 +53,7 @@
 
 .guide-page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(28px, 4vw, 64px); margin-top: clamp(26px, 3vw, 40px); }
 .guide-page .prose { max-width: 780px; font-size: 1.07rem; line-height: 1.6; }
-.guide-page .prose section { scroll-margin-top: 20px; }
+.guide-page .prose section { scroll-margin-top: 4px; }
 .guide-page .prose section + section, .guide-page .faq { margin-top: 40px; }
 .guide-page .prose h2 { margin: 0 0 12px; }
 .guide-page .tool-cta { margin-top: 18px; }
@@ -64,7 +64,7 @@
 .guide-page .points li { position: relative; margin: 0; padding: 5px 0 5px 26px; }
 .guide-page .points li::before { content: ''; position: absolute; left: 4px; top: calc(5px + 0.8em - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--cat); }
 .guide-page .data-table th[scope='row'], .guide-page .data-table td:first-child { position: sticky; left: 0; background: var(--surface); }
-.guide-side { position: sticky; top: 14px; align-self: start; display: grid; gap: 26px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow: auto; scrollbar-width: none; }
+.guide-side { position: sticky; top: calc(var(--top) + 14px); align-self: start; display: grid; gap: 26px; max-height: calc(100vh - var(--top) - 28px); max-height: calc(100dvh - var(--top) - 28px); overflow: auto; scrollbar-width: none; }
 .guide-side::-webkit-scrollbar { display: none; }
 .guide-side h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .guide-side .link-rows { grid-template-columns: 1fr; gap: 2px; margin: 0; }
@@ -98,7 +98,7 @@
   .guide-side { display: contents; }
   .guide-tools { order: 2; margin-top: 40px; }
   .guide-tools .link-rows { grid-template-columns: 1fr 1fr; }
-  .toc { position: sticky; top: 0; z-index: 8; order: -1; margin: 0 calc(clamp(14px, 3vw, 28px) * -1) 18px; background: var(--bg); }
+  .toc { position: sticky; top: var(--top); z-index: 8; order: -1; margin: 0 calc(clamp(14px, 3vw, 28px) * -1) 18px; background: var(--bg); }
   .toc h2 { display: none; }
   .toc ul { position: relative; display: flex; gap: 4px; margin: 0; padding: 8px clamp(14px, 3vw, 28px); overflow-x: auto; scrollbar-width: none; }
   .toc ul::-webkit-scrollbar { display: none; }
@@ -106,7 +106,7 @@
   .toc a::before { display: none; }
   .toc a.on { background: var(--tint); }
   .guide-page .prose { max-width: none; }
-  .guide-page .prose section { scroll-margin-top: 76px; }
+  .guide-page .prose section { scroll-margin-top: 52px; }
   .guide-cards { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {

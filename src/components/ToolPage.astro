@@ -224,7 +224,9 @@ const jsonLd = [
   const stick = () => {
     columns ||= requestAnimationFrame(() => {
       columns = 0;
-      const tops = [...root.querySelectorAll<HTMLElement>('.tk-side > *')].map((el) => [el, Math.min(12, innerHeight - el.offsetHeight - 12)] as const);
+      const head = document.querySelector<HTMLElement>('.topline');
+      const under = head && getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
+      const tops = [...root.querySelectorAll<HTMLElement>('.tk-side > *')].map((el) => [el, Math.min(under + 12, innerHeight - el.offsetHeight - 12)] as const);
       for (const [el, top] of tops) el.style.setProperty('--stick', `${top}px`);
     });
   };

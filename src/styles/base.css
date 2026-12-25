@@ -2,7 +2,7 @@
    Base: plain elements, focus, helpers, page to page movement.
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); scrollbar-gutter: stable; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 24px); scrollbar-gutter: stable; }
 body { margin: 0; font: 400 1rem/1.5 var(--font); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 html[lang='hi'] body { line-height: 1.6; }
 img, svg, canvas, video { max-width: 100%; }

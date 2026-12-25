@@ -75,6 +75,8 @@
   --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
   /* Layout */
   --header-h: 60px;
+  /* How much of the window the top line covers while the page scrolls; whatever sticks to the top starts below it. */
+  --top: var(--header-h);
   --menu-w: 244px;
   --page: 1560px;
   --gutter: clamp(16px, 1.5vw, 28px);

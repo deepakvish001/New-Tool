@@ -17,8 +17,8 @@ const { lang, nav, crumbs, alternate } = Astro.props;
 const t = SHELL[lang];
 const hi = lang === 'hi';
 const links = hi
-  ? [['guides', '/hi/guides/', t.guides]]
-  : [['guides', '/guides/', t.guides], ['favorites', '/favorites/', t.saved], ['recent', '/recent/', t.recent], ['about', '/about/', t.about]];
+  ? [['guides', '/hi/guides/', t.guides], ['apps', '/hi/apps/', t.apps]]
+  : [['guides', '/guides/', t.guides], ['favorites', '/favorites/', t.saved], ['recent', '/recent/', t.recent], ['apps', '/apps/', t.apps], ['about', '/about/', t.about]];
 const other = hi ? { href: alternate?.en ?? '/', lang: 'en', text: 'English' } : { href: alternate?.hi ?? '/hi/', lang: 'hi', text: 'हिन्दी' };
 ---
 <header class="topline">

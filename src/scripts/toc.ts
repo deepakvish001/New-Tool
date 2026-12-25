@@ -14,6 +14,6 @@ const seen = new IntersectionObserver(
       if (on && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   },
-  { rootMargin: '-18% 0px -74%' },
+  { rootMargin: '-22% 0px -70%' },
 );
 document.querySelectorAll('.prose > section[id]').forEach((s) => seen.observe(s));

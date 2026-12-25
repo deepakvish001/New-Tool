@@ -16,8 +16,8 @@ const t = SHELL[lang];
 const hi = lang === 'hi';
 const groups = SECTIONS.map((s) => ({ name: t.groups[s.name], cats: s.cats.filter((id) => !hi || hiCategories.includes(id)) })).filter((g) => g.cats.length);
 const site = hi
-  ? [['/hi/guides/', t.guides], ['/all-tools/', t.all], ['/privacy/', t.privacy]]
-  : [['/all-tools/', t.all], ['/guides/', t.guides], ['/favorites/', t.saved], ['/recent/', t.recent], ['/about/', t.about], ['/privacy/', t.privacy], ['/settings/', t.settings]];
+  ? [['/hi/guides/', t.guides], ['/hi/apps/', t.apps], ['/all-tools/', t.all], ['/privacy/', t.privacy]]
+  : [['/all-tools/', t.all], ['/guides/', t.guides], ['/favorites/', t.saved], ['/recent/', t.recent], ['/apps/', t.apps], ['/about/', t.about], ['/privacy/', t.privacy], ['/settings/', t.settings]];
 ---
 <footer class="foot cv" style="--hd:362px;--hm:1160px">
   <div class="foot-in">

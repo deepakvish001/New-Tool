@@ -23,7 +23,7 @@
 .tk-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tk-side { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 12px; align-items: start; }
 /* The shorter column stays in view while the longer one scrolls. ToolPage.astro sets --stick, below zero for a column taller than the window. */
-@media (min-width: 861px) { .tk-side > * { position: sticky; top: var(--stick, 12px); } }
+@media (min-width: 861px) { .tk-side > * { position: sticky; top: var(--stick, calc(var(--top) + 12px)); } }
 /* Tools for a picture or a video: the picture is on the left and the settings are on the right. On a phone the picture is on top. */
 @media (min-width: 861px) { [data-stage] .tk-side:has(> :last-child :is(.tk-preview, .ia-view, .ia-stage, .se-canvas-wrap, .pf-edit, video)):not(:has(> :first-child :is(.tk-preview, .ia-view, .ia-stage, .tk-drop, .tk-textarea))) { grid-template-columns: minmax(0, 1fr) minmax(290px, 360px); } }
 [data-stage] .tk-side:has(> :last-child :is(.tk-preview, .ia-view, .ia-stage, .se-canvas-wrap, .pf-edit, video)):not(:has(> :first-child :is(.tk-preview, .ia-view, .ia-stage, .tk-drop, .tk-textarea))) > :first-child { order: 1; }

@@ -846,7 +846,7 @@ const mount: ToolMount = (root, ctx) => {
   const kit = h('div', { class: 'xk' }, h('ol', { class: 'xk-steps', 'aria-label': 'Steps' }, tabs.map((t) => t.li)), body, h('div', { class: 'xk-foot' }, back, wipe, next));
 
   function top() {
-    if (kit.getBoundingClientRect().top < 0) kit.scrollIntoView({ block: 'start' });
+    if (kit.getBoundingClientRect().top < 60) kit.scrollIntoView({ block: 'start' });
   }
   /** Each step is a browser history entry, so the phone's Back button goes one step back and files stay. */
   function go(i: number, focus = true, push = true) {

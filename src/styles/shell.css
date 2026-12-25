@@ -41,7 +41,18 @@
 .icon-btn.menu-close, .menu-scrim { display: none; }
 
 /* ---- Top line ---- */
-.topline { display: flex; align-items: center; gap: 6px; height: var(--header-h); view-transition-name: topline; }
+/* It stays while the page scrolls. The shadow paints the room left and right of it, up to the edges of the window. */
+.topline { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 6px; height: var(--header-h); background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); view-transition-name: topline; }
+/* A line under it appears once something has slid below. */
+@supports (animation-timeline: scroll()) {
+  .topline::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--border-strong); opacity: 0; animation: topline-edge linear both; animation-timeline: scroll(root); animation-range: 0 40px; }
+  @keyframes topline-edge { to { opacity: 1; } }
+}
+/* A phone held sideways has no room to give away. */
+@media (max-height: 480px) {
+  :root { --top: 0px; }
+  .topline { position: static; }
+}
 .topline .brand, .icon-btn:is(.menu-open, .topline-find) { display: none; }
 .topline-links { display: flex; gap: 4px; margin-left: -12px; }
 .topline-end { display: flex; align-items: center; gap: 2px; margin-left: auto; }

@@ -22,7 +22,7 @@ function spiral(): SVGSVGElement {
   let w = W;
   let hh = H;
   let d = '';
-  const fills = ['#6d5efc', '#8b7ffd', '#a79ffe', '#c3bdfe', '#ddd9ff', '#ece9ff', '#f5f3ff', '#faf9ff'];
+  const fills = ['#0f9bb0', '#3fb3c4', '#6fc9d6', '#9adde6', '#bfeaf0', '#d9f3f6', '#ebf9fb', '#f5fcfd'];
   for (let i = 0; i < 8; i++) {
     const dir = i % 4;
     let s: number;

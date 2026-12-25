@@ -14,8 +14,8 @@ const COUNTRIES: [string, string][] = [
 const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'wa',
-    css: `.wa-link{font-family:var(--mono);font-size:.9rem;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);overflow-wrap:anywhere}
-.wa-qr{display:grid;place-items:center;padding:16px;border-radius:var(--radius);background:#fff;border:1px solid var(--border)}
+    css: `.wa-link{font-family:var(--mono);font-size:.9rem;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent;overflow-wrap:anywhere}
+.wa-qr{display:grid;place-items:center;padding:16px;border-radius:var(--radius);background:#fff;color:#4a5f69}.wa-qr .tk-hint{color:inherit}
 .wa-qr canvas{width:220px;height:220px;image-rendering:pixelated}
 .wa-phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}`,
   });

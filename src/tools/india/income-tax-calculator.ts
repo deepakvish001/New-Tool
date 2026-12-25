@@ -201,7 +201,7 @@ const mount: ToolMount = (root) => {
         'Rules used',
         h(
           'ul',
-          { style: 'margin:0;padding-left:18px;color:var(--text-2);font-size:.88rem;line-height:1.6' },
+          { style: 'margin:0;padding-left:18px;color:var(--text-2);font-size:.92rem;line-height:1.6' },
           h('li', null, 'Rates are the same for FY 2025-26 and FY 2026-27. From 1 April 2026 the Income-tax Act 2025 applies: the new regime is section 202 and the rebate is section 156. The old numbers are shown because they are widely known.'),
           h('li', null, 'New regime (115BAC): 0–4L nil, 4–8L 5%, 8–12L 10%, 12–16L 15%, 16–20L 20%, 20–24L 25%, above 24L 30%. Standard deduction ₹75,000.'),
           h('li', null, 'Rebate u/s 87A: new regime up to ₹60,000 when taxable income ≤ ₹12,00,000, with marginal relief just above ₹12 lakh (tax never exceeds the income above ₹12 lakh). Old regime up to ₹12,500 when taxable income ≤ ₹5,00,000.'),

@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Art from './Art.astro';
 import Icon from './Icon.astro';
 import Faq from './Faq.astro';
 import DataTable from './DataTable.astro';
+import GuideCard from './GuideCard.astro';
+import LinkRows from './LinkRows.astro';
+import '../styles/prose.css';
 import { CATEGORY_MAP, TOOL_MAP } from '../tools/registry';
 import { HI, hasHindi } from '../i18n/hi';
 import { CHROME, type Lang } from '../i18n/chrome';
+import { hasArt } from '../lib/art';
 import { presetQuery } from '../lib/preset';
 import { crumbsLd, faqLd, pageTitle } from '../lib/seo';
 import { SITE } from '../site.config';
@@ -25,7 +30,16 @@ const { title, raw } = pageTitle(g.title, ['']);
 const toolHref = (slug: string) => `${lang === 'hi' && hasHindi(slug) ? '/hi' : ''}/tools/${slug}/`;
 const toolName = (slug: string) => (lang === 'hi' && HI[slug]?.name) || TOOL_MAP[slug].name;
 const day = new Date(guide.updated + 'T00:00:00Z').toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const others = GUIDES.filter((x) => x.slug !== guide.slug).slice(0, 5);
+const w = lang === 'hi' ? { read: 'मिनट में पढ़ लेंगे', here: 'इस गाइड में', tools: 'काम के टूल', next: 'और गाइड', english: 'अंग्रेज़ी में' } : { read: 'min read', here: 'In this guide', tools: 'Tools for this', next: 'More guides', english: '' };
+const picture = guide.tools.find(hasArt) ?? guide.tools[0];
+const main = TOOL_MAP[guide.tools[0]];
+const icon = (slug: string) => TOOL_MAP[slug].icon ?? CATEGORY_MAP[TOOL_MAP[slug].category].icon;
+// The button at the top opens the main tool the way the guide sets it up.
+const start = g.sections.find((s) => s.tool?.slug === main.slug)?.tool?.set ?? {};
+const words = [g.intro, ...g.sections.flatMap((s) => [...(s.p ?? []), ...(s.steps ?? []), ...(s.list ?? [])])].join(' ').split(/\s+/).length;
+// Guides that share a tool or a kind come first.
+const near = (x: Guide) => x.tools.filter((s) => guide.tools.includes(s)).length * 2 + Number(TOOL_MAP[x.tools[0]].category === main.category);
+const others = GUIDES.filter((x) => x.slug !== guide.slug).sort((a, b) => near(b) - near(a)).slice(0, 3);
 const org = { '@type': 'Organization', name: SITE.name, url: Astro.site?.toString() };
 const jsonLd = [
   {
@@ -36,32 +50,47 @@ const jsonLd = [
   ...(g.faq.length ? [faqLd(g.faq)] : []),
 ];
 ---
-<Base lang={lang} alternate={{ en: `/guides/${guide.slug}/`, hi: `/hi/guides/${guide.slug}/` }} title={title} rawTitle={raw} description={g.description} image="guides" type="article" jsonLd={jsonLd}>
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={`${root}/`}>{t.home}</a><span>/</span><a href={`${root}/guides/`}>{t.guides}</a><span>/</span><span>{g.h1}</span></nav>
-    <div class="tool-below guide">
-      <article class="prose">
+<Base lang={lang} alternate={{ en: `/guides/${guide.slug}/`, hi: `/hi/guides/${guide.slug}/` }} title={title} rawTitle={raw} description={g.description} image="guides" activeNav="guides" type="article" crumbs={[[t.guides, `${root}/guides/`], [g.h1]]} jsonLd={jsonLd}>
+  <article data-c={TOOL_MAP[picture].category}>
+    <header class="guide-hero">
+      <div class="guide-hero-text">
         <h1>{g.h1}</h1>
-        <p class="guide-date"><time datetime={guide.updated}>{day}</time></p>
         <p class="guide-intro">{g.intro}</p>
-        {g.sections.map((s) => (
-          <section>
+        <a class="tool-cta" href={toolHref(main.slug) + presetQuery(start)}><span class="tile"><Icon name={icon(main.slug)} /></span><strong>{toolName(main.slug)}</strong><Icon name="arrow-right" /></a>
+        <p class="guide-date"><time datetime={guide.updated}>{day}</time><span>{Math.max(2, Math.round(words / 200))} {w.read}</span></p>
+      </div>
+      <Art slug={picture} />
+    </header>
+    <div class="guide-page">
+      <div class="prose">
+        {g.sections.map((s, i) => (
+          <section id={`s${i + 1}`}>
             <h2>{s.h}</h2>
             {s.p?.map((x) => <p>{x}</p>)}
             {s.steps && <ol class="steps">{s.steps.map((x) => <li>{x}</li>)}</ol>}
-            {s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}
+            {s.list && <ul class="points">{s.list.map((x) => <li>{x}</li>)}</ul>}
             {s.table && <DataTable table={s.table} />}
-            {s.tool && <p><a class="btn btn-primary" href={toolHref(s.tool.slug) + presetQuery(s.tool.set ?? {})}>{s.tool.label} <Icon name="arrow-right" /></a></p>}
+            {s.tool && <a class="tool-cta" data-c={TOOL_MAP[s.tool.slug].category} href={toolHref(s.tool.slug) + presetQuery(s.tool.set ?? {})}><span class="tile"><Icon name={icon(s.tool.slug)} /></span><strong>{s.tool.label}</strong><Icon name="arrow-right" /></a>}
           </section>
         ))}
         <Faq title={t.questions} faq={g.faq} />
-      </article>
-      <aside class="rail">
-        <h2>{t.related}</h2>
-        {guide.tools.map((s) => { const c = CATEGORY_MAP[TOOL_MAP[s].category]; return <a class="rail-link" href={toolHref(s)} style={`--cat:${c.color}`}><span class="tile tile-sm"><Icon name={TOOL_MAP[s].icon ?? c.icon} /></span>{toolName(s)}</a>; })}
-        {others.length > 0 && <h2 style="margin-top:28px">{t.guides}</h2>}
-        <ul class="rail-guides">{others.map((x) => <li><a href={`${root}/guides/${x.slug}/`}>{x.text[lang].h1}</a></li>)}</ul>
+      </div>
+      <aside class="guide-side">
+        <nav class="toc" aria-label={w.here} data-toc><h2>{w.here}</h2><ul>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h}</a></li>)}</ul></nav>
+        <section class="guide-tools">
+          <h2>{w.tools}</h2>
+          {[true, false].map((inHindi) => { const list = guide.tools.filter((s) => (lang === 'hi' && hasHindi(s)) === inHindi); return list.length > 0 && <LinkRows slugs={list} prefix={inHindi ? '/hi/tools/' : '/tools/'} names={Object.fromEntries(list.map((s) => [s, toolName(s) + (lang === 'hi' && !inHindi ? ` (${w.english})` : '')]))} />; })}
+        </section>
       </aside>
     </div>
-  </div>
+  </article>
+  {others.length > 0 && (
+    <section class="guide-next">
+      <div class="section-head"><h2>{w.next}</h2><a class="btn" href={`${root}/guides/`}>{t.allGuides}</a></div>
+      <div class="guide-cards">{others.map((x) => <GuideCard guide={x} lang={lang} />)}</div>
+    </section>
+  )}
 </Base>
+<script>
+  import '../scripts/toc';
+</script>

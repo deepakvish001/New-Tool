@@ -299,8 +299,8 @@ const roofPitch = calcTool({
     g.append(
       svg('path', { d: `M${W / 2 - rx},170 L${W / 2},${170 - hgt} L${W / 2 + rx},170 Z`, style: 'fill:var(--accent-soft);stroke:var(--accent)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }),
       svg('line', { x1: W / 2, x2: W / 2, y1: 170 - hgt, y2: 170, style: 'stroke:var(--text-3)', 'stroke-dasharray': '4 4' }),
-      svg('text', { x: W / 2 + 6, y: 170 - hgt / 2 + 4, style: 'fill:var(--text-2);font-size:12px' }, 'rise'),
-      svg('text', { x: W / 2 - rx / 2, y: 187, 'text-anchor': 'middle', style: 'fill:var(--text-2);font-size:12px' }, 'run'),
+      svg('text', { x: W / 2 + 6, y: 170 - hgt / 2 + 4, style: 'fill:var(--text-2);font-size:13.5px' }, 'rise'),
+      svg('text', { x: W / 2 - rx / 2, y: 187, 'text-anchor': 'middle', style: 'fill:var(--text-2);font-size:13.5px' }, 'run'),
     );
     return {
       results: [

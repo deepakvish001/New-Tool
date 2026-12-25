@@ -256,9 +256,9 @@ const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'loaders',
     css: `.ld-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
-.ld-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;height:118px;padding:14px 8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;color:var(--text-2)}
+.ld-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;height:118px;padding:14px 8px 10px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);cursor:pointer;font:inherit;font-size:.86rem;font-weight:600;color:var(--text-2)}
 .ld-card>div:first-child{flex:1;display:grid;place-items:center}
-.ld-card[aria-pressed=true]{border-color:var(--accent);box-shadow:var(--ring);color:var(--text)}`,
+.ld-card[aria-pressed=true]{border-color:var(--cat);box-shadow:var(--ring);color:var(--text)}`,
   });
   let current = LOADERS[0];
   const styleEl = h('style', { 'data-ds': 'loader-live' });
@@ -266,7 +266,7 @@ const mount: ToolMount = (root, ctx) => {
   ctx.signal.addEventListener('abort', () => styleEl.remove());
   const opts = renderOptions(
     [
-      { key: 'color', label: 'Color', type: 'color', default: '#6d5efc' },
+      { key: 'color', label: 'Color', type: 'color', default: '#0a7a5a' },
       { key: 'track', label: 'Track color', type: 'color', default: '#e4e1fe' },
       { key: 'size', label: 'Size', type: 'range', min: 16, max: 120, default: 48, unit: 'px' },
       { key: 'thick', label: 'Thickness', type: 'range', min: 2, max: 16, default: 5, unit: 'px' },

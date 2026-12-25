@@ -1,0 +1,20 @@
+---
+// The zip closes over the files inside.
+---
+<svg viewBox="0 0 320 180" class="a-zip-create">
+  <path d="M127 46h36a9 9 0 0 1 9 9v70a9 9 0 0 1 -9 9h-36a9 9 0 0 1 -9 -9v-70a9 9 0 0 1 9 -9z" fill="var(--mid)" />
+  <path d="M83 32h44a9 9 0 0 1 9 9v98a9 9 0 0 1 -9 9h-44a9 9 0 0 1 -9 -9v-98a9 9 0 0 1 9 -9z" fill="var(--pale)" />
+  <path d="M1 14h66a9 9 0 0 1 9 9v134a9 9 0 0 1 -9 9h-66a9 9 0 0 1 -9 -9v-134a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <text x="37" y="103" font-size="37">PDF</text><text x="105" y="100" font-size="26">JPG</text>
+  <path d="M0 26L182 78M0 154L182 102" fill="none" stroke="var(--deep)" stroke-width="22" stroke-dasharray="9 8" />
+  <path d="M0 5L186 61H320V90H182V76L0 24zM0 175L186 119H320V90H182v14L0 156z" fill="var(--deep)" />
+  <path d="M0-200h320V62H186L0 6zM0 380h320V118H186L0 174z" fill="var(--ground)" />
+  <path d="M266.5 72h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM284.5 72h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM302.5 72h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM320.5 72h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM275.5 88h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM293.5 88h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5zM311.5 88h0a4.5 4.5 0 0 1 4.5 4.5v11a4.5 4.5 0 0 1 -4.5 4.5h0a4.5 4.5 0 0 1 -4.5 -4.5v-11a4.5 4.5 0 0 1 4.5 -4.5z" fill="var(--paper)" />
+  <g class="z"><path d="M168 48l56 16v52l-56 16z" fill="var(--paper)" /><path d="M198 78h56a6 6 0 0 1 6 6v12a6 6 0 0 1 -6 6h-56a6 6 0 0 1 -6 -6v-12a6 6 0 0 1 6 -6z" fill="var(--mid)" /><path d="M245 85h1a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-1a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--deep)" /></g>
+</svg>
+<style is:global>
+  .a-zip-create { overflow: visible; }
+  .a-zip-create text { font-family: var(--display); font-weight: 800; fill: var(--deep); text-anchor: middle; }
+  .art.playing .a-zip-create .z { animation: a-zip-close 0.9s 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  @keyframes a-zip-close { from { transform: translateX(56px); } }
+</style>

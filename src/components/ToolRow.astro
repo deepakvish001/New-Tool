@@ -1,0 +1,16 @@
+---
+// A tool in a list: icon, name and two lines. scripts/search.ts (toolRowHtml) makes the same markup.
+import Icon from './Icon.astro';
+import { shortLine } from '../lib/short-line';
+import { CATEGORY_MAP } from '../tools/categories';
+import type { ToolMeta } from '../tools/types';
+interface Props {
+  tool: ToolMeta;
+  name?: string;
+  /** Words under the name. Its description unless given; '' for none. */
+  line?: string;
+  href?: string;
+}
+const { tool: t, name, line, href } = Astro.props;
+---
+<a class="tool-row" href={href ?? `/tools/${t.slug}/`} data-c={t.category}><span class="tile"><Icon name={t.icon ?? CATEGORY_MAP[t.category].icon} /></span><span><strong>{name ?? t.name}</strong>{line !== '' && <small>{shortLine(line ?? t.description)}</small>}</span></a>

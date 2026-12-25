@@ -79,7 +79,7 @@ export default calcTool({
       table: { title: 'Sizes at this ratio', headers: ['Width', 'Height'], rows: widths.map((w) => [w, n3(w / ratio, 2)]), csvName: 'aspect-ratio-sizes.csv' },
       element: h(
         'div',
-        { style: 'display:grid;place-items:center;padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)' },
+        { style: 'display:grid;place-items:center;padding:16px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent' },
         h('div', { style: { width: boxW + 'px', height: boxH + 'px', borderRadius: '8px', background: 'linear-gradient(135deg, var(--accent), #ec4899)', display: 'grid', placeItems: 'center', color: '#fff', fontWeight: '700' } }, name),
       ),
     };

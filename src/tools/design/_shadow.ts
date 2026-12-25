@@ -81,7 +81,7 @@ export function shadowTool(kind: 'box' | 'text'): ToolMount {
       max: 16,
       noun: 'shadow',
     });
-    const target = isBox ? h('div', { style: 'display:grid;place-items:center;color:var(--text-3);font-size:.85rem' }) : h('div', { style: 'text-align:center;line-height:1.1;overflow-wrap:anywhere;max-width:100%' });
+    const target = isBox ? h('div', { style: 'display:grid;place-items:center;color:var(--text-3);font-size:.9rem' }) : h('div', { style: 'text-align:center;line-height:1.1;overflow-wrap:anywhere;max-width:100%' });
     setChildren(st.inner, target);
 
     function refresh() {

@@ -32,7 +32,7 @@ function describe(c: number): string {
 
 const mount: ToolMount = (root) => {
   ensureStyles();
-  injectStyle('dv-ascii', `.dv-ascii .ch{font-family:var(--mono);font-size:15px;font-weight:600;cursor:pointer}.dv-ascii .ch:hover{color:var(--accent)}.dv-ascii code{font-size:12.5px}`);
+  injectStyle('dv-ascii', `.dv-ascii .ch{font-family:var(--mono);font-size:15px;font-weight:600;cursor:pointer}.dv-ascii .ch:hover{color:var(--ink)}.dv-ascii code{font-size:13.5px}`);
   const search = input({ placeholder: 'Search: A, 65, 0x41, tab, bracket…', attrs: { type: 'search', 'aria-label': 'Search ASCII' } });
   const ext = checkbox('Include 128–255 (ISO-8859-1 / Latin-1)', { onChange: () => render() });
   const ctrlOnly = checkbox('Control characters only', { onChange: () => render() });

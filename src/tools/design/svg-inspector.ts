@@ -70,10 +70,10 @@ function analyze(text: string) {
 const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'svginspect',
-    css: `.si-prev{display:grid;place-items:center;min-height:260px;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);padding:16px}
+    css: `.si-prev{display:grid;place-items:center;min-height:260px;border-radius:var(--radius);border:0;background:var(--checker);padding:16px}
 .si-prev img{max-width:100%;max-height:300px}
 .si-colors{display:flex;flex-wrap:wrap;gap:8px}
-.si-color{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font:inherit;font-family:var(--mono);font-size:.78rem;color:var(--text)}
+.si-color{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1.5px solid transparent;border-radius:10px;background:var(--card);cursor:pointer;font:inherit;font-family:var(--mono);font-size:.86rem;color:var(--text)}
 .si-color i{width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 15%,transparent)}
 .si-color small{color:var(--text-3)}`,
   });
@@ -134,13 +134,13 @@ const mount: ToolMount = (root, ctx) => {
             'div',
             { class: 'tk-col' },
             panel('Fonts', a.fonts.size ? h('div', { class: 'tk-row' }, [...a.fonts.keys()].map((f) => badge(f))) : h('div', { class: 'tk-hint' }, 'No fonts referenced.')),
-            panel('Text content', a.texts.length ? h('div', { class: 'tk-col', style: 'gap:4px' }, a.texts.slice(0, 12).map((t) => h('div', { style: 'font-size:.85rem' }, `“${t}”`))) : h('div', { class: 'tk-hint' }, 'No <text> elements (text may be converted to paths).')),
+            panel('Text content', a.texts.length ? h('div', { class: 'tk-col', style: 'gap:4px' }, a.texts.slice(0, 12).map((t) => h('div', { style: 'font-size:.9rem' }, `“${t}”`))) : h('div', { class: 'tk-hint' }, 'No <text> elements (text may be converted to paths).')),
             panel(
               'Embedded & external resources',
               a.images.length || a.external.size
                 ? h(
                     'div',
-                    { class: 'tk-col', style: 'gap:4px;font-size:.85rem' },
+                    { class: 'tk-col', style: 'gap:4px;font-size:.9rem' },
                     a.images.map((i) => h('div', null, `Image: ${i.kind}${i.size ? ` (${formatBytes(i.size)})` : ''}`)),
                     [...a.external].slice(0, 10).map((u) => h('div', { style: 'overflow-wrap:anywhere' }, `External link: ${u}`)),
                   )

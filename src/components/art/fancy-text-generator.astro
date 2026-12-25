@@ -1,0 +1,19 @@
+---
+// One name, every letter in another style: script, blackletter, bubble, upside down.
+---
+<svg viewBox="0 0 320 180" class="a-fancy-text-generator">
+  <path d="M17 16h74a9 9 0 0 1 9 9v104a9 9 0 0 1 -9 9h-74a9 9 0 0 1 -9 -9v-104a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path class="r" d="M44 47C32 84 30 99 22 117M28 67C34 35 84 25 78 53 74 73 52 79 42 79 56 81 58 115 72 115 80 115 86 109 90 101" fill="none" stroke="var(--deep)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M109 44h38a9 9 0 0 1 9 9v108a9 9 0 0 1 -9 9h-38a9 9 0 0 1 -9 -9v-108a9 9 0 0 1 9 -9z" fill="var(--mid)" />
+  <path d="M128 52l14 14-14 14-14-14zM106 100l16-14 20 12v36l8 8-16 20-20-16v-34z" fill="var(--deep)" />
+  <path d="M235 72h68a9 9 0 0 1 9 9v80a9 9 0 0 1 -9 9h-68a9 9 0 0 1 -9 -9v-80a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <circle cx="198" cy="66" r="54" fill="var(--cat)" />
+  <g font-family="var(--display)" font-weight="700"><text x="198" y="86" text-anchor="middle" font-size="86" fill="var(--paper)">y</text><g class="a"><text x="0" y="29" text-anchor="middle" font-size="108" transform="translate(272 121) rotate(180)" fill="var(--deep)">a</text></g></g>
+</svg>
+<style is:global>
+  @keyframes a-fancy { from { transform: rotate(180deg); } }
+  .a-fancy-text-generator .a { transform-origin: 270px 121px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-fancy-text-generator .a { animation: a-fancy 0.7s 0.2s cubic-bezier(0.4, 0, 0.2, 1.2) backwards; }
+  }
+</style>

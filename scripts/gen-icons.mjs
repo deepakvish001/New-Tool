@@ -15,7 +15,7 @@ const base = [
   'audio-lines','volume-2','volume-x','clock','timer','calendar','hash','shuffle','dice-5','qr-code','barcode','code-xml',
   'braces','table','calculator','percent','indian-rupee','dollar-sign','shield-check','clipboard','clipboard-paste',
   'save','printer','loader-circle','layers','text-cursor-input','eraser','highlighter',
-  'signature','stamp','droplet','sun','moon','contrast','square-dashed','circle-dot','italic','underline',
+  'signature','stamp','scan-text','droplet','sun','moon','contrast','square-dashed','circle-dot','italic','underline',
   'text-align-start','text-align-center','text-align-end','fullscreen','map-pin','globe','wifi','user','mail','phone',
 ];
 const names = [...new Set([...base, ...process.argv.slice(2)])];

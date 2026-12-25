@@ -1,134 +1,194 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import Chip from '../../components/Chip.astro';
+import Faq from '../../components/Faq.astro';
+import GuideRow from '../../components/GuideRow.astro';
 import Icon from '../../components/Icon.astro';
-import { TOOL_MAP, CATEGORY_MAP } from '../../tools/registry';
+import KitCard from '../../components/KitCard.astro';
+import QuickLink from '../../components/QuickLink.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import HindiSection, { type HindiGroup } from '../../components/home/HindiSection.astro';
+import Mosaic from '../../components/home/Mosaic.astro';
+import '../../styles/home.css';
+import { TOOLS } from '../../tools/registry';
+import type { CategoryId } from '../../tools/types';
+import { SECTIONS } from '../../tools/sections';
 import { HI } from '../../i18n/hi';
-import { HI_CATS, hiCategories } from '../../i18n/hi/categories';
+import { HI_CATS, hiCategories, hiToolsIn } from '../../i18n/hi/categories';
 import { GUIDES } from '../../content/guides';
 import { TASKS } from '../../content/tasks';
+import { faqLd } from '../../lib/seo';
 import { SITE } from '../../site.config';
 
-const GROUPS: [string, string[]][] = [
-  ['एग्ज़ाम और फ़ॉर्म की फ़ोटो', ['exam-form-kit', 'ssc-photo-signature-resizer', 'upsc-photo-signature-resizer', 'ibps-photo-signature-resizer', 'rrb-photo-signature-resizer', 'neet-photo-signature-resizer', 'jee-photo-signature-resizer', 'ctet-photo-signature-resizer', 'pan-card-photo-resizer', 'passport-seva-photo-india', 'signature-resizer', 'join-photo-signature', 'photo-with-name-date', 'exam-age-calculator', 'exam-marks-calculator']],
-  ['फ़ोटो', ['image-resizer-kb', 'image-compress', 'image-resize', 'image-crop', 'image-convert', 'jpg-to-png', 'png-to-jpg', 'heic-to-jpg', 'passport-photo-maker', 'ai-background-remover', 'image-to-text', 'document-scanner', 'whatsapp-sticker-maker', 'photo-grid-printer']],
-  ['PDF', ['pdf-merge', 'pdf-compress', 'pdf-split', 'pdf-sign', 'images-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'pdf-size-for-forms', 'docx-to-pdf']],
-  ['दुकान, GST और टैक्स', ['shop-kit', 'gst-calculator', 'gst-invoice-generator', 'invoice-generator', 'upi-qr-generator', 'qr-generator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'rupees-in-words']],
-  ['लोन और बचत', ['emi-calculator', 'home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'gold-price-calculator', 'simple-interest', 'compound-interest']],
-  ['हिन्दी और टेक्स्ट', ['hindi-typing', 'krutidev-to-unicode', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test']],
-  ['नौकरी, शादी और कागज़ात', ['job-application-kit', 'resume-builder', 'cover-letter-builder', 'marriage-biodata-maker', 'wedding-invitation-maker', 'certificate-maker']],
-  ['ज़मीन, हिसाब और रोज़ के काम', ['land-area-converter-india', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'age-calculator', 'percentage-calculator', 'discount-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'number-to-words', 'bike-mileage-calculator', 'password-generator']],
-  ['पढ़ाई और सेहत', ['attendance-calculator', 'marks-percentage-calculator', 'cgpa-to-percentage', 'bmi-calculator', 'bmr-calculator', 'water-intake-calculator', 'pregnancy-due-date']],
-  ['ऑडियो और वीडियो', ['voice-recorder', 'audio-trimmer', 'video-to-mp3', 'video-compress', 'screen-recorder', 'ai-speech-to-text']],
-];
-const groups = GROUPS.map(([name, slugs]) => ({ name, list: slugs.filter((s) => HI[s] && TOOL_MAP[s]) })).filter((g) => g.list.length);
-const all = groups.flatMap((g) => g.list);
-const data = all.map((s) => [s, HI[s].name, HI[s].description, [...HI[s].keywords, TOOL_MAP[s].name].join(' ')]);
+const total = Object.keys(HI).length;
+const all = (id: CategoryId) => ({ href: `/hi/${id}/`, more: `सभी ${hiToolsIn(id).length}` });
+
+// Shorter names where the full one does not fit in a narrow row.
+const SHORT: Record<string, string> = {
+  'ssc-photo-signature-resizer': 'SSC फ़ोटो और सिग्नेचर', 'upsc-photo-signature-resizer': 'UPSC फ़ोटो और सिग्नेचर', 'ibps-photo-signature-resizer': 'IBPS फ़ोटो और सिग्नेचर', 'rrb-photo-signature-resizer': 'रेलवे RRB फ़ोटो और सिग्नेचर', 'neet-photo-signature-resizer': 'NEET फ़ोटो और सिग्नेचर', 'jee-photo-signature-resizer': 'JEE Main फ़ोटो और सिग्नेचर', 'ctet-photo-signature-resizer': 'CTET फ़ोटो और सिग्नेचर', 'pan-card-photo-resizer': 'PAN कार्ड की फ़ोटो', 'passport-seva-photo-india': 'पासपोर्ट सेवा की फ़ोटो',
+  'join-photo-signature': 'फ़ोटो और सिग्नेचर एक साथ', 'exam-marks-calculator': 'एग्ज़ाम मार्क्स, नेगेटिव मार्किंग', 'exam-age-calculator': 'एग्ज़ाम उम्र सीमा', 'image-resizer-kb': 'फ़ोटो को KB में छोटा करें', 'ai-background-remover': 'फ़ोटो का बैकग्राउंड हटाएँ', 'image-to-text': 'फ़ोटो से टेक्स्ट निकालें', 'income-tax-calculator': 'इनकम टैक्स कैलकुलेटर',
+};
+const names = Object.fromEntries(Object.entries(HI).map(([s, t]) => [s, SHORT[s] ?? t.name]));
+
+const quick = ['image-resizer-kb', 'passport-photo-maker', 'signature-resizer', 'pdf-compress', 'images-to-pdf', 'document-scanner', 'krutidev-to-unicode', 'marriage-biodata-maker', 'emi-calculator', 'upi-qr-generator', 'image-to-text', 'land-area-converter-india'];
+const QUICK_NAMES: Record<string, string> = { 'image-resizer-kb': 'फ़ोटो KB में', 'passport-photo-maker': 'पासपोर्ट फ़ोटो', 'signature-resizer': 'सिग्नेचर साइज़', 'pdf-compress': 'PDF छोटा करें', 'images-to-pdf': 'फ़ोटो से PDF', 'document-scanner': 'कागज़ स्कैन करें', 'krutidev-to-unicode': 'कृतिदेव से यूनिकोड', 'marriage-biodata-maker': 'शादी का बायोडाटा', 'emi-calculator': 'EMI निकालें', 'upi-qr-generator': 'UPI QR कोड', 'image-to-text': 'फ़ोटो से टेक्स्ट', 'land-area-converter-india': 'ज़मीन का नाप' };
+
+// Ready-made task pages: the big figure, its unit, and what it is for.
 const hiTasks = TASKS.filter((t) => t.text.hi);
-const quick = [...new Set(hiTasks.map((t) => t.tool))].flatMap((tool) => hiTasks.filter((t) => t.tool === tool).slice(0, 3)).slice(0, 18);
+const limits = [
+  { task: 'image-resizer-kb/20kb', big: '20', unit: 'KB', name: 'फ़ॉर्म की फ़ोटो', icon: 'user-round', c: 'images' },
+  { task: 'signature-resizer/10kb', big: '10', unit: 'KB', name: 'सिग्नेचर', icon: 'signature', c: 'documents' },
+  { task: 'pdf-size-for-forms/200kb', big: '200', unit: 'KB', name: 'फ़ॉर्म के लिए PDF', icon: 'file-text', c: 'pdf' },
+  { task: 'image-resize/35x45mm', big: '35 × 45', unit: 'mm', name: 'पासपोर्ट फ़ोटो', icon: 'scan-face', c: 'ai' },
+  { task: 'video-compress/16mb', big: '16', unit: 'MB', name: 'चैट के लिए वीडियो', icon: 'clapperboard', c: 'media' },
+  { task: 'home-loan-emi/20-lakh', big: '₹20', unit: 'लाख', name: 'होम लोन की EMI', icon: 'house', c: 'utilities' },
+].filter((l) => hiTasks.some((t) => `${t.tool}/${t.id}` === l.task));
+const moreTasks = ['image-resizer-kb/50kb', 'image-resizer-kb/100kb', 'signature-resizer/20kb', 'image-resize/200x230', 'pdf-size-for-forms/500kb', 'gst-calculator/5-percent', 'gst-calculator/18-percent', 'home-loan-emi/30-lakh', 'car-loan-emi/5-lakh', 'sip-calculator/5000-per-month']
+  .flatMap((key) => hiTasks.filter((t) => `${t.tool}/${t.id}` === key));
+
+const kits = [
+  { slug: 'exam-form-kit', title: 'एग्ज़ाम फ़ॉर्म किट', text: 'फ़ॉर्म की हर फ़ाइल एक ही जगह, सही साइज़ में।', parts: ['फ़ोटो', 'सिग्नेचर', 'सर्टिफ़िकेट', 'सब एक ZIP में'] },
+  { slug: 'shop-kit', title: 'शॉप किट', text: 'छोटी दुकान का रोज़ का हिसाब, आपके अपने फ़ोन पर।', parts: ['UPI QR वाला बिल', 'उधार खाता', 'प्राइस टैग', 'दिन की बिक्री'] },
+  { slug: 'job-application-kit', title: 'जॉब एप्लीकेशन किट', text: 'नौकरी के लिए एक ही PDF, भेजने से पहले जाँची हुई।', parts: ['रिज़्यूमे', 'कवर लेटर', 'सर्टिफ़िकेट', 'ईमेल तैयार'] },
+].filter((k) => HI[k.slug]);
+
+const forms: HindiGroup = {
+  id: 'india', icon: 'landmark', title: 'एग्ज़ाम और फ़ॉर्म', line: 'फ़ोटो, सिग्नेचर और उम्र सीमा, हर एग्ज़ाम के हिसाब से।', layout: 'live', live: 'exam', ...all('india'),
+  art: [['signature-resizer', 'कागज़ की फ़ोटो से साफ़, छोटा सिग्नेचर।'], ['join-photo-signature', 'दोनों एक ही JPG में, तय KB के अंदर।']],
+  links: ['ssc-photo-signature-resizer', 'upsc-photo-signature-resizer', 'ibps-photo-signature-resizer', 'rrb-photo-signature-resizer', 'neet-photo-signature-resizer', 'jee-photo-signature-resizer', 'ctet-photo-signature-resizer', 'pan-card-photo-resizer', 'passport-seva-photo-india', 'photo-with-name-date', 'exam-age-calculator', 'exam-marks-calculator'],
+};
+const photos: HindiGroup = {
+  id: 'images', icon: 'image', title: 'फ़ोटो', line: 'छोटी करें, काटें, बदलें और साफ़ करें।', layout: 'band', ...all('images'),
+  art: [['image-resizer-kb', 'फ़ॉर्म की KB लिमिट में लाएँ।'], ['image-crop', 'बॉक्स खिसकाकर फ़ालतू हिस्सा काटें।'], ['heic-to-jpg', 'iPhone की फ़ोटो हर जगह खुलेगी।'], ['document-scanner', 'कागज़ की फ़ोटो से साफ़ स्कैन।']],
+  links: ['passport-photo-maker', 'image-compress', 'image-resize', 'image-convert', 'ai-background-remover', 'image-to-text', 'photo-grid-printer', 'whatsapp-sticker-maker', 'jpg-to-png', 'png-to-jpg'],
+};
+const pdf: HindiGroup = {
+  id: 'pdf', icon: 'file-text', title: 'PDF', line: 'जोड़ें, बाँटें, साइन करें और साइज़ घटाएँ।', layout: 'lead', ...all('pdf'),
+  art: [['pdf-merge', 'कई PDF अपने क्रम में लगाएँ और एक फ़ाइल सेव करें।'], ['pdf-sign', 'सिग्नेचर बनाएँ और सही जगह लगाएँ।'], ['pdf-compress', 'ईमेल और फ़ॉर्म के लिए छोटी फ़ाइल।'], ['pdf-to-jpg', 'हर पेज एक फ़ोटो बन जाता है।'], ['images-to-pdf', 'कई फ़ोटो से एक PDF।']],
+  links: ['pdf-size-for-forms', 'pdf-split', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'jpg-to-pdf', 'docx-to-pdf'],
+};
+const money: HindiGroup = {
+  id: 'utilities', icon: 'hand-coins', title: 'लोन और बचत', line: 'लोन लेने या पैसा लगाने से पहले पूरा हिसाब देखें।', layout: 'flip', live: 'emi',
+  art: [['sip-calculator', 'हर महीने की SIP से कितना बन सकता है।'], ['gold-price-calculator', 'वज़न, मेकिंग चार्ज और GST के साथ पूरा बिल।']],
+  links: ['home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'simple-interest', 'compound-interest'],
+};
+const shop: HindiGroup = {
+  id: 'business', icon: 'store', title: 'दुकान, GST और टैक्स', line: 'बिल बनाएँ, QR लगाएँ और टैक्स का हिसाब रखें।', layout: 'band', ...all('business'),
+  art: [['gst-invoice-generator', 'GSTIN और HSN कोड के साथ।'], ['upi-qr-generator', 'UPI ID और रकम वाला पेमेंट QR।'], ['invoice-generator', 'आपके लोगो वाला सादा बिल।'], ['qr-generator', 'लिंक, Wi-Fi या मेन्यू के लिए।']],
+  links: ['gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
+};
+const words: HindiGroup = {
+  id: 'text', icon: 'languages', title: 'हिन्दी और टेक्स्ट', line: 'टाइप करें, फ़ॉन्ट बदलें और शब्द गिनें।', layout: 'half', ...all('text'),
+  art: [['krutidev-to-unicode', 'पुराने फ़ॉन्ट की हिन्दी अब फ़ोन और वेबसाइट पर भी दिखेगी।']],
+  links: ['hindi-typing', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test'],
+};
+const papers: HindiGroup = {
+  id: 'documents', icon: 'scroll-text', title: 'नौकरी और शादी', line: 'जानकारी भरें, तैयार पेज डाउनलोड करें।', layout: 'half', ...all('documents'),
+  art: [['marriage-biodata-maker', 'हिन्दी या अंग्रेज़ी में, फ़ोटो और बॉर्डर के साथ।']],
+  links: ['resume-builder', 'cover-letter-builder', 'wedding-invitation-maker', 'certificate-maker'],
+};
+const daily: HindiGroup = {
+  id: 'india', icon: 'calculator', title: 'ज़मीन, बिल और रोज़ का हिसाब', line: 'बीघा, तोला, बिजली का बिल और रोज़ के सवाल।', layout: 'live', live: 'rupees',
+  art: [['land-area-converter-india', 'बीघा, कट्ठा और गुंठा से एकड़ और वर्ग फ़ुट।'], ['percentage-calculator', 'छूट, बढ़त और प्रतिशत एक जगह।']],
+  links: ['age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
+};
+const shelf: HindiGroup[] = [
+  { id: 'education', icon: 'graduation-cap', title: 'पढ़ाई', line: 'नंबर, अटेंडेंस और CGPA।', layout: 'shelf', live: 'marks', ...all('education'), art: [], links: ['attendance-calculator', 'cgpa-to-percentage', 'marks-percentage-calculator'] },
+  { id: 'health', icon: 'heart-pulse', title: 'सेहत', line: 'शरीर और खानपान के नंबर।', layout: 'shelf', art: [['water-intake-calculator', 'दिन भर में कितना पानी पीना चाहिए।']], links: ['bmi-calculator', 'bmr-calculator', 'pregnancy-due-date'] },
+  { id: 'media', icon: 'clapperboard', title: 'ऑडियो और वीडियो', line: 'काटें, रिकॉर्ड करें और बदलें।', layout: 'shelf', ...all('media'), art: [['audio-trimmer', 'गाने से रिंगटोन काट लें।']], links: ['voice-recorder', 'video-to-mp3', 'video-compress', 'screen-recorder', 'ai-speech-to-text'] },
+];
+// A Hindi tool that has no place yet goes to the everyday list, so that this page always links to all of them.
+const groups = [forms, photos, pdf, money, shop, words, papers, daily, ...shelf];
+const placed = new Set([...groups.flatMap((g) => [...g.links, ...g.art.map(([s]) => s)]), ...kits.map((k) => k.slug), 'rupees-in-words', 'emi-calculator']); // the last two are the live tools
+daily.links.push(...Object.keys(HI).filter((s) => !placed.has(s)));
+
+const CAT_LINES: Partial<Record<CategoryId, string>> = { india: 'GST, UPI और फ़ॉर्म', utilities: 'कैलकुलेटर और तारीखें', converters: 'ज़मीन, तोला, यूनिट', education: 'नंबर और अटेंडेंस', pdf: 'जोड़ें, साइन, छोटा करें', images: 'साइज़, क्रॉप, स्कैन', media: 'वीडियो और आवाज़', documents: 'रिज़्यूमे, बायोडाटा', business: 'बिल और QR', text: 'टाइपिंग और गिनती', social: 'स्टिकर और पोस्ट' };
+const cats = SECTIONS.flatMap((s) => s.cats).filter((id) => hiCategories.includes(id));
+
+const leadGuide = GUIDES.find((g) => g.slug === 'exam-form-photo-signature-size') ?? GUIDES[0];
+const guides = GUIDES.filter((g) => g !== leadGuide).slice(0, 6);
+const faq = [
+  { q: `क्या ${SITE.name} मुफ़्त है?`, a: 'हाँ। सारे टूल मुफ़्त हैं। न अकाउंट बनाना पड़ता है, न फ़ाइल पर वॉटरमार्क लगता है।' },
+  { q: 'क्या मेरी फ़ोटो और PDF कहीं अपलोड होती है?', a: 'नहीं। फ़ाइल आपके ब्राउज़र में खुलती है और सारा काम आपका फ़ोन या कंप्यूटर ही करता है। AI जैसे कुछ टूल पहली बार अपना मॉडल डाउनलोड करते हैं, पर उसमें आपकी फ़ाइल नहीं जाती।' },
+  { q: 'क्या यह फ़ोन पर चलता है?', a: 'हाँ। टूल फ़ोन, टैबलेट और कंप्यूटर के ब्राउज़र में चलते हैं। चाहें तो साइट को ऐप की तरह इंस्टॉल भी कर सकते हैं।' },
+  { q: 'क्या हिंग्लिश में लिखकर खोज सकते हैं?', a: 'हाँ। “photo ko 20 kb karo” या “शादी का बायोडाटा”, दोनों चलते हैं। साइज़ या रकम लिख दें तो टूल वही नंबर भरकर खुलता है।' },
+  { q: 'क्या सारे टूल हिन्दी में हैं?', a: `अभी ${total} टूल हिन्दी में हैं। साइट पर कुल ${TOOLS.length.toLocaleString('en-IN')} टूल हैं, बाकी अंग्रेज़ी में खुलते हैं।` },
+];
 const pageUrl = new URL('/hi/', Astro.site).toString();
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, inLanguage: 'hi', url: pageUrl }, faqLd(faq)];
 ---
-<Base lang="hi" alternate={{ en: '/', hi: '/hi/' }} title={`${all.length} मुफ़्त ऑनलाइन टूल हिन्दी में: फ़ोटो, PDF | ${SITE.name}`} rawTitle description="फ़ोटो का साइज़ कम करें, PDF जोड़ें, GST और EMI निकालें, रिज़्यूमे और बायोडाटा बनाएँ। सब मुफ़्त, फ़ाइल कहीं अपलोड नहीं होती।" jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, inLanguage: 'hi', url: pageUrl }}>
-  <div class="container">
-    <section class="hero" style="min-height:0">
-      <div class="hero-main">
-        <h1>काम बताइए, टूल हाज़िर है</h1>
-        <p class="lead">हिन्दी या हिंग्लिश में लिखिए। फ़ाइल आपके फ़ोन या कंप्यूटर से बाहर नहीं जाती।</p>
-        <div class="finder">
-          <div class="finder-row"><Icon name="search" /><input type="search" data-hi-find placeholder="फ़ोटो को 50 KB करो" aria-label="आपको क्या काम करना है?" autocomplete="off" spellcheck="false" /></div>
-          <div class="finder-out" data-hi-out aria-live="polite" hidden></div>
-        </div>
+<Base lang="hi" activeNav="home" alternate={{ en: '/', hi: '/hi/' }} title={`${total} मुफ़्त ऑनलाइन टूल हिन्दी में: फ़ोटो, PDF | ${SITE.name}`} rawTitle description="फ़ोटो का साइज़ कम करें, PDF जोड़ें, GST और EMI निकालें, रिज़्यूमे और बायोडाटा बनाएँ। सब मुफ़्त, फ़ाइल कहीं अपलोड नहीं होती।" jsonLd={jsonLd}>
+  {/* Holds the room for the tools used before, before the first paint, so nothing moves later. */}
+  <script is:inline slot="head">
+    try { if (/\w/.test((localStorage.getItem('tn:favorites') || '') + (localStorage.getItem('tn:recent') || ''))) document.documentElement.dataset.own = ''; } catch (e) {}
+  </script>
+  <Mosaic total={String(total)} lang="hi" />
+
+  <section class="mine" data-mine aria-label="पिछली बार खोले हुए टूल">
+    <h2>पिछली बार खोले हुए टूल</h2>
+    <div class="quick-links" data-mine-list></div>
+  </section>
+
+  <section class="quick-links at-top" aria-label="ज़्यादा काम आने वाले टूल">
+    {quick.filter((s) => HI[s]).map((slug) => <QuickLink slug={slug} name={QUICK_NAMES[slug]} href={`/hi/tools/${slug}/`} />)}
+  </section>
+
+  {limits.length > 0 && (
+    <section class="section cv" style="--hd:269px;--hm:484px">
+      <SectionHead title="साइज़ पहले से भरा हुआ" line="फ़ॉर्म और ऐप तय साइज़ माँगते हैं। नंबर चुनें, टूल उसी साइज़ के साथ खुलेगा।" />
+      <div class="limits">
+        {limits.map((l) => <a class="limit-tile" href={`/hi/tools/${l.task}/`} data-c={l.c}><strong><b>{l.big}</b> {l.unit}</strong><span>{l.name}</span><Icon name={l.icon} /></a>)}
+      </div>
+      <div class="chips more-limits">{moreTasks.map((t) => <Chip href={`/hi/tools/${t.tool}/${t.id}/`}>{t.text.hi!.h1}</Chip>)}</div>
+    </section>
+  )}
+
+  <section class="section cv" style="--hd:423px;--hm:1017px">
+    <SectionHead title="पूरा काम एक ही जगह" line="किट में हर स्टेप एक पेज पर है और आखिर में तैयार फ़ाइलें मिलती हैं।" />
+    <div class="kits">{kits.map((k) => <KitCard {...k} href={`/hi/tools/${k.slug}/`} />)}</div>
+  </section>
+
+  <section class="section cv" style="--hd:315px;--hm:434px">
+    <SectionHead title="सभी श्रेणियाँ" line={`${total} टूल हिन्दी में`} />
+    <div class="cat-tiles">
+      {cats.map((id) => <CategoryTile id={id} count={hiToolsIn(id).length} name={HI_CATS[id]} line={CAT_LINES[id]} href={`/hi/${id}/`} />)}
+      <a class="cat-tile" href="/all-tools/"><Icon name="layout-grid" /><span>{TOOLS.length.toLocaleString('en-IN')}</span><strong>अंग्रेज़ी टूल</strong><small>सारे टूल की सूची</small></a>
+    </div>
+  </section>
+
+  <div class="section cv" style="--hd:634px;--hm:1116px"><HindiSection group={forms} names={names} /></div>
+  <div class="section cv" style="--hd:528px;--hm:835px"><HindiSection group={photos} names={names} /></div>
+  <div class="section cv" style="--hd:746px;--hm:1138px"><HindiSection group={pdf} names={names} /></div>
+  <div class="section cv" style="--hd:634px;--hm:1090px"><HindiSection group={money} names={names} /></div>
+  <div class="section cv" style="--hd:478px;--hm:782px"><HindiSection group={shop} names={names} /></div>
+  <div class="section cv pair" style="--hd:482px;--hm:781px"><HindiSection group={words} names={names} /><HindiSection group={papers} names={names} /></div>
+  <div class="section cv" style="--hd:634px;--hm:1030px"><HindiSection group={daily} names={names} /></div>
+  <div class="section cv shelf" style="--hd:643px;--hm:659px">{shelf.map((g) => <HindiSection group={g} names={names} />)}</div>
+
+  {leadGuide && (
+    <section class="section cv" style="--hd:385px;--hm:841px">
+      <SectionHead title="काम कैसे करें" href="/hi/guides/" more="सभी गाइड" />
+      <div class="guides">
+        <a class="lead-card" href={`/hi/guides/${leadGuide.slug}/`} data-c="india"><Art slug="exam-form-kit" /><span class="caption"><strong>{leadGuide.text.hi.h1}</strong><small>{leadGuide.text.hi.description}</small></span></a>
+        <div class="guides-list">{guides.map((g) => <GuideRow guide={g} lang="hi" />)}</div>
       </div>
     </section>
-    <nav class="task-chips" aria-label="श्रेणियाँ">{hiCategories.map((id) => <a class="chip" href={`/hi/${id}/`}>{HI_CATS[id]}</a>)}</nav>
-    {quick.length > 0 && (
-      <section class="section cv">
-        <div class="section-head"><h2>पहले से सेट किए हुए</h2></div>
-        <div class="task-chips" style="justify-content:flex-start;margin-top:0">{quick.map((q) => <a class="chip" href={`/hi/tools/${q.tool}/${q.id}/`}>{q.text.hi!.h1}</a>)}</div>
-      </section>
-    )}
-    {GUIDES.length > 0 && (
-      <section class="section cv">
-        <div class="section-head"><h2>काम कैसे करें</h2><a href="/hi/guides/">सभी गाइड</a></div>
-        <ul class="guide-list">{GUIDES.slice(0, 6).map((g) => <li><a href={`/hi/guides/${g.slug}/`}><h3>{g.text.hi.h1}</h3><p>{g.text.hi.description}</p></a></li>)}</ul>
-      </section>
-    )}
-    {groups.map((g) => (
-      <section class="section cv">
-        <div class="section-head"><h2>{g.name}</h2></div>
-        <div class="tool-grid">
-          {g.list.map((s) => { const t = TOOL_MAP[s]; const c = CATEGORY_MAP[t.category]; return (
-            <a class="tool-card" href={`/hi/tools/${s}/`} style={`--cat:${c.color}`}>
-              <span class="tile"><Icon name={t.icon ?? c.icon} /></span>
-              <span class="t-body"><span class="t-name">{HI[s].name}</span><span class="t-desc">{HI[s].description}</span></span>
-            </a>
-          ); })}
-        </div>
-      </section>
-    ))}
-    <p class="empty-state" style="margin-top:56px">बाकी 1,200 से ज़्यादा टूल अभी अंग्रेज़ी में हैं। <a href="/all-tools/">सारे टूल देखें</a></p>
-  </div>
-  <script type="application/json" id="hi-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  )}
+
+  <section class="section trust cv" style="--hd:279px;--hm:381px">
+    <h2 class="sr-only">इस पर भरोसा क्यों करें</h2>
+    <div class="trust-point" data-c="ai"><Art slug="device-only" /><h3>फ़ाइल आपके पास ही रहती है</h3><p>टूल आपकी फ़ाइल ब्राउज़र के अंदर ही पढ़ता है। टूल खुलने के बाद इंटरनेट बंद करके देखिए, काम चलता रहेगा।</p></div>
+    <div class="trust-point" data-c="health"><Art slug="no-account" /><h3>मुफ़्त, बिना अकाउंट के</h3><p>कहीं साइन अप नहीं करना है, और डाउनलोड की हुई फ़ाइल पर कोई वॉटरमार्क नहीं आता।</p></div>
+    <div class="trust-point" data-c="education"><Art slug="install-app" /><h3>चाहें तो ऐप की तरह रखें</h3><p>{SITE.name} को फ़ोन या कंप्यूटर में जोड़ लें। जो टूल एक बार खोल चुके हैं, वे बिना इंटरनेट भी चलेंगे।</p><button class="btn btn-soft" type="button" data-install hidden><Icon name="download" /> इंस्टॉल करें</button></div>
+  </section>
+
+  <section class="section questions cv" style="--hd:302px;--hm:446px">
+    <div><h2>सवाल-जवाब</h2><p>कोई टूल नहीं मिला? हमें बताइए कि आपको क्या चाहिए।</p><button class="btn" type="button" data-request-tool>नया टूल माँगें</button></div>
+    <Faq faq={faq} />
+  </section>
 </Base>
 <script>
-  import { understand } from '../../lib/intent';
-  import { presetQuery } from '../../lib/preset';
-  import { cancelMissed, missedSearch } from '../../scripts/metrics';
-  const rows: [string, string, string, string][] = JSON.parse(document.getElementById('hi-data')!.textContent!);
-  const input = document.querySelector<HTMLInputElement>('[data-hi-find]')!;
-  const out = document.querySelector<HTMLElement>('[data-hi-out]')!;
-  const plain = (s: string) => s.toLowerCase().normalize('NFC').replace(/\u093c/g, '');
-  const row = (href: string, name: string, desc: string, job = false) => {
-    const a = document.createElement('a');
-    a.className = 'palette-item' + (job ? ' do-it' : '');
-    a.href = href;
-    const b = document.createElement('span');
-    b.className = 'p-body';
-    for (const [cls, text] of [['p-name', name], ['p-desc', desc]]) {
-      const s = document.createElement('span');
-      s.className = cls;
-      s.style.display = 'block';
-      s.textContent = text;
-      b.append(s);
-    }
-    a.append(b);
-    return a;
-  };
-  const STOP = new Set('ka ki ke ko karo karna kaise me mein se का की के को करो करना करें कैसे में से'.split(' '));
-  input.addEventListener('input', () => {
-    const q = input.value.trim();
-    out.hidden = !q;
-    if (!q) return;
-    const words = plain(q).split(/\s+/).filter((w) => !STOP.has(w));
-    const hits = rows
-      .map((r) => ({ r, s: words.reduce((n, w) => n + (plain(r[1]).includes(w) ? 3 : plain(r[3]).includes(w) ? 2 : plain(r[2]).includes(w) ? 1 : 0), 0) }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .filter((x, _i, l) => x.s > l[0].s / 2)
-      .slice(0, 7);
-    const jobs = understand(q);
-    const list = jobs.map((j) => {
-      const known = rows.find((r) => r[0] === j.slug);
-      return row(`${known ? '/hi' : ''}/tools/${j.slug}/${presetQuery(j.set)}`, known ? known[1] : j.title, known ? j.title : '', true);
-    });
-    list.push(...hits.filter(({ r }) => !jobs.some((j) => j.slug === r[0])).map(({ r }) => row(`/hi/tools/${r[0]}/`, r[1], r[2])));
-    if (!list.length) {
-      const p = document.createElement('p');
-      p.className = 'note';
-      p.textContent = 'यह टूल अभी हिन्दी में नहीं मिला। छोटा शब्द लिखकर देखें, जैसे "फ़ोटो" या "लोन"।';
-      const ask = document.createElement('button');
-      ask.type = 'button';
-      ask.className = 'tk-btn sm';
-      ask.dataset.requestTool = q;
-      ask.textContent = 'यह टूल माँगें';
-      p.append(' ', ask);
-      out.replaceChildren(p);
-      missedSearch(q, 'hindi');
-    } else {
-      cancelMissed();
-      out.replaceChildren(...list);
-    }
-  });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') out.querySelector('a')?.click();
-  });
+  import '../../scripts/home';
 </script>

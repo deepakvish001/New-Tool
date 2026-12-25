@@ -71,7 +71,7 @@ const sorting: ToolMount = (root, ctx) => {
   const bars = h('div', { style: 'display:flex;align-items:flex-end;gap:3px;height:300px;padding-top:24px' }), msg = h('div', { style: 'text-align:center;font-weight:600;min-height:26px' }), stats = statGrid(), info = h('div', { class: 'tk-col' }), err = h('div');
   const p = player(ctx, (i) => {
     const f = F[i], lo = Math.min(0, ...f.a), hi = Math.max(...f.a), sp = hi - lo || 1, small = f.a.length <= 24, okk = new Set(f.ok);
-    setChildren(bars, f.a.map((v, k) => h('div', { title: String(v), style: `flex:1;min-width:0;height:${4 + ((v - lo) / sp) * 96}%;border-radius:5px 5px 0 0;background:var(${f.hot.includes(k) ? (f.kind === 'move' ? '--danger' : '--warning') : okk.has(k) ? '--success' : '--text-3'});position:relative` }, small ? h('span', { style: 'position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.74rem;font-weight:650;color:var(--text-2)' }, String(v)) : null)));
+    setChildren(bars, f.a.map((v, k) => h('div', { title: String(v), style: `flex:1;min-width:0;height:${4 + ((v - lo) / sp) * 96}%;border-radius:5px 5px 0 0;background:var(${f.hot.includes(k) ? (f.kind === 'move' ? '--danger' : '--warning') : okk.has(k) ? '--success' : '--mid'});position:relative` }, small ? h('span', { style: 'position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.86rem;font-weight:650;color:var(--text-2)' }, String(v)) : null)));
     msg.textContent = f.msg;
     stats.update([{ label: 'Comparisons', value: fmt(f.c) }, { label: algo === 'merge' ? 'Writes' : 'Swaps', value: fmt(f.m) }, { label: 'Numbers', value: f.a.length }]);
   });
@@ -84,7 +84,7 @@ const sorting: ToolMount = (root, ctx) => {
   const inp = input({ value: nums.join(', '), onInput: (v) => { try { nums = parseNums(v, 60); setChildren(err); load(); } catch (e: any) { p.pause(); setChildren(err, notice(e.message, 'error')); } } });
   let size = 12;
   const fill = (kind: string) => { const b = Array.from({ length: size }, (_, i) => Math.round(((i + 1) * 95) / size) + 4); nums = kind === 'rev' ? b.reverse() : kind === 'near' ? b.map((v, i) => (i % 4 === 1 && b[i + 1] !== undefined ? b[i + 1] : i % 4 === 2 ? b[i - 1] : v)) : shuffle(b); inp.value = nums.join(', '); setChildren(err); load(); };
-  const key = (c: string, t: string) => h('span', { style: 'display:inline-flex;gap:6px;align-items:center;font-size:.84rem;color:var(--text-2)' }, h('span', { style: `width:12px;height:12px;border-radius:3px;background:var(${c})` }), t);
+  const key = (c: string, t: string) => h('span', { style: 'display:inline-flex;gap:6px;align-items:center;font-size:.9rem;color:var(--text-2)' }, h('span', { style: `width:12px;height:12px;border-radius:3px;background:var(${c})` }), t);
   const sizeLab = h('b', null, '12');
   root.append(stack(sideLayout(panel('Settings', field('Method', select(Object.entries(ALGOS).map(([value, v]) => ({ value, label: v.n })), { value: algo, onChange: (v) => { algo = v; load(); } })), field('Your numbers', inp, 'Up to 60, separated by commas or spaces.'), err,
     field('How many random numbers', h('div', { style: 'display:flex;gap:10px;align-items:center' }, range({ min: 5, max: 60, value: 12, onInput: (v) => { size = v; sizeLab.textContent = String(v); fill('rand'); } }), sizeLab)), h('div', { class: 'tk-row' }, button('Random', { size: 'sm', icon: 'shuffle', onClick: () => fill('rand') }), button('Nearly sorted', { size: 'sm', onClick: () => fill('near') }), button('Reversed', { size: 'sm', onClick: () => fill('rev') })),
@@ -103,7 +103,7 @@ const binary: ToolMount = (root, ctx) => {
     const s = F[i];
     setChildren(row, nums.map((v, k) => {
       const inside = k >= s.lo && k <= s.hi, mid = k === s.mid, tags = [k === s.lo && inside && 'low', mid && 'mid', k === s.hi && inside && 'high'].filter(Boolean).join(' ');
-      return h('div', { style: `position:relative;min-width:46px;padding:11px 8px;text-align:center;font-weight:700;border-radius:10px;font-variant-numeric:tabular-nums;border:2px solid var(${mid ? (s.found ? '--success' : '--accent') : '--border'});background:var(${mid ? (s.found ? '--success-soft' : '--accent-soft') : '--surface'});opacity:${inside || (mid && s.found) ? 1 : 0.32}` }, String(v), h('span', { style: 'position:absolute;top:-19px;left:0;right:0;font-size:.68rem;font-weight:500;color:var(--text-3)' }, String(k)), h('span', { style: 'position:absolute;bottom:-20px;left:-8px;right:-8px;font-size:.7rem;font-weight:700;color:var(--accent);white-space:nowrap' }, tags));
+      return h('div', { style: `position:relative;min-width:46px;padding:11px 8px;text-align:center;font-weight:700;border-radius:10px;font-variant-numeric:tabular-nums;border:2px solid var(${mid ? (s.found ? '--success' : '--accent') : '--border'});background:var(${mid ? (s.found ? '--success-soft' : '--accent-soft') : '--surface'});opacity:${inside || (mid && s.found) ? 1 : 0.32}` }, String(v), h('span', { style: 'position:absolute;top:-19px;left:0;right:0;font-size:.8rem;font-weight:500;color:var(--text-3)' }, String(k)), h('span', { style: 'position:absolute;bottom:-20px;left:-8px;right:-8px;font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap' }, tags));
     }));
     msg.textContent = s.msg; msg.style.color = `var(${s.found ? '--success' : s.end ? '--danger' : '--text'})`;
   });

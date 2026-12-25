@@ -602,7 +602,7 @@ const meeting: ToolMount = (root, ctx) => {
   let start = 0;
   let elapsed = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
-  const big = h('div', { class: 'tk-big-result', style: 'color:var(--accent)' }, cur(0, meetingLatest.currency));
+  const big = h('div', { class: 'tk-big-result', style: 'color:var(--ink)' }, cur(0, meetingLatest.currency));
   const clock = h('div', { class: 'tk-hint', style: 'font-size:1rem;font-variant-numeric:tabular-nums' }, '00:00:00');
   const tick = () => {
     const secs = elapsed + (start ? (Date.now() - start) / 1000 : 0);

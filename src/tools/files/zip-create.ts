@@ -31,7 +31,7 @@ const mount: ToolMount = (root, ctx) => {
     render: (it, i) =>
       h(
         'div',
-        { class: 'tk-row', style: 'flex-wrap:nowrap;padding:0 10px;border-bottom:1px solid var(--border);font-size:.86rem' },
+        { class: 'tk-row', style: 'flex-wrap:nowrap;padding:0 10px;border-bottom:1px solid var(--border);font-size:.92rem' },
         icon('file'),
         h('span', { style: 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: it.path }, it.path),
         h('span', { class: 'tk-hint', style: 'font-variant-numeric:tabular-nums' }, formatBytes(it.file.size)),

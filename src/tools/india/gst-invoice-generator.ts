@@ -511,7 +511,7 @@ const mount: ToolMount = (root) => {
   const style = h('style', null, `
     .inv-scroll{overflow-x:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
     .inv-row{display:grid;grid-template-columns:minmax(180px,2.4fr) 90px 70px 82px 100px 64px 82px 110px 34px;gap:6px;align-items:center;min-width:860px}
-    .inv-head{font-size:.75rem;font-weight:650;color:var(--text-3);text-transform:uppercase;letter-spacing:.03em}
+    .inv-head{font-size:.88rem;font-weight:600;color:var(--text-2)}
     .inv-amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem}
     .inv-row .tk-input,.inv-row .tk-select{padding-left:8px;padding-right:8px}
   `);

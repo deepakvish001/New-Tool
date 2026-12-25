@@ -90,7 +90,7 @@ const splitter: ToolMount = (root, ctx) => {
         setChildren(
           out,
           notice(`Split into ${n} parts of up to ${formatBytes(partSize)}. Join them again with the File Joiner (or “copy /b” on Windows, “cat” on macOS/Linux).`, 'success'),
-          shaText ? kv([['SHA-256 of the original', h('code', { style: 'font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere' }, shaText.split(' ')[0])]]) : null,
+          shaText ? kv([['SHA-256 of the original', h('code', { style: 'font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere' }, shaText.split(' ')[0])]]) : null,
           h('div', { class: 'tk-row' }, zipBtn, allBtn),
           panel(
             `${parts.length} files`,
@@ -185,8 +185,8 @@ const joiner: ToolMount = (root, ctx) => {
           oddSizes ? notice('The parts have different sizes (only the last part is usually smaller). Check the order and that no part is missing.', 'warn') : null,
           kv([
             ['Output', `${name} — ${formatBytes(joined.size)}`],
-            ['SHA-256', h('code', { style: 'font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere' }, got)],
-            ...(want ? [['Expected', h('span', null, h('code', { style: 'font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere' }, want), ' ', badge(got === want ? 'match' : 'mismatch', got === want ? 'ok' : 'bad'))] as [string, HTMLElement]] : []),
+            ['SHA-256', h('code', { style: 'font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere' }, got)],
+            ...(want ? [['Expected', h('span', null, h('code', { style: 'font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere' }, want), ' ', badge(got === want ? 'match' : 'mismatch', got === want ? 'ok' : 'bad'))] as [string, HTMLElement]] : []),
           ]),
           h('div', { class: 'tk-row' }, button(`Download ${name}`, { variant: 'primary', icon: 'download', onClick: () => downloadBlob(joined, name) })),
         );

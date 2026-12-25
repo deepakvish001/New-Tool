@@ -20,12 +20,12 @@ const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'tagcount',
     css: `.hc-tags{display:flex;flex-wrap:wrap;gap:6px}
-.hc-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);font-size:.85rem;font-weight:600}
+.hc-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1.5px solid transparent;font-size:.9rem;font-weight:600}
 .hc-tag.dup{background:var(--warning-soft);border-color:color-mix(in srgb,var(--warning) 40%,transparent)}
 .hc-tag small{font-weight:700;color:var(--text-3)}
 .hc-checks{display:flex;flex-direction:column;gap:6px}
-.hc-check{display:grid;grid-template-columns:110px 80px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:.84rem}
-.hc-check span{color:var(--text-3);font-size:.78rem}
+.hc-check{display:grid;grid-template-columns:110px 80px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:.9rem}
+.hc-check span{color:var(--text-3);font-size:.86rem}
 @media (max-width:600px){.hc-check{grid-template-columns:1fr 80px}.hc-check span{grid-column:1/-1}}`,
   });
   const ta = textarea({ rows: 7, value: SAMPLE, placeholder: 'Paste a caption or a list of hashtags' });

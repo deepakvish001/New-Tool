@@ -10,35 +10,35 @@ injectStyle(
 .ub-calc{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .ub-calc.pro{grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}
 @media (max-width:900px){.ub-calc.pro{grid-template-columns:minmax(0,1fr)}}
-.ub-screen{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.ub-screen{background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .ub-screen input{all:unset;width:100%;font-family:var(--mono);font-size:1.25rem;color:var(--text);caret-color:var(--accent);overflow-x:auto;white-space:nowrap}
 .ub-screen .ub-res{font-family:var(--mono);font-size:2.1rem;font-weight:700;text-align:right;color:var(--text);overflow-wrap:anywhere;min-height:2.6rem;letter-spacing:-.01em}
 .ub-screen .ub-res.preview{color:var(--text-3);font-weight:600}
 .ub-screen .ub-res.err{color:var(--danger);font-size:1rem;font-weight:600;min-height:0;padding:8px 0}
 .ub-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.ub-ind{font-size:.75rem;color:var(--text-3);font-family:var(--mono);display:flex;gap:10px}
-.ub-ind b{color:var(--accent)}
+.ub-ind{font-size:.86rem;color:var(--text-3);font-family:var(--mono);display:flex;gap:10px}
+.ub-ind b{color:var(--ink)}
 .ub-keys{display:grid;gap:7px;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr))}
-.ub-key{height:48px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:1rem;cursor:pointer;transition:background .12s,transform .05s;padding:0 2px;white-space:nowrap;overflow:hidden}
+.ub-key{height:48px;border-radius:11px;border:1.5px solid transparent;background:var(--card);color:var(--text);font:inherit;font-weight:600;font-size:1rem;cursor:pointer;transition:background .12s,transform .05s;padding:0 2px;white-space:nowrap;overflow:hidden}
 .ub-key:hover{background:var(--surface-2)}
 .ub-key:active{transform:scale(.97)}
 .ub-key.num{background:var(--surface-2);font-size:1.12rem}
 .ub-key.num:hover{background:var(--surface-3)}
-.ub-key.fn{font-size:.88rem;color:var(--text-2)}
-.ub-key.op{background:var(--accent-soft);color:var(--accent);font-size:1.2rem}
+.ub-key.fn{font-size:.92rem;color:var(--text-2)}
+.ub-key.op{background:var(--accent-soft);color:var(--ink);font-size:1.2rem}
 .ub-key.danger{color:var(--danger)}
-.ub-key.eq{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:1.25rem}
+.ub-key.eq{background:var(--pick);color:var(--pick-ink);border-color:var(--cat);font-size:1.25rem}
 .ub-key.eq:hover{background:var(--accent-hover)}
-.ub-key.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ub-key.on{background:var(--pick);color:var(--pick-ink);border-color:var(--cat)}
 .ub-key sup{font-size:.65em}
 .ub-mem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.ub-mem .ub-key{height:34px;font-size:.8rem}
+.ub-mem .ub-key{height:34px;font-size:.9rem}
 .ub-hist{display:flex;flex-direction:column;gap:2px;max-height:380px;overflow:auto}
 .ub-hist button{all:unset;cursor:pointer;padding:8px 10px;border-radius:9px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--mono)}
 .ub-hist button:hover{background:var(--surface-2)}
-.ub-hist .e{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere;text-align:right}
+.ub-hist .e{font-size:.9rem;color:var(--text-3);overflow-wrap:anywhere;text-align:right}
 .ub-hist .r{font-size:1.05rem;font-weight:700;color:var(--text)}
-.ub-help{font-size:.8rem;color:var(--text-2);line-height:1.6}
+.ub-help{font-size:.9rem;color:var(--text-2);line-height:1.6}
 .ub-help code{font-family:var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:5px}
 `,
 );
@@ -401,7 +401,7 @@ export function calculator(pro: boolean): ToolMount {
           ? names.map((n) =>
               h(
                 'div',
-                { class: 'tk-row', style: 'justify-content:space-between;font-family:var(--mono);font-size:.86rem' },
+                { class: 'tk-row', style: 'justify-content:space-between;font-family:var(--mono);font-size:.92rem' },
                 h('span', null, `${n} = ${formatResult(st.vars[n])}`),
                 button('', {
                   size: 'sm',

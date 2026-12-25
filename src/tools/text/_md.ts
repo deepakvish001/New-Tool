@@ -12,7 +12,7 @@ export const MD_CSS = `
 .md-body h2{font-size:1.45em;padding-bottom:.2em;border-bottom:1px solid var(--border)}
 .md-body h3{font-size:1.2em}
 .md-body p,.md-body ul,.md-body ol,.md-body blockquote,.md-body pre,.md-body table{margin:0 0 1em}
-.md-body a{color:var(--accent)}
+.md-body a{color:var(--ink)}
 .md-body ul,.md-body ol{padding-left:1.6em}
 .md-body li+li{margin-top:.25em}
 .md-body li>input[type=checkbox]{margin:0 .4em 0 -1.3em;vertical-align:middle}

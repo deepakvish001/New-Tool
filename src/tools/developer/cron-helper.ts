@@ -112,10 +112,10 @@ const mount: ToolMount = (root) => {
     `.dv-cron-expr{font-family:var(--mono);font-size:22px;padding:12px 14px;letter-spacing:.04em}
 .dv-cron-desc{font-size:clamp(18px,2.6vw,24px);font-weight:600;line-height:1.35;margin:4px 0 2px}
 .dv-cron-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.dv-cron-cell{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
-.dv-cron-cell .lbl{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.dv-cron-cell{border:1.5px solid transparent;border-radius:var(--radius-sm);padding:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+.dv-cron-cell .lbl{font-size:13.5px;font-weight:600;color:var(--text-3);letter-spacing:.04em}
 .dv-cron-cell input{font-family:var(--mono);text-align:center;font-size:16px}
-.dv-cron-cell .exp{font-size:12.5px;color:var(--text-2);min-height:2.6em}`,
+.dv-cron-cell .exp{font-size:13.5px;color:var(--text-2);min-height:2.6em}`,
   );
 
   const exprIn = input({ value: '*/15 9-17 * * 1-5', mono: true, attrs: { 'aria-label': 'Cron expression', spellcheck: false } });

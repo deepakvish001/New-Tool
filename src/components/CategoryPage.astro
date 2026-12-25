@@ -1,0 +1,189 @@
+---
+// The page of a category, English and Hindi: header with a picture, more pictures, the lists in groups, guides, questions.
+import Base from '../layouts/Base.astro';
+import Art from './Art.astro';
+import CategoryTile from './CategoryTile.astro';
+import Faq from './Faq.astro';
+import GuideRow from './GuideRow.astro';
+import Icon from './Icon.astro';
+import Live from './Live.astro';
+import PairTile from './PairTile.astro';
+import PictureCard from './PictureCard.astro';
+import ToolRow from './ToolRow.astro';
+import '../styles/live.css';
+import '../styles/category.css';
+import type { CategoryText } from '../content/categories/types';
+import { GUIDES } from '../content/guides';
+import { TASKS } from '../content/tasks';
+import { HI } from '../i18n/hi';
+import { HI_CATS, hiCategories, hiToolsIn } from '../i18n/hi/categories';
+import type { Lang } from '../i18n/chrome';
+import { HI_GROUPS, HI_LABELS, HI_LEAD, LOOKS, NAME_UP, liveOf, pictureLine } from '../tools/category-pages';
+import { groupTools } from '../tools/groups';
+import { PAIR_FACTS, pairOf } from '../tools/pairs';
+import { CATEGORY_MAP, TOOL_MAP, TOOLS, categoryCounts } from '../tools/registry';
+import { SECTIONS } from '../tools/sections';
+import type { CategoryId, ToolMeta } from '../tools/types';
+
+interface Props {
+  lang: Lang;
+  id: CategoryId;
+  /** In the order of the list: popular ones first. */
+  tools: ToolMeta[];
+  title: string;
+  rawTitle: boolean;
+  description: string;
+  jsonLd: Record<string, unknown>[];
+  text?: CategoryText;
+  intro?: string;
+}
+const { lang, id, tools, title, rawTitle, description, jsonLd, text, intro } = Astro.props;
+const hi = lang === 'hi';
+const cat = CATEGORY_MAP[id];
+const look = LOOKS[id];
+const root = hi ? '/hi' : '';
+const total = TOOLS.length.toLocaleString('en-US');
+const t = hi
+  ? { heading: `${HI_CATS[id]} के टूल`, find: `${tools.length} टूल में खोजें`, sections: 'हिस्से', more: 'और टूल', none: 'इस श्रेणी में ऐसा कोई टूल नहीं मिला।', search: 'सभी हिन्दी टूल में खोजें', guides: 'काम कैसे करें', which: 'कौन सा टूल चाहिए?', faq: 'सवाल-जवाब', near: 'दूसरी श्रेणियाँ', rest: 'इस श्रेणी के बाकी टूल अंग्रेज़ी में', found: 'मिले टूल' }
+  : { heading: look.heading, find: `Find in ${tools.length} tools`, sections: 'Sections', more: 'More', none: `Nothing in ${cat.name} matches that.`, search: `Search all ${total} tools`, guides: 'Guides', which: 'Which tool do you need?', faq: 'Questions', near: 'More categories', rest: '', found: 'Tools found' };
+const name = (x: ToolMeta) => (hi ? HI[x.slug].name : x.name);
+const line = (x: ToolMeta) => (hi ? HI[x.slug].description : x.description);
+const href = (slug: string) => `${root}/tools/${slug}/`;
+const have = (slug: string) => !!TOOL_MAP[slug] && (!hi || !!HI[slug]);
+
+// ---- Pictures ----
+const drawn = new Set(Object.keys(import.meta.glob('./art/*.astro')).map((f) => f.slice(6, -6)));
+// Fewer tools have a Hindi page, so there any picture of the category will do, its own tools first.
+const wanted = hi ? [...new Set([...(HI_LEAD[id] ? [HI_LEAD[id]] : []), ...look.pictures, ...tools.map((x) => x.slug)])] : look.pictures;
+const pictures = wanted.filter((s) => have(s) && drawn.has(s) && tools.some((x) => x.slug === s));
+const live = liveOf(id, lang);
+const [lead, ...others] = pictures;
+const row = others.length > 1 || live ? others.slice(0, live ? (others.length > 3 ? 4 : 2) : 5) : [];
+const used = new Set([lead, ...row]);
+
+// ---- Links in the header ----
+const chips = look.chips
+  .map(({ label, list }) => ({
+    label: hi ? HI_LABELS[label] : label,
+    list: list.flatMap((entry) => {
+      const [path, short] = entry.split('|');
+      const [slug, task] = path.split('/');
+      if (!have(slug)) return [];
+      if (!task) return [{ href: href(slug), text: hi ? HI[slug].name : (short ?? TOOL_MAP[slug].name) }];
+      const words = TASKS.find((x) => x.tool === slug && x.id === task)?.text[lang];
+      return words ? [{ href: `${href(slug)}${task}/`, text: ((!hi || /^\d+%$/.test(short ?? '')) && short) || words.label.replace(/ \(\d.*px\)| PDF$| की PDF$/, '') }] : [];
+    }),
+  }))
+  .filter((c) => c.list.length);
+// Where few of them have a Hindi page, popular ones fill the row.
+if (hi && tools.length > 8 && !look.chips.some((c) => c.list.some((x) => x.includes('/')))) {
+  const list = chips[0]?.list ?? [];
+  const more = tools.filter((x) => !used.has(x.slug) && !list.some((l) => l.href === href(x.slug))).slice(0, 4 - list.length);
+  chips.splice(0, 1, { label: HI_LABELS['Often used'], list: [...list, ...more.map((x) => ({ href: href(x.slug), text: name(x) }))] });
+}
+
+// ---- Lists ----
+let groups = !hi || tools.length > 12 ? groupTools(id, tools) : [{ name: '', id: 'all', tools }];
+if (hi && groups.length > 1) {
+  const big = groups.filter((g) => g.tools.length > 2 && HI_GROUPS[g.name]).map((g) => ({ ...g, name: HI_GROUPS[g.name] }));
+  const kept = new Set(big.flatMap((g) => g.tools));
+  const rest = tools.filter((x) => !kept.has(x));
+  groups = big.length > 1 ? [...big, ...(rest.length ? [{ name: t.more, id: 'more', tools: rest }] : [])] : [{ name: '', id: 'all', tools }];
+}
+let plain = 0;
+const lists = groups.map((g, i) => {
+  const found = hi ? [] : g.tools.flatMap((x) => { const p = pairOf(x); return p ? [{ tool: x, pair: p }] : []; });
+  const isPairs = found.length >= 3 && found.length >= g.tools.length / 3;
+  const pairs = isPairs ? found : [];
+  const rest = isPairs ? g.tools.filter((x) => !pairs.some((p) => p.tool === x)) : g.tools;
+  // A picture for the group, unless it has been shown already. The category's own tools come first.
+  const canLead = rest.length > 4 || (isPairs && pairs.length > 6);
+  const pick = canLead ? g.tools.filter((x) => drawn.has(x.slug) && !used.has(x.slug)).sort((a, b) => Number(b.category === id) - Number(a.category === id))[0] : undefined;
+  if (pick) used.add(pick.slug);
+  const kind = isPairs ? 'pairs' : rest.length <= 4 && groups.length > 1 ? 'few' : 'rows';
+  // Every second list without a picture lies on the category's colour.
+  const band = kind === 'rows' && !pick && groups.length > 2 && i > 0 && plain++ % 2 === 0;
+  const units = pairs.some((p) => p.pair.some((w) => w.length > 9));
+  return { ...g, kind, band, pick, units, pairs: pairs.filter((p) => p.tool !== pick), rows: rest.filter((x) => x !== pick) };
+});
+/** Heights of a list that is not laid out yet, on a computer and on a phone. */
+const heights = (l: (typeof lists)[number]) => {
+  const per = l.units ? 4 : 5;
+  const tile = l.pairs.some((p) => PAIR_FACTS[p.tool.slug]) ? 90 : 64;
+  const d = l.kind === 'few' ? 176 : Math.ceil(l.pairs.length / per) * tile + (l.rows.length ? Math.ceil((l.rows.length + (l.pick && !l.pairs.length ? 3 : 0)) / 3) * 96 : 0) + (l.band ? 40 : 0);
+  const m = l.kind === 'few' ? l.rows.length * 92 : Math.ceil(l.pairs.length / 2) * (tile - 2) + l.rows.length * 86 + (l.pick ? 232 : 0) + (l.band ? 28 : 0);
+  return `--hd:${d + 94}px;--hm:${m + 72}px`;
+};
+
+// ---- Around the category ----
+const slugs = new Set(tools.map((x) => x.slug));
+const guides = GUIDES.map((g) => ({ g, n: (TOOL_MAP[g.tools[0]].category === id ? 10 : 0) + g.tools.filter((s) => slugs.has(s)).length })).filter((x) => x.n > 1).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => x.g);
+const counts = categoryCounts();
+const order = SECTIONS.flatMap((s) => s.cats).filter((c) => !hi || hiCategories.includes(c));
+const at = order.indexOf(id);
+const near = [...order.slice(at + 1), ...order.slice(0, at)].slice(0, 6);
+const alternate = hiCategories.includes(id) ? { en: `/${id}/`, hi: `/hi/${id}/` } : undefined;
+---
+<Base lang={lang} title={title} rawTitle={rawTitle} description={description} image={id} alternate={alternate} activeCategory={id} crumbs={[[hi ? HI_CATS[id] : cat.name]]} jsonLd={jsonLd}>
+  <div data-c={id}>
+    <header class:list={['cat-hero', { plain: !lead }]}>
+      <div class="cat-hero-text">
+        <h1>{t.heading}</h1>
+        <p>{intro ?? look.intro}</p>
+        <label class="find-box" hidden={tools.length < 9}><Icon name="search" /><input type="search" placeholder={t.find} data-filter aria-label={t.find} autocomplete="off" spellcheck="false" enterkeyhint="go" /></label>
+        <p class="sr-only" role="status" data-found data-words={t.found}></p>
+        {chips.length > 0 && <div class="cat-chips">{chips.map((c) => <div class="chips"><strong>{c.label}</strong>{c.list.map((x) => <a class="chip" href={x.href}>{x.text}</a>)}</div>)}</div>}
+      </div>
+      {lead && <a class:list={['cat-hero-picture', 'lead-card', { 'name-up': NAME_UP.has(lead) }]} href={href(lead)}><Art slug={lead} /><span class="cat-hero-name">{name(TOOL_MAP[lead]).split(':')[0]}</span></a>}
+    </header>
+    {(row.length > 0 || live) && <h2 class="sr-only" data-hide>{hi ? HI_LABELS['Often used'] : 'Often used'}</h2>}
+    {(row.length > 0 || live) && (
+      <div class:list={['cat-pictures', { 'with-live': live, four: live && row.length === 4, odd: row.length % 2 === 1 }]} style={`--n:${row.length}`} data-hide>
+        {live && <Live name={live} lang={lang} />}
+        {row.map((s) => <PictureCard slug={s} href={href(s)} name={name(TOOL_MAP[s])} line={pictureLine(s, lang) ?? line(TOOL_MAP[s])} />)}
+      </div>
+    )}
+    {lists.length > 1 && <nav class="jump" aria-label={t.sections} data-jump><div>{lists.map((g, i) => <a href={`#${g.id}`} class:list={{ on: i === 0 }}>{g.name} <small>{g.tools.length}</small></a>)}</div></nav>}
+    <div class="empty-state cat-none" data-empty hidden><Icon name="search-x" /><p>{t.none}</p><button class="btn btn-soft" type="button" data-open-search>{t.search}</button></div>
+    {lists.map((g, i) => (
+      <section data-group class:list={['group', 'cv', { band: g.band, first: lists.length === 1 }]} id={g.id} style={heights(g)}>
+        {g.name && lists.length > 1 && <h2>{g.name} <small>{g.tools.length}</small></h2>}
+        {g.kind === 'few' ? (
+          <div class="few" style={`--n:${g.rows.length}`}>{g.rows.map((x) => <a class="tint-card" href={href(x.slug)} data-c={x.category} data-item><span class="tile"><Icon name={x.icon ?? CATEGORY_MAP[x.category].icon} /></span><strong>{name(x)}</strong><small>{line(x)}</small></a>)}</div>
+        ) : (
+          <>
+            {g.pairs.length > 0 && (
+              <div class:list={['pairs', { units: g.units }]}>
+                {g.pick && <PictureCard slug={g.pick.slug} href={href(g.pick.slug)} name={name(g.pick)} line={pictureLine(g.pick.slug) ?? line(g.pick)} />}
+                {g.pairs.map((p) => <PairTile {...p} />)}
+              </div>
+            )}
+            {g.rows.length > 0 && (
+              <div class="rows">
+                {g.pick && g.pairs.length === 0 && <PictureCard slug={g.pick.slug} href={href(g.pick.slug)} name={name(g.pick)} line={pictureLine(g.pick.slug, lang) ?? line(g.pick)} />}
+                {g.rows.map((x) => <ToolRow tool={x} href={href(x.slug)} name={name(x)} line={line(x)} />)}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+    ))}
+    {hi && counts[id] > tools.length && <p class="cat-rest" data-hide><a class="btn btn-soft" href={`/${id}/`}>{t.rest}<Icon name="arrow-right" /></a></p>}
+    {guides.length > 0 && <section class="cat-guides cv" style="--hd:190px;--hm:330px" data-hide><h2>{t.guides}</h2><div>{guides.map((g) => <GuideRow guide={g} lang={lang} />)}</div></section>}
+    {text && (
+      <div class="cat-more cv" style="--hd:420px;--hm:900px" data-hide>
+        <section><h2>{t.which}</h2>{text.about.map((x) => <p>{x}</p>)}</section>
+        <Faq title={t.faq} faq={text.faq} />
+      </div>
+    )}
+  </div>
+  <section class="cat-near cv" style="--hd:200px;--hm:280px" data-hide>
+    <h2>{t.near}</h2>
+    <div class="cat-tiles">{near.map((c) => <CategoryTile id={c} href={`${root}/${c}/`} name={hi ? HI_CATS[c] : undefined} count={hi ? hiToolsIn(c).length : counts[c]} />)}</div>
+  </section>
+</Base>
+<script>
+  import { wireFilter, wireJump } from '../scripts/filter';
+  wireFilter('.tool-row, .pair-tile, .tint-card, .picture-card');
+  wireJump();
+</script>

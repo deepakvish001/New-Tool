@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { CATEGORY_MAP, TOOL_MAP } from '../tools/registry';
+import type { Guide } from '../content/guides/types';
+import type { Lang } from '../i18n/chrome';
+interface Props {
+  guide: Guide;
+  lang?: Lang;
+  /** Show the short description too. */
+  full?: boolean;
+}
+const { guide, lang = 'en', full } = Astro.props;
+const g = guide.text[lang];
+const t = TOOL_MAP[guide.tools[0]];
+---
+<a class="guide-row" href={`${lang === 'hi' ? '/hi' : ''}/guides/${guide.slug}/`} data-c={t.category}><span class="tile"><Icon name={t.icon ?? CATEGORY_MAP[t.category].icon} /></span><span><strong>{g.h1}</strong>{full && <small>{g.description}</small>}</span><Icon name="chevron-right" /></a>

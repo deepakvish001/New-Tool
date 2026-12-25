@@ -11,18 +11,18 @@ import { chip, injectStyle, ensureStyles } from './_dev';
 
 export const CSS = `
 .wb-rows{display:flex;flex-direction:column;gap:10px}
-.wb-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--surface-2)}
+.wb-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border:1.5px solid transparent;border-radius:var(--radius-sm);padding:8px;background:var(--surface-2)}
 .wb-row > .wb-cell{flex:1 1 150px;min-width:0}
 .wb-row > .wb-cell.wide{flex-basis:100%}
 .wb-issues{display:flex;flex-direction:column;gap:8px}
-.wb-issue{border:1px solid var(--border);border-left:4px solid var(--border-strong);border-radius:var(--radius-sm);padding:9px 12px;background:var(--surface);font-size:13.5px}
+.wb-issue{border:1.5px solid transparent;border-left:4px solid var(--border-strong);border-radius:var(--radius-sm);padding:9px 12px;background:var(--card);font-size:14.5px}
 .wb-issue.bad{border-left-color:var(--danger)}.wb-issue.warn{border-left-color:var(--warning)}.wb-issue.ok{border-left-color:var(--success)}
-.wb-issue code{display:block;margin-top:5px;color:var(--text-2);word-break:break-all;white-space:pre-wrap;font-size:12px}
+.wb-issue code{display:block;margin-top:5px;color:var(--text-2);word-break:break-all;white-space:pre-wrap;font-size:13.5px}
 .wb-ref td:first-child code{cursor:pointer;white-space:pre-wrap;word-break:break-word}
-.wb-ref td:first-child code:hover{color:var(--accent)}
+.wb-ref td:first-child code:hover{color:var(--ink)}
 .wb-ref td{vertical-align:top;white-space:normal}.wb-ref td:last-child{min-width:150px}
 .tk-table td:has(> .dv-break){white-space:normal;min-width:190px}.tk-table .dv-break{word-break:normal}
-.wb-pre{margin:0;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.2;white-space:pre;padding:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);font-variant-ligatures:none}
+.wb-pre{margin:0;overflow:auto;font-family:var(--mono);font-size:14px;line-height:1.2;white-space:pre;padding:14px;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);font-variant-ligatures:none}
 `;
 export const styles = () => {
   ensureStyles();

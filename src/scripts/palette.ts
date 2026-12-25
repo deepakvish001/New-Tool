@@ -1,118 +1,108 @@
-// Command palette: Ctrl/Cmd+K or "/" to search every tool.
-import { loadIndex, search, type IndexTool, type SearchIndex } from './search';
-import { getRecent, getFavorites } from '../lib/storage';
+// The search window: Ctrl K or "/" on any page. On Hindi pages it searches the Hindi tools.
+import { hindiJob, jobHtml, loadIndex, resultHtml, search, type IndexTool } from './search';
+import { getFavorites, getRecent } from '../lib/storage';
+import { presetQuery } from '../lib/preset';
 import { cancelMissed, missedSearch } from './metrics';
 
-let root: HTMLElement | null = null;
-
+const WORDS = {
+  en: { label: 'Search tools', hint: 'photo to 50 KB', close: 'Close search', saved: 'Saved', recent: 'Used lately', popular: 'Used often', none: (q: string) => `No tool matches “${q}”. Try a shorter word, like pdf or loan.`, ask: 'Request this tool', move: 'move', open: 'open', shut: 'close' },
+  hi: { label: 'टूल खोजें', hint: 'फ़ोटो को 50 KB करो', close: 'खोज बंद करें', saved: 'पसंदीदा', recent: 'हाल में खोले हुए', popular: 'ज़्यादा काम आने वाले', none: (q: string) => `“${q}” हिन्दी टूलों में नहीं मिला। छोटा शब्द लिखकर देखें, जैसे फ़ोटो या लोन।`, ask: 'यह टूल माँगें', move: 'आगे पीछे', open: 'खोलें', shut: 'बंद' },
+};
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+let box: HTMLElement | null = null;
 
 export async function openPalette(initial = '') {
-  if (root) return;
-  const index = await loadIndex();
-  const prevFocus = document.activeElement as HTMLElement | null;
-  root = document.createElement('div');
-  root.className = 'palette-backdrop';
-  root.innerHTML = `
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Search tools">
-      <div class="palette-input">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-        <input type="search" placeholder="Search ${index.tools.length} tools… e.g. compress pdf, json, qr" aria-label="Search tools" autocomplete="off" spellcheck="false" />
-        <kbd>Esc</kbd>
-      </div>
-      <div class="palette-list" role="listbox"></div>
-      <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
-    </div>`;
-  document.body.append(root);
+  if (box) return;
+  const lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+  const w = WORDS[lang];
+  const prefix = lang === 'hi' ? '/hi/tools/' : '/tools/';
+  const before = document.activeElement as HTMLElement | null;
+  const win = (box = document.createElement('div'));
+  win.className = 'search-window';
+  win.dataset.noTranslate = '1';
+  win.innerHTML = `<div class="search-window-box" role="dialog" aria-modal="true" aria-label="${w.label}">
+    <div class="find-box">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" placeholder="${w.hint}" aria-label="${w.label}" role="combobox" aria-expanded="true" aria-controls="search-results" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+      <button class="icon-btn" type="button" data-close aria-label="${w.close}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="results" id="search-results" role="listbox" aria-label="${w.label}"></div>
+    <div class="search-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> ${w.move}</span><span><kbd>Enter</kbd> ${w.open}</span><span><kbd>Esc</kbd> ${w.shut}</span></div></div>`;
+  document.body.append(win);
   document.body.style.overflow = 'hidden';
-  const input = root.querySelector('input')!;
-  const list = root.querySelector('.palette-list') as HTMLElement;
-  let items: IndexTool[] = [];
-  let sel = 0;
+  const input = win.querySelector('input')!;
+  const list = win.querySelector<HTMLElement>('.results')!;
+  input.value = initial;
+  input.focus();
 
   const close = () => {
-    root?.remove();
-    root = null;
+    win.remove();
+    box = null;
     document.body.style.overflow = '';
-    prevFocus?.focus?.();
+    before?.focus?.();
   };
-
-  function render() {
-    const q = input.value.trim();
-    let html = '';
-    if (!q) {
-      const recent = getRecent().map((s) => index.bySlug[s]).filter(Boolean).slice(0, 6);
-      const favs = getFavorites().map((s) => index.bySlug[s]).filter(Boolean).slice(0, 6);
-      const popular = index.tools.filter((t) => t.popular).sort((a, b) => a.rank - b.rank).slice(0, 8);
-      items = [];
-      html += group('Favorites', favs, index);
-      html += group('Recently used', recent.filter((t) => !favs.includes(t)), index);
-      html += group('Popular', popular.filter((t) => !items.includes(t)), index);
-    } else {
-      items = [];
-      const res = search(index, q, 50);
-      html = res.length ? group(`${res.length === 50 ? '50+' : res.length} results`, res, index) : `<div class="palette-empty">No tools match “${esc(q)}”.<br><button type="button" class="tk-btn sm" data-request-tool="${esc(q)}">Request this tool</button></div>`;
-      if (res.length) cancelMissed();
-      else missedSearch(q, 'palette');
-    }
-    list.innerHTML = html;
-    sel = Math.min(sel, Math.max(0, items.length - 1));
-    highlight();
-  }
-  function group(title: string, tools: IndexTool[], idx: SearchIndex) {
-    if (!tools.length) return '';
-    let s = `<div class="palette-group">${esc(title)}</div>`;
-    for (const t of tools) {
-      const i = items.length;
-      items.push(t);
-      const c = idx.cats[t.cat];
-      s += `<a class="palette-item" role="option" href="/tools/${t.slug}/" data-i="${i}">
-        <span class="tile tile-sm" style="--cat:${c?.color}">${c?.svg ?? ''}</span>
-        <span class="p-body"><div class="p-name">${esc(t.name)}</div><div class="p-desc">${esc(t.desc)}</div></span>
-        <span class="p-cat">${esc(c?.name ?? '')}</span></a>`;
-    }
-    return s;
-  }
-  function highlight() {
-    list.querySelectorAll('.palette-item').forEach((el) => {
-      const on = Number((el as HTMLElement).dataset.i) === sel;
-      el.setAttribute('aria-selected', String(on));
-      if (on) (el as HTMLElement).scrollIntoView({ block: 'nearest' });
+  let sel = 0;
+  const rows = () => [...list.querySelectorAll<HTMLAnchorElement>('.hit')];
+  const mark = () =>
+    rows().forEach((el, i) => {
+      el.setAttribute('role', 'option');
+      el.id = `hit-${i}`;
+      el.setAttribute('aria-selected', String(i === sel));
+      if (i === sel) {
+        el.scrollIntoView({ block: 'nearest' });
+        input.setAttribute('aria-activedescendant', el.id);
+      }
     });
-  }
 
-  input.value = initial;
-  input.addEventListener('input', () => {
-    sel = 0;
-    render();
-  });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
+  win.addEventListener('mousedown', (e) => e.target === win && close());
+  win.querySelector('[data-close]')!.addEventListener('click', close);
+  win.addEventListener('keydown', (e) => {
+    const all = rows();
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      sel = Math.min(items.length - 1, sel + 1);
-      highlight();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      sel = Math.max(0, sel - 1);
-      highlight();
-    } else if (e.key === 'Enter') {
-      const t = items[sel];
-      if (t) location.href = `/tools/${t.slug}/`;
-    } else if (e.key === 'Escape') close();
+      sel = Math.max(0, Math.min(all.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1)));
+      mark();
+    } else if (e.key === 'Enter' && document.activeElement === input) all[sel]?.click();
+    else if (e.key === 'Tab') {
+      // Focus stays in the window.
+      const f = [...win.querySelectorAll<HTMLElement>('input, button, a')];
+      const edge = e.shiftKey ? f[0] : f[f.length - 1];
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? f[f.length - 1] : f[0]).focus();
+      }
+    }
   });
   list.addEventListener('mousemove', (e) => {
-    const el = (e.target as HTMLElement).closest('.palette-item') as HTMLElement | null;
-    if (el && Number(el.dataset.i) !== sel) {
-      sel = Number(el.dataset.i);
-      highlight();
+    const i = rows().indexOf((e.target as HTMLElement).closest('.hit') as HTMLAnchorElement);
+    if (i >= 0 && i !== sel) {
+      sel = i;
+      mark();
     }
   });
-  root.addEventListener('mousedown', (e) => {
-    if (e.target === root) close();
-  });
-  root.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
+
+  const [index, { understand }] = await Promise.all([loadIndex(lang), import('../lib/intent')]);
+  const group = (title: string, tools: IndexTool[]) => (tools.length ? `<p class="search-group">${title}</p>` + tools.map((t) => resultHtml(t, index.cats, 0, prefix)).join('') : '');
+  function render() {
+    const q = input.value.trim();
+    sel = 0;
+    if (!q) {
+      const pick = (slugs: string[]) => slugs.map((s) => index.bySlug[s]).filter(Boolean).slice(0, 5);
+      const saved = pick(getFavorites());
+      const recent = pick(getRecent()).filter((t) => !saved.includes(t));
+      const popular = index.tools.filter((t) => t.popular && !saved.includes(t) && !recent.includes(t)).sort((a, b) => a.rank - b.rank).slice(0, 8);
+      list.innerHTML = group(w.saved, saved) + group(w.recent, recent) + group(w.popular, popular);
+    } else {
+      const jobs = understand(q).filter((j) => lang === 'hi' || index.bySlug[j.slug]).slice(0, 2);
+      const found = search(index, q, 40).filter((t) => !jobs.some((j) => j.slug === t.slug));
+      const first = jobs.map((j) => jobHtml(lang === 'hi' ? hindiJob(j, index, presetQuery(j.set)) : { title: j.title, href: `/tools/${j.slug}/${presetQuery(j.set)}`, sub: index.bySlug[j.slug].name, cat: index.bySlug[j.slug].cat }, index.cats)).join('');
+      list.innerHTML = first + found.map((t) => resultHtml(t, index.cats, 0, prefix)).join('') || `<div class="search-empty">${esc(w.none(q))}<br /><button type="button" class="btn" data-request-tool="${esc(q)}">${w.ask}</button></div>`;
+      if (jobs.length || found.length) cancelMissed();
+      else missedSearch(q, lang === 'hi' ? 'hindi' : 'palette');
+    }
+    mark();
+  }
+  input.addEventListener('input', render);
   render();
-  input.focus();
 }

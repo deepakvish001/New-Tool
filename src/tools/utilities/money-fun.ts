@@ -18,15 +18,15 @@ injectStyle(
 .mf-pad.go{background:#15803d}
 .mf-count{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--border);border-radius:var(--radius)}
 .mf-count .n{font-size:2.2rem;font-weight:800;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
-.mf-big{min-width:64px;height:56px;border-radius:14px;border:1px solid var(--border);background:var(--accent);color:var(--accent-ink);font-size:1.6rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.mf-big{min-width:64px;height:56px;border-radius:14px;border:1px solid var(--border);background:var(--pick);color:var(--pick-ink);font-size:1.6rem;font-weight:700;cursor:pointer;touch-action:manipulation}
 .mf-big.minus{background:var(--surface-2);color:var(--text)}
-.mf-score{flex:1 1 220px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface-2);padding:14px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.mf-score{flex:1 1 220px;border-radius:var(--radius-lg);border:1.5px solid transparent;background:var(--surface-2);padding:14px;text-align:center;display:flex;flex-direction:column;gap:10px}
 .mf-score .n{font-size:clamp(3.5rem,14vw,6.5rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .mf-chess{width:100%;min-height:150px;border-radius:var(--radius-lg);border:2px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
 .mf-chess .n{font-size:clamp(2.6rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.mf-chess.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mf-chess.on{background:var(--pick);color:var(--pick-ink);border-color:var(--cat)}
 .mf-chess.out{background:var(--danger);color:#fff;border-color:var(--danger)}
-.mf-ball{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:1.1rem;background:var(--accent);color:var(--accent-ink)}
+.mf-ball{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:1.1rem;background:var(--pick);color:var(--pick-ink)}
 .mf-ball.b{background:#f59e0b;color:#3b2500}
 @media (prefers-reduced-motion:reduce){.mf-coin.spin{animation:none}}
 `,

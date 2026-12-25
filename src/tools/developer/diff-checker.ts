@@ -58,7 +58,7 @@ const mount: ToolMount = (root) => {
   injectStyle(
     'dv-diff',
     `.dv-diff-wrap{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:auto;max-height:75vh;background:var(--surface)}
-.dv-diff{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono);font-size:12.5px;line-height:1.6;font-variant-ligatures:none}
+.dv-diff{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono);font-size:13.5px;line-height:1.6;font-variant-ligatures:none}
 .dv-diff td{vertical-align:top;padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .dv-diff td.ln{width:3.6em;text-align:right;color:var(--text-3);-webkit-user-select:none;user-select:none;padding:0 6px;background:var(--surface-2)}
 .dv-diff td.sg{width:1.4em;-webkit-user-select:none;user-select:none;color:var(--text-3);padding:0 2px;text-align:center}
@@ -69,7 +69,7 @@ const mount: ToolMount = (root) => {
 .dv-diff td.none{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface) 6px 12px)}
 .dv-diff ins{background:color-mix(in srgb,var(--success) 34%,transparent);text-decoration:none;border-radius:2px}
 .dv-diff del{background:color-mix(in srgb,var(--danger) 30%,transparent);text-decoration:none;border-radius:2px}
-.dv-diff tr.skip td{background:var(--accent-soft);color:var(--accent);text-align:center;cursor:pointer;font-family:var(--font);font-size:12.5px;padding:3px}
+.dv-diff tr.skip td{background:var(--accent-soft);color:var(--ink);text-align:center;cursor:pointer;font-family:var(--font);font-size:13.5px;padding:3px}
 .dv-diff tr.skip td:hover{text-decoration:underline}
 .dv-diff td.mid{width:1px;background:var(--border);padding:0}
 .dv-diff-in textarea{min-height:220px}`,

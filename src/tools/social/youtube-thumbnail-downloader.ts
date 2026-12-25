@@ -15,12 +15,12 @@ const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'ytthumb',
     css: `.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.yt-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.yt-card{border:1.5px solid transparent;border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .yt-card .yt-img{aspect-ratio:16/9;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
 .yt-card img{width:100%;height:100%;object-fit:cover;display:block}
 .yt-card .yt-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .yt-card .yt-body b{font-size:.9rem}
-.yt-card .yt-body span{font-size:.78rem;color:var(--text-3)}
+.yt-card .yt-body span{font-size:.86rem;color:var(--text-3)}
 .yt-card.missing{opacity:.6}`,
   });
   const url = input({ placeholder: 'Paste a YouTube video link, e.g. https://youtu.be/…', mono: true });

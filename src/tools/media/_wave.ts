@@ -303,7 +303,7 @@ export class Waveform {
     this.layout();
     const b = this.buffer;
     if (!b) return;
-    const waveColor = themeColor(this.o.color ?? '--accent', '#6d5efc');
+    const waveColor = themeColor(this.o.color ?? '--cat', '#6d5efc');
     const faint = themeColor('--border-strong', '#ccc');
     const textC = themeColor('--text-3', '#888');
     const RH = this.o.ruler ? Math.round(18 * dpr) : 0;
@@ -481,7 +481,7 @@ export function miniWave(b: AudioBuffer, w = 240, hgt = 64): HTMLCanvasElement {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const c = h('canvas', { width: Math.round(w * dpr), height: Math.round(hgt * dpr) });
   const g = c.getContext('2d')!;
-  g.fillStyle = themeColor('--accent', '#6d5efc');
+  g.fillStyle = themeColor('--cat', '#6d5efc');
   const d = b.getChannelData(0);
   const W = c.width;
   const H = c.height;

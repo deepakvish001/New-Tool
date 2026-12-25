@@ -1,0 +1,24 @@
+---
+// Left half: what you type. Right half: the page it makes.
+---
+<svg viewBox="0 0 320 180" class="a-markdown-editor">
+  <path d="M27 24h118a9 9 0 0 1 9 9v120a9 9 0 0 1 -9 9h-118a9 9 0 0 1 -9 -9v-120a9 9 0 0 1 9 -9z" fill="var(--cat)" />
+  <g font-family="var(--display)" font-weight="700" font-size="25" fill="var(--paper)">
+    <text x="32" y="62"># Poha</text><text x="32" y="107">- rice</text><text x="32" y="143">- lemon</text>
+  </g>
+  <path d="M163 12h130a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-130a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <g class="page" font-family="var(--display)" font-weight="700" fill="var(--deep)">
+    <text class="h" x="169" y="66" font-size="52">Poha</text>
+    <circle cx="178" cy="99" r="8" fill="var(--cat)" /><circle cx="178" cy="135" r="8" fill="var(--cat)" />
+    <text x="198" y="107" font-size="25" font-weight="600">rice</text><text x="198" y="143" font-size="25" font-weight="600">lemon</text>
+  </g>
+</svg>
+<style is:global>
+  @keyframes a-md { from { transform: translateX(-60px); opacity: 0; } }
+  @keyframes a-md-h { from { transform: scale(0.48); } }
+  .a-markdown-editor .h { transform-box: fill-box; transform-origin: 0 80%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-markdown-editor .h { animation: a-md-h 0.5s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+    .art.playing .a-markdown-editor circle { animation: a-md 0.4s 0.4s ease-out backwards; }
+  }
+</style>

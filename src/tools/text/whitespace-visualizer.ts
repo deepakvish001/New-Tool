@@ -7,7 +7,7 @@ import { joinerNeeded } from './_text';
 injectCss(
   'ws-vis',
   `
-.wv{font-family:var(--mono);font-size:.88rem;line-height:1.7;white-space:pre-wrap;word-break:break-all;max-height:460px;overflow:auto;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.wv{font-family:var(--mono);font-size:.92rem;line-height:1.7;white-space:pre-wrap;word-break:break-all;max-height:460px;overflow:auto;padding:12px 14px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card)}
 .wv .sp{color:color-mix(in srgb,var(--text-3) 70%,transparent)}
 .wv .tb{color:var(--info)}
 .wv .nl{color:color-mix(in srgb,var(--text-3) 70%,transparent)}
@@ -15,7 +15,7 @@ injectCss(
 .wv .odd{background:color-mix(in srgb,var(--warning) 28%,transparent);color:var(--warning);border-radius:3px;font-size:.72rem;padding:0 3px;margin:0 1px;font-weight:700}
 .wv .zw{background:color-mix(in srgb,var(--danger) 22%,transparent);color:var(--danger);border-radius:3px;font-size:.7rem;padding:0 3px;margin:0 1px;font-weight:700}
 .wv .trail{background:color-mix(in srgb,var(--danger) 16%,transparent)}
-.wv-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--text-3)}
+.wv-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:var(--text-3)}
 .wv-legend code{font-family:var(--mono);color:var(--text-2)}
 `,
 );

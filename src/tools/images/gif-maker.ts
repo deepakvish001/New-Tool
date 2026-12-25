@@ -156,13 +156,13 @@ const mount: ToolMount = (root, ctx) => {
           'div',
           {
             draggable: 'true',
-            style: 'flex:0 0 120px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:grab',
+            style: 'flex:0 0 120px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:grab',
           },
           h(
             'div',
             { style: 'position:relative;aspect-ratio:1;background:var(--checker);border-radius:8px;overflow:hidden;display:grid;place-items:center' },
             h('img', { src: f.url, alt: '', style: 'width:100%;height:100%;object-fit:contain', draggable: 'false' }),
-            h('span', { style: 'position:absolute;top:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font:600 11px system-ui;padding:2px 6px;border-radius:999px' }, String(i + 1)),
+            h('span', { style: 'position:absolute;top:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font:600 12.5px system-ui;padding:2px 6px;border-radius:999px' }, String(i + 1)),
           ),
           h('div', { style: 'display:flex;align-items:center;gap:4px' }, delayIn, h('span', { class: 'tk-hint' }, 'ms')),
           h(

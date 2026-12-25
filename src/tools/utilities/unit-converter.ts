@@ -10,20 +10,20 @@ injectStyle(
   `
 .ub-uc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
 @media (max-width:700px){.ub-uc{grid-template-columns:minmax(0,1fr)}.ub-uc .ub-swap{justify-self:center;transform:rotate(90deg)}}
-.ub-ucbox{display:flex;flex-direction:column;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.ub-ucbox{display:flex;flex-direction:column;gap:8px;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px}
 .ub-ucbox input.ub-val{all:unset;font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text);width:100%;min-width:0}
-.ub-ucbox input.ub-val:focus{color:var(--accent)}
+.ub-ucbox input.ub-val:focus{color:var(--ink)}
 .ub-formula{font-size:.9rem;color:var(--text-2);display:flex;flex-wrap:wrap;gap:6px 18px}
 .ub-formula b{color:var(--text)}
 .ub-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ub-chip{border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;cursor:pointer}
-.ub-chip:hover{border-color:var(--accent);color:var(--accent)}
+.ub-chip{border:1.5px solid transparent;background:var(--card);color:var(--text-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:.9rem;cursor:pointer}
+.ub-chip:hover{border-color:var(--cat);color:var(--ink)}
 .ub-allu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.ub-allu button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
-.ub-allu button:hover{border-color:var(--accent)}
-.ub-allu button[aria-current='true']{border-color:var(--accent);background:var(--accent-soft)}
+.ub-allu button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:1.5px solid transparent;border-radius:10px;background:var(--card)}
+.ub-allu button:hover{border-color:var(--cat)}
+.ub-allu button[aria-current='true']{border-color:var(--cat);background:var(--accent-soft)}
 .ub-allu .v{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.ub-allu .l{font-size:.76rem;color:var(--text-3)}
+.ub-allu .l{font-size:.86rem;color:var(--text-3)}
 `,
 );
 
@@ -175,7 +175,7 @@ const mount: ToolMount = (root) => {
 
   // Quick parser: "5 ft to cm", "100 km/h in mph", "72°F to C"
   const quick = input({ placeholder: 'Quick convert: try "5 ft to cm", "100 km/h in mph" or "72 F to C"', attrs: { 'aria-label': 'Quick convert' } });
-  const quickOut = h('div', { class: 'tk-hint', style: 'min-height:1.2em' });
+  const quickOut = h('div', { class: 'tk-hint' });
   function parseQuick(s: string) {
     const m = /^\s*(-?[\d.,_]+(?:e[-+]?\d+)?)\s*(.+?)\s+(?:to|in|into|as|=|->|→)\s+(.+?)\s*$/i.exec(s);
     if (!m) return null;

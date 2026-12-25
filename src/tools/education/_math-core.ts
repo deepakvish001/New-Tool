@@ -253,7 +253,7 @@ export function steps(list: Step[], title = 'Step by step'): HTMLElement {
         h(
           'li',
           { style: 'display:flex;gap:12px;align-items:flex-start' },
-          h('span', { style: 'flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;display:grid;place-items:center' }, String(i + 1)),
+          h('span', { style: 'flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--ink);font-size:13.5px;font-weight:600;display:grid;place-items:center' }, String(i + 1)),
           h(
             'div',
             { style: 'min-width:0;flex:1;display:flex;flex-direction:column;gap:4px' },
@@ -268,7 +268,7 @@ export function steps(list: Step[], title = 'Step by step'): HTMLElement {
 export const mathLine = (s: string) =>
   h('div', { style: 'font-family:var(--mono);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6' }, s);
 export const pre = (s: string, size = 16) =>
-  h('pre', { style: `font-family:var(--mono);font-size:${size}px;line-height:1.45;margin:0;padding:16px;overflow:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text)` }, s);
+  h('pre', { style: `font-family:var(--mono);font-size:${size}px;line-height:1.45;margin:0;padding:16px;overflow:auto;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius-sm);color:var(--text)` }, s);
 export const wrap = (...c: Child[]) => col(...c);
 
 // ---------------------------------------------------------------- bar chart
@@ -295,7 +295,7 @@ export function barChart(bars: { label: string; value: number; on?: boolean }[],
 }
 
 // ---------------------------------------------------------------- interactive plot
-export const PLOT_COLORS = ['#6d5efc', '#e5484d', '#0d9f6e', '#e08700', '#0091c7', '#c026a8', '#7a8b00', '#8d5a3b'];
+export const PLOT_COLORS = ['#3d7ae5', '#e5484d', '#0d9f6e', '#e08700', '#0091c7', '#c026a8', '#7a8b00', '#8d5a3b'];
 export interface Curve {
   fn: (x: number) => number;
   color?: string;

@@ -125,7 +125,7 @@ const resistorCode: ToolMount = (root) => {
     const e = (t <= 2 ? [E24, E96] : t <= 5 ? [E24] : [E12]).find((x) => value > 0 && Math.abs(nearest(value, x).best / value - 1) < 1e-3);
     setChildren(
       out,
-      h('div', { style: 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:18px' }, drawResistor(b)),
+      h('div', { style: 'background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:18px' }, drawResistor(b)),
       statGrid([
         { label: 'Resistance', value: `${eng(value, 'Ω')} ±${t}%`, big: true },
         { label: 'Lowest value', value: eng(value * (1 - t / 100), 'Ω', 5) },
@@ -178,7 +178,8 @@ const resistorCode: ToolMount = (root) => {
         list.map((c) =>
           h('button', {
             type: 'button', title: `${COLORS[c][0]} (${text(c)})`, 'aria-label': `${COLORS[c][0]} ${text(c)}`, 'aria-pressed': String(c === b),
-            style: `width:26px;height:26px;border-radius:7px;cursor:pointer;background:${COLORS[c][1]};border:1px solid var(--border-strong);${c === b ? 'outline:2px solid var(--accent);outline-offset:2px;' : ''}`,
+            class: 'sci-band',
+            style: `width:26px;height:26px;border-radius:7px;cursor:pointer;background:${COLORS[c][1]};border:1px solid var(--border-strong);${c === b ? 'outline:2.5px solid var(--ink);outline-offset:2px;' : ''}`,
             dataset: { swatch: `${i}-${c}` },
             onClick: () => { bands[i] = c; render(); left.querySelector<HTMLElement>(`[data-swatch="${i}-${c}"]`)?.focus({ preventScroll: true }); },
           }),
@@ -350,7 +351,7 @@ const led = calcTool({
     const shown = Math.min(n, 4);
     const s = svg('svg', { viewBox: '0 0 560 130', role: 'img', 'aria-label': 'LED circuit diagram', style: 'width:100%;height:auto;display:block' });
     const line = (d: string) => svg('path', { d, style: 'fill:none;stroke:var(--text-2);stroke-width:2;stroke-linejoin:round' });
-    const label = (x: number, y: number, t: string) => svg('text', { x, y, 'text-anchor': 'middle', style: 'fill:var(--text-2);font-size:13px;font-family:var(--font);font-weight:600' }, t);
+    const label = (x: number, y: number, t: string) => svg('text', { x, y, 'text-anchor': 'middle', style: 'fill:var(--text-2);font-size:14px;font-family:var(--font);font-weight:600' }, t);
     s.append(line('M30 60 H90 l6 -12 12 24 12 -24 12 24 12 -24 12 24 6 -12 H190'), label(130, 34, eng(std, 'Ω')), svg('circle', { cx: 28, cy: 60, r: 5, style: 'fill:var(--danger)' }), label(30, 40, `+${fmt(Vs, 2)} V`));
     for (let i = 0; i < shown; i++) {
       const x = 190 + i * 74;
@@ -368,7 +369,7 @@ const led = calcTool({
         { label: 'Resistor power rating', value: rate ? `${rate === 0.125 ? '1/8' : rate === 0.25 ? '1/4' : rate === 0.5 ? '1/2' : rate} W or more` : 'Use an LED driver' },
         { label: 'Total supply current', value: eng(real * p, 'A') },
       ],
-      element: h('div', { style: 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px' }, s),
+      element: h('div', { style: 'background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px' }, s),
       note: `R = (supply − LEDs × forward voltage) ÷ current = (${fmt(Vs, 2)} − ${n} × ${fmt(Vf, 2)}) ÷ ${sig(I)}. Forward voltages are typical; use the datasheet value when you have it.${drop < 1 ? ' Less than 1 V is left for the resistor, so the current will vary a lot with small voltage changes.' : ''}`,
     };
   },

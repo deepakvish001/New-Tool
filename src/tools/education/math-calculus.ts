@@ -453,7 +453,7 @@ const derivative = calcTool({
       const [ymin, ymax] = autoY([f, d], -6, 6);
       const p = createPlot({ height: 320, label: 'Function and derivative', filename: 'derivative-graph' });
       p.set({ curves: [{ fn: f }, { fn: d, dash: [7, 5] }] }, { xmin: -6, xmax: 6, ymin, ymax });
-      graph = wrap(h('div', { class: 'tk-row' }, h('span', { style: `color:${PLOT_COLORS[0]};font-weight:600;font-size:13px` }, `f(${v})`), h('span', { style: `color:${PLOT_COLORS[1]};font-weight:600;font-size:13px` }, `f${mark[order]}(${v}) dashed`)), p.el);
+      graph = wrap(h('div', { class: 'tk-row' }, h('span', { style: `color:${PLOT_COLORS[0]};font-weight:600;font-size:14px` }, `f(${v})`), h('span', { style: `color:${PLOT_COLORS[1]};font-weight:600;font-size:14px` }, `f${mark[order]}(${v}) dashed`)), p.el);
     }
     const st: Step[] = [['Read the function as', `f(${v}) = ${show(src)}`], ...log.map((l): Step => [l.rule, `d/d${v} [${l.from}] = ${l.to}`])];
     for (let i = 2; i <= order; i++) st.push([`Differentiate again to get the ${['', '', 'second', 'third', 'fourth'][i]} derivative`, `f${mark[i]}(${v}) = ${show(chain[i])}`]);

@@ -9,19 +9,19 @@ import { PDF_ACCEPT, resultPanel, showError, plural, parsePages, injectCss } fro
 
 const CSS = `
 .pdfx-mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.pdfx-mcard{position:relative;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,box-shadow .15s,opacity .15s}
+.pdfx-mcard{position:relative;border:1.5px solid transparent;border-radius:14px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,box-shadow .15s,opacity .15s}
 .pdfx-mcard:hover{border-color:var(--border-strong)}
 .pdfx-mcard.dragging{opacity:.35}
 .pdfx-mcard.drop-before{box-shadow:-5px 0 0 -1px var(--accent)}
 .pdfx-mcard.drop-after{box-shadow:5px 0 0 -1px var(--accent)}
 .pdfx-mcard .pdfx-ti{aspect-ratio:1;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;cursor:grab}
 .pdfx-mcard .pdfx-ti img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.18));pointer-events:none}
-.pdfx-mcard .pdfx-num{position:absolute;top:16px;left:16px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:.78rem;font-weight:700;display:grid;place-items:center}
-.pdfx-mcard .pdfx-mname{font-weight:600;font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pdfx-mcard .pdfx-mmeta{font-size:.75rem;color:var(--text-3)}
+.pdfx-mcard .pdfx-num{position:absolute;top:16px;left:16px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--pick);color:var(--pick-ink);font-size:.86rem;font-weight:700;display:grid;place-items:center}
+.pdfx-mcard .pdfx-mname{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfx-mcard .pdfx-mmeta{font-size:.86rem;color:var(--text-3)}
 .pdfx-mcard .pdfx-mbar{display:flex;gap:2px;justify-content:flex-end}
-.pdfx-mcard .tk-input{height:32px;font-size:.82rem}
-.pdfx-mcard .pdfx-merr{font-size:.74rem;color:var(--danger)}
+.pdfx-mcard .tk-input{height:32px;font-size:.9rem}
+.pdfx-mcard .pdfx-merr{font-size:.86rem;color:var(--danger)}
 `;
 
 interface Item {

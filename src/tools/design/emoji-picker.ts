@@ -64,11 +64,11 @@ const mount: ToolMount = (root) => {
 .em-tone{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .em-tone[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(--surface)}
 .em-scroll{max-height:560px;overflow-y:auto;padding-right:4px;scroll-behavior:smooth}
-.em-sec h3{position:sticky;top:0;z-index:1;margin:0;padding:8px 2px;font-size:.78rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;background:var(--surface)}
+.em-sec h3{position:sticky;top:0;z-index:1;margin:0;padding:8px 2px;font-size:.78rem;font-weight:700;color:var(--text-3);letter-spacing:.06em;background:var(--surface)}
 .em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:2px;margin-bottom:10px}
 .em-btn{height:46px;border-radius:10px;border:0;background:transparent;font-size:1.75rem;line-height:1;cursor:pointer;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;transition:transform .08s}
 .em-btn:hover,.em-btn:focus-visible{background:var(--surface-2);transform:scale(1.15);outline:none}
-.em-info{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.em-info{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent}
 .em-info .em-big{font-size:2.2rem;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 .em-info b{text-transform:capitalize}
 .em-info span{font-size:.76rem;color:var(--text-3);font-family:var(--mono)}`,

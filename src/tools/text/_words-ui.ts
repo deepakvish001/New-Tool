@@ -142,7 +142,7 @@ export function bar(label: string, share: number, value: string): HTMLElement {
     h(
       'div',
       { style: 'height:10px;border-radius:6px;background:var(--surface-3);overflow:hidden' },
-      h('div', { style: `height:100%;border-radius:6px;background:var(--accent);width:${Math.max(0, Math.min(100, share * 100)).toFixed(1)}%` }),
+      h('div', { style: `height:100%;border-radius:6px;background:var(--cat);width:${Math.max(0, Math.min(100, share * 100)).toFixed(1)}%` }),
     ),
     h('span', { style: 'color:var(--text-2);font-variant-numeric:tabular-nums' }, value),
   );

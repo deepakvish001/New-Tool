@@ -78,7 +78,7 @@ export class LevelMeter {
     this.bar = h('div');
     this.peakTick = h('i');
     this.label = h('span', { class: 'mx-sub', style: 'font-family:var(--mono);min-width:92px;text-align:right' }, '−∞ dB');
-    this.hist = h('canvas', { style: 'width:100%;height:64px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
+    this.hist = h('canvas', { style: 'width:100%;height:64px;display:block;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent' });
     this.el = h(
       'div',
       { class: 'tk-col', style: 'gap:8px' },
@@ -137,7 +137,7 @@ export class LevelMeter {
     if (c.height !== Math.round(r.height * dpr)) c.height = Math.round(r.height * dpr);
     const g = c.getContext('2d')!;
     g.clearRect(0, 0, c.width, c.height);
-    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#6d5efc';
+    g.fillStyle = getComputedStyle(document.getElementById('tool-root') ?? document.documentElement).getPropertyValue('--cat').trim() || '#6d5efc';
     const n = 300;
     const bw = c.width / n;
     const off = n - this.history.length;

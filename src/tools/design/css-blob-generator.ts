@@ -62,7 +62,7 @@ export default cssGenerator({
     { key: 'points', label: 'Complexity (points)', type: 'range', min: 3, max: 14, default: 7, showIf: (v) => v.mode === 'svg' },
     { key: 'size', label: 'Size', type: 'range', min: 80, max: 320, default: 260, unit: 'px' },
     { key: 'gradient', label: 'Gradient fill', type: 'checkbox', default: true },
-    { key: 'color1', label: 'Color', type: 'color', default: '#6d5efc' },
+    { key: 'color1', label: 'Color', type: 'color', default: '#0a7a5a' },
     { key: 'color2', label: 'Second color', type: 'color', default: '#ff7eb3', showIf: (v) => v.gradient },
     { key: 'animate', label: 'Morph animation', type: 'checkbox', default: false, showIf: (v) => v.mode === 'css' },
     { key: 'duration', label: 'Animation duration', type: 'range', min: 2, max: 20, default: 8, unit: 's', showIf: (v) => v.mode === 'css' && v.animate },

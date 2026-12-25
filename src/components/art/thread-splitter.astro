@@ -1,0 +1,15 @@
+---
+// One long post cut on the slant into three numbered parts.
+---
+<svg viewBox="0 0 320 180" class="a-thread-splitter">
+  <g class="p1"><path d="M12 8h242v39L12 58z" fill="var(--paper)" /><path d="M12 8h74v46.6L12 58z" fill="var(--cat)" /><path d="M105 17h128a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-128a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM105 33h88a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-88a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--mid)" /></g>
+  <g class="p2"><path d="M39 67l242-11v52L39 119z" fill="var(--paper)" /><path d="M39 67l74-3.4v52L39 119z" fill="var(--cat)" /><path d="M132 75h128a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-128a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM132 91h102a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-102a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--mid)" /></g>
+  <g class="p3"><path d="M66 128l242-11v55H66z" fill="var(--paper)" /><path d="M66 128l74-3.4V172H66z" fill="var(--cat)" /><path d="M159 133h128a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-128a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM159 149h66a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-66a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--mid)" /></g>
+  <g font-family="var(--display)" font-weight="700" font-size="33" fill="var(--paper)"><text class="p1" x="23" y="44">1/3</text><text class="p2" x="50" y="103">2/3</text><text class="p3" x="77" y="161">3/3</text></g>
+</svg>
+<style is:global>
+  .art.playing .a-thread-splitter :is(.p1, .p3) { animation: a-thread 0.7s 0.3s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+  .a-thread-splitter .p1 { --x: 27px; --y: 8px; }
+  .a-thread-splitter .p3 { --x: -27px; --y: -8px; }
+  @keyframes a-thread { from { transform: translate(var(--x), var(--y)); } }
+</style>

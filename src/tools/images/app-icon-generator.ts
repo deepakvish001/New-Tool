@@ -214,7 +214,7 @@ const mount: ToolMount = (root, ctx) => {
     style: 'display:flex;flex-wrap:wrap;gap:22px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#2b5876,#4e4376);align-items:flex-end',
   });
   const status = h('div', { class: 'tk-hint' });
-  const label = (t: string) => h('span', { style: 'color:#fff;font:500 11px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.4)' }, t);
+  const label = (t: string) => h('span', { style: 'color:#fff;font:500 12.5px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.4)' }, t);
   const tile = (c: HTMLCanvasElement, px: number, css: string, t: string) => {
     c.style.width = px + 'px';
     c.style.height = px + 'px';

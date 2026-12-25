@@ -8,9 +8,9 @@ const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'twcolors',
     css: `.tw-grid{display:grid;grid-template-columns:90px repeat(11,minmax(0,1fr));gap:4px;align-items:center}
-.tw-head{font-size:.7rem;font-weight:700;color:var(--text-3);text-align:center}
-.tw-name{font-size:.8rem;font-weight:650;color:var(--text-2);text-transform:capitalize}
-.tw-sw{height:44px;border-radius:8px;border:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font:inherit;font-size:.62rem;font-family:var(--mono);color:transparent;transition:transform .1s}
+.tw-head{font-size:.86rem;font-weight:700;color:var(--text-3);text-align:center}
+.tw-name{font-size:.9rem;font-weight:650;color:var(--text-2);text-transform:capitalize}
+.tw-sw{height:44px;border-radius:8px;border:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font:inherit;font-size:.8rem;font-family:var(--mono);color:transparent;transition:transform .1s}
 .tw-sw:hover,.tw-sw:focus-visible{transform:scale(1.12);z-index:2;color:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25);outline:none}
 .tw-wrap{overflow-x:auto}
 .tw-wrap .tw-grid{min-width:760px}`,

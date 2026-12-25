@@ -40,9 +40,9 @@ const mount: ToolMount = (root) => {
     id: 'bezier',
     css: `.bz-svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .bz-h{cursor:grab}
-.bz-track{position:relative;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+.bz-track{position:relative;height:44px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent;overflow:hidden}
 .bz-ball{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:8px}
-.bz-lab{font-size:.75rem;color:var(--text-3);font-weight:600;margin-bottom:4px}`,
+.bz-lab{font-size:.86rem;color:var(--text-3);font-weight:600;margin-bottom:4px}`,
   });
   let b: B = [0.25, 0.1, 0.25, 1];
   const svg = s('svg', { viewBox: `0 0 ${VW} ${VH}`, class: 'bz-svg', role: 'img', 'aria-label': 'Easing curve editor' }) as SVGSVGElement;

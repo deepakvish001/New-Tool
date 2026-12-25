@@ -1,27 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
 import Icon from '../components/Icon.astro';
+import '../styles/prose.css';
 import { SITE } from '../site.config';
 import { TOOLS, CATEGORIES } from '../tools/registry';
+import { GUIDES } from '../content/guides';
+import { HI } from '../i18n/hi';
+import { crumbsLd } from '../lib/seo';
+
+const n = (x: number) => x.toLocaleString('en-US');
+const facts = [
+  { big: n(TOOLS.length), name: 'free tools', icon: 'layout-grid', c: 'images', href: '/all-tools/' },
+  { big: n(CATEGORIES.length), name: 'categories', icon: 'folder-open', c: 'utilities', href: '/all-tools/' },
+  { big: n(Object.keys(HI).length), name: 'tools in Hindi', icon: 'languages', c: 'india', href: '/hi/' },
+  { big: n(GUIDES.length), name: 'step by step guides', icon: 'book-open', c: 'education', href: '/guides/' },
+];
+const way = [
+  { icon: 'file-input', c: 'images', h: 'You open a file', p: 'Your browser gives it to the page you are looking at. Nothing is sent.' },
+  { icon: 'cpu', c: 'documents', h: 'Your device does the work', p: 'The tool is a small program inside the page. It uses the processor of your own phone or computer.' },
+  { icon: 'download', c: 'pdf', h: 'You save the result', p: 'The new file goes from the page straight to your downloads.' },
+  { icon: 'x', c: 'security', h: 'You close the tab', p: 'The page forgets the file. There is no copy to delete, because none was made anywhere else.' },
+];
+const install = [
+  { icon: 'smartphone', c: 'text', h: 'Android', steps: ['Open this site in Chrome.', 'Tap the three dots at the top right.', 'Tap Add to Home screen, then Install.'], after: `Share a photo or a PDF from any app and choose ${SITE.name}.` },
+  { icon: 'tablet-smartphone', c: 'design', h: 'iPhone and iPad', steps: ['Open this site in Safari.', 'Tap the Share button.', 'Tap Add to Home Screen, then Add.'], after: 'It opens full screen, like any other app.' },
+  { icon: 'laptop', c: 'files', h: 'Computer', steps: ['Open this site in Chrome or Edge.', 'Click the install icon at the right end of the address bar.', 'In Safari on a Mac, use File, then Add to Dock.'], after: 'In Chrome and Edge you can also open photos and PDFs with it from your folders.' },
+];
+const keys = [
+  { k: ['/'], or: ['Ctrl', 'K'], what: 'Search all tools from any page' },
+  { k: ['↑'], or: ['↓'], what: 'Move through the results' },
+  { k: ['Enter'], what: 'Open the chosen tool' },
+  { k: ['Esc'], what: 'Close the search or the menu' },
+  { k: ['Ctrl', 'V'], what: 'Paste a file or a picture into the open tool' },
+];
 ---
-<Base title="About" description={`${SITE.name} is a free collection of ${TOOLS.length}+ browser-based tools.`}>
-  <div class="container-narrow prose">
-    <div class="page-head">
-      <div class="ph-icon"><Icon name="info" /></div>
-      <div><h1>About {SITE.name}</h1><p class="ph-desc">{TOOLS.length} free tools in {CATEGORIES.length} categories, all running in your browser.</p></div>
+<Base activeNav="about" title="About" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['About', '/about/']])} description={`${SITE.name} is a free collection of ${TOOLS.length}+ browser-based tools.`}>
+  <header class="guide-hero" data-c="ai">
+    <div class="guide-hero-text">
+      <h1>About {SITE.name}</h1>
+      <p class="guide-intro">{SITE.name} puts the small tools people need every day in one place: bring a photo down to 50 KB, join PDFs, work out GST, make a QR code, tidy some JSON, cut a song. You do not install anything, sign up or upload your files.</p>
+      <div class="chips"><button class="btn btn-primary" type="button" data-open-search><Icon name="search" /> Search tools</button><a class="btn" href="/all-tools/">All tools A to Z</a></div>
     </div>
-    <p>{SITE.name} brings the small tools you need every day into one fast, private place: compress an image, merge PDFs, format JSON, convert units, make a QR code, calculate GST or trim an audio clip, without installing software or uploading files.</p>
-    <h2>Principles</h2>
-    <ul>
-      <li><strong>Private by design.</strong> Processing happens on your device.</li>
-      <li><strong>Free and unlimited.</strong> No sign-up, quotas or watermarks.</li>
-      <li><strong>Fast.</strong> Results appear as you type; there is no upload step.</li>
-      <li><strong>Works everywhere.</strong> Phones, tablets and computers, online or offline.</li>
-    </ul>
-    <h2>Keyboard shortcuts</h2>
-    <ul>
-      <li><kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: search all tools</li>
-      <li><kbd>Ctrl</kbd> + <kbd>V</kbd>: paste a file or image into the open tool</li>
-    </ul>
-  </div>
+    <Art slug="device-only" />
+  </header>
+
+  <div class="facts">{facts.map((f) => <a href={f.href} data-c={f.c}><Icon name={f.icon} /><strong>{f.big}</strong><span>{f.name}</span></a>)}</div>
+
+  <section class="section">
+    <div class="section-head"><h2>What happens to your file</h2></div>
+    <ol class="way">{way.map((w) => <li data-c={w.c}><span class="tile tile-lg"><Icon name={w.icon} /></span><h3>{w.h}</h3><p>{w.p}</p></li>)}</ol>
+    <div class="note-band" data-c="ai"><Icon name="wifi-off" /><p><strong>You can check it yourself.</strong> Open a tool, turn off your internet and use it. It still works, because the work was never done anywhere else.</p></div>
+    <p class="aside-note">A few tools need to fetch something of their own first, such as an AI model, a video encoder or the letters of a language for reading text in pictures. They fetch it when you start them. Your file is never part of that. The <a href="/privacy/">privacy page</a> lists everything.</p>
+  </section>
+
+  <section class="section" id="install">
+    <div class="section-head"><h2>Install it as an app</h2><p>It takes very little space, and tools you have opened keep working offline.</p><button class="btn btn-primary" type="button" data-install hidden><Icon name="download" /> Install</button></div>
+    <div class="three">{install.map((i) => (
+      <div class="card" data-c={i.c}><span class="tile tile-lg"><Icon name={i.icon} /></span><h3>{i.h}</h3><ol>{i.steps.map((s) => <li>{s}</li>)}</ol><p>{i.after}</p></div>
+    ))}</div>
+  </section>
+
+  <section class="section two">
+    <div>
+      <h2>What it costs</h2>
+      <p>Nothing. Every tool is free and complete. There is no account, no daily limit and no watermark on what you download, and what you make is yours.</p>
+      <p>Check anything official, such as tax figures or the limits of a form, against the notice before you rely on it.</p>
+      <h2>Something missing?</h2>
+      <p>Tell us which job you were trying to do. Requests show us what to build next.</p>
+      <button class="btn" type="button" data-request-tool><Icon name="message-square-plus" /> Request a tool</button>
+    </div>
+    <div class="card keys" data-c="converters">
+      <h2>Keyboard</h2>
+      <dl>{keys.map((x) => <div><dt>{x.k.map((k, i) => <>{i > 0 && ' + '}<kbd>{k}</kbd></>)}{x.or && <> or {x.or.map((k, i) => <>{i > 0 && ' + '}<kbd>{k}</kbd></>)}</>}</dt><dd>{x.what}</dd></div>)}</dl>
+    </div>
+  </section>
 </Base>
+<script>
+  import { installButton } from '../scripts/install';
+  installButton();
+</script>

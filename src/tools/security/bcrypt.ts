@@ -202,7 +202,7 @@ const htpasswd: ToolMount = (root) => {
           panel({ title: '.htpasswd content', actions: [copyButton(() => outTa.value), downloadButton('Download', () => outTa.value, '.htpasswd')] }, outTa, msg),
           panel(
             'How to use it',
-            h('div', { class: 'tk-col', style: 'font-size:.88rem;color:var(--text-2)' },
+            h('div', { class: 'tk-col', style: 'font-size:.92rem;color:var(--text-2)' },
               h('div', null, 'Apache (.htaccess):'),
               codeBlock('AuthType Basic\nAuthName "Restricted"\nAuthUserFile /etc/apache2/.htpasswd\nRequire valid-user'),
               h('div', null, 'Nginx:'),

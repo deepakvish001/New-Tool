@@ -1,0 +1,48 @@
+---
+// An amount in Hindi words, as written on a cheque. Same words as the full tool.
+import { groupIndian, rupeesInWords } from '../../tools/india/_words';
+const start = '25750';
+---
+<div class="live lv-ru" data-live-rupees>
+  <h3 id="lv-ru-title">रकम को शब्दों में लिखें</h3>
+  <label class="lv-ru-in"><span aria-hidden="true">₹</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="16" value={groupIndian(start)} aria-labelledby="lv-ru-title" data-amount /></label>
+  <div class="lv-ru-cheque">
+    <span class="lv-ru-bank" aria-hidden="true"><i></i><i></i></span>
+    <p class="lv-ru-out" aria-live="polite" data-words>{rupeesInWords(start, { lang: 'hi' })}</p>
+    <svg viewBox="0 0 110 40" aria-hidden="true"><path d="M8 28C18 4 32-4 30 9S14 38 22 37 46 6 51 10 38 37 46 35 62 16 66 19 61 34 68 33 86 20 98 24" fill="none" stroke="var(--deep)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+  <div class="live-foot"><a href="/hi/tools/rupees-in-words/?set=amt%3A25750" data-more>चेक और बिल के लिए खोलें</a></div>
+</div>
+<style is:global>
+  .live .lv-ru-in { display: flex; align-items: center; gap: 8px; height: 62px; padding: 0 16px; border-radius: 17px; background: var(--surface); color: var(--text); font: 600 1.7rem/1 var(--display); }
+  .lv-ru-in:focus-within { outline: 3px solid var(--ink); }
+  .live.lv-ru .lv-ru-in input { min-height: 0; padding: 0; outline: 0; background: none; font: inherit; font-variant-numeric: tabular-nums; }
+  .lv-ru-cheque { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; padding: 16px 18px 12px; border-radius: 18px; background: var(--pale); color: #1c2a30; }
+  .lv-ru-bank { display: grid; gap: 6px; }
+  .lv-ru-bank i { width: 42%; height: 9px; border-radius: 9px; background: var(--cat); }
+  .lv-ru-bank i + i { width: 26%; height: 7px; background: var(--mid); }
+  .lv-ru-out { margin: 0; font: 600 1.6rem/1.75 var(--display); overflow-wrap: anywhere; background: linear-gradient(transparent calc(100% - 2px), var(--mid) 0) 0 0 / 100% 1.75em; }
+  .lv-ru-cheque svg { align-self: flex-end; width: 110px; height: 40px; }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  import { groupIndian, parseAmount, rupeesInWords, toWesternDigits } from '../../tools/india/_words';
+  whenNear('[data-live-rupees]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const amount = $<HTMLInputElement>('[data-amount]');
+    const out = $('[data-words]');
+    const run = () => {
+      const raw = toWesternDigits(amount.value).replace(/[,\s₹]/g, '');
+      const p = raw ? parseAmount(raw) : null;
+      out.textContent = !raw ? 'ऊपर रकम लिखें।' : !p || p.neg ? 'सिर्फ़ अंक लिखें, जैसे 25750 या 99.50।' : rupeesInWords(raw, { lang: 'hi' });
+      $<HTMLAnchorElement>('[data-more]').href = '/hi/tools/rupees-in-words/' + (p && !p.neg ? presetQuery({ amt: raw }) : '');
+    };
+    amount.addEventListener('input', run);
+    amount.addEventListener('blur', () => {
+      const raw = toWesternDigits(amount.value).replace(/[,\s₹]/g, '');
+      if (/^\d+$/.test(raw)) amount.value = groupIndian(raw);
+    });
+    run();
+  });
+</script>

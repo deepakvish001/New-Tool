@@ -5,9 +5,9 @@ import { h, stack, panel, input, select, segmented, textarea, notice, setChildre
 import { ensureStyles, injectStyle, copyRows } from './_dev';
 import * as IP from './_ip';
 
-const BIN_CSS = `.dv-bin{font-family:var(--mono);font-size:13px;line-height:1.8;overflow-x:auto;white-space:nowrap}
-.dv-bin .net{color:var(--accent);font-weight:600}.dv-bin .host{color:var(--text-3)}
-.dv-bin .lbl{display:inline-block;width:92px;color:var(--text-2);font-family:var(--font);font-size:12.5px}`;
+const BIN_CSS = `.dv-bin{font-family:var(--mono);font-size:14px;line-height:1.8;overflow-x:auto;white-space:nowrap}
+.dv-bin .net{color:var(--ink);font-weight:600}.dv-bin .host{color:var(--text-3)}
+.dv-bin .lbl{display:inline-block;width:92px;color:var(--text-2);font-family:var(--font);font-size:13.5px}`;
 
 function binLine(label: string, n: bigint, prefix: number): HTMLElement {
   const b = n.toString(2).padStart(32, '0');

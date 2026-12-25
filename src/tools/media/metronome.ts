@@ -218,7 +218,7 @@ const mount: ToolMount = (root, ctx) => {
 
   // ------------------------------------------------------------------ UI
   const bpmEl = numberInput({ value: s.bpm, min: 20, max: 300, step: 1, attrs: { 'aria-label': 'Tempo in BPM', style: 'font-size:3.4rem;font-weight:800;text-align:center;width:190px;height:78px;letter-spacing:-.03em' } });
-  const markEl = h('div', { style: 'font-weight:650;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:.8rem' });
+  const markEl = h('div', { style: 'font-weight:650;color:var(--ink);letter-spacing:.04em;font-size:.9rem' });
   const slider = h('input', { type: 'range', class: 'tk-range', min: 20, max: 300, step: 1, value: s.bpm, 'aria-label': 'Tempo', style: 'width:100%' });
   function setBpm(v: number, fromTrainer = false) {
     if (!Number.isFinite(v)) return;

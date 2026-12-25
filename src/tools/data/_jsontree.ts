@@ -6,7 +6,7 @@ import { pathKey, toJson } from './_json';
 injectCss(
   'dt-jtree',
   `
-.jt{font-family:var(--mono);font-size:.83rem;line-height:1.65;overflow:auto;max-height:620px;padding:8px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.jt{font-family:var(--mono);font-size:.9rem;line-height:1.65;overflow:auto;max-height:620px;padding:8px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .jt-line{display:flex;align-items:baseline;gap:4px;padding:0 6px;border-radius:5px;cursor:default;white-space:nowrap}
 .jt-line:hover{background:var(--surface-2)}
 .jt-line.sel{background:var(--accent-soft)}
@@ -24,7 +24,7 @@ injectCss(
 .jt-bool{color:#c2410c}
 [data-theme=dark] .jt-bool{color:#fb923c}
 .jt-null{color:var(--text-3);font-style:italic}
-.jt-meta{color:var(--text-3);font-size:.76rem}
+.jt-meta{color:var(--text-3);font-size:.86rem}
 .jt-children{padding-left:18px;border-left:1px dashed var(--border);margin-left:12px}
 .jt-more{margin:2px 0 2px 24px}
 .jt-val{overflow:hidden;text-overflow:ellipsis;max-width:70ch;display:inline-block;vertical-align:bottom}

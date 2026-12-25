@@ -29,7 +29,7 @@ const planetWeight = calcTool({
         { label: 'Your mass everywhere', value: `${fmt(massKg, 2)} kg`, hint: 'Mass does not change, only weight' },
       ],
       element: h('div', { style: 'display:flex;flex-direction:column;gap:9px' }, BODIES.map(([n, g, c]) =>
-        h('div', { style: 'display:grid;grid-template-columns:84px minmax(0,1fr) 104px;gap:10px;align-items:center;font-size:.86rem' },
+        h('div', { style: 'display:grid;grid-template-columns:84px minmax(0,1fr) 104px;gap:10px;align-items:center;font-size:.92rem' },
           h('span', { style: 'display:inline-flex;align-items:center;gap:7px;font-weight:600' }, h('span', { style: `width:11px;height:11px;border-radius:50%;background:${c}` }), n),
           h('div', { style: 'height:12px;border-radius:6px;background:var(--surface-3);overflow:hidden' }, h('div', { style: `height:100%;width:${Math.min(100, (100 * g) / G0 / max)}%;background:${c};border-radius:6px` })),
           h('span', { style: 'text-align:right;font-variant-numeric:tabular-nums' }, f(g)),
@@ -124,8 +124,8 @@ const constants: ToolMount = (root) => {
         ? l.map((c) =>
             h(
               'div',
-              { style: 'border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-width:0' },
-              h('div', { style: 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between' }, h('span', { style: 'font-weight:650;font-size:.9rem' }, c.name), h('span', { style: 'color:var(--accent);font-weight:700;font-style:italic;white-space:nowrap' }, c.symbol.split(/_(Cs|cd|.)/).map((t, i) => (i % 2 ? h('sub', null, t) : t)))),
+              { style: 'border:1.5px solid transparent;border-radius:var(--radius);padding:13px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-width:0' },
+              h('div', { style: 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between' }, h('span', { style: 'font-weight:650;font-size:.9rem' }, c.name), h('span', { style: 'color:var(--ink);font-weight:700;font-style:italic;white-space:nowrap' }, c.symbol.split(/_(Cs|cd|.)/).map((t, i) => (i % 2 ? h('sub', null, t) : t)))),
               h('div', { style: 'font-size:1.02rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere' }, `${group3(c.digits)}${c.truncated ? '…' : ''}${pow(c.exp)} `, h('span', { style: 'color:var(--text-2)' }, unitText(c.unit))),
               h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto' }, h('span', { class: 'tk-hint' }, c.unc ? `± ${group3(c.unc)}${pow(c.exp)}` : 'Exact value'), button('Copy', { size: 'sm', variant: 'ghost', icon: 'copy', title: `Copy ${plain(c)}`, onClick: async () => { await copyText(plain(c)); toast(`Copied ${plain(c)}`); } })),
             ),

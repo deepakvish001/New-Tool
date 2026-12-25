@@ -1,0 +1,35 @@
+---
+// One category on the home page. The layout comes from tools/drawers.ts, the styles from styles/home.css.
+import Art from './Art.astro';
+import Live from './Live.astro';
+import LinkRows from './LinkRows.astro';
+import PictureCard from './PictureCard.astro';
+import SectionHead from './SectionHead.astro';
+import { SHORT_NAMES, type Drawer } from '../tools/drawers';
+import { CATEGORY_MAP, TOOL_MAP, toolsIn } from '../tools/registry';
+interface Props {
+  drawer: Drawer;
+}
+const { drawer: d } = Astro.props;
+const cat = CATEGORY_MAP[d.id];
+const all = `All ${toolsIn(d.id).length}`;
+const room = { live: 2, flip: 2, wide: 1, lead: 5, band: 4, strip: 3, half: 1, shelf: 1 }[d.layout];
+const art = d.art.slice(0, room);
+const names = { ...SHORT_NAMES, ...Object.fromEntries(Object.entries(TOOL_MAP).filter(([, t]) => / to .+ Converter$/.test(t.name)).map(([s, t]) => [s, SHORT_NAMES[s] ?? t.name.replace(/ Converter$/, '')])) };
+---
+{d.layout === 'shelf' ? (
+  <section class="shelf-column" data-c={d.id} id={d.id}>
+    {d.live ? <Live name={d.live} /> : <a class="shelf-picture" href={`/tools/${art[0].slug}/`}><Art slug={art[0].slug} /><span class="caption"><strong>{TOOL_MAP[art[0].slug].name}</strong><small>{art[0].line}</small></span></a>}
+    <div class="shelf-head"><h2><a href={`/${d.id}/`}>{d.title}</a></h2><a class="btn btn-soft" href={`/${d.id}/`}>{all}<span class="sr-only"> {cat.name} tools</span></a><p>{d.line}</p></div>
+    <LinkRows slugs={d.links} names={names} />
+  </section>
+) : (
+  <section class:list={['cat-section', `lay-${d.layout}`, { three: d.layout === 'band' && art.length === 3 }]} data-c={d.id} id={d.id}>
+    <SectionHead title={d.title} line={d.line} icon={cat.icon} href={`/${d.id}/`} more={all} moreHidden={`${cat.name} tools`} />
+    <div class="cat-body">
+      {d.live && <Live name={d.live} />}
+      {art.map((a, i) => <PictureCard {...a} name={SHORT_NAMES[a.slug]} size={d.layout === 'lead' && i === 0 ? 'xl' : d.layout === 'half' ? 'wide' : undefined} />)}
+      <LinkRows slugs={d.links} names={names} />
+    </div>
+  </section>
+)}

@@ -10,12 +10,12 @@ injectCss(
   'json-tools',
   `
 .jd-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:560px}
-.jd-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:.83rem;align-items:baseline}
+.jd-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:.9rem;align-items:baseline}
 .jd-row:last-child{border-bottom:0}
-.jd-row code{font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-row .a{color:var(--danger);font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-row .b{color:var(--success);font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-head{font-weight:650;color:var(--text-3);font-size:.75rem;background:var(--surface-2);position:sticky;top:0}
+.jd-row code{font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-row .a{color:var(--danger);font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-row .b{color:var(--success);font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-head{font-weight:650;color:var(--text-3);font-size:.86rem;background:var(--surface-2);position:sticky;top:0}
 @media (max-width:700px){.jd-row{grid-template-columns:1fr}}
 `,
 );

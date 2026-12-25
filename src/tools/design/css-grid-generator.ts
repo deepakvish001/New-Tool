@@ -20,12 +20,12 @@ const ident = (s: string) => {
 const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'gridgen',
-    css: `.gg-grid{position:relative;display:grid;min-height:340px;padding:10px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);-webkit-user-select:none;user-select:none;touch-action:none}
-.gg-cell{border:1.5px dashed var(--border-strong);border-radius:8px;min-height:40px;cursor:crosshair;display:grid;place-items:center;color:var(--text-3);font-size:.72rem}
+    css: `.gg-grid{position:relative;display:grid;min-height:340px;padding:10px;border-radius:var(--radius);background:var(--surface-2);border:1.5px solid transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+.gg-cell{border:1.5px dashed var(--border-strong);border-radius:8px;min-height:40px;cursor:crosshair;display:grid;place-items:center;color:var(--text-3);font-size:.86rem}
 .gg-cell.sel{background:color-mix(in srgb,var(--accent) 25%,transparent);border-color:var(--accent)}
 .gg-area{border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem;pointer-events:none;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:4px;text-align:center;overflow:hidden}
 .gg-tracks{display:flex;flex-wrap:wrap;gap:6px}
-.gg-tracks .tk-input{width:86px;height:32px;font-size:.8rem}
+.gg-tracks .tk-input{width:86px;height:32px;font-size:.9rem}
 .gg-arealist{display:flex;flex-direction:column;gap:6px}
 .gg-arealist .tk-row{flex-wrap:nowrap}`,
   });

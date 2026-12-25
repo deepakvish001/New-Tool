@@ -593,7 +593,7 @@ export function sampleScreenshot(kind: 'desktop' | 'phone', dark = false): HTMLC
   const line = dark ? '#2a2f3a' : '#e6e8ef';
   const txt = dark ? '#e8eaf0' : '#1c1f2a';
   const sub = dark ? '#8b93a6' : '#8a90a2';
-  const acc = '#6d5efc';
+  const acc = '#0a7a5a';
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   const font = (s: number, wgt = 500) => `${wgt} ${s}px "Inter Variable", system-ui, sans-serif`;

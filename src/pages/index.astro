@@ -1,54 +1,76 @@
 ---
-import { TASKS } from '../content/tasks';
-import { GUIDES } from '../content/guides';
 import Base from '../layouts/Base.astro';
+import Mosaic from '../components/home/Mosaic.astro';
+import Art from '../components/Art.astro';
+import CategorySection from '../components/CategorySection.astro';
+import CategoryTile from '../components/CategoryTile.astro';
+import Faq from '../components/Faq.astro';
+import GuideRow from '../components/GuideRow.astro';
 import Icon from '../components/Icon.astro';
-import ToolCard from '../components/ToolCard.astro';
-import { TOOLS, TOOL_MAP, CATEGORY_MAP, toolsIn } from '../tools/registry';
+import KitCard from '../components/KitCard.astro';
+import QuickLink from '../components/QuickLink.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ToolRow from '../components/ToolRow.astro';
+import '../styles/home.css';
+import { GUIDES } from '../content/guides';
+import { TASKS } from '../content/tasks';
+import { CATEGORY_MAP, TOOLS, TOOL_MAP, categoryCounts } from '../tools/registry';
+import { DRAWERS, SHORT_NAMES } from '../tools/drawers';
 import { SECTIONS } from '../tools/sections';
+import type { CategoryId } from '../tools/types';
+import { faqLd } from '../lib/seo';
 import { SITE } from '../site.config';
 
 const total = TOOLS.length.toLocaleString('en-US');
-const pick = (slugs: string[]) => slugs.map((s) => TOOL_MAP[s]).filter(Boolean);
-const color = (slug: string) => CATEGORY_MAP[TOOL_MAP[slug].category].color;
+const counts = categoryCounts();
+const order = SECTIONS.flatMap((s) => s.cats);
+const have = (slug: string) => !!TOOL_MAP[slug];
 
-// Tiles around the search box. Each one is a real tool.
-const wall = pick([
-  'image-compress', 'pdf-merge', 'gst-calculator', 'ai-background-remover', 'video-to-gif', 'resume-builder',
-  'qr-generator', 'json-formatter', 'word-counter', 'color-tools', 'kg-to-lbs', 'bmr-calculator',
-  'password-generator', 'graphing-calculator', 'audio-trimmer', 'whatsapp-sticker-maker', 'pdf-sign', 'emi-calculator',
-]);
-const left = wall.filter((_, i) => i % 2 === 0);
-const right = wall.filter((_, i) => i % 2 === 1);
-const launcher = ['images', 'pdf', 'india', 'ai', 'documents', 'converters', 'utilities', 'education'] as const;
-
-const people = [
-  { id: 'everyone', name: 'Everyone', tools: pick(['image-compress', 'pdf-merge', 'qr-generator', 'pdf-compress', 'image-resize', 'images-to-pdf', 'unit-converter', 'password-generator']) },
-  { id: 'students', name: 'Students', tools: pick(['ssc-photo-signature-resizer', 'graphing-calculator', 'citation-generator', 'attendance-calculator', 'periodic-table', 'equation-solver', 'flashcards-maker', 'cgpa-to-percentage']) },
-  { id: 'office', name: 'Office', tools: pick(['pdf-editor', 'pdf-sign', 'resume-builder', 'docx-to-pdf', 'csv-studio', 'meeting-minutes-maker', 'timezone-converter', 'excel-to-csv']) },
-  { id: 'shops', name: 'Shop owners', tools: pick(['gst-invoice-generator', 'upi-qr-generator', 'gst-calculator', 'profit-margin', 'restaurant-menu-maker', 'barcode-generator', 'price-tag-maker', 'whatsapp-link-generator']) },
-  { id: 'creators', name: 'Creators', tools: pick(['ai-background-remover', 'youtube-thumbnail-image', 'video-to-gif', 'subtitle-editor', 'whatsapp-sticker-maker', 'fancy-text-generator', 'audio-trimmer', 'instagram-post-image']) },
-  { id: 'developers', name: 'Developers', tools: pick(['json-formatter', 'regex-tester', 'diff-checker', 'jwt-decoder', 'curl-converter', 'cron-helper', 'hash-generator', 'html-playground']) },
-];
-const link = (slug: string, label: string) => (TOOL_MAP[slug] ? { slug, label, icon: TOOL_MAP[slug].icon ?? 'circle' } : null);
-const india = [
-  link('ssc-photo-signature-resizer', 'SSC photo and signature'),
-  link('krutidev-to-unicode', 'Kruti Dev to Unicode'),
-  link('income-tax-calculator', 'Income tax, old vs new'),
-  link('land-area-converter-india', 'Bigha, gunta, marla, acre'),
-  link('upi-qr-generator', 'UPI payment QR'),
-  link('marriage-biodata-maker', 'Marriage biodata'),
-  link('gst-invoice-generator', 'GST invoice'),
-  link('rent-receipt-generator', 'Rent receipts for HRA'),
-].filter((x) => x !== null);
+const quick: [slug: string, name?: string][] = [['image-resizer-kb'], ['passport-photo-maker'], ['signature-resizer'], ['pdf-compress'], ['images-to-pdf'], ['document-scanner'], ['unit-converter'], ['age-calculator'], ['emi-calculator'], ['upi-qr-generator', 'UPI QR Code'], ['image-to-text', 'Image to Text'], ['ai-translator', 'Translate Offline']];
+// Ready-made task pages: the big figure, its unit, and what it is for.
+const limits = [
+  { task: 'image-resizer-kb/20kb', big: '20', unit: 'KB', name: 'Form photo', icon: 'user-round', c: 'images' },
+  { task: 'signature-resizer/10kb', big: '10', unit: 'KB', name: 'Signature', icon: 'signature', c: 'documents' },
+  { task: 'pdf-size-for-forms/200kb', big: '200', unit: 'KB', name: 'PDF for a portal', icon: 'file-text', c: 'pdf' },
+  { task: 'image-resize/35x45mm', big: '35 × 45', unit: 'mm', name: 'Passport photo', icon: 'scan-face', c: 'ai' },
+  { task: 'video-compress/16mb', big: '16', unit: 'MB', name: 'Video for chat', icon: 'clapperboard', c: 'media' },
+  { task: 'home-loan-emi/20-lakh', big: '₹20', unit: 'lakh', name: 'Home loan EMI', icon: 'house', c: 'utilities' },
+].filter((l) => TASKS.some((t) => `${t.tool}/${t.id}` === l.task));
 const kits = [
-  { slug: 'exam-form-kit', title: 'Exam form kit', text: 'Photo, signature and documents, each in the size your form asks for. One ZIP at the end.' },
-  { slug: 'shop-kit', title: 'Shop kit', text: 'Bills with UPI QR, udhaar khata, price tags and the day\'s total, kept on your phone.' },
-  { slug: 'job-application-kit', title: 'Job application kit', text: 'Resume, cover letter and certificates in one PDF, checked before you send it.' },
-].filter((k) => TOOL_MAP[k.slug]);
-// Ready-made jobs, a few from each tool.
-const quick = [...new Set(TASKS.map((t) => t.tool))].flatMap((tool) => TASKS.filter((t) => t.tool === tool).slice(0, 3)).slice(0, 18);
-const jsonLd = [{
+  { slug: 'exam-form-kit', title: 'Exam form kit', text: 'Photo, signature and documents, each in the size your form asks for.', parts: ['Photo', 'Signature', 'Documents', 'One ZIP at the end'] },
+  { slug: 'shop-kit', title: 'Shop kit', text: 'Counter work for a small shop, kept on your phone.', parts: ['Bills with UPI QR', 'Udhaar khata', 'Price tags', 'The day’s total'] },
+  { slug: 'job-application-kit', title: 'Job application kit', text: 'One PDF for the employer, checked before you send it.', parts: ['Resume', 'Cover letter', 'Certificates', 'One PDF'] },
+].filter((k) => have(k.slug));
+const people = [
+  { id: 'everyone', name: 'Everyone', lead: 'age-calculator', line: 'Years, months and days, to today or any date.', tools: ['image-compress', 'pdf-merge', 'video-compress', 'password-generator', 'percentage-calculator', 'images-to-pdf', 'image-resize', 'pdf-to-images', 'scientific-calculator-pro', 'voice-recorder', 'qr-generator', 'calendar-maker'] },
+  { id: 'students', name: 'Students', lead: 'flashcards-maker', line: 'Make a set, flip, and keep the ones you miss.', tools: ['ssc-photo-signature-resizer', 'cgpa-to-percentage', 'attendance-calculator', 'equation-solver', 'citation-generator', 'periodic-table', 'timetable-maker', 'sgpa-calculator', 'graphing-calculator', 'typing-speed-test', 'word-counter', 'ai-speech-to-text'] },
+  { id: 'office', name: 'Office', lead: 'pdf-sign', line: 'Draw or type your signature and place it.', tools: ['pdf-editor', 'docx-to-pdf', 'excel-to-csv', 'csv-studio', 'meeting-minutes-maker', 'timezone-converter', 'resume-builder', 'cover-letter-builder', 'pdf-protect', 'gantt-chart-maker', 'salary-in-hand-calculator', 'rent-receipt-generator'] },
+  { id: 'shops', name: 'Shop owners', lead: 'price-tag-maker', line: 'Tags with price and barcode, ready to print.', tools: ['gst-invoice-generator', 'upi-qr-generator', 'gst-calculator', 'profit-margin', 'restaurant-menu-maker', 'barcode-generator', 'whatsapp-link-generator', 'invoice-generator', 'break-even-calculator', 'poster-maker', 'gold-price-calculator', 'emi-calculator'] },
+  { id: 'creators', name: 'Creators', lead: 'image-filters', line: 'Film looks for a photo, side by side.', tools: ['youtube-thumbnail-image', 'subtitle-editor', 'video-to-gif', 'whatsapp-sticker-maker', 'fancy-text-generator', 'instagram-post-image', 'ai-background-remover', 'audio-trimmer', 'screen-recorder', 'palette-generator', 'hashtag-formatter', 'collage-maker'] },
+  { id: 'developers', name: 'Developers', lead: 'json-formatter', line: 'Paste it messy, read it tidy.', tools: ['jwt-decoder', 'regex-tester', 'diff-checker', 'curl-converter', 'cron-helper', 'hash-generator', 'html-playground', 'uuid-generator', 'csv-to-json', 'contrast-checker', 'favicon-generator', 'yaml-json'] },
+].filter((p) => have(p.lead));
+const lines: Record<CategoryId, string> = { india: 'GST, UPI, exam forms', utilities: 'Calculators, QR, timers', converters: 'Units, time, cooking', health: 'Fitness and food', education: 'Maths, science, marks', pdf: 'Merge, sign, shrink', images: 'Edit, crop, convert', media: 'Video and sound', documents: 'Resumes and biodata', files: 'Zip, compare, rename', business: 'Bills and margins', data: 'CSV, JSON and Excel', developer: 'Code and formats', design: 'Colours and CSS', ai: 'Runs on your device', text: 'Count, clean, style', social: 'Posts and captions', security: 'Passwords, privacy' };
+// Neighbours in the same layout stand side by side: two halves, three shelves.
+const rows = DRAWERS.reduce<(typeof DRAWERS)[]>((all, d) => {
+  const last = all.at(-1);
+  const max = { half: 2, shelf: 3 }[d.layout as string] ?? 1;
+  if (last && last[0].layout === d.layout && last.length < max) last.push(d);
+  else all.push([d]);
+  return all;
+}, []);
+// Heights on a computer and a phone, held for sections that are not drawn yet (measured).
+const HEIGHT: Partial<Record<CategoryId, [number, number]>> = { india: [547, 928], images: [685, 1011], pdf: [491, 688], documents: [426, 792], utilities: [547, 929], media: [366, 369], education: [525, 838], ai: [451, 367], developer: [722, 734], converters: [495, 624], data: [426, 792], health: [726, 731] };
+const held = (id: CategoryId) => { const [d, m] = HEIGHT[id] ?? [520, 800]; return `--hd:${d}px;--hm:${m}px`; };
+const leadGuide = GUIDES.find((g) => g.slug === 'passport-size-photo-at-home') ?? GUIDES[0];
+const guides = GUIDES.filter((g) => g !== leadGuide).slice(0, 6);
+const faq = [
+  { q: `Is ${SITE.name} free?`, a: 'Yes. Every tool is free, without an account and without a watermark.' },
+  { q: 'Are my files uploaded?', a: 'No. Photos, PDFs and text are opened by the page in your browser and worked on by your own phone or computer. A few tools download a helper such as an AI model first; your file is never part of that request.' },
+  { q: 'Does it work on a phone?', a: 'Yes. The tools work in the browser of phones, tablets and computers, and you can install the site as an app.' },
+  { q: 'Can I use it in Hindi?', a: 'Yes. More than 100 tools, the exam form kit and the shop kit among them, have a Hindi version. Use the हिन्दी link at the top.' },
+  { q: 'Can I use the results at work?', a: 'Yes. What you make with the tools is yours. Check anything official, such as tax figures or form limits, against the notice or with your accountant.' },
+];
+const jsonLd = [faqLd(faq), {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: SITE.name,
@@ -68,382 +90,87 @@ const jsonLd = [{
 }];
 ---
 <Base title={`${total} Free Online Tools: Photo, PDF, GST | ${SITE.name}`} rawTitle activeNav="home" alternate={{ en: '/', hi: '/hi/' }} jsonLd={jsonLd}>
-  <div class="container">
-    <section class="hero" data-hero>
-      {[left, right].map((side, s) => (
-        <div class={`wall ${s ? 'wall-r' : 'wall-l'}`}>
-          {side.map((t, i) => (
-            <a class="tile" href={`/tools/${t.slug}/`} style={`--cat:${CATEGORY_MAP[t.category].color};--i:${i}`} data-cat={t.category} title={t.name} aria-label={t.name}><Icon name={t.icon ?? 'circle'} /></a>
-          ))}
+  {/* Holds the room for "Pick up where you left off" before the first paint, so nothing moves later. */}
+  <script is:inline slot="head">
+    try { if (/\w/.test((localStorage.getItem('tn:favorites') || '') + (localStorage.getItem('tn:recent') || ''))) document.documentElement.dataset.own = ''; } catch (e) {}
+  </script>
+  <Mosaic total={total} />
+
+  <section class="mine" data-mine aria-label="Pick up where you left off">
+    <h2>Pick up where you left off</h2>
+    <div class="quick-links" data-mine-list></div>
+  </section>
+
+  <section class="quick-links at-top" aria-label="Quick actions">
+    {quick.filter(([s]) => have(s)).map(([slug, name]) => <QuickLink slug={slug} name={name} />)}
+  </section>
+
+  {limits.length > 0 && (
+    <section class="section cv" style="--hd:172px;--hm:421px">
+      <SectionHead title="The limit is already set" line="Forms and apps ask for exact sizes. Pick one and the tool opens with that number filled in." />
+      <div class="limits">
+        {limits.map((l) => <a class="limit-tile" href={`/tools/${l.task}/`} data-c={l.c}><strong><b>{l.big}</b> {l.unit}</strong><span>{l.name}</span><Icon name={l.icon} /></a>)}
+      </div>
+    </section>
+  )}
+
+  <section class="section cv" style="--hd:436px;--hm:1057px">
+    <SectionHead title="Finish the whole job" line="A kit does every step in one place and hands you the finished files." />
+    <div class="kits">{kits.map((k) => <KitCard {...k} />)}</div>
+  </section>
+
+  <section class="section cv" style="--hd:347px;--hm:562px">
+    <SectionHead title="Good places to start">
+      <div class="tabs" data-tabs>
+        <div class="tabs-row" role="tablist" aria-label="Tools by kind of work">
+          {people.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.name}</button>)}
         </div>
-      ))}
-      <div class="hero-main">
-        <h1>{total} small tools, one tidy place</h1>
-        <p class="lead">Type what you need, or drop a file. The work happens on your device, so nothing gets uploaded.</p>
-        <div class="finder" data-udrop>
-          <div class="finder-row">
-            <Icon name="search" />
-            <input type="search" data-find placeholder="merge pdf" aria-label="What do you need to do?" autocomplete="off" spellcheck="false" />
-            <button class="btn btn-primary" type="button" data-ud-pick><Icon name="upload" /> Open a file</button>
-          </div>
-          <div class="finder-out" data-ud-results aria-live="polite" hidden></div>
-          <input type="file" multiple hidden data-ud-input aria-label="Choose files" />
-        </div>
       </div>
-      <nav class="launcher" aria-label="Popular categories">
-        {launcher.map((id) => { const c = CATEGORY_MAP[id]; return <a href={`/${id}/`} style={`--cat:${c.color}`}><span class="tile"><Icon name={c.icon} /></span>{c.name}</a>; })}
-      </nav>
-    </section>
-
-    <section class="section" data-mine hidden>
-      <div class="section-head"><h2>Pick up where you left off</h2><a href="/favorites/">Favorites</a></div>
-      <div class="tool-grid" data-mine-grid></div>
-    </section>
-
-    {kits.length > 0 && (
-      <section class="section">
-        <div class="section-head"><div><h2>Finish the whole job</h2></div></div>
-        <div class="kits">
-          {kits.map((k) => { const t = TOOL_MAP[k.slug]; return (
-            <a class="kit" href={`/tools/${k.slug}/`} style={`--cat:${CATEGORY_MAP[t.category].color}`}>
-              <span class="tile"><Icon name={t.icon ?? 'circle'} /></span>
-              <h3>{k.title}</h3><p>{k.text}</p>
-            </a>
-          ); })}
-        </div>
-      </section>
-    )}
-
-    {quick.length > 0 && (
-      <section class="section cv">
-        <div class="section-head"><h2>Already set up for you</h2></div>
-        <div class="task-chips" style="justify-content:flex-start;margin-top:0">{quick.map((q) => <a class="chip" href={`/tools/${q.tool}/${q.id}/`}>{q.text.en.h1}</a>)}</div>
-      </section>
-    )}
-
-    <section class="section">
-      <div class="section-head"><h2>Good places to start</h2><a href="/all-tools/">See all {total}</a></div>
-      <div class="people" role="tablist" aria-label="Tools by kind of work">
-        {people.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.name}</button>)}
+    </SectionHead>
+    {people.map((p, i) => (
+      <div class="people" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>
+        <a class="lead-card" href={`/tools/${p.lead}/`} data-c={TOOL_MAP[p.lead].category}><Art slug={p.lead} /><span class="caption"><strong>{TOOL_MAP[p.lead].name}</strong><small>{p.line}</small></span></a>
+        <div class="people-list">{p.tools.filter(have).map((s) => <ToolRow tool={TOOL_MAP[s]} name={SHORT_NAMES[s]} line={CATEGORY_MAP[TOOL_MAP[s].category].name} />)}</div>
       </div>
-      {people.map((p, i) => (
-        <div class="tool-grid people-panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>{p.tools.map((t) => <ToolCard tool={t} />)}</div>
-      ))}
-    </section>
+    ))}
+  </section>
 
-    {GUIDES.length > 0 && (
-      <section class="section cv">
-        <div class="section-head"><h2>How to do it</h2><a href="/guides/">All guides</a></div>
-        <ul class="guide-list">{GUIDES.slice(0, 6).map((g) => <li><a href={`/guides/${g.slug}/`}><h3>{g.text.en.h1}</h3><p>{g.text.en.description}</p></a></li>)}</ul>
-      </section>
-    )}
+  <section class="section cv" style="--hd:458px;--hm:648px">
+    <SectionHead title={`All ${order.length} categories`} href="/all-tools/" more={`${total} tools A to Z`} />
+    <div class="cat-tiles">{order.map((id) => <CategoryTile id={id} count={counts[id]} line={lines[id]} />)}</div>
+  </section>
 
-    <section class="section">
-      <div class="section-head"><h2>Watch them work</h2></div>
-      <div class="demos">
-        <a class="demo d-photo" href="/tools/ai-background-remover/" style={`--cat:${color('ai-background-remover')}`} data-play>
-          <div class="stage" aria-hidden="true">
-            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
-              <g class="ph-bg"><rect width="320" height="200" fill="#ffd9a8"/><circle cx="252" cy="52" r="26" fill="#ff8a4c"/><path d="M0 150 70 88l52 44 58-62 140 96v34H0Z" fill="#3f9e8f"/><path d="M0 172l90-40 80 34 150-30v64H0Z" fill="#2b7a78"/></g>
-              <g><path d="M104 200c0-40 24-60 56-60s56 20 56 60Z" fill="#fff"/><path d="M146 122h28v26a14 14 0 0 1-28 0Z" fill="#c98a63"/><circle cx="160" cy="96" r="33" fill="#d99b73"/><path d="M125 98c-6-44 22-56 40-52 26 2 36 24 30 52-6-18-18-24-34-24-20 0-30 8-36 24Z" fill="#33231c"/></g>
-            </svg>
-            <span class="wipe"></span>
-          </div>
-          <h3>Cut out a photo</h3><p>AI removes the background without sending your picture anywhere.</p>
-        </a>
-        <a class="demo d-pdf" href="/tools/pdf-merge/" style={`--cat:${color('pdf-merge')}`} data-play>
-          <div class="stage" aria-hidden="true"><span class="sheet s1"><i></i><i></i><i></i></span><span class="sheet s2"><i></i><i></i><i></i></span><span class="sheet s3"><i></i><i></i><i></i></span></div>
-          <h3>Join PDFs</h3><p>Drag them into order and save one file.</p>
-        </a>
-        <a class="demo d-kb" href="/tools/image-compress/" style={`--cat:${color('image-compress')}`} data-play>
-          <div class="stage" aria-hidden="true"><span class="meter"><b></b></span><span class="kb"><em>4.2 MB</em><strong>380 KB</strong></span></div>
-          <h3>Shrink a photo</h3><p>Smaller file, with a side by side check of quality.</p>
-        </a>
-        <div class="demo d-conv" style={`--cat:${CATEGORY_MAP.converters.color}`}>
-          <div class="stage">
-            <label>kg<input type="number" value="60" min="0" step="any" inputmode="decimal" data-kg aria-label="Kilograms" /></label>
-            <span aria-hidden="true">=</span>
-            <label>lbs<input type="number" value="132.28" min="0" step="any" inputmode="decimal" data-lb aria-label="Pounds" /></label>
-          </div>
-          <h3><a href="/converters/">Convert anything</a></h3><p>This one is live. Change a number.</p>
-        </div>
-        <a class="demo d-doc" href="/tools/resume-builder/" style={`--cat:${CATEGORY_MAP.documents.color}`} data-play>
-          <div class="stage" aria-hidden="true"><span class="cv-sheet"><b></b><i style="--w:70%"></i><i style="--w:44%"></i><u></u><i style="--w:92%"></i><i style="--w:84%"></i><i style="--w:60%"></i><u></u><i style="--w:88%"></i><i style="--w:72%"></i></span></div>
-          <h3>Write a resume</h3><p>Fill in the blanks, pick a layout, download the PDF.</p>
-        </a>
+  {rows.map((r) =>
+    r.length > 1 ? (
+      <div class={`section cv ${r[0].layout === 'half' ? 'pair' : 'shelf'}`} style={held(r[0].id)}>{r.map((d) => <CategorySection drawer={d} />)}</div>
+    ) : (
+      <div class="section cv" style={held(r[0].id)}><CategorySection drawer={r[0]} /></div>
+    ),
+  )}
+
+  {leadGuide && (
+    <section class="section cv" style="--hd:378px;--hm:854px">
+      <SectionHead title="How to do it" href="/guides/" more="All guides" />
+      <div class="guides">
+        <a class="lead-card" href={`/guides/${leadGuide.slug}/`} data-c="images"><Art slug="passport-photo-maker" /><span class="caption"><strong>{leadGuide.text.en.h1}</strong><small>{leadGuide.text.en.description}</small></span></a>
+        <div class="guides-list">{guides.map((g) => <GuideRow guide={g} />)}</div>
       </div>
     </section>
+  )}
 
-    <section class="section">
-      <div class="section-head"><h2>Every category</h2></div>
-      <div class="directory">
-        {SECTIONS.map((s) => (
-          <div class="dir-group">
-            <h3>{s.name}</h3>
-            {s.cats.map((id) => {
-              const c = CATEGORY_MAP[id];
-              return (
-                <a class="dir-cat" href={`/${id}/`} style={`--cat:${c.color}`}>
-                  <span class="tile"><Icon name={c.icon} /></span>
-                  <span><strong>{c.name}</strong><small>{c.tagline}</small></span>
-                  <span class="count">{toolsIn(id).length}</span>
-                </a>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-    </section>
+  <section class="section trust cv" style="--hd:297px;--hm:395px">
+    <h2 class="sr-only">Why you can trust it</h2>
+    <div class="trust-point" data-c="ai"><Art slug="device-only" /><h3>Your files stay with you</h3><p>Tools read files inside the browser tab. Turn off your internet after a tool loads and it still works.</p></div>
+    <div class="trust-point" data-c="health"><Art slug="no-account" /><h3>Free, and no account</h3><p>There is nothing to sign up for and no watermark on what you download.</p></div>
+    <div class="trust-point" data-c="education"><Art slug="install-app" /><h3>Install it if you like</h3><p>Add {SITE.name} to your phone or desktop. Tools you have opened keep working offline. On Android you can then share a photo or PDF straight to it.</p><button class="btn btn-soft" type="button" data-install hidden><Icon name="download" /> Install</button></div>
+  </section>
 
-    <section class="section band">
-      <div>
-        <h2>Made with India in mind</h2>
-        <p>Exam form photos in the right pixels and KB, GST and income tax, land units by state, and typing in Indian languages.</p>
-        <a class="btn" href="/india/">See {toolsIn('india').length} India tools</a>
-      </div>
-      <div class="band-list">{india.map((t) => <a href={`/tools/${t.slug}/`} style={`--cat:${CATEGORY_MAP[TOOL_MAP[t.slug].category].color}`}><span class="tile tile-sm"><Icon name={t.icon} /></span>{t.label}</a>)}</div>
-    </section>
-
-    <section class="section promise">
-      <div><h3>Your files stay with you</h3><p>Tools read files inside the browser tab. Turn off your internet after a tool loads and it still works.</p></div>
-      <div><h3>Free, and no account</h3><p>There is nothing to sign up for, no daily limit, and no watermark on what you download.</p></div>
-      <div><h3>Install it if you like</h3><p>Add {SITE.name} to your phone or desktop. Tools you have opened keep working offline. On Android you can then share a photo or PDF straight to it.</p><button class="btn" type="button" data-install hidden style="margin-top:14px"><Icon name="download" /> Install</button></div>
-    </section>
-  </div>
+  <section class="section questions cv" style="--hd:302px;--hm:464px">
+    <div><h2>Questions</h2><p>Something missing? Tell us which tool you were looking for.</p><button class="btn" type="button" data-request-tool>Request a tool</button></div>
+    <Faq faq={faq} />
+  </section>
 </Base>
 
 <script>
-  import { loadIndex, search, toolCardHtml, resultRowHtml } from '../scripts/search';
-  import { getFavorites, getRecent, saveHandoff, takeHandoff } from '../lib/storage';
-  import { kindOf } from '../lib/kinds';
-  import { presetQuery } from '../lib/preset';
-  import { cancelMissed, missedSearch } from '../scripts/metrics';
-
-  // Only fetch the tool index right away when there is something to show from it.
-  const slugs = [...new Set([...getFavorites(), ...getRecent()])];
-  if (slugs.length) loadIndex().then((idx) => {
-    const tools = slugs.map((s) => idx.bySlug[s]).filter(Boolean).slice(0, 4);
-    if (!tools.length) return;
-    const sec = document.querySelector<HTMLElement>('[data-mine]')!;
-    sec.querySelector('[data-mine-grid]')!.innerHTML = tools.map((t) => toolCardHtml(t, idx.cats)).join('');
-    sec.hidden = false;
-  });
-
-  const box = document.querySelector<HTMLElement>('[data-udrop]')!;
-  const find = document.querySelector<HTMLInputElement>('[data-find]')!;
-  const input = document.querySelector<HTMLInputElement>('[data-ud-input]')!;
-  const results = document.querySelector<HTMLElement>('[data-ud-results]')!;
-  let pending: File[] = [];
-
-  function note(text: string) {
-    const p = document.createElement('p');
-    p.className = 'note';
-    p.textContent = text;
-    return p;
-  }
-
-  // Dim the tiles that have nothing to do with the current results.
-  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-  function light(cats: Set<string> | null) {
-    hero.classList.toggle('finding', !!cats);
-    hero.querySelectorAll<HTMLElement>('[data-cat]').forEach((t) => t.classList.toggle('on', !!cats?.has(t.dataset.cat!)));
-  }
-
-  async function runSearch() {
-    const q = find.value.trim();
-    pending = [];
-    if (!q) {
-      results.hidden = true;
-      light(null);
-      return;
-    }
-    const idx = await loadIndex();
-    if (find.value.trim() !== q) return;
-    const list = search(idx, q, 8);
-    const { understand } = await import('../lib/intent');
-    if (find.value.trim() !== q) return;
-    const jobs = understand(q).filter((j) => idx.bySlug[j.slug]).slice(0, 2);
-    const rows = list.filter((t) => !jobs.some((j) => j.slug === t.slug));
-    light(new Set([...jobs.map((j) => idx.bySlug[j.slug]), ...rows].map((t) => t.cat)));
-    results.hidden = false;
-    if (rows.length || jobs.length) {
-      results.innerHTML = rows.slice(0, 7).map((t) => resultRowHtml(t, idx.cats)).join('');
-      // "photo to 50 KB": a first row that opens the tool already set up.
-      results.prepend(
-        ...jobs.map((j) => {
-          const box = document.createElement('div');
-          box.innerHTML = resultRowHtml({ ...idx.bySlug[j.slug], name: 'x', desc: idx.bySlug[j.slug].name }, idx.cats);
-          const a = box.firstElementChild as HTMLAnchorElement;
-          a.classList.add('do-it');
-          a.href = `/tools/${j.slug}/${presetQuery(j.set)}`;
-          a.querySelector('.p-name')!.textContent = j.title;
-          return a;
-        }),
-      );
-    }
-    else {
-      const ask = document.createElement('button');
-      ask.type = 'button';
-      ask.className = 'tk-btn sm';
-      ask.dataset.requestTool = q;
-      ask.textContent = 'Request this tool';
-      const n = note(`Nothing matches "${q}". Try a shorter word, like "pdf" or "loan". `);
-      n.append(ask);
-      results.replaceChildren(n);
-    }
-    if (rows.length || jobs.length) cancelMissed();
-    else missedSearch(q, 'home');
-  }
-
-  async function show(files: File[]) {
-    if (!files.length) return;
-    const idx = await loadIndex();
-    pending = files;
-    find.value = '';
-    const kinds = new Set(files.flatMap(kindOf));
-    const primary = kindOf(files[0])[0];
-    const matches = idx.tools
-      .filter((t) => t.accepts.some((a) => kinds.has(a)))
-      .sort((a, b) => {
-        const pa = a.accepts.includes(primary) ? 0 : 1;
-        const pb = b.accepts.includes(primary) ? 0 : 1;
-        return pa - pb || (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name);
-      });
-    light(new Set(matches.map((t) => t.cat)));
-    const label = files.length === 1 ? files[0].name : `${files.length} files`;
-    results.hidden = false;
-    results.innerHTML = matches.slice(0, 40).map((t) => resultRowHtml(t, idx.cats)).join('');
-    results.prepend(note(matches.length ? `${label}: ${matches.length} tools can open this` : `${label}: no tool opens this file type yet`));
-  }
-
-  results.addEventListener('click', async (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.palette-item');
-    if (!a || !pending.length) return;
-    e.preventDefault();
-    await saveHandoff(pending);
-    location.href = a.getAttribute('href') + '?handoff=1';
-  });
-  find.addEventListener('input', runSearch);
-  find.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') results.querySelector<HTMLAnchorElement>('a.palette-item')?.click();
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      results.querySelector<HTMLAnchorElement>('a.palette-item')?.focus();
-    }
-  });
-  document.querySelector('[data-ud-pick]')!.addEventListener('click', () => input.click());
-  input.addEventListener('change', () => {
-    show([...(input.files ?? [])]);
-    input.value = '';
-  });
-  // The whole page accepts a dropped file.
-  document.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    box.classList.add('dragover');
-  });
-  document.addEventListener('dragleave', (e) => {
-    if (!e.relatedTarget) box.classList.remove('dragover');
-  });
-  document.addEventListener('drop', (e) => {
-    e.preventDefault();
-    box.classList.remove('dragover');
-    show([...(e.dataTransfer?.files ?? [])]);
-  });
-  document.addEventListener('paste', (e) => {
-    const files = [...(e.clipboardData?.files ?? [])];
-    if (files.length) show(files);
-  });
-
-  // Files shared from a phone app, or opened with the installed app
-  if (new URLSearchParams(location.search).has('shared')) {
-    history.replaceState(null, '', '/');
-    takeHandoff('shared').then((f) => f.length && show(f));
-  }
-  (window as any).launchQueue?.setConsumer(async (p: any) => {
-    if (p.files?.length) show(await Promise.all(p.files.map((f: any) => f.getFile())));
-  });
-
-  // Install button
-  const installBtn = document.querySelector<HTMLButtonElement>('[data-install]')!;
-  let prompt: any = null;
-  addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    prompt = e;
-    installBtn.hidden = false;
-  });
-  installBtn.addEventListener('click', async () => {
-    await prompt?.prompt();
-    installBtn.hidden = true;
-  });
-
-  // Example searches type themselves until the box is used.
-  const examples = ['merge pdf', 'photo to 50 KB', 'kg to lbs', '18% gst on 2500', 'photo ko 20 kb karo', '10 lakh loan 8.5% 20 saal', 'ssc photo'];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  find.addEventListener('focus', () => (loadIndex(), import('../lib/intent')), { once: true });
-  if (!still) {
-    let w = 0;
-    let n = examples[0].length;
-    let dir = -1;
-    let hold = 14;
-    const timer = setInterval(() => {
-      if (document.activeElement === find || find.value || document.hidden) return;
-      if (hold-- > 0) return;
-      n += dir;
-      if (n <= 0) {
-        dir = 1;
-        w++;
-        if (w > examples.length) {
-          clearInterval(timer);
-          find.placeholder = examples[0];
-          return;
-        }
-      }
-      const word = examples[w % examples.length];
-      if (dir === 1 && n >= word.length) {
-        dir = -1;
-        hold = 20;
-      }
-      find.placeholder = word.slice(0, Math.max(0, n)) || ' ';
-    }, 70);
-  }
-
-  // Tiles lean a little towards the pointer.
-  if (!still && matchMedia('(pointer: fine)').matches) {
-    let raf = 0;
-    hero.addEventListener('pointermove', (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        hero.style.setProperty('--px', String(e.clientX / innerWidth - 0.5));
-        hero.style.setProperty('--py', String(e.clientY / innerHeight - 0.5));
-      });
-    });
-  }
-
-  // Tabs
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.people [role=tab]')];
-  const choose = (tab: HTMLButtonElement) => {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
-    }
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => choose(t));
-    t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const next = tabs[(i + d + tabs.length) % tabs.length];
-      next.focus();
-      choose(next);
-    });
-  });
-
-  // Live converter card
-  const kg = document.querySelector<HTMLInputElement>('[data-kg]')!;
-  const lb = document.querySelector<HTMLInputElement>('[data-lb]')!;
-  const out = (v: number) => (Number.isFinite(v) ? String(Math.round(v * 100) / 100) : '');
-  kg.addEventListener('input', () => (lb.value = kg.value === '' ? '' : out(Number(kg.value) / 0.45359237)));
-  lb.addEventListener('input', () => (kg.value = lb.value === '' ? '' : out(Number(lb.value) * 0.45359237)));
+  import '../scripts/home';
 </script>

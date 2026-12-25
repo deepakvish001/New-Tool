@@ -7,7 +7,7 @@ injectStyle(
   `
 .ub-rows{display:flex;flex-direction:column;gap:6px}
 .ub-rowgrid{display:grid;gap:6px;align-items:center}
-.ub-rowgrid.head{font-size:.74rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.03em}
+.ub-rowgrid.head{font-size:.86rem;font-weight:600;color:var(--text-3);letter-spacing:.03em}
 .ub-rowgrid .tk-input,.ub-rowgrid .tk-select{height:34px;padding:0 8px}
 .ub-rowgrid .num{text-align:right}
 .ub-rowgrid .ub-cellv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;padding-right:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

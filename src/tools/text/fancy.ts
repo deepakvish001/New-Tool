@@ -14,8 +14,8 @@ injectCss(
 .ft-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .ft-bar .tk-tabs{border-bottom:0}
 .inv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.inv-sample{font-family:var(--mono);font-size:.8rem;color:var(--text-3)}
-.inv-sample mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+.inv-sample{font-family:var(--mono);font-size:.9rem;color:var(--text-3)}
+.inv-sample mark{background:var(--accent-soft);color:var(--ink);border-radius:3px;padding:0 2px}
 `,
 );
 
@@ -118,7 +118,7 @@ const invisible: ToolMount = (root) => {
   ta.addEventListener('input', debounce(detect, 150));
   root.append(
     stack(
-      panel({ title: 'Invisible & blank characters · click to copy', actions: [h('label', { class: 'tk-row', style: 'gap:6px;font-size:.82rem;color:var(--text-2)' }, 'Copies', count)] }, list),
+      panel({ title: 'Invisible & blank characters · click to copy', actions: [h('label', { class: 'tk-row', style: 'gap:6px;font-size:.9rem;color:var(--text-2)' }, 'Copies', count)] }, list),
       panel('Find hidden characters in text', ta, h('div', { style: 'margin-top:8px' }, report)),
       h('div', { class: 'tk-hint' }, 'Some apps strip or block certain blank characters; if one does not work, try another (Hangul Filler and Braille Blank work in most places).'),
     ),

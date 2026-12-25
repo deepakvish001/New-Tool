@@ -76,7 +76,7 @@ function fullSvg(v: OptionValues, w: number | string, hh: number | string): stri
 }
 
 const mount: ToolMount = (root) => {
-  ensureStyles({ id: 'pattern', css: `.pt-prev{display:grid;place-items:center;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);padding:14px;min-height:300px}.pt-prev img{max-width:100%;max-height:60vh;box-shadow:0 2px 12px rgba(0,0,0,.15);border-radius:4px}` });
+  ensureStyles({ id: 'pattern', css: `.pt-prev{display:grid;place-items:center;border-radius:var(--radius);border:0;background:var(--checker);padding:14px;min-height:300px}.pt-prev img{max-width:100%;max-height:60vh;box-shadow:0 2px 12px rgba(0,0,0,.15);border-radius:4px}` });
   const opts = renderOptions(
     [
       {
@@ -101,7 +101,7 @@ const mount: ToolMount = (root) => {
         ],
         default: 'dots',
       },
-      { key: 'fg', label: 'Pattern color', type: 'color', default: '#6d5efc' },
+      { key: 'fg', label: 'Pattern color', type: 'color', default: '#0a7a5a' },
       { key: 'bg', label: 'Background', type: 'color', default: '#f4f2ff', showIf: (v) => !v.transparent },
       { key: 'transparent', label: 'Transparent background', type: 'checkbox', default: false },
       { key: 'size', label: 'Tile size', type: 'range', min: 8, max: 160, default: 48, unit: 'px' },

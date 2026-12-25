@@ -1,0 +1,16 @@
+---
+// A length of film runs in and closes into a loop.
+---
+<svg viewBox="0 0 320 180" class="a-video-to-gif">
+  <path d="M9 126h204a9 9 0 0 1 9 9v28a9 9 0 0 1 -9 9h-204a9 9 0 0 1 -9 -9v-28a9 9 0 0 1 9 -9z" fill="var(--deep)" />
+  <path d="M14 135h28a6 6 0 0 1 6 6v16a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v-16a6 6 0 0 1 6 -6zM64 135h28a6 6 0 0 1 6 6v16a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v-16a6 6 0 0 1 6 -6zM114 135h28a6 6 0 0 1 6 6v16a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v-16a6 6 0 0 1 6 -6z" fill="var(--paper)" />
+  <g fill="var(--cat)"><circle cx="20" cy="154" r="8" /><circle cx="78" cy="144" r="8" /><circle cx="136" cy="154" r="8" /></g>
+  <g class="loop" fill="none"><circle cx="222" cy="90" r="59" stroke="var(--deep)" stroke-width="46" /><circle cx="222" cy="90" r="59" stroke="var(--paper)" stroke-width="28" stroke-dasharray="36 10.34" /><g fill="var(--cat)"><circle cx="273" cy="106" r="7" /><circle cx="250" cy="143" r="7" /><circle cx="202" cy="152" r="7" /><circle cx="169" cy="118" r="7" /><circle cx="171" cy="74" r="7" /><circle cx="194" cy="37" r="7" /><circle cx="242" cy="28" r="7" /><circle cx="275" cy="62" r="7" /></g></g>
+  <path d="M34 22l74 42-74 42z" fill="var(--cat)" />
+  <circle cx="222" cy="90" r="37" fill="var(--cat)" />
+  <text x="222" y="102" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="33" fill="var(--paper)">GIF</text>
+</svg>
+<style is:global>
+  .art.playing .a-video-to-gif .loop { transform-origin: 222px 90px; animation: a-gif 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes a-gif { 0% { transform: rotate(-240deg); } }
+</style>

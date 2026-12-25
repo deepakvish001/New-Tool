@@ -1,0 +1,10 @@
+---
+// A small pill link. Put several in <div class="chips">.
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  icon?: string;
+}
+const { href, icon } = Astro.props;
+---
+<a class="chip" href={href}>{icon && <Icon name={icon} />}<slot /></a>

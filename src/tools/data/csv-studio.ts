@@ -46,24 +46,24 @@ injectCss(
 .cs-filters{display:flex;flex-direction:column;gap:8px}
 .cs-filter{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(120px,1fr) minmax(120px,1.4fr) auto;gap:8px;align-items:center}
 @media (max-width:700px){.cs-filter{grid-template-columns:1fr 1fr}}
-.cs-status{display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--text-3);min-height:30px;flex-wrap:wrap}
-.cs-status .tk-input{height:30px;font-size:.82rem;flex:1;min-width:180px}
+.cs-status{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--text-3);min-height:30px;flex-wrap:wrap}
+.cs-status .tk-input{height:30px;font-size:.9rem;flex:1;min-width:180px}
 .cs-prof{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.cs-pcard{border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.cs-pcard{border:1.5px solid transparent;border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-width:0}
 .cs-pcard h4{margin:0;font-size:.92rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .cs-pcard h4 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.8rem}
+.cs-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.9rem}
 .cs-kv dt{color:var(--text-3)}
 .cs-kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs-top-vals{font-size:.78rem;display:flex;flex-direction:column;gap:3px}
+.cs-top-vals{font-size:.86rem;display:flex;flex-direction:column;gap:3px}
 .cs-top-vals div{display:grid;grid-template-columns:1fr auto;gap:8px}
 .cs-top-vals span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs-top-vals span:last-child{color:var(--text-3);font-variant-numeric:tabular-nums}
 .cs-chart-wrap{position:relative;height:440px}
 .cs-clean{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.cs-op{border:1px solid var(--border);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.cs-op{border:1.5px solid transparent;border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
 .cs-op h4{margin:0;font-size:.9rem}
-.cs-op p{margin:0;font-size:.8rem;color:var(--text-3)}
+.cs-op p{margin:0;font-size:.9rem;color:var(--text-3)}
 .cs-landing{display:grid;gap:14px}
 `,
 );
@@ -706,7 +706,7 @@ const mount: ToolMount = (root, ctx) => {
 };
 
 function icon16(name: string) {
-  return h('span', { style: 'display:inline-flex;color:var(--accent)' }, icon(name));
+  return h('span', { style: 'display:inline-flex;color:var(--ink)' }, icon(name));
 }
 function setChildrenOptions(sel: HTMLSelectElement, opts: { value: string; label: string }[]) {
   sel.replaceChildren(...opts.map((o) => h('option', { value: o.value }, o.label)));

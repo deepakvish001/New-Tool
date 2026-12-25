@@ -26,15 +26,15 @@ const mount: ToolMount = (root) => {
     css: `.cn-hero{border-radius:var(--radius-lg);padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;border:1px solid var(--border)}
 .cn-hero b{font-size:1.9rem;letter-spacing:-.02em;line-height:1.1;text-transform:capitalize}
 .cn-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.cn-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text)}
+.cn-item{display:flex;align-items:center;gap:10px;padding:8px;border:1.5px solid transparent;border-radius:12px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--text)}
 .cn-item:hover{border-color:var(--border-strong);background:var(--surface-2)}
 .cn-item i{width:40px;height:40px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 12%,transparent)}
 .cn-item div{min-width:0;display:flex;flex-direction:column}
-.cn-item b{font-size:.88rem;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cn-item span{font-family:var(--mono);font-size:.72rem;color:var(--text-3)}`,
+.cn-item b{font-size:.92rem;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-item span{font-family:var(--mono);font-size:.86rem;color:var(--text-3)}`,
   });
-  let color: RGBA = parseColor('#6d5efc')!;
-  const field = colorField({ value: '#6d5efc', onInput: (c) => ((color = { ...c, a: 1 }), picker.set(color), update()) });
+  let color: RGBA = parseColor('#0a7a5a')!;
+  const field = colorField({ value: '#0a7a5a', onInput: (c) => ((color = { ...c, a: 1 }), picker.set(color), update()) });
   const picker = colorPicker({ value: color, onInput: (c) => ((color = c), field.set(toHex(c)), update()), height: 170 });
   const hero = h('div', { class: 'cn-hero' });
   const matches = h('div', { class: 'cn-list' });
@@ -69,9 +69,9 @@ const mount: ToolMount = (root) => {
     hero.style.color = readableOn(color);
     setChildren(
       hero,
-      h('span', { style: 'font-size:.85rem;opacity:.8' }, exact ? 'This color is' : 'Closest name'),
+      h('span', { style: 'font-size:.9rem;opacity:.8' }, exact ? 'This color is' : 'Closest name'),
       h('b', null, best.n.name),
-      h('span', { style: 'font-family:var(--mono);font-size:.85rem;opacity:.85' }, `${hx} · ${fmtRgb(color)}${exact ? '' : ` · nearest is ${best.n.hex}`}`),
+      h('span', { style: 'font-family:var(--mono);font-size:.9rem;opacity:.85' }, `${hx} · ${fmtRgb(color)}${exact ? '' : ` · nearest is ${best.n.hex}`}`),
       h(
         'div',
         { class: 'tk-row', style: 'margin-top:8px' },

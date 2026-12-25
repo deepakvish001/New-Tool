@@ -85,7 +85,8 @@ export async function takeHandoff(key = 'pending'): Promise<File[]> {
     });
     db.close();
     if (!value || Date.now() - value.at > 5 * 60_000) return [];
-    return (value.files as Packed[]).map((f) => new File([f.data], f.name, { type: f.type, lastModified: f.lastModified }));
+    // The service worker of an earlier version stored the shared files as they are.
+    return (value.files as (Packed | File)[]).map((f) => (f instanceof File ? f : new File([f.data], f.name, { type: f.type, lastModified: f.lastModified })));
   } catch {
     return [];
   }

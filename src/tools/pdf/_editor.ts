@@ -104,48 +104,49 @@ export interface EditorApi {
 const CSS = `
 .pdfx-ed{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
 .pdfx-ed.nosb{grid-template-columns:minmax(0,1fr)}
-@media (max-width:860px){.pdfx-ed{grid-template-columns:minmax(0,1fr)}.pdfx-ed-side{display:none}}
+@media (max-width:860px){.pdfx-ed{grid-template-columns:minmax(0,1fr)}}
 .pdfx-ed-side{position:sticky;top:calc(var(--header-h) + 12px);max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
-.pdfx-ed-st{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:5px;cursor:pointer;position:relative}
-.pdfx-ed-st.cur{border-color:var(--accent);box-shadow:var(--ring)}
+.pdfx-ed-st{border:1.5px solid transparent;border-radius:10px;background:var(--card);padding:5px;cursor:pointer;position:relative}
+.pdfx-ed-st.cur{border-color:var(--cat);box-shadow:var(--ring)}
 .pdfx-ed-st .pdfx-ti{aspect-ratio:1;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
 .pdfx-ed-st .pdfx-ti img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
 .pdfx-ed-st .pdfx-ti .pdfx-blank{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.pdfx-ed-st .pdfx-stbar{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--text-2);padding-top:4px}
+.pdfx-ed-st .pdfx-stbar{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--text-2);padding-top:4px}
 .pdfx-ed-st .pdfx-stacts{display:flex;gap:2px}
-.pdfx-ed-st .pdfx-stacts button{width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;padding:0;font-size:12px}
+.pdfx-ed-st .pdfx-stacts button{width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;padding:0;font-size:13.5px}
 .pdfx-ed-st .pdfx-stacts button:hover{background:var(--surface-3);color:var(--text)}
-.pdfx-ed-bar{position:sticky;top:calc(var(--header-h) + 6px);z-index:20;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+@media (max-width:860px){.pdfx-ed-side{position:static;flex-direction:row;max-height:none;padding:0 0 4px}.pdfx-ed-st{flex:0 0 212px}.pdfx-ed-st .pdfx-ti{aspect-ratio:16/10}.pdfx-ed-st .pdfx-stacts button{width:36px;height:40px;font-size:16px}}
+.pdfx-ed-bar{position:sticky;top:calc(var(--header-h) + 6px);z-index:20;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1.5px solid transparent;border-radius:14px;padding:8px;box-shadow:var(--shadow)}
 .pdfx-ed-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.pdfx-ed-tools .pdfx-tool{height:36px;min-width:36px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.pdfx-ed-tools .pdfx-tool{height:36px;min-width:36px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}
 .pdfx-ed-tools .pdfx-tool:hover{background:var(--surface-2);color:var(--text)}
-.pdfx-ed-tools .pdfx-tool[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft-2)}
+.pdfx-ed-tools .pdfx-tool[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent-soft-2)}
 .pdfx-ed-tools .pdfx-sep{width:1px;height:24px;background:var(--border);margin:0 4px}
-.pdfx-ed-props{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.8rem;color:var(--text-2)}
-.pdfx-ed-props .tk-select{height:32px;width:auto;font-size:.82rem}
+.pdfx-ed-props{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem;color:var(--text-2)}
+.pdfx-ed-props .tk-select{height:32px;width:auto;font-size:.9rem}
 .pdfx-ed-props .tk-color .tk-input{height:32px}
 .pdfx-ed-props .tk-color .tk-input[type=text]{width:86px}
 .pdfx-ed-props .tk-range{width:90px;height:32px}
 .pdfx-ed-props label{display:inline-flex;align-items:center;gap:6px}
-.pdfx-ed-main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:16px 8px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;overflow:auto;max-height:calc(100vh - var(--header-h) - 150px);min-height:420px}
+.pdfx-ed-main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:16px 8px;background:var(--surface-2);border:1.5px solid transparent;border-radius:14px;overflow:auto;max-height:calc(100vh - var(--header-h) - 150px);min-height:420px}
 .pdfx-ed-page{position:relative;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);flex:0 0 auto}
 .pdfx-ed-page canvas{position:absolute;inset:0;width:100%;height:100%}
-.pdfx-ed-page .pdfx-ed-num{position:absolute;top:-1px;left:-46px;font-size:.72rem;color:var(--text-3)}
+.pdfx-ed-page .pdfx-ed-num{position:absolute;top:-1px;left:-46px;font-size:.86rem;color:var(--text-3)}
 .pdfx-ed-layer{position:absolute;inset:0;touch-action:none}
 .pdfx-ed-layer.creating{cursor:crosshair}
 .pdfx-ed-layer.texting{cursor:text}
 .pdfx-obj{position:absolute;box-sizing:border-box}
-.pdfx-obj.sel{outline:1.5px solid var(--accent);outline-offset:2px}
+.pdfx-obj.sel{outline:1.5px solid var(--cat);outline-offset:2px}
 .pdfx-obj.t{white-space:pre;line-height:1.2;cursor:move;min-width:4px}
-.pdfx-obj.t[contenteditable=plaintext-only],.pdfx-obj.t[contenteditable=true]{cursor:text;outline:1.5px dashed var(--accent)}
+.pdfx-obj.t[contenteditable=plaintext-only],.pdfx-obj.t[contenteditable=true]{cursor:text;outline:1.5px dashed var(--cat)}
 .pdfx-obj img,.pdfx-obj svg{width:100%;height:100%;display:block;pointer-events:none}
 .pdfx-obj.note{background:#fde047;border:1px solid #ca8a04;border-radius:4px;display:grid;place-items:center;color:#713f12;font-size:14px}
-.pdfx-h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--accent);border-radius:3px;z-index:5;touch-action:none}
+.pdfx-h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--cat);border-radius:3px;z-index:5;touch-action:none}
 .pdfx-h.nw{left:-8px;top:-8px;cursor:nwse-resize}.pdfx-h.ne{right:-8px;top:-8px;cursor:nesw-resize}.pdfx-h.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.pdfx-h.se{right:-8px;bottom:-8px;cursor:nwse-resize}
 .pdfx-h.p1,.pdfx-h.p2{border-radius:50%;cursor:move}
 .pdfx-ed-pop{position:absolute;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:6px;width:240px}
 .pdfx-ed-pop textarea{min-height:90px}
-.pdfx-ed-draft{position:absolute;border:1.5px dashed var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none}
+.pdfx-ed-draft{position:absolute;border:1.5px dashed var(--cat);background:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none}
 `;
 
 const FAMILY_CSS: Record<Family, string> = {

@@ -1,0 +1,71 @@
+---
+const text = 'The office opens at ten tomorrow. Please bring the signed form and two photos.';
+const words = text.split(' ').length;
+---
+<div class="live lv-ct" data-live-count>
+  <h3 id="lv-ct-title">Count your words</h3>
+  <textarea rows="3" aria-labelledby="lv-ct-title" data-text>{text}</textarea>
+  <div class="lv-ct-nums">
+    <p class="lv-ct-big"><output class="live-out" style="--n:2" data-words>{words}</output> <span data-unit>words</span></p>
+    <p><output data-chars>{text.length}</output> <span>characters</span></p>
+    <p><output data-time>{Math.round((words / 238) * 60)} sec</output> <span>to read</span></p>
+  </div>
+  <div class="live-foot"><a href="/tools/word-counter/" data-more>Open this text in the word counter</a></div>
+</div>
+<style is:global>
+  .live.lv-ct { container: lv-ct / inline-size; }
+  .live.lv-ct textarea { height: 88px; overflow-y: auto; overflow-wrap: anywhere; }
+  .lv-ct-nums { display: grid; grid-template: 1fr 1fr / minmax(0, 1.25fr) minmax(0, 1fr); gap: 2px 18px; margin-top: 14px; }
+  .lv-ct-nums p { margin: 0; min-width: 0; line-height: 1.2; font-size: 0.92rem; }
+  .lv-ct-nums p:nth-child(2) { align-self: end; }
+  .lv-ct-nums p:not(.lv-ct-big) output { display: block; font: 600 1.4rem/1.2 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lv-ct-big { grid-row: 1 / 3; }
+  .lv-ct-big .live-out { display: flex; align-items: center; height: 78px; white-space: nowrap; font-size: min(5.4rem, calc(54cqw / (var(--n) * 0.65))); margin-left: -0.04em; }
+  @container lv-ct (min-width: 600px) {
+    .lv-ct-nums { grid-template: auto / 1.6fr 1fr 1fr; align-items: end; }
+    .lv-ct-big { grid-row: auto; }
+  }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  whenNear('[data-live-count]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const text = $<HTMLTextAreaElement>('[data-text]');
+    // Vowel signs and joiners belong to their word, so नमस्ते is one word.
+    const WORD = /[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’-]*/gu;
+    const seg = 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    const num = (n: number) => n.toLocaleString('en-US');
+    let due = 0;
+    const run = () => {
+      due = 0;
+      const t = text.value;
+      const words = t.match(WORD)?.length ?? 0;
+      let chars = 0;
+      // Letters as people see them; a very long paste is counted by code point to stay quick.
+      if (seg && t.length < 200_000) for (const _ of seg.segment(t)) chars++;
+      else chars = [...t].length;
+      const min = words / 238;
+      const big = $('[data-words]');
+      big.textContent = num(words);
+      big.style.setProperty('--n', String(Math.max(2, num(words).length)));
+      $('[data-unit]').textContent = words === 1 ? 'word' : 'words';
+      $('[data-chars]').textContent = num(chars);
+      $('[data-time]').textContent = !words ? '0 sec' : min < 1 ? `${Math.max(1, Math.round(min * 60))} sec` : `${min.toLocaleString('en-US', { maximumFractionDigits: 1 })} min`;
+    };
+    text.addEventListener('input', () => (due ||= requestAnimationFrame(run)));
+    // The text goes along to the full tool on this device, the way a dropped file does.
+    $<HTMLAnchorElement>('[data-more]').addEventListener('click', async (e) => {
+      if (!text.value.trim() || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const to = (e.currentTarget as HTMLAnchorElement).href;
+      try {
+        const { saveHandoff } = await import('../../lib/storage');
+        await saveHandoff([new File([text.value], 'text.txt', { type: 'text/plain' })]);
+        location.href = to + '?handoff=1';
+      } catch {
+        location.href = to;
+      }
+    });
+    run();
+  });
+</script>

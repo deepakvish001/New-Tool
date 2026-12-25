@@ -164,7 +164,7 @@ const mount: ToolMount = (root, ctx) => {
   const audio = h('audio', { controls: true, style: 'width:100%' }) as HTMLAudioElement;
   const stats = statGrid();
   const errHost = h('div');
-  const coverBox = h('div', { style: 'width:180px;height:180px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);display:grid;place-items:center;overflow:hidden;color:var(--text-3);font-size:.85rem' });
+  const coverBox = h('div', { style: 'width:180px;height:180px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2);display:grid;place-items:center;overflow:hidden;color:var(--text-3);font-size:.9rem' });
 
   function showCover() {
     URL.revokeObjectURL(coverUrl);

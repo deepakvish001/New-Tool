@@ -1,15 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import QuickLink from '../components/QuickLink.astro';
+import '../styles/prose.css';
+const often = ['image-resizer-kb', 'image-compress', 'pdf-merge', 'gst-calculator', 'age-calculator', 'qr-generator'];
 ---
 <Base title="Page not found" noindex>
-  <div class="container-narrow" style="text-align:center;padding-top:40px">
-    <div class="ph-icon" style="margin:0 auto 16px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--accent-soft);color:var(--accent)"><Icon name="search" /></div>
+  <div class="lost" data-lost>
+    <svg class="lost-art" viewBox="0 0 320 170" aria-hidden="true" data-c="images"><g class="lost-sheet"><path d="M62 24h84l34 34v96a14 14 0 0 1-14 14H62a14 14 0 0 1-14-14V38a14 14 0 0 1 14-14z" fill="var(--paper)" /><path d="M146 24l34 34h-24a10 10 0 0 1-10-10z" fill="var(--mid)" /><path d="M68 62h54M68 82h88M68 102h88M68 122h56" stroke="var(--pale)" stroke-width="9" stroke-linecap="round" /></g><g class="lost-lens"><circle cx="196" cy="92" r="42" fill="var(--pale)" stroke="var(--deep)" stroke-width="13" /><path d="M227 124l32 32" stroke="var(--cat)" stroke-width="19" stroke-linecap="round" /><path d="M186 82a11 11 0 1 1 14 11c-3 1-4 3-4 7m0 12v.5" fill="none" stroke="var(--cat)" stroke-width="7.5" stroke-linecap="round" /></g></svg>
     <h1>Page not found</h1>
-    <p class="muted">The page you are looking for does not exist. Try searching for the tool instead.</p>
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
-      <button class="btn btn-primary" type="button" data-open-palette><Icon name="search" /> Search tools</button>
+    <p>There is no page at this address. The tool may have a new name, so search for it.</p>
+    <div class="chips">
+      <button class="btn btn-primary" type="button" data-open-search><Icon name="search" /> <span>Search tools</span></button>
       <a class="btn" href="/">Go home</a>
     </div>
   </div>
+  <nav class="lost-often" aria-label="Often used tools">{often.map((s) => <QuickLink slug={s} />)}</nav>
+  <script is:inline>
+    // An address under /hi/ gets the page in Hindi, before it is painted.
+    if (/^\/hi\//.test(location.pathname)) {
+      document.documentElement.lang = 'hi';
+      (function (box) {
+        box.querySelector('h1').textContent = 'यह पेज नहीं मिला';
+        box.querySelector('p').textContent = 'इस पते पर कोई पेज नहीं है। हो सकता है टूल का नाम बदल गया हो, इसलिए उसे खोज कर देखें।';
+        box.querySelector('button span').textContent = 'टूल खोजें';
+        var home = box.querySelector('a');
+        home.textContent = 'होम पर जाएँ';
+        home.href = '/hi/';
+        var names = ['फ़ोटो KB में', 'फ़ोटो कंप्रेस करें', 'PDF जोड़ें', 'GST कैलकुलेटर', 'उम्र कैलकुलेटर', 'QR कोड'];
+        document.querySelectorAll('.lost-often a').forEach(function (a, i) {
+          a.lastElementChild.textContent = names[i];
+          a.href = '/hi' + a.getAttribute('href');
+        });
+      })(document.querySelector('[data-lost]'));
+    }
+  </script>
 </Base>

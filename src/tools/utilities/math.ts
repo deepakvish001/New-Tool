@@ -678,7 +678,7 @@ const modulo = calcTool({
 });
 
 // ---------------------------------------------------------------------------
-injectStyle('quad', '.ub-plot{width:100%;max-width:560px;height:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}');
+injectStyle('quad', '.ub-plot{width:100%;max-width:560px;height:auto;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card)}');
 function parabolaPlot(a: number, b: number, c: number, roots: number[]): HTMLElement {
   const vx = -b / (2 * a);
   const span = Math.max(4, ...roots.map((r) => Math.abs(r - vx) * 1.6));

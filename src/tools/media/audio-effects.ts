@@ -95,8 +95,8 @@ const fade = audioEffectTool({
   },
   decorate: (wave, input, o) => {
     const r: { start: number; end: number; color: string }[] = [];
-    if (o.fin > 0) r.push({ start: 0, end: Math.min(o.fin, input.duration), color: 'color-mix(in srgb, var(--accent) 18%, transparent)' });
-    if (o.fout > 0) r.push({ start: Math.max(0, input.duration - o.fout), end: input.duration, color: 'color-mix(in srgb, var(--accent) 18%, transparent)' });
+    if (o.fin > 0) r.push({ start: 0, end: Math.min(o.fin, input.duration), color: 'color-mix(in srgb, var(--cat) 26%, transparent)' });
+    if (o.fout > 0) r.push({ start: Math.max(0, input.duration - o.fout), end: input.duration, color: 'color-mix(in srgb, var(--cat) 26%, transparent)' });
     wave.setRegions(r);
   },
 });

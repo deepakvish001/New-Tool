@@ -34,7 +34,7 @@ injectStyle(
 .ub-bcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .ub-bcgrid > div{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ub-bcgrid svg{max-width:100%;height:auto}
-.ub-bcgrid .bad{color:#dc2626;font-size:.75rem;text-align:center}
+.ub-bcgrid .bad{color:#dc2626;font-size:.86rem;text-align:center}
 `,
 );
 

@@ -176,9 +176,9 @@ const CSS = `
 .pdfx-form-prev{position:sticky;top:calc(var(--header-h) + 12px)}
 .pdfx-form-prev .pdfx-fp{position:relative;display:inline-block;max-width:100%}
 .pdfx-form-prev canvas{max-width:100%;height:auto;display:block;box-shadow:0 2px 12px rgba(0,0,0,.16)}
-.pdfx-form-prev .pdfx-fhl{position:absolute;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:3px;pointer-events:none;transition:all .15s}
+.pdfx-form-prev .pdfx-fhl{position:absolute;border:2px solid var(--cat);background:color-mix(in srgb,var(--cat) 22%,transparent);border-radius:3px;pointer-events:none;transition:all .15s}
 .pdfx-fields{display:flex;flex-direction:column;gap:12px}
-.pdfx-fields .pdfx-fpage{font-size:.75rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.pdfx-fields .pdfx-fpage{font-size:.86rem;font-weight:700;color:var(--text-3);letter-spacing:.04em;margin-top:6px}
 `;
 
 const filler: ToolMount = (root, ctx) => {

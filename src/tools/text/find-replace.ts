@@ -4,7 +4,7 @@ import { h, stack, panel, button, textarea, input, checkbox, debounce, setChildr
 import { highlightRanges, injectCss, openTextButton } from '../data/_kit';
 import { escapeRegExp } from './_text';
 
-injectCss('find-replace', `.fr-prev{font-size:.92rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);font-family:var(--mono)}.fr-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.fr-fields{grid-template-columns:1fr}}`);
+injectCss('find-replace', `.fr-prev{font-size:.92rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;padding:12px 14px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2);font-family:var(--mono)}.fr-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.fr-fields{grid-template-columns:1fr}}`);
 
 const SAMPLE = `Order #1042 shipped to Asha Rao on 2025-03-14.
 Order #1043 shipped to Liam Smith on 2025-03-15.

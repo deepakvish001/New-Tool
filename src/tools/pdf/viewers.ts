@@ -57,8 +57,8 @@ function pager(count: number, onChange: (i: number) => void) {
 const SHOT_CSS = `
 .pdfx-shot{position:relative;display:inline-block;max-width:100%;-webkit-user-select:none;user-select:none;touch-action:none;cursor:crosshair}
 .pdfx-shot canvas{display:block;max-width:100%;height:auto;box-shadow:0 2px 14px rgba(0,0,0,.18)}
-.pdfx-shot .pdfx-sel{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(10,10,30,.45);pointer-events:none}
-.pdfx-shot-wrap{display:flex;justify-content:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;max-height:75vh}
+.pdfx-shot .pdfx-sel{position:absolute;border:2px solid var(--cat);box-shadow:0 0 0 9999px rgba(10,10,30,.45);pointer-events:none}
+.pdfx-shot-wrap{display:flex;justify-content:center;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:14px;overflow:auto;max-height:75vh}
 `;
 const screenshot: ToolMount = (root, ctx) => {
   injectCss('pdfx-shot-css', SHOT_CSS);
@@ -188,7 +188,7 @@ const PRES_CSS = `
 .pdfx-pres.cursor{cursor:default}
 .pdfx-pres canvas{max-width:100vw;max-height:100vh;display:block}
 .pdfx-pres.white{background:#fff}.pdfx-pres.blank canvas{visibility:hidden}
-.pdfx-pres .pdfx-hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,20,30,.78);color:#fff;border-radius:12px;padding:6px 10px;display:flex;gap:10px;align-items:center;font:600 13px/1 var(--font);opacity:0;transition:opacity .25s}
+.pdfx-pres .pdfx-hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,20,30,.78);color:#fff;border-radius:12px;padding:6px 10px;display:flex;gap:10px;align-items:center;font:600 14px/1 var(--font);opacity:0;transition:opacity .25s}
 .pdfx-pres.cursor .pdfx-hud{opacity:1}
 .pdfx-pres .pdfx-hud button{background:transparent;border:0;color:#fff;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
 .pdfx-pres .pdfx-hud button:hover{background:rgba(255,255,255,.15)}
@@ -196,7 +196,7 @@ const PRES_CSS = `
 .pdfx-pres.laser .pdfx-laser{display:block}
 .pdfx-pres .pdfx-grid{position:fixed;inset:0;background:rgba(0,0,0,.92);overflow:auto;display:none;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:30px;cursor:default}
 .pdfx-pres.overview .pdfx-grid{display:grid}
-.pdfx-pres .pdfx-grid button{background:#222;border:2px solid transparent;border-radius:8px;padding:6px;cursor:pointer;color:#ddd;font-size:12px}
+.pdfx-pres .pdfx-grid button{background:#222;border:2px solid transparent;border-radius:8px;padding:6px;cursor:pointer;color:#ddd;font-size:13.5px}
 .pdfx-pres .pdfx-grid button.cur{border-color:#8a7dff}
 .pdfx-pres .pdfx-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
 .pdfx-pres-start{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
@@ -225,7 +225,7 @@ const presentation: ToolMount = (root, ctx) => {
             h('div', { class: 'tk-hint' }, `${plural(s.pageCount, 'slide')}`),
             h(
               'div',
-              { class: 'tk-kv', style: 'font-size:.8rem' },
+              { class: 'tk-kv', style: 'font-size:.9rem' },
               ...[
                 ['→ Space PgDn', 'Next'],
                 ['← PgUp', 'Previous'],
@@ -386,17 +386,17 @@ const presentation: ToolMount = (root, ctx) => {
 // Compare PDFs
 // ---------------------------------------------------------------------------
 const CMP_CSS = `
-.pdfx-cmp-view{display:flex;gap:12px;justify-content:center;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto}
+.pdfx-cmp-view{display:flex;gap:12px;justify-content:center;align-items:flex-start;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:14px;overflow:auto}
 .pdfx-cmp-view canvas{max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.16);background:#fff}
 .pdfx-cmp-view .pdfx-cmp-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pdfx-cmp-stack{position:relative;display:inline-block;max-width:100%}
 .pdfx-cmp-stack canvas{display:block}
 .pdfx-cmp-stack canvas+canvas{position:absolute;inset:0;width:100%;height:100%}
-.pdfx-diff-text{font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;max-height:600px;overflow:auto;line-height:1.5}
+.pdfx-diff-text{font-family:var(--mono);font-size:.9rem;white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:12px;max-height:600px;overflow:auto;line-height:1.5}
 .pdfx-diff-text ins{background:color-mix(in srgb,var(--success) 22%,transparent);text-decoration:none}
 .pdfx-diff-text del{background:color-mix(in srgb,var(--danger) 22%,transparent)}
 .pdfx-cmp-pages{display:flex;flex-wrap:wrap;gap:6px}
-.pdfx-cmp-pages button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:4px 8px;font:inherit;font-size:.78rem;cursor:pointer;color:var(--text-2)}
+.pdfx-cmp-pages button{border:1.5px solid transparent;background:var(--card);border-radius:8px;padding:4px 8px;font:inherit;font-size:.86rem;cursor:pointer;color:var(--text-2)}
 .pdfx-cmp-pages button.diff{border-color:color-mix(in srgb,var(--danger) 50%,transparent);color:var(--danger)}
 .pdfx-cmp-pages button.same{color:var(--success)}
 `;
@@ -633,7 +633,7 @@ const extractImages = fileTool({
     const gallery = h('div', { class: 'pdfx-gallery' });
     injectCss(
       'pdfx-gallery-css',
-      `.pdfx-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pdfx-gallery figure{margin:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}.pdfx-gallery .pdfx-gimg{aspect-ratio:1;background:var(--checker);border-radius:8px;display:grid;place-items:center;overflow:hidden;cursor:pointer}.pdfx-gallery img{max-width:100%;max-height:100%;object-fit:contain}.pdfx-gallery figcaption{display:flex;justify-content:space-between;gap:6px;font-size:.74rem;color:var(--text-2)}`,
+      `.pdfx-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.pdfx-gallery figure{margin:0;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}.pdfx-gallery .pdfx-gimg{aspect-ratio:1;background:var(--checker);border-radius:8px;display:grid;place-items:center;overflow:hidden;cursor:pointer}.pdfx-gallery img{max-width:100%;max-height:100%;object-fit:contain}.pdfx-gallery figcaption{display:flex;justify-content:space-between;gap:6px;font-size:.86rem;color:var(--text-2)}`,
     );
     let skipped = 0;
     await forEachImage(

@@ -1,0 +1,17 @@
+---
+// Type an equation, get its curve with the crossings marked. True to scale: x is 36 units a square, y 18, axes meet at 192, 72.
+---
+<svg viewBox="0 0 320 180" class="a-graph">
+  <defs><clipPath id="a-graph-c"><path d="M29 12h262a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-262a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" /></clipPath></defs>
+  <path d="M29 12h262a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-262a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path d="M48 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM84 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM120 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM156 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM228 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM264 12h0a2 2 0 0 1 2 2v152a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-152a2 2 0 0 1 2 -2zM22 34h276a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-276a2 2 0 0 1 -2 -2v0a2 2 0 0 1 2 -2zM22 106h276a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-276a2 2 0 0 1 -2 -2v0a2 2 0 0 1 2 -2zM22 142h276a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-276a2 2 0 0 1 -2 -2v0a2 2 0 0 1 2 -2z" fill="var(--pale)" />
+  <path d="M192 12h0a4 4 0 0 1 4 4v148a4 4 0 0 1 -4 4h0a4 4 0 0 1 -4 -4v-148a4 4 0 0 1 4 -4zM24 68h272a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-272a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z" fill="var(--mid)" />
+  <path clip-path="url(#a-graph-c)" d="M83.3-20Q192 308 300.7-20" fill="none" stroke="var(--cat)" stroke-width="15" />
+  <g class="p"><path d="M120 57a15 15 0 1 1-.1 0zM264 57a15 15 0 1 1-.1 0z" fill="var(--deep)" /></g>
+  <path d="M8 118h146l-11 25 11 25H8z" fill="var(--deep)" /><text x="73" y="153" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="29" fill="var(--paper)">y = x² – 4</text>
+</svg>
+<style is:global>
+  .a-graph .p { transform-origin: 192px 72px; }
+  .art.playing .a-graph .p { animation: a-graph-p 0.7s 0.2s cubic-bezier(0.3, 1.2, 0.5, 1) backwards; }
+  @keyframes a-graph-p { from { transform: scaleX(0); } }
+</style>

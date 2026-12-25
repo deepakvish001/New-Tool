@@ -61,7 +61,7 @@ const mount: ToolMount = (root) => {
       { key: 'author', label: 'Author', type: 'text', default: '' },
       { key: 'locale', label: 'Locale', type: 'select', options: ['en_US', 'en_GB', 'en_IN', 'hi_IN', 'de_DE', 'fr_FR', 'es_ES', 'pt_BR', 'ja_JP', 'zh_CN'], default: 'en_US' },
       { key: 'keywords', label: 'Keywords (optional, ignored by Google)', type: 'text', default: '', width: 'full' },
-      { key: 'themeColor', label: 'Theme colour', type: 'color', default: '#6d5efc' },
+      { key: 'themeColor', label: 'Theme colour', type: 'color', default: '#0a7a5a' },
       { key: 'index', label: 'Allow search engines to index', type: 'checkbox', default: true },
       { key: 'follow', label: 'Allow following links', type: 'checkbox', default: true },
       { key: 'basics', label: 'Include charset & viewport', type: 'checkbox', default: true },

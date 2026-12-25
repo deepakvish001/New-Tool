@@ -9,7 +9,7 @@ const CSS = `
 .ds-tile>i{display:block;height:44px;border-radius:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 12%,transparent);transition:transform .12s}
 .ds-tile:hover>i{transform:translateY(-2px)}
 .ds-tile:focus-visible{outline:none}.ds-tile:focus-visible>i{box-shadow:var(--ring)}
-.ds-tile>span{font-family:var(--mono);font-size:.68rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-tile>span{font-family:var(--mono);font-size:.8rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ds-tile[aria-current=true]>i{outline:2px solid var(--text);outline-offset:2px}
 .ds-cin{display:flex;gap:6px;align-items:center}
 .ds-cin .ds-dot{width:38px;height:38px;flex:none;border-radius:9px;border:1px solid var(--border-strong);background-clip:padding-box;position:relative;overflow:hidden;cursor:pointer}

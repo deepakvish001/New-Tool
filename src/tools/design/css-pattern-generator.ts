@@ -120,7 +120,7 @@ const decls = (v: Record<string, any>) => {
 export default cssGenerator({
   options: [
     { key: 'pattern', label: 'Pattern', type: 'select', options: Object.entries(PATTERNS).map(([value, p]) => ({ value, label: p.name })), default: 'polka' },
-    { key: 'fg', label: 'Pattern color', type: 'color', default: '#6d5efc' },
+    { key: 'fg', label: 'Pattern color', type: 'color', default: '#0a7a5a' },
     { key: 'bg', label: 'Background color', type: 'color', default: '#f4f2ff' },
     { key: 'size', label: 'Size', type: 'range', min: 6, max: 120, default: 32, unit: 'px' },
     { key: 'opacity', label: 'Pattern opacity', type: 'range', min: 5, max: 100, default: 100, unit: '%' },

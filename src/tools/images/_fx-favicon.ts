@@ -119,16 +119,16 @@ export function faviconPreview() {
         { style: 'display:flex;gap:6px;align-items:flex-end' },
         h(
           'div',
-          { style: `display:flex;align-items:center;gap:8px;background:${c.tab};color:${c.text};border-radius:9px 9px 0 0;padding:8px 12px;font:500 12px/1.2 system-ui,sans-serif;min-width:0;flex:0 1 200px` },
+          { style: `display:flex;align-items:center;gap:8px;background:${c.tab};color:${c.text};border-radius:9px 9px 0 0;padding:8px 12px;font:500 13.5px/1.2 system-ui,sans-serif;min-width:0;flex:0 1 200px` },
           cssSize(icon, 16),
           h('span', { style: 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1' }, title || 'My Website'),
-          h('span', { style: `color:${c.sub};font-size:13px` }, '×'),
+          h('span', { style: `color:${c.sub};font-size:14px` }, '×'),
         ),
         h('span', { style: `color:${c.sub};padding:0 4px 8px;font:14px system-ui` }, '+'),
       ),
       h(
         'div',
-        { style: `background:${c.tab};padding:7px 10px;display:flex;align-items:center;gap:10px;color:${c.sub};font:12px system-ui` },
+        { style: `background:${c.tab};padding:7px 10px;display:flex;align-items:center;gap:10px;color:${c.sub};font:13.5px system-ui` },
         h('span', null, '←  →  ⟳'),
         h('span', { style: `flex:1;background:${c.pill};border-radius:999px;padding:5px 12px;color:${c.text}` }, 'example.com'),
       ),
@@ -142,7 +142,7 @@ export function faviconPreview() {
       'div',
       { style: 'display:flex;flex-direction:column;align-items:center;gap:6px;width:76px' },
       icon,
-      h('span', { style: 'color:#fff;font:500 11px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px' }, label),
+      h('span', { style: 'color:#fff;font:500 12.5px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px' }, label),
     );
   }
   return {

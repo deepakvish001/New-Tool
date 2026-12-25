@@ -39,7 +39,7 @@ export function donut(parts: { label: string; value: number; color: string }[]):
   const svg = `<svg viewBox="0 0 42 42" width="150" height="150" role="img" aria-label="Breakdown chart"><circle cx="21" cy="21" r="${r}" fill="none" style="stroke:var(--surface-3)" stroke-width="6"></circle>${segs}</svg>`;
   const legend = h(
     'div',
-    { class: 'tk-col', style: 'gap:6px;font-size:.88rem' },
+    { class: 'tk-col', style: 'gap:6px;font-size:.92rem' },
     parts.map((p) =>
       h(
         'div',
@@ -99,7 +99,7 @@ export function stackedBars(
   const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Growth chart" style="display:block;max-height:260px">${grid}${bars}</svg>`;
   const legend = h(
     'div',
-    { class: 'tk-row', style: 'gap:16px;font-size:.82rem;color:var(--text-2)' },
+    { class: 'tk-row', style: 'gap:16px;font-size:.9rem;color:var(--text-2)' },
     [
       [labels.a, colors.a],
       [labels.b, colors.b],

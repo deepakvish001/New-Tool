@@ -6,18 +6,18 @@ import { measure, graphemes, countWords, findHashtags, findMentions, findUrls, c
 
 const CSS = `
 .cc2-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.cc2-row{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:7px;min-width:0}
+.cc2-row{border:1.5px solid transparent;border-radius:12px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:7px;min-width:0}
 .cc2-row.over{border-color:color-mix(in srgb,var(--danger) 55%,var(--border));background:color-mix(in srgb,var(--danger-soft) 60%,var(--surface))}
 .cc2-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.cc2-top b{font-size:.88rem}
+.cc2-top b{font-size:.92rem}
 .cc2-num{font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;white-space:nowrap}
 .cc2-num small{color:var(--text-3);font-weight:500}
 .cc2-bar{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
 .cc2-bar i{display:block;height:100%;border-radius:inherit;background:var(--success);transition:width .15s}
 .cc2-bar i.warn{background:var(--warning)}.cc2-bar i.over{background:var(--danger)}
-.cc2-note{font-size:.74rem;color:var(--text-3)}
+.cc2-note{font-size:.86rem;color:var(--text-3)}
 .cc2-text{min-height:220px;font-size:1rem}
-.cc2-fold{font-size:.82rem;color:var(--text-2);border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.cc2-fold{font-size:.9rem;color:var(--text-2);border-left:3px solid var(--cat);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
 .cc2-fold mark{background:none;color:var(--text-3)}
 `;
 

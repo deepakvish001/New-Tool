@@ -6,7 +6,7 @@ import { makeChart, PALETTE } from './_chart';
 import { injectCss } from './_kit';
 import type { Chart as ChartT } from 'chart.js';
 
-injectCss('dt-stats', `.st-chart{position:relative;height:260px}.st-steps{font-family:var(--mono);font-size:.84rem;line-height:1.7;white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin:0;overflow:auto}`);
+injectCss('dt-stats', `.st-chart{position:relative;height:260px}.st-steps{font-family:var(--mono);font-size:.9rem;line-height:1.7;white-space:pre-wrap;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px 14px;margin:0;overflow:auto}`);
 
 export function parseNumbers(text: string, thousands = false): { nums: number[]; bad: string[] } {
   const src = thousands ? text.replace(/(\d),(?=(?:\d{2},)*\d{3}(?!\d))/g, '$1') : text;

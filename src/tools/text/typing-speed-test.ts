@@ -6,8 +6,8 @@ import { injectCss } from '../data/_kit';
 injectCss(
   'typing',
   `
-.ty-box{position:relative;font-family:var(--mono);font-size:1.32rem;line-height:2.1rem;height:calc(2.1rem * 3 + 24px);overflow:hidden;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);cursor:text;-webkit-user-select:none;user-select:none;word-break:break-word;white-space:pre-wrap}
-.ty-box.focus{border-color:var(--accent);box-shadow:var(--ring)}
+.ty-box{position:relative;font-family:var(--mono);font-size:1.32rem;line-height:2.1rem;height:calc(2.1rem * 3 + 24px);overflow:hidden;padding:12px 16px;border:1.5px solid transparent;border-radius:var(--radius-lg);background:var(--card);cursor:text;-webkit-user-select:none;user-select:none;word-break:break-word;white-space:pre-wrap}
+.ty-box.focus{border-color:var(--cat);box-shadow:var(--ring)}
 .ty-box .c{color:var(--text-3);transition:color .05s}
 .ty-box .c.ok{color:var(--text)}
 .ty-box .c.bad{color:var(--danger);background:color-mix(in srgb,var(--danger) 16%,transparent);border-radius:3px}
@@ -17,7 +17,7 @@ injectCss(
 .ty-hidden{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;z-index:2;cursor:text}
 .ty-over{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(2px);font-family:var(--font);font-size:1rem;color:var(--text-2);z-index:3;pointer-events:none}
 .ty-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.ty-time{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums;color:var(--accent);min-width:80px;text-align:right}
+.ty-time{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink);min-width:80px;text-align:right}
 .ty-spark{width:100%;height:90px}
 `,
 );

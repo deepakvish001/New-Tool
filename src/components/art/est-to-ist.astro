@@ -1,0 +1,18 @@
+---
+// One disc, two skies: morning in New York is evening in India.
+---
+<svg viewBox="0 0 320 180" class="a-est">
+  <path d="M-200-200h360v580h-360z" fill="var(--pale)" /><path d="M160-200h360v580H160z" fill="var(--deep)" />
+  <g class="d"><path d="M160 14a50 50 0 0 0 0 100z" fill="var(--cat)" /><path d="M160 14a50 50 0 0 1 0 100z" fill="var(--paper)" />
+    <path d="M102 53v22L74 64zM106 45l12-20-32-5zM106 83l12 20-32 5z" fill="var(--cat)" />
+    <path d="M184 34a9 9 0 1 1-.1 0zM176 72a13 13 0 1 1-.1 0z" fill="var(--mid)" /></g>
+  <path d="M246 22l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM288 66l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--paper)" />
+  <text x="78" y="148" text-anchor="middle" font-family="var(--display)" font-weight="800" font-size="37" fill="var(--deep)">9 AM</text><text x="240" y="148" text-anchor="middle" font-family="var(--display)" font-weight="800" font-size="37" fill="var(--paper)">7:30 PM</text>
+  <text x="78" y="168" text-anchor="middle" font-family="var(--display)" font-weight="800" font-size="17" fill="var(--deep)">New York</text><text x="240" y="168" text-anchor="middle" font-family="var(--display)" font-weight="800" font-size="17" fill="var(--mid)">India</text>
+</svg>
+<style is:global>
+  .a-est { overflow: visible; }
+  .a-est .d { transform-origin: 160px 64px; }
+  .art.playing .a-est .d { animation: a-est-turn 0.9s cubic-bezier(0.3, 1, 0.4, 1) 1; }
+  @keyframes a-est-turn { from { transform: rotate(-180deg); } }
+</style>

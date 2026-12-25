@@ -49,7 +49,7 @@ function rowTool(build: (box: { out: HTMLElement; side: HTMLElement[] }) => void
   };
 }
 const bar = (label: string, value: number, text: string, bad = false) =>
-  h('div', { style: 'margin:8px 0' }, h('div', { style: 'display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:4px' }, h('span', null, label), h('b', null, text)),
+  h('div', { style: 'margin:8px 0' }, h('div', { style: 'display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin-bottom:4px' }, h('span', null, label), h('b', null, text)),
     h('div', { style: 'height:8px;border-radius:6px;background:var(--surface-3);overflow:hidden' }, h('div', { style: `height:100%;border-radius:6px;width:${Math.max(0, Math.min(100, value))}%;background:var(${bad ? '--danger' : '--accent'})` })));
 
 const marks = rowTool(({ out, side }) => {

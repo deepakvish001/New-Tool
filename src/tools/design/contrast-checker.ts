@@ -13,19 +13,19 @@ const CSS = `
 .cc-ratio small{font-size:1.2rem;font-weight:700;color:var(--text-3)}
 .cc-verdict{font-weight:700;font-size:1.05rem}
 .cc-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.cc-check{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
-.cc-check b{font-size:.82rem;color:var(--text-2)}
-.cc-check span{font-size:.74rem;color:var(--text-3)}
+.cc-check{border:1.5px solid transparent;border-radius:12px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+.cc-check b{font-size:.9rem;color:var(--text-2)}
+.cc-check span{font-size:.86rem;color:var(--text-3)}
 .cc-prev{border-radius:var(--radius-lg);padding:26px 28px;border:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
 .cc-prev h3{margin:0;font-size:1.75rem;line-height:1.2;font-weight:750}
 .cc-prev p{margin:0;font-size:1rem;line-height:1.6}
-.cc-prev small{font-size:.78rem}
+.cc-prev small{font-size:.86rem}
 .cc-prev .cc-btn{align-self:flex-start;border-radius:10px;padding:10px 18px;font-weight:700;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700}
 .cc-sugg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.cc-s{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.cc-s{border:1.5px solid transparent;border-radius:12px;overflow:hidden;background:var(--card)}
 .cc-s .cc-s-prev{padding:14px;font-weight:700;font-size:1.05rem}
-.cc-s .cc-s-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:.78rem}
-.cc-s code{font-family:var(--mono);font-size:.78rem}
+.cc-s .cc-s-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:.86rem}
+.cc-s code{font-family:var(--mono);font-size:.86rem}
 `;
 
 /** Move one color's OKLCH lightness until the pair reaches the target ratio. */
@@ -68,8 +68,8 @@ function adjust(fixed: RGBA, adj: RGBA, target: number, adjIsText: boolean): RGB
 
 const mount: ToolMount = (root) => {
   ensureStyles({ id: 'contrast', css: CSS });
-  const saved = persisted<{ fg: string; bg: string }>('contrast:last', { fg: '#6d5efc', bg: '#ffffff' });
-  let fg: RGBA = parseColor(saved.get().fg) ?? parseColor('#6d5efc')!;
+  const saved = persisted<{ fg: string; bg: string }>('contrast:last', { fg: '#0a7a5a', bg: '#ffffff' });
+  let fg: RGBA = parseColor(saved.get().fg) ?? parseColor('#0a7a5a')!;
   let bg: RGBA = parseColor(saved.get().bg) ?? parseColor('#ffffff')!;
   const fgField = colorField({ value: saved.get().fg, onInput: (c) => ((fg = c), update()) });
   const bgField = colorField({ value: saved.get().bg, onInput: (c) => ((bg = { ...c, a: 1 }), update()) });

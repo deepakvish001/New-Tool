@@ -9,17 +9,18 @@ import { parseCsv } from '../data/_csv';
 injectCss(
   'md-tools',
   `
-.mdp-prev{border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;max-height:640px;overflow:auto;background:var(--surface)}
+.mdp-prev{border:1.5px solid transparent;border-radius:var(--radius);padding:14px 18px;max-height:640px;overflow:auto;background:var(--card)}
 .mtg{overflow:auto;border:1px solid var(--border);border-radius:var(--radius)}
 .mtg table{border-collapse:collapse;min-width:100%}
 .mtg td,.mtg th{border:1px solid var(--border);padding:0;min-width:110px}
 .mtg th{background:var(--surface-2)}
-.mtg input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:.88rem;padding:7px 9px;outline:none}
+.mtg input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:.92rem;padding:7px 9px;outline:none}
 .mtg input:focus{background:var(--accent-soft)}
 .mtg th input{font-weight:650}
 .mtg .al{display:flex;gap:2px;padding:3px;justify-content:center;background:var(--surface-2)}
-.mtg .al button{border:0;background:transparent;color:var(--text-3);font-size:.72rem;padding:2px 6px;border-radius:5px;cursor:pointer;font-weight:700}
-.mtg .al button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.mtg .al button{border:0;background:transparent;color:var(--text-3);font-size:.86rem;padding:2px 6px;border-radius:5px;cursor:pointer;font-weight:700}
+@media (max-width:700px){.mtg .al button{min-width:36px;min-height:40px}.mtg input{min-height:42px}}
+.mtg .al button[aria-pressed=true]{background:var(--accent-soft);color:var(--ink)}
 `,
 );
 

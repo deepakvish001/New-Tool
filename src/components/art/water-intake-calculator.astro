@@ -1,0 +1,15 @@
+---
+// Eight glasses make the two litres of a day; six are full so far. One real colour: water in the category's red would not read as water.
+---
+<svg viewBox="0 0 320 180" class="a-water-intake">
+  <path d="M14 10h122l-12 160H26z" fill="var(--paper)" />
+  <path class="w" d="M20.5 46q13.6-9 27.2 0t27.3 0 27.3 0 27.2 0L121 164H29z" fill="#1b86c9" />
+  <text x="75" y="126" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="56" fill="var(--paper)">2 L</text>
+  <path d="M150 12h36l-5 74h-26zM191 12h36l-5 74h-26zM232 12h36l-5 74h-26zM273 12h36l-5 74h-26zM150 96h36l-5 74h-26zM191 96h36l-5 74h-26zM232 96h36l-5 74h-26zM273 96h36l-5 74h-26z" fill="var(--paper)" />
+  <path d="M154 30h28l-3.6 51h-20.8zM195 30h28l-3.6 51h-20.8zM236 30h28l-3.6 51h-20.8zM277 30h28l-3.6 51h-20.8zM154 114h28l-3.6 51h-20.8zM195 114h28l-3.6 51h-20.8z" fill="#1b86c9" />
+</svg>
+<style is:global>
+  .a-water-intake .w { transform-box: fill-box; transform-origin: bottom; }
+  .art.playing .a-water-intake .w { animation: a-water 1.2s 0.15s cubic-bezier(0.3, 0.8, 0.3, 1) backwards; }
+  @keyframes a-water { from { transform: scaleY(0.52); } }
+</style>

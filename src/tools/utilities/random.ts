@@ -38,15 +38,15 @@ injectStyle(
   'random',
   `
 .ub-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.ub-sw{all:unset;cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column}
+.ub-sw{all:unset;cursor:pointer;border-radius:12px;overflow:hidden;border:1.5px solid transparent;background:var(--card);display:flex;flex-direction:column}
 .ub-sw span:first-child{height:84px;display:block}
-.ub-sw span:last-child{padding:7px 9px;font-family:var(--mono);font-size:.8rem;color:var(--text-2)}
+.ub-sw span:last-child{padding:7px 9px;font-family:var(--mono);font-size:.9rem;color:var(--text-2)}
 .ub-sw:hover{box-shadow:var(--shadow)}
 .ub-bignum{font-size:clamp(3rem,10vw,5.5rem);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:-.03em;padding:8px 0}
 .ub-wheelwrap{position:relative;width:min(460px,100%);margin:0 auto}
 .ub-wheelwrap canvas{width:100%;height:auto;display:block}
 .ub-pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--text);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.ub-winner{text-align:center;font-size:1.6rem;font-weight:800;min-height:2.2rem;color:var(--accent)}
+.ub-winner{text-align:center;font-size:1.6rem;font-weight:800;min-height:2.2rem;color:var(--ink)}
 .ub-dice{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px 0}
 .ub-die{width:74px;height:74px;border-radius:16px;background:var(--surface);border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;box-shadow:var(--shadow-sm);font-variant-numeric:tabular-nums}
 .ub-die.rolling{animation:ub-shake .12s linear infinite}
@@ -240,7 +240,7 @@ const randomName = generatorTool({
 });
 
 // ---------------------------------------------------------------------------
-const WHEEL_COLORS = ['#6d5efc', '#f59e0b', '#10b981', '#ef4444', '#0ea5e9', '#ec4899', '#84cc16', '#a855f7', '#14b8a6', '#f97316', '#3b82f6', '#e11d48'];
+const WHEEL_COLORS = ['#ff9f43', '#0a8f6a', '#4d8dff', '#ea7aae', '#e0b400', '#0db5e5', '#b68cf2', '#f2685c', '#7bbf3a', '#c23f7f', '#2f6fde', '#0fa5a0'];
 const picker: ToolMount = (root, ctx) => {
   const store = persisted('random-picker', { items: 'Asha\nBen\nChen\nDiego\nElif\nFatima\nGeorge\nHiro', remove: false });
   const st = store.get();
@@ -442,7 +442,7 @@ const dice: ToolMount = (root, ctx) => {
   const stage = h('div', { class: 'ub-dice' });
   const total = h('div', { class: 'ub-winner' }, ' ');
   const detail = h('div', { class: 'tk-hint', style: 'text-align:center' });
-  const hist = h('div', { class: 'tk-col', style: 'gap:4px;font-size:.86rem' });
+  const hist = h('div', { class: 'tk-col', style: 'gap:4px;font-size:.92rem' });
   const history: string[] = [];
   let anim: ReturnType<typeof setInterval> | undefined;
   function sync() {

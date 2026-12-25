@@ -1,0 +1,24 @@
+---
+// A tile of the home page mosaic: a link with a small scene in it that acts when seen (scripts/home.ts).
+// Put the scene in the slot, inside <span class="art scene"> if it moves.
+import { TOOL_MAP } from '../tools/registry';
+interface Props {
+  slug: string;
+  /** Name of its place in the mosaic (styles/home.css). */
+  area: string;
+  name?: string;
+  line?: string;
+  /** Small tiles are one row high: name, value, icon. */
+  small?: boolean;
+  /** Dark ground instead of the bright one. */
+  deep?: boolean;
+  href?: string;
+}
+const { slug, area, name, line, small, deep, href } = Astro.props;
+const t = TOOL_MAP[slug];
+---
+<a class:list={['living', `at-${area}`, { small, deep }]} href={href ?? `/tools/${slug}/`} data-c={t.category} data-living>
+  <slot name="icon" />
+  <span class="living-head"><strong>{name ?? t.name}</strong><span>{line ? line : <slot name="line" />}</span></span>
+  <slot />
+</a>

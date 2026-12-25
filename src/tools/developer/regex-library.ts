@@ -16,12 +16,12 @@ const mount: ToolMount = (root) => {
   injectStyle(
     'dv-relib',
     `.dv-re-card{display:flex;flex-direction:column;gap:8px}
-.dv-re-card pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto}
+.dv-re-card pre{margin:0;font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--surface-2);border:1.5px solid transparent;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto}
 .dv-re-ex{display:flex;flex-wrap:wrap;gap:4px}
-.dv-re-ex span{max-width:100%;overflow-wrap:anywhere;font-family:var(--mono);font-size:11.5px;padding:1px 7px;border-radius:6px}
+.dv-re-ex span{max-width:100%;overflow-wrap:anywhere;font-family:var(--mono);font-size:13px;padding:1px 7px;border-radius:6px}
 .dv-re-ex .y{background:var(--success-soft);color:var(--success)}
 .dv-re-ex .n{background:var(--danger-soft);color:var(--danger);text-decoration:line-through;text-decoration-thickness:1px}
-.dv-re-lines{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:13px}
+.dv-re-lines{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:14px}
 .dv-re-lines div{display:flex;gap:8px;align-items:baseline}
 .dv-re-lines .ic{width:16px;flex:0 0 16px;font-weight:700}`,
   );

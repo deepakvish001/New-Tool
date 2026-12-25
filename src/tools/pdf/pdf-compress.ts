@@ -130,7 +130,7 @@ const intro = h(
     ['Lossless', 'Re-saves the file with compressed object streams and removes unused data. Looks identical.'],
     ['Balanced', 'Also shrinks large photos to the chosen resolution and JPEG quality. Text stays sharp and selectable.'],
     ['Strong', 'Turns every page into a JPEG image. Smallest files for scans, but text is no longer selectable.'],
-  ].map(([t, d]) => h('div', { class: 'tk-stat' }, h('div', { class: 'tk-stat-value', style: 'font-size:1rem' }, t), h('div', { class: 'tk-stat-hint', style: 'font-size:.8rem' }, d))),
+  ].map(([t, d]) => h('div', { class: 'tk-stat' }, h('div', { class: 'tk-stat-value', style: 'font-size:1rem' }, t), h('div', { class: 'tk-stat-hint', style: 'font-size:.9rem' }, d))),
 );
 
 export default fileTool({

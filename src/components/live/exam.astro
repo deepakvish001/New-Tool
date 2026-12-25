@@ -1,0 +1,71 @@
+---
+// Photo and signature limits of an exam form, in Hindi. The numbers are those of the exam's own tool.
+import { EXAMS } from '../../tools/india/_kit-exam-data';
+import type { SlotSpec } from '../../tools/india/_exam-form';
+import { HI } from '../../i18n/hi';
+const NAMES: Record<string, string> = { ssc: 'SSC', rrb: 'रेलवे', ibps: 'IBPS', upsc: 'UPSC', neet: 'NEET', jee: 'JEE Main', ctet: 'CTET' };
+const size = (s: SlotSpec) => (s.range && !s.range.maxW ? `कम से कम ${s.range.minW} × ${s.range.minH} px` : s.range ? `${s.range.minW} × ${s.range.minH} से ${s.range.maxW} × ${s.range.maxH} px` : s.limits ? 'पिक्सेल तय नहीं' : `${s.w} × ${s.h} ${s.unit}`);
+const list = Object.keys(NAMES).flatMap((id) => {
+  const slug = `${id}-photo-signature-resizer`;
+  const e = EXAMS.find((x) => x.id === id);
+  if (!e || !HI[slug]) return [];
+  const slots = (['photo', 'signature'] as const).flatMap((kind) => {
+    const s = e.form.slots.find((x) => x.kind === kind);
+    return s ? [{ kind, name: kind === 'photo' ? 'फ़ोटो' : 'सिग्नेचर', kb: `${s.minKB} से ${s.maxKB}`, size: size(s), some: e.optional.includes(s.id) }] : [];
+  });
+  return [{ id, slug, name: NAMES[id], slots, sure: e.trust === 'full' }];
+});
+---
+<div class="live lv-ex" data-live-exam>
+  <h3>किस एग्ज़ाम का फ़ॉर्म है?</h3>
+  <fieldset class="lv-ex-pick"><legend class="sr-only">एग्ज़ाम</legend>{list.map((e, i) => <label><input type="radio" name="lv-ex" value={e.id} checked={i === 0} /><span>{e.name}</span></label>)}</fieldset>
+  {list.map((e, i) => (
+    <div class="lv-ex-form" data-exam={e.id} hidden={i !== 0}>
+      <div class="lv-ex-two">
+        {e.slots.map((s) => (
+          <div class="lv-ex-slot">
+            {s.kind === 'photo' ? <svg viewBox="0 0 54 66" aria-hidden="true"><rect width="54" height="66" rx="8" fill="var(--ground)" /><circle cx="27" cy="26" r="11" fill="var(--deep)" /><path d="M8 66a19 19 0 0 1 38 0z" fill="var(--cat)" /></svg> : <svg viewBox="0 0 96 46" aria-hidden="true"><path d="M2 36C12 8 28-2 26 12S8 46 16 44 42 10 48 14 34 44 42 42 60 20 64 24 58 42 66 40 84 26 94 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+            <strong>{s.name}</strong>
+            <b>{s.kb} KB</b>
+            <small>{s.size}</small>
+          </div>
+        ))}
+      </div>
+      <p class="live-note">{e.slots.some((s) => s.kind === 'photo' && s.some) ? 'फ़ोटो आम तौर पर फ़ॉर्म भरते समय लाइव ली जाती है। ' : ''}{e.sure ? 'ये नंबर नोटिस से मिलाए हुए हैं।' : 'भेजने से पहले अपने नोटिस से मिला लें।'}</p>
+      <div class="live-foot"><a href={`/hi/tools/${e.slug}/`}>{e.name} की फ़ाइलें बनाएँ</a></div>
+    </div>
+  ))}
+</div>
+<style is:global>
+  .lv-ex-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+  .lv-ex-pick label { position: relative; flex: 1 0 auto; cursor: pointer; }
+  .live.lv-ex .lv-ex-pick input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .lv-ex-pick span { display: grid; place-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 62%, transparent); font-weight: 600; white-space: nowrap; transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
+  .lv-ex-pick input:checked + span { background: var(--ink); color: #fff; }
+  [data-theme='dark'] .lv-ex-pick input:checked + span { background: var(--cat); color: #0c1418; }
+  .lv-ex-pick input:active + span { transform: scale(0.95); }
+  .lv-ex-pick input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .lv-ex-form { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .lv-ex-two { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lv-ex-slot { display: flex; flex-direction: column; min-width: 0; padding: 14px 15px 12px; border-radius: 18px; background: var(--surface); color: var(--text); }
+  .lv-ex-slot svg { flex: 1 1 72px; width: auto; max-width: 100%; min-height: 60px; max-height: 104px; margin: auto auto 8px; }
+  .lv-ex-slot strong { margin-top: auto; }
+  .lv-ex-slot b { font: 600 1.45rem/1.25 var(--display); white-space: nowrap; letter-spacing: -0.01em; }
+  .lv-ex-slot small { color: var(--text-2); line-height: 1.4; }
+  @media (prefers-reduced-motion: no-preference) { .lv-ex-form.turn .lv-ex-slot { animation: rise 0.3s var(--ease) backwards; } .lv-ex-form.turn .lv-ex-slot + .lv-ex-slot { animation-delay: 0.05s; } }
+  @media (max-width: 420px) { .lv-ex-slot { padding-inline: 11px; } .lv-ex-slot b { font-size: 1.2rem; } }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  whenNear('[data-live-exam]', (box) => {
+    const show = () => {
+      const id = box.querySelector<HTMLInputElement>('input:checked')!.value;
+      box.querySelectorAll<HTMLElement>('[data-exam]').forEach((el) => (el.hidden = el.dataset.exam !== id));
+    };
+    box.addEventListener('change', () => {
+      show();
+      box.querySelector('[data-exam]:not([hidden])')!.classList.add('turn');
+    });
+    show();
+  });
+</script>

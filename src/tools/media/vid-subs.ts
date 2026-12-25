@@ -214,7 +214,7 @@ const editor: ToolMount = (root, ctx) => {
     const t = video.currentTime || 0;
     const now = cueAt(cues, t);
     caption.textContent = now.map((c) => plainText(c.text)).join('\n');
-    rows.forEach((r, i) => (r.style.borderColor = now.includes(cues[i]) ? 'var(--accent)' : i === selected ? 'var(--border-strong)' : 'var(--border)'));
+    rows.forEach((r, i) => (r.style.borderColor = now.includes(cues[i]) ? 'var(--cat)' : i === selected ? 'var(--border-strong)' : 'var(--border)'));
   }
   video.addEventListener('timeupdate', sync);
   video.addEventListener('seeked', sync);

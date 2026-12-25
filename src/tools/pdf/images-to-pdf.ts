@@ -26,17 +26,17 @@ import { PL } from './_doc';
 
 const CSS = `
 .pdfx-ilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.pdfx-icard{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:grab;min-width:0}
+.pdfx-icard{position:relative;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:grab;min-width:0}
 .pdfx-icard.dragging{opacity:.35}
 .pdfx-icard.drop-before{box-shadow:-5px 0 0 -1px var(--accent)}
 .pdfx-icard.drop-after{box-shadow:5px 0 0 -1px var(--accent)}
 .pdfx-icard .pdfx-iimg{aspect-ratio:1;border-radius:8px;background:var(--checker);display:grid;place-items:center;overflow:hidden}
 .pdfx-icard img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s;pointer-events:none}
-.pdfx-icard .pdfx-icap{font-size:.74rem;color:var(--text-2);display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden}
+.pdfx-icard .pdfx-icap{font-size:.86rem;color:var(--text-2);display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden}
 .pdfx-icard .pdfx-icap span:first-child{overflow:hidden;text-overflow:ellipsis}
 .pdfx-icard .pdfx-iacts{position:absolute;top:10px;right:10px;display:flex;gap:4px}
-.pdfx-icard .pdfx-iacts button{width:26px;height:26px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(20,20,30,.72);color:#fff;cursor:pointer;font-size:13px;padding:0}
-.pdfx-icard .pdfx-num{position:absolute;top:10px;left:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:.74rem;font-weight:700;display:grid;place-items:center}
+.pdfx-icard .pdfx-iacts button{width:26px;height:26px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(20,20,30,.72);color:#fff;cursor:pointer;font-size:14px;padding:0}
+.pdfx-icard .pdfx-num{position:absolute;top:10px;left:10px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--pick);color:var(--pick-ink);font-size:.86rem;font-weight:700;display:grid;place-items:center}
 .pdfx-icard .pdfx-imove{display:flex;justify-content:space-between}
 .pdfx-layout-prev{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .pdfx-layout-prev canvas{border:1px solid var(--border);border-radius:4px;box-shadow:var(--shadow-sm);background:#fff}

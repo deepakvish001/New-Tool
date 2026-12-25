@@ -12,8 +12,8 @@ const mount: ToolMount = (root) => {
 .pr-big .tk-input{height:52px;font-size:1.35rem;font-weight:700}
 .pr-eq{font-size:1.4rem;font-weight:700;color:var(--text-3);padding-bottom:12px}
 .pr-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
-.pr-cell{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font-family:var(--mono);font-size:.8rem;cursor:pointer;color:var(--text)}
-.pr-cell:hover{border-color:var(--accent)}
+.pr-cell{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border:1.5px solid transparent;border-radius:9px;background:var(--card);font-family:var(--mono);font-size:.9rem;cursor:pointer;color:var(--text)}
+.pr-cell:hover{border-color:var(--cat)}
 .pr-cell b{color:var(--text-3);font-weight:500}`,
   });
   const base = numberInput({ value: 16, min: 1, step: 1 });

@@ -1,0 +1,16 @@
+---
+// The table itself, with one element pulled out to read.
+---
+<svg viewBox="0 0 320 180" class="a-ptable">
+  <defs><pattern id="apt-cat" x="16" y="12" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M4 0h6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-6a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="var(--cat)" /></pattern><pattern id="apt-mid" x="16" y="12" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M4 0h6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-6a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="var(--mid)" /></pattern></defs>
+  <path d="M20 12h8a4 4 0 0 1 4 4v104a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-104a4 4 0 0 1 4 -4zM36 28h8a4 4 0 0 1 4 4v88a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-88a4 4 0 0 1 4 -4zM217 28h62a9 9 0 0 1 9 9v78a9 9 0 0 1 -9 9h-62a9 9 0 0 1 -9 -9v-78a9 9 0 0 1 9 -9zM292 12h8a4 4 0 0 1 4 4v104a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-104a4 4 0 0 1 4 -4z" fill="url(#apt-cat)" />
+  <path d="M57 60h142a9 9 0 0 1 9 9v46a9 9 0 0 1 -9 9h-142a9 9 0 0 1 -9 -9v-46a9 9 0 0 1 9 -9z" fill="url(#apt-mid)" />
+  <path d="M70 140h212a6 6 0 0 1 6 6v20a6 6 0 0 1 -6 6h-212a6 6 0 0 1 -6 -6v-20a6 6 0 0 1 6 -6z" fill="url(#apt-mid)" />
+  <path d="M180 92h6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-6a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="var(--paper)" />
+  <g class="e"><path d="M81 4h74a9 9 0 0 1 9 9v74a9 9 0 0 1 -9 9h-74a9 9 0 0 1 -9 -9v-74a9 9 0 0 1 9 -9z" fill="var(--deep)" /><text x="82" y="26" font-family="var(--display)" font-weight="700" font-size="20" fill="var(--mid)">79</text><text x="118" y="70" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="54" fill="var(--paper)">Au</text><text x="118" y="88" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="17" fill="var(--paper)">Gold</text></g>
+</svg>
+<style is:global>
+  .a-ptable .e { transform-origin: 183px 99px; }
+  .art.playing .a-ptable .e { animation: a-pt-out 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 1; }
+  @keyframes a-pt-out { from { transform: scale(0.12); } }
+</style>

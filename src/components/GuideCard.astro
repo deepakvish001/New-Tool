@@ -1,0 +1,17 @@
+---
+// A guide with the picture of its tool. lead: the wide one that opens the list.
+import Art from './Art.astro';
+import { TOOL_MAP } from '../tools/registry';
+import { hasArt } from '../lib/art';
+import type { Guide } from '../content/guides/types';
+import type { Lang } from '../i18n/chrome';
+interface Props {
+  guide: Guide;
+  lang?: Lang;
+  lead?: boolean;
+}
+const { guide, lang = 'en', lead } = Astro.props;
+const g = guide.text[lang];
+const picture = guide.tools.find(hasArt) ?? guide.tools[0];
+---
+<a class:list={['guide-card', { lead }]} href={`${lang === 'hi' ? '/hi' : ''}/guides/${guide.slug}/`} data-c={TOOL_MAP[picture].category}><Art slug={picture} /><span class="caption"><strong>{g.h1}</strong><small>{lead ? g.intro : g.description}</small></span></a>

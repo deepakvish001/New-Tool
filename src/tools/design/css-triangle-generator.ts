@@ -61,7 +61,7 @@ export default cssGenerator({
     },
     { key: 'w', label: 'Width', type: 'range', min: 4, max: 300, default: 120, unit: 'px' },
     { key: 'h', label: 'Height', type: 'range', min: 4, max: 300, default: 100, unit: 'px' },
-    { key: 'color', label: 'Color', type: 'color', default: '#6d5efc' },
+    { key: 'color', label: 'Color', type: 'color', default: '#0a7a5a' },
     {
       key: 'method',
       label: 'Technique',
@@ -77,7 +77,7 @@ export default cssGenerator({
   presets: [
     { name: 'Tooltip arrow', values: { dir: 'bottom', w: 16, h: 8, color: '#111827', method: 'border' }, swatch: '#111827' },
     { name: 'Play icon', values: { dir: 'right', w: 60, h: 70, color: '#ef4444', method: 'clip' }, swatch: '#ef4444' },
-    { name: 'Equilateral', values: { dir: 'top', w: 120, h: 104, color: '#6d5efc', method: 'border' }, swatch: '#6d5efc' },
+    { name: 'Equilateral', values: { dir: 'top', w: 120, h: 104, color: '#0a7a5a', method: 'border' }, swatch: '#0a7a5a' },
     { name: 'Corner ribbon', values: { dir: 'top-right', w: 80, h: 80, color: '#f59e0b', method: 'border' }, swatch: '#f59e0b' },
   ],
   stageHeight: 320,

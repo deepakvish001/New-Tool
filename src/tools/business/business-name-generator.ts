@@ -7,9 +7,9 @@ injectStyle(
   'bizname',
   `
 .ub-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.ub-name{all:unset;cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-weight:700;font-size:1.02rem;display:flex;flex-direction:column;gap:2px}
-.ub-name small{font-weight:500;font-size:.72rem;color:var(--text-3)}
-.ub-name:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.ub-name{all:unset;cursor:pointer;padding:12px 14px;border:1.5px solid transparent;border-radius:12px;background:var(--card);font-weight:700;font-size:1.02rem;display:flex;flex-direction:column;gap:2px}
+.ub-name small{font-weight:500;font-size:.86rem;color:var(--text-3)}
+.ub-name:hover{border-color:var(--cat);box-shadow:var(--shadow-sm)}
 `,
 );
 

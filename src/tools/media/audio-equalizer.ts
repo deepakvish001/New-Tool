@@ -163,7 +163,7 @@ const mount: ToolMount = (root, ctx) => {
   });
 
   // --- response curve ----------------------------------------------------------
-  const curve = h('canvas', { style: 'width:100%;height:130px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
+  const curve = h('canvas', { style: 'width:100%;height:130px;display:block;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent' });
   function drawCurve() {
     const r = curve.getBoundingClientRect();
     if (r.width < 10) return;
@@ -193,7 +193,7 @@ const mount: ToolMount = (root, ctx) => {
       g.lineTo(fx(f), H);
       g.stroke();
     }
-    g.strokeStyle = themeColor('--accent', '#6d5efc');
+    g.strokeStyle = themeColor('--cat', '#6d5efc');
     g.lineWidth = 2.5 * dpr;
     g.beginPath();
     for (let x = 0; x <= W; x += 2) {

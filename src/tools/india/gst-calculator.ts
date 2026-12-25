@@ -93,7 +93,7 @@ const mount: ToolMount = (root) => {
         { label: `GST @ ${rate}%`, value: inr(r.gst, 2) },
         intra ? { label: 'CGST + SGST (each)', value: inr(half, 2) } : { label: 'IGST', value: inr(r.gst, 2) },
       ]),
-      h('div', { class: 'tk-row' }, h('span', { class: 'tk-mono', style: 'font-size:.88rem;color:var(--text-2)' }, summary), copyButton(() => summary)),
+      h('div', { class: 'tk-row' }, h('span', { class: 'tk-mono', style: 'font-size:.92rem;color:var(--text-2)' }, summary), copyButton(() => summary)),
       panel('Tax breakdown', table(['Component', 'Amount'], breakdown)),
       panel(`Same amount at every GST rate (${v.mode === 'remove' ? 'GST-inclusive' : 'before GST'})`, table(['Rate', 'Taxable value', 'GST', 'CGST = SGST', 'Total'], allRates)),
       h(

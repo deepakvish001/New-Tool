@@ -14,9 +14,9 @@ interface Item {
 const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'svgo',
-    css: `.so-prev{display:grid;place-items:center;min-height:220px;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);padding:16px}
+    css: `.so-prev{display:grid;place-items:center;min-height:220px;border-radius:var(--radius);border:0;background:var(--checker);padding:16px}
 .so-prev img{max-width:100%;max-height:260px}
-.so-lab{font-size:.78rem;font-weight:700;color:var(--text-3);margin-bottom:6px;display:flex;justify-content:space-between}`,
+.so-lab{font-size:.86rem;font-weight:700;color:var(--text-3);margin-bottom:6px;display:flex;justify-content:space-between}`,
   });
   let items: Item[] = [];
   let urls: string[] = [];

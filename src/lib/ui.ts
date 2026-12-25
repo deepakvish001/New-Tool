@@ -1089,10 +1089,22 @@ export function formatBytes(n: number, decimals = 1): string {
   return `${v.toFixed(decimals)} ${units[i]}`;
 }
 
+// Building a number format is slow, and a loan schedule needs thousands of numbers: keep one per kind.
+const formats = new Map<string, Intl.NumberFormat>();
+function format(locale: string, max: number, currency?: string): Intl.NumberFormat {
+  const key = `${locale}|${max}|${currency ?? ''}`;
+  let f = formats.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, { maximumFractionDigits: max, ...(currency ? { style: 'currency', currency } : {}) });
+    formats.set(key, f);
+  }
+  return f;
+}
+
 /** Format a number with thousands separators and at most `max` decimals. */
 export function fmt(n: number, max = 2, locale?: string): string {
   if (!Number.isFinite(n)) return '—';
-  return n.toLocaleString(locale ?? 'en-US', { maximumFractionDigits: max });
+  return format(locale ?? 'en-US', max).format(n);
 }
 
 /** Format money. currency: ISO code like 'USD', 'INR', 'EUR'. INR uses the Indian grouping (1,00,000). */
@@ -1100,7 +1112,7 @@ export function money(n: number, currency = 'USD', max = 2): string {
   if (!Number.isFinite(n)) return '—';
   const locale = currency === 'INR' ? 'en-IN' : 'en-US';
   try {
-    return n.toLocaleString(locale, { style: 'currency', currency, maximumFractionDigits: max });
+    return format(locale, max, currency).format(n);
   } catch {
     return fmt(n, max, locale);
   }

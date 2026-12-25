@@ -1,58 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import '../styles/prose.css';
+import { SITE } from '../site.config';
 ---
 <Base title="Settings" description="Theme and local data settings." activeNav="settings" noindex>
-  <div class="container-narrow">
-    <div class="page-head">
-      <div class="ph-icon"><Icon name="settings" /></div>
-      <div><h1>Settings</h1><p class="ph-desc">Preferences are stored only in this browser.</p></div>
-    </div>
-    <div class="tk">
-      <section class="tk-panel">
-        <div class="tk-panel-title">Appearance</div>
-        <div class="tk-seg" role="group" data-theme-seg>
-          <button type="button" data-v="system">System</button>
-          <button type="button" data-v="light">Light</button>
-          <button type="button" data-v="dark">Dark</button>
-        </div>
-      </section>
-      <section class="tk-panel">
-        <div class="tk-panel-title">Your data</div>
-        <p class="muted">Favorites, recent tools and tool preferences live in this browser's local storage. Nothing is synced.</p>
-        <div class="tk-row">
-          <button class="tk-btn" type="button" data-clear="favorites">Clear favorites</button>
-          <button class="tk-btn" type="button" data-clear="recent">Clear recent tools</button>
-          <button class="tk-btn danger" type="button" data-clear="all">Reset everything</button>
-        </div>
-      </section>
-      <section class="tk-panel">
-        <div class="tk-panel-title">Move to another phone or computer</div>
-        <p class="muted">Save one file here, send it to your other device and open it there on this same page. It holds your favorites, settings and saved drafts, so keep it private. The shop kit has its own backup under Files.</p>
-        <div class="tk-row">
-          <button class="tk-btn primary" type="button" data-export>Save my data</button>
-          <button class="tk-btn" type="button" data-import>Bring in a saved file</button>
-          <input type="file" accept=".json,application/json" data-import-file hidden />
-        </div>
-      </section>
-      <section class="tk-panel">
-        <div class="tk-panel-title">Visit counts</div>
-        <p class="muted">Page visits are counted without cookies, to see which tools are used. <a href="/privacy/">What is counted</a></p>
-        <label class="tk-check"><input type="checkbox" data-count /> <span>Count my visits</span></label>
-      </section>
-      <section class="tk-panel">
-        <div class="tk-panel-title">Install as an app</div>
-        <p class="muted" style="margin:0">Use your browser's “Install app” or “Add to Home screen” option. Tools you have opened keep working offline.</p>
-      </section>
-    </div>
+  <header class="page-head"><span class="tile tile-xl" data-c="business"><Icon name="settings" /></span><div><h1>Settings</h1><p>Preferences are stored only in this browser.</p></div></header>
+  <div class="settings">
+    <section class="card wide">
+      <h2>Appearance</h2>
+      <div class="theme-pick" role="group" aria-label="Appearance" data-theme-seg>
+        {[['system', 'My device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, name]) => (
+          <button type="button" data-v={v}><span class={`mini ${v}`} aria-hidden="true">{(v === 'system' ? ['light', 'dark'] : [v]).map((x) => <span class={x}><i></i><i></i><i></i><i></i></span>)}</span><span class="mini-name"><Icon name="check" />{name}</span></button>
+        ))}
+      </div>
+    </section>
+    <section class="card">
+      <h2>Your data</h2>
+      <p>Saved tools, recent tools and the settings of tools are kept in this browser. Nothing is synced.</p>
+      <ul class="set-list">
+        <li><span><strong data-n="favorites">Saved tools</strong></span><button class="btn" type="button" data-clear="favorites">Clear<span class="sr-only"> saved tools</span></button></li>
+        <li><span><strong data-n="recent">Recent tools</strong></span><button class="btn" type="button" data-clear="recent">Clear<span class="sr-only"> recent tools</span></button></li>
+        <li><span><strong>Everything</strong><small>Also drafts and settings of tools</small></span><button class="btn danger" type="button" data-clear="all">Reset</button></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Move to another phone or computer</h2>
+      <p>Save one file here, send it to your other device and open it there on this same page. It holds your saved tools, settings and drafts, so keep it private. The shop kit has its own backup under Files.</p>
+      <div class="set-buttons">
+        <button class="btn btn-primary" type="button" data-export><Icon name="download" /> Save my data</button>
+        <button class="btn" type="button" data-import><Icon name="folder-open" /> Bring in a saved file</button>
+        <input type="file" accept=".json,application/json" aria-label="Choose a saved file" data-import-file hidden />
+      </div>
+    </section>
+    <section class="card">
+      <h2>Visit counts</h2>
+      <p>Page visits are counted without cookies, to see which tools are used. <a href="/privacy/#visit-counts">What is counted</a></p>
+      <label class="switch"><input type="checkbox" role="switch" data-count /><i aria-hidden="true"></i><span>Count my visits</span></label>
+    </section>
+    <section class="card">
+      <h2>Install as an app</h2>
+      <p>{SITE.name} can sit on your home screen or desktop. Tools you have opened keep working offline.</p>
+      <div class="set-buttons"><button class="btn btn-primary" type="button" data-install hidden><Icon name="download" /> Install</button><a class="btn" href="/about/#install">How to install it</a></div>
+    </section>
   </div>
 </Base>
 <script>
   import { setThemePref } from '../scripts/app';
-  import { clearFavorites, clearRecent } from '../lib/storage';
+  import { installButton } from '../scripts/install';
+  import { clearFavorites, clearRecent, getFavorites, getRecent } from '../lib/storage';
   import { downloadText, toast } from '../lib/ui';
   import { countingOff, setCounting } from '../scripts/metrics';
   import { exportData, importData } from '../lib/transfer';
+
+  installButton();
+  const names: [string, string, () => string[]][] = [['favorites', 'saved tool', getFavorites], ['recent', 'recent tool', getRecent]];
+  const tally = () =>
+    names.forEach(([k, name, get]) => {
+      const n = get().length;
+      document.querySelector(`[data-n=${k}]`)!.textContent = `${n || 'No'} ${name}${n === 1 ? '' : 's'}`;
+      document.querySelector<HTMLButtonElement>(`[data-clear=${k}]`)!.disabled = !n;
+    });
+  tally();
 
   const count = document.querySelector<HTMLInputElement>('[data-count]')!;
   count.checked = !countingOff();
@@ -79,6 +88,7 @@ import Icon from '../components/Icon.astro';
       const n = importData(await f.text(), () => confirm('Some of this is already saved here. Replace it with the version in the file?'));
       if (n) toast(`${n} saved items brought in`);
       sync();
+      tally();
     } catch (e) {
       toast((e as Error).message, 'error', 5000);
     }
@@ -101,10 +111,11 @@ import Icon from '../components/Icon.astro';
       if (what === 'favorites') clearFavorites();
       if (what === 'recent') clearRecent();
       if (what === 'all') {
-        if (!confirm('Reset all local data for this site?')) return;
+        if (!confirm('Reset all local data for this site? Saved tools, settings and drafts will be gone.')) return;
         Object.keys(localStorage).filter((k) => k.startsWith('tn:')).forEach((k) => localStorage.removeItem(k));
         sync();
       }
+      tally();
       toast('Done');
     }),
   );

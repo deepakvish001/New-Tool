@@ -123,7 +123,7 @@ injectStyle(
 .ub-paper{width:794px;min-height:1050px;background:#fff;color:#1f2330;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:48px 52px;font:13px/1.45 Helvetica,Arial,sans-serif;box-sizing:border-box;position:relative}
 .ub-paper h1{font-size:28px;margin:0;letter-spacing:.02em;font-weight:700}
 .ub-paper .muted{color:#6b7080}
-.ub-paper .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a8fa0;font-weight:700;margin-bottom:4px}
+.ub-paper .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7080;font-weight:700;margin-bottom:4px}
 .ub-paper table{width:100%;border-collapse:collapse;margin-top:22px}
 .ub-paper th{color:#fff;text-align:left;font-size:11px;padding:8px 8px;font-weight:700}
 .ub-paper td{padding:7px 8px;border-bottom:1px solid #eceef3;vertical-align:top}
@@ -574,7 +574,7 @@ function preview(v: Variant, co: Company, d: Draft): HTMLElement {
         'tbody',
         null,
         spec.body.length
-          ? spec.body.map((r) => h('tr', null, r.map((c, i) => h('td', { class: spec.right.includes(i) ? 'r' : undefined, style: i === 0 && spec.head[0] === '#' ? 'color:#8a8fa0;width:24px' : undefined }, c))))
+          ? spec.body.map((r) => h('tr', null, r.map((c, i) => h('td', { class: spec.right.includes(i) ? 'r' : undefined, style: i === 0 && spec.head[0] === '#' ? 'color:#6b7080;width:24px' : undefined }, c))))
           : h('tr', null, h('td', { colspan: spec.head.length, class: 'muted' }, 'No items yet')),
       ),
     ),

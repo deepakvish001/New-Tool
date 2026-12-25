@@ -3,10 +3,12 @@ interface Props {
   table: { head: string[]; rows: string[][] };
 }
 const { table } = Astro.props;
+// Sentences do not fit in columns on a phone: there each row becomes a block, with the head of the column before each value.
+const wordy = table.rows.some((r) => r.some((x) => x.length > 26)) && table.head.length > 2;
 ---
-<div class="data-table">
+<div class:list={['data-table', { wordy }]} tabindex="0" role="group" aria-label={table.head.filter(Boolean).join(', ')}>
   <table>
     <thead><tr>{table.head.map((x) => <th scope="col">{x}</th>)}</tr></thead>
-    <tbody>{table.rows.map((r) => <tr>{r.map((x, i) => (i ? <td>{x}</td> : <th scope="row">{x}</th>))}</tr>)}</tbody>
+    <tbody>{table.rows.map((r) => <tr>{r.map((x, i) => (i ? <td data-h={wordy ? table.head[i] : undefined}>{x}</td> : <th scope="row">{x}</th>))}</tr>)}</tbody>
   </table>
 </div>

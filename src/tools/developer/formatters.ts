@@ -333,7 +333,7 @@ const xmlFormatter = textTool({
 
 const xmlValidator: ToolMount = (root, ctx) => {
   ensureStyles();
-  injectStyle('dv-xmlv', `.dv-ctx{font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 0}
+  injectStyle('dv-xmlv', `.dv-ctx{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre;overflow:auto;background:var(--surface-2);border:1.5px solid transparent;border-radius:8px;padding:8px 0}
 .dv-ctx div{padding:0 10px}.dv-ctx .bad{background:var(--danger-soft);color:var(--danger)}.dv-ctx .caret{color:var(--danger)}`);
   const inp = textarea({ rows: 14, mono: true, value: '<?xml version="1.0"?>\n<note priority="high">\n  <to>Asha</to>\n  <from>Ben</from>\n  <heading>Reminder</heading>\n  <body>Standup moved to 10:30 &amp; bring the <b>slides</b></body>\n</note>' });
   const out = h('div', { class: 'tk-col' });

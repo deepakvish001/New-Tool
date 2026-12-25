@@ -8,7 +8,7 @@ import { parseColor, toHex, randomColor } from './_color';
 import { defaultGradient, gradientCss, paintGradient, stopEditor, sortStops, GRADIENT_PRESETS, type Gradient } from './_gradient';
 
 const CSS = `
-.gg-prev{position:relative;height:340px;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;background:var(--checker)}
+.gg-prev{position:relative;height:340px;border-radius:var(--radius);border:0;overflow:hidden;background:var(--checker)}
 .gg-prev>div{position:absolute;inset:0}
 .gg-center{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.3);cursor:move;touch-action:none}
 .gg-sizes{display:flex;flex-wrap:wrap;gap:6px}

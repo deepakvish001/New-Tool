@@ -315,7 +315,7 @@ const duplicates: ToolMount = (root, ctx) => {
       ...groups.slice(0, 300).map((g, i) =>
         panel(
           { title: `Group ${i + 1} · ${g.files.length} copies × ${formatBytes(g.size)}`, actions: [badge(`${formatBytes(g.size * (g.files.length - 1))} wasted`, 'warn')] },
-          h('div', { class: 'tk-hint', style: 'font-family:var(--mono);font-size:.72rem;margin-bottom:6px;overflow-wrap:anywhere' }, `SHA-256 ${g.hash}`),
+          h('div', { class: 'tk-hint', style: 'font-family:var(--mono);font-size:.86rem;margin-bottom:6px;overflow-wrap:anywhere' }, `SHA-256 ${g.hash}`),
           table(['File', 'Modified'], [...g.files].sort((a, b) => a.file.lastModified - b.file.lastModified).map((f, k) => [k === 0 ? `${f.path}  (oldest)` : f.path, new Date(f.file.lastModified).toLocaleString()])),
         ),
       ),

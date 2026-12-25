@@ -654,11 +654,11 @@ export default tools({
       const by = new Map<number, number>();
       for (const x of f) by.set(x.cp, (by.get(x.cp) ?? 0) + 1);
       const bidi = f.some((x) => (x.cp >= 0x202a && x.cp <= 0x202e) || (x.cp >= 0x2066 && x.cp <= 0x2069));
-      const view = h('div', { style: 'white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);max-height:360px;overflow:auto;unicode-bidi:plaintext' });
+      const view = h('div', { style: 'white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;padding:14px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2);max-height:360px;overflow:auto;unicode-bidi:plaintext' });
       let p = 0;
       for (const x of f.slice(0, 3000)) {
         view.append(t.slice(p, x.index));
-        view.append(h('span', { title: x.name, class: 'tk-badge warn', style: 'font-family:var(--mono);font-size:11px;margin:0 2px' }, code(x.cp)));
+        view.append(h('span', { title: x.name, class: 'tk-badge warn', style: 'font-family:var(--mono);font-size:12.5px;margin:0 2px' }, code(x.cp)));
         p = x.index + String.fromCodePoint(x.cp).length;
       }
       view.append(f.length > 3000 ? '…' : t.slice(p));

@@ -1060,7 +1060,7 @@ export function requestEditor(init: EditorState, onChange: (s: EditorState) => v
       tabBar,
       h('div', { class: 'tk-tabs', role: 'tablist' }, tabItems.map((t) => {
         const count = t.id === 'params' ? params.get().length : t.id === 'headers' ? headers.get().length : 0;
-        return h('button', { type: 'button', role: 'tab', 'aria-selected': String(t.id === current), onClick: () => { current = t.id; renderTabs(); setChildren(viewBox, views[t.id]); } }, t.label, count ? h('span', { class: 'dv-count', style: 'margin-left:5px;color:var(--text-3);font-size:11px' }, String(count)) : null);
+        return h('button', { type: 'button', role: 'tab', 'aria-selected': String(t.id === current), onClick: () => { current = t.id; renderTabs(); setChildren(viewBox, views[t.id]); } }, t.label, count ? h('span', { class: 'dv-count', style: 'margin-left:5px;color:var(--text-3);font-size:12.5px' }, String(count)) : null);
       })),
     );
   }

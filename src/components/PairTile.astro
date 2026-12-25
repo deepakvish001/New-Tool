@@ -1,0 +1,13 @@
+---
+// A converter as two halves: JPG -> PNG, KG -> LBS. With the answer for one unit where there is one.
+import Icon from './Icon.astro';
+import { PAIR_FACTS } from '../tools/pairs';
+import type { ToolMeta } from '../tools/types';
+interface Props {
+  tool: ToolMeta;
+  pair: [string, string];
+}
+const { tool: t, pair } = Astro.props;
+const fact = PAIR_FACTS[t.slug];
+---
+<a class="pair-tile" href={`/tools/${t.slug}/`} data-c={t.category} title={t.description}><span class="pair-row"><b>{pair[0]}</b><span class="sr-only"> to </span><Icon name="arrow-right" /><b>{pair[1]}</b></span>{fact && <small>{fact}</small>}</a>

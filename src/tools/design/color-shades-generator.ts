@@ -18,15 +18,15 @@ const mount: ToolMount = (root) => {
     id: 'shades',
     css: `.sh-scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
 .sh-sw{display:flex;flex-direction:column;gap:6px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:var(--text-2);min-width:0}
-.sh-sw i{display:flex;align-items:flex-end;justify-content:center;height:120px;border-radius:12px;font-style:normal;font-weight:700;font-size:.78rem;padding-bottom:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent);transition:transform .12s}
+.sh-sw i{display:flex;align-items:flex-end;justify-content:center;height:120px;border-radius:12px;font-style:normal;font-weight:700;font-size:.86rem;padding-bottom:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent);transition:transform .12s}
 .sh-sw:hover i{transform:translateY(-3px)}
-.sh-sw b{font-size:.78rem;text-align:center}
-.sh-sw span{font-family:var(--mono);font-size:.68rem;text-align:center;color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
+.sh-sw b{font-size:.86rem;text-align:center}
+.sh-sw span{font-family:var(--mono);font-size:.8rem;text-align:center;color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
 .sh-sw[data-base=true] i{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:760px){.sh-scale{grid-template-columns:repeat(4,minmax(0,1fr))}}`,
   });
-  const saved = persisted<string>('shades:color', '#6d5efc');
-  let base: RGBA = parseColor(saved.get()) ?? parseColor('#6d5efc')!;
+  const saved = persisted<string>('shades:color', '#0a7a5a');
+  let base: RGBA = parseColor(saved.get()) ?? parseColor('#0a7a5a')!;
   const field1 = colorField({ value: toHex(base), onInput: (c) => ((base = { ...c, a: 1 }), saved.set(toHex(base)), update()) });
   const opts = renderOptions(
     [

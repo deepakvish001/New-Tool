@@ -106,7 +106,7 @@ const mount: ToolMount = (root, ctx) => {
   function loop() {
     cancelAnimationFrame(raf);
     const draw = () => {
-      if (analyser) drawSpectrum(spec, analyser, themeColor('--accent', '#6d5efc'), themeColor('--surface-2', '#f3f3f7'));
+      if (analyser) drawSpectrum(spec, analyser, themeColor('--cat', '#6d5efc'), themeColor('--surface-2', '#f3f3f7'));
       raf = requestAnimationFrame(draw);
     };
     draw();

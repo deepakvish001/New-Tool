@@ -1,0 +1,22 @@
+/* ---- Small tools that run on the page (components/live) ---- */
+.live { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 20px; border-radius: 24px; background: var(--tint); color: var(--ink); }
+.live h3 { margin: 0; font-size: 1.35rem; }
+.live label { font-size: 0.95rem; }
+.live input:not([type='range'], [type='color'], [type='checkbox'], [type='radio']), .live select, .live textarea { width: 100%; min-height: 50px; padding: 0 14px; border: 0; border-radius: 15px; background: var(--surface); color: var(--text); font: 600 1.2rem var(--display); }
+.live select { appearance: none; -webkit-appearance: none; }
+.live textarea { padding: 11px 14px; font: 400 1rem/1.45 var(--font); resize: none; }
+.live :is(input, select, textarea, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.live-out { font: 600 clamp(2.1rem, 3.6vw, 3.1rem)/1 var(--display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.live-note { margin: 4px 0 0; font-size: 0.97rem; }
+.live-foot { padding-top: 4px; }
+.live-foot a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: 99px; background: var(--surface); color: var(--text); font-weight: 600; line-height: 1.25; text-align: center; transition: background-color 0.18s, transform 0.18s var(--ease); }
+.live-foot a:hover { background: var(--ground); color: var(--ink); text-decoration: none; }
+.live-foot a:active { transform: scale(0.97); }
+.live input[type='range'] { --knob: 28px; width: 100%; height: 36px; margin: 0; border-radius: 10px; background: none; appearance: none; -webkit-appearance: none; overflow: hidden; cursor: pointer; touch-action: pan-y; }
+.live input[type='range']::-webkit-slider-thumb { width: 28px; height: 28px; border: 0; background: var(--deep); -webkit-appearance: none; border-image: linear-gradient(90deg, var(--cat) 50%, var(--surface) 0) 0 1 / calc(50% - 5px) 100vw / 0 calc(100vw + 4px); clip-path: polygon(6% calc(50% + 5px), -100vw calc(50% + 5px), -100vw calc(50% - 5px), 6% calc(50% - 5px), 3.0% 32.9%, 8.5% 22.0%, 16.5% 12.8%, 26.5% 5.9%, 37.9% 1.5%, 50.0% 0.0%, 62.1% 1.5%, 73.5% 5.9%, 83.5% 12.8%, 91.5% 22.0%, 97.0% 32.9%, 94% calc(50% - 5px), 100vw calc(50% - 5px), 100vw calc(50% + 5px), 94% calc(50% + 5px), 97.0% 67.1%, 91.5% 78.0%, 83.5% 87.2%, 73.5% 94.1%, 62.1% 98.5%, 50.0% 100.0%, 37.9% 98.5%, 26.5% 94.1%, 16.5% 87.2%, 8.5% 78.0%, 3.0% 67.1%); }
+.live input[type='range']::-moz-range-track { height: 10px; border-radius: 9px; background: var(--surface); }
+.live input[type='range']::-moz-range-progress { height: 10px; border-radius: 9px; background: var(--cat); }
+.live input[type='range']::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--deep); }
+[data-theme='dark'] .live input[type='range']::-webkit-slider-thumb { background: var(--paper); }
+[data-theme='dark'] .live input[type='range']::-moz-range-thumb { background: var(--paper); }
+@media (max-width: 700px) { .live { padding: 16px; border-radius: 22px; } }

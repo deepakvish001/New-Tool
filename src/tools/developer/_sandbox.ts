@@ -172,21 +172,21 @@ export function createSandbox(signal: AbortSignal, onLog: (e: LogEntry | 'clear'
 export function consoleView(o: { onEval?: (code: string) => void; height?: string } = {}) {
   injectStyle(
     'dv-console',
-    `.dv-console{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden;min-height:0}
-.dv-console-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--border);background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--text-2)}
+    `.dv-console{display:flex;flex-direction:column;border:1.5px solid transparent;border-radius:var(--radius-sm);background:var(--card);overflow:hidden;min-height:0}
+.dv-console-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--border);background:var(--surface-2);font-size:13.5px;font-weight:600;color:var(--text-2)}
 .dv-console-bar .sp{flex:1}
-.dv-console-log{overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;flex:1;min-height:60px}
+.dv-console-log{overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.5;flex:1;min-height:60px}
 .dv-console-log div{padding:3px 10px;border-bottom:1px solid var(--border);white-space:pre-wrap;word-break:break-word}
 .dv-console-log .warn{background:var(--warning-soft);color:var(--warning)}
 .dv-console-log .error{background:var(--danger-soft);color:var(--danger)}
 .dv-console-log .info{color:var(--info)}
 .dv-console-log .debug{color:var(--text-3)}
-.dv-console-log .result{color:var(--accent)}
+.dv-console-log .result{color:var(--ink)}
 .dv-console-log .result::before{content:'← ';opacity:.6}
 .dv-console-log .system{color:var(--text-3);font-style:italic;font-family:var(--font)}
 .dv-console-in{display:flex;border-top:1px solid var(--border)}
-.dv-console-in span{padding:6px 0 6px 10px;color:var(--accent);font-family:var(--mono);font-size:13px}
-.dv-console-in input{flex:1;border:0;background:transparent;font-family:var(--mono);font-size:12.5px;padding:6px 8px;color:var(--text);outline:none}`,
+.dv-console-in span{padding:6px 0 6px 10px;color:var(--ink);font-family:var(--mono);font-size:14px}
+.dv-console-in input{flex:1;border:0;background:transparent;font-family:var(--mono);font-size:13.5px;padding:6px 8px;color:var(--text);outline:none}`,
   );
   const log = h('div', { class: 'dv-console-log', role: 'log', 'aria-live': 'polite' });
   const count = h('span', { class: 'tk-badge' }, '0');

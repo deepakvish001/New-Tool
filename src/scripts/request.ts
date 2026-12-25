@@ -26,10 +26,10 @@ export function openRequest(start = '') {
   box.innerHTML = `<form method="dialog" novalidate>
     <h2 id="request-title">${w.title}</h2>
     <label for="request-text">${w.label}</label>
-    <textarea class="tk-input" id="request-text" rows="4" maxlength="250" aria-describedby="request-hint"></textarea>
-    <p class="tk-hint" id="request-hint">${w.hint}</p>
+    <textarea id="request-text" rows="4" maxlength="250" aria-describedby="request-hint"></textarea>
+    <p id="request-hint">${w.hint}</p>
     <p class="request-msg" role="alert" hidden></p>
-    <div class="request-row"><button type="button" class="tk-btn" data-close>${w.close}</button><button type="submit" class="tk-btn primary">${w.send}</button></div>
+    <div class="request-row"><button type="button" class="btn" data-close>${w.close}</button><button type="submit" class="btn btn-primary">${w.send}</button></div>
   </form>`;
   document.body.append(box);
   const text = box.querySelector('textarea')!;

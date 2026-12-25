@@ -108,7 +108,7 @@ const mount: ToolMount = (root, ctx) => {
           panel({ title: 'Header', actions: [copyButton(() => JSON.stringify(header, null, 2))] }, codeBlock(JSON.stringify(header, null, 2))),
           panel({ title: 'Payload', actions: [copyButton(() => JSON.stringify(payload, null, 2))] }, codeBlock(JSON.stringify(payload, null, 2))),
         ),
-        panel('Signature', h('code', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.82rem' }, parts[2] || '(empty)'), h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'The signature is not verified here. To verify an HMAC signature with a secret, use the JWT Decoder in Developer tools.')),
+        panel('Signature', h('code', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.9rem' }, parts[2] || '(empty)'), h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'The signature is not verified here. To verify an HMAC signature with a secret, use the JWT Decoder in Developer tools.')),
       );
       tick();
     } catch (e: any) {

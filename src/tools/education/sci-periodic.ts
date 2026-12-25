@@ -36,7 +36,7 @@ const mount: ToolMount = (root) => {
     const b = h(
       'button',
       { type: 'button', title: `${e.name} (${e.sym}), atomic number ${e.z}`, 'aria-label': `${e.name}, atomic number ${e.z}`, onClick: () => pick(e) },
-      h('span', { style: 'font-size:.6rem;opacity:.75;line-height:1;align-self:flex-start' }, String(e.z)),
+      h('span', { style: 'font-size:.8rem;opacity:.75;line-height:1;align-self:flex-start' }, String(e.z)),
       h('span', { style: 'font-size:1rem;font-weight:700;line-height:1.15' }, e.sym),
       h('span', { class: 'pt-sub', style: 'font-size:.56rem;opacity:.8;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }),
     ) as HTMLButtonElement;
@@ -44,7 +44,7 @@ const mount: ToolMount = (root) => {
     cells.set(e.z, b);
     grid.append(b);
   }
-  for (const [row, text] of [[6, '57–71'], [7, '89–103']] as const) grid.append(h('div', { style: `grid-row:${row};grid-column:3;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:var(--text-3);border:1px dashed var(--border-strong);border-radius:var(--radius-xs)` }, text));
+  for (const [row, text] of [[6, '57–71'], [7, '89–103']] as const) grid.append(h('div', { style: `grid-row:${row};grid-column:3;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-3);border:1px dashed var(--border-strong);border-radius:var(--radius-xs)` }, text));
   grid.append(h('div', { style: 'grid-row:8;height:8px' }));
   grid.addEventListener('keydown', (ev) => {
     const i = [...cells].find(([, b]) => b === document.activeElement)?.[0];
@@ -122,7 +122,7 @@ const mount: ToolMount = (root) => {
         'div',
         { style: 'display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start' },
         h('div', { style: `width:132px;padding:14px;border-radius:var(--radius);border:1px solid var(--border);background:color-mix(in srgb, hsl(${f.hue} 80% 52%) 24%, var(--surface));display:flex;flex-direction:column;gap:2px` }, h('span', { style: 'font-weight:600' }, String(e.z)), h('span', { style: 'font-size:2.9rem;font-weight:800;line-height:1.05;letter-spacing:-.03em' }, e.sym), h('span', { style: 'font-weight:650' }, e.name), h('span', { class: 'tk-hint' }, massText(e))),
-        h('div', { style: 'flex:1 1 300px;min-width:0' }, h('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap' }, h('span', { style: 'font-size:.84rem;color:var(--text-2);font-weight:600' }, f.name + (e.z >= 109 && e.z !== 112 ? ' (predicted)' : '')), h('div', { class: 'tk-row', style: 'gap:6px' }, button('', { size: 'sm', icon: 'chevron-left', title: 'Previous element', onClick: () => pick(ELEMENTS[(e.z + 116) % 118]) }), button('', { size: 'sm', icon: 'chevron-right', title: 'Next element', onClick: () => pick(ELEMENTS[e.z % 118]) }))), kv(pairs)),
+        h('div', { style: 'flex:1 1 300px;min-width:0' }, h('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap' }, h('span', { style: 'font-size:.9rem;color:var(--text-2);font-weight:600' }, f.name + (e.z >= 109 && e.z !== 112 ? ' (predicted)' : '')), h('div', { class: 'tk-row', style: 'gap:6px' }, button('', { size: 'sm', icon: 'chevron-left', title: 'Previous element', onClick: () => pick(ELEMENTS[(e.z + 116) % 118]) }), button('', { size: 'sm', icon: 'chevron-right', title: 'Next element', onClick: () => pick(ELEMENTS[e.z % 118]) }))), kv(pairs)),
       ),
     );
   }

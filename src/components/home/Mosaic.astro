@@ -1,0 +1,145 @@
+---
+// The opening of the home page: the search tile and ten living tiles, each a real tool. In English and Hindi.
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import Icon from '../Icon.astro';
+import LivingTile from '../LivingTile.astro';
+import lake from '../../assets/photos/lake.webp';
+import type { Lang } from '../../i18n/chrome';
+interface Props {
+  total: string;
+  lang?: Lang;
+}
+const { total, lang = 'en' } = Astro.props;
+const at = lang === 'hi' ? '/hi/tools/' : '/tools/';
+const w = {
+  en: {
+    label: 'Start here', h1: 'What do you need done?', line: `${total} free tools. Your files stay on your own device.`, hint: 'photo to 50 KB', open: 'Open a file', choose: 'Choose files',
+    quick: ['Photo to 50 KB', 'Signature 10 KB', 'JPG to PDF', 'Passport photo', 'Video to 16 MB', 'HEIC to JPG'],
+    photo: ['Image Compressor', 'Same picture, far fewer bytes', '13 times lighter'], gst: ['GST Calculator', 'Amount before GST in rupees', 'GST rate', 'with ₹450 GST'],
+    cut: ['Background Remover', 'Cut out on your own device'], typing: ['Hindi Typing', 'Type in English letters, get Hindi'], qr: ['QR Code', 'Link, Wi-Fi, UPI or text'],
+    join: ['Merge PDF', 'Several files in, one out'], cv: ['Resume Builder', 'Fill it in, save a clean PDF'], password: 'Password', words: ['Words', 'words'],
+  },
+  hi: {
+    label: 'यहाँ से शुरू करें', h1: 'काम बताइए, टूल हाज़िर है', line: 'हिन्दी या हिंग्लिश में लिखिए, या फ़ाइल खोलिए। फ़ाइल आपके डिवाइस से बाहर नहीं जाती।', hint: 'फ़ोटो को 50 KB करो', open: 'फ़ाइल खोलें', choose: 'फ़ाइलें चुनें',
+    quick: ['50 KB की फ़ोटो', '10 KB सिग्नेचर', 'JPG से PDF', 'पासपोर्ट फ़ोटो', '16 MB का वीडियो', 'HEIC से JPG'],
+    photo: ['फ़ोटो कंप्रेस करें', 'फ़ोटो वही, साइज़ बहुत कम', '13 गुना हल्की'], gst: ['GST कैलकुलेटर', 'GST से पहले की रकम, रुपये में', 'GST की दर', 'इसमें ₹450 GST'],
+    cut: ['बैकग्राउंड हटाएँ', 'AI आपके डिवाइस पर ही चलता है'], typing: ['हिंदी टाइपिंग', 'अंग्रेज़ी अक्षर दबाएँ, हिंदी पाएँ'], qr: ['QR कोड', 'लिंक, Wi-Fi, UPI या टेक्स्ट'],
+    join: ['PDF जोड़ें', 'कई फ़ाइलें डालें, एक PDF पाएँ'], cv: ['रिज़्यूमे मेकर', 'जानकारी भरें, साफ़ PDF पाएँ'], password: 'पासवर्ड', words: ['शब्द गिनें', 'शब्द'],
+  },
+}[lang];
+const quick = [
+  ['image-resizer-kb/50kb', 'image-down'],
+  ['signature-resizer/10kb', 'signature'],
+  ['jpg-to-pdf', 'file-image'],
+  ['passport-photo-maker', 'scan-face'],
+  ['video-compress/16mb', 'clapperboard'],
+  ['heic-to-jpg', 'smartphone'],
+];
+// A real code with the address of this site, cut into diagonal strips that appear one after another.
+const code = QRCode.create(Astro.site?.href ?? 'https://example.com/', { errorCorrectionLevel: 'M' }).modules;
+const size = code.size;
+const bits = Array.from({ length: 7 }, () => '');
+for (let y = 0; y < size; y++)
+  for (let x = 0; x < size; x++) {
+    const eye = (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+    if (!eye && code.get(y, x)) bits[Math.min(6, Math.floor(((x + y) / (2 * size - 1)) * 7))] += `M${x} ${y}h1v1h-1z`;
+  }
+const keys = ['na', 'ma', 'ste', 'du', 'ni', 'ya'];
+const letters = ['न', 'म', 'स्ते', ' दु', 'नि', 'या'];
+---
+<div class="mosaic-room">
+<section class="mosaic" aria-label={w.label} data-mosaic>
+  <div class="ask">
+    <h1>{w.h1}</h1>
+    <p>{w.line}</p>
+    <div class="find" data-udrop role="search">
+      <div class="find-box">
+        <Icon name="search" />
+        <input type="search" data-find data-main-search placeholder={w.hint} aria-label={w.h1} autocomplete="off" spellcheck="false" enterkeyhint="go" />
+        <button class="btn btn-sun" type="button" data-ud-pick><Icon name="folder-open" /><span>{w.open}</span></button>
+      </div>
+      <div class="results" data-ud-results aria-live="polite" hidden></div>
+      <input type="file" multiple hidden data-ud-input aria-label={w.choose} />
+    </div>
+    <div class="ask-quick">{quick.map(([path, icon], i) => <a href={`${at}${path}/`}><Icon name={icon} />{w.quick[i]}</a>)}</div>
+  </div>
+
+  <LivingTile slug="image-compress" area="photo" href={`${at}image-compress/`} name={w.photo[0]} line={w.photo[1]}>
+    <span class="art scene scene-photo" aria-hidden="true">
+      <span class="ghost"><Image src={lake} alt="" width={480} height={320} loading="eager" decoding="async" /><i>3.2 MB</i></span>
+      <span class="shrunk"><Image src={lake} alt="" width={480} height={320} loading="eager" decoding="async" /></span>
+    </span>
+    <span class="living-number"><b data-count="3200,240,kb">240 KB</b><span>{w.photo[2]}</span></span>
+  </LivingTile>
+
+  <div class="living at-gst" data-c="india" data-living data-gst>
+    <span class="living-head"><strong><a href={`${at}gst-calculator/`} data-gst-more>{w.gst[0]}</a></strong></span>
+    <div class="gst-in">
+      <label><span aria-hidden="true">₹</span><input type="text" inputmode="numeric" value="2500" maxlength="9" autocomplete="off" aria-label={w.gst[1]} /></label>
+      <div class="gst-rates" role="group" aria-label={w.gst[2]}><button type="button" aria-pressed="false">5%</button><button type="button" aria-pressed="true">18%</button><button type="button" aria-pressed="false">40%</button></div>
+    </div>
+    <div class="gst-bar" aria-hidden="true"><i></i><i></i></div>
+    <p class="living-number" aria-live="polite"><b data-total>₹2,950</b><span data-tax>{w.gst[3]}</span></p>
+  </div>
+
+  <LivingTile slug="ai-background-remover" area="cut" href={`${at}ai-background-remover/`} name={w.cut[0]} line={w.cut[1]}>
+    <span class="art scene scene-cut" aria-hidden="true">
+      <span class="squares"></span><span class="behind"><Image src={lake} alt="" width={480} height={320} loading="eager" decoding="async" /></span>
+      <svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMax meet"><g transform="translate(100 14) scale(1.06)"><path d="M-78 170C-78 126-50 112-19 106H19C50 112 78 126 78 170Z" fill="#e4532f"/><path d="M-17 84H17V106L0 128-17 106Z" fill="#c98058"/><path d="M-34 54C-34 30 34 30 34 54 34 80 18 98 0 98S-34 80-34 54Z" fill="#e39a6f"/><path d="M-36 66C-42 40-30 26-15 23-22 2 22 2 15 23 30 26 42 40 36 66 30 58 22 52 14 42 4 54-18 58-36 66Z" fill="var(--deep)"/><path d="M-15 66q4 5 9 0M6 66q4 5 9 0M-8 82q8 7 16 0" fill="none" stroke="var(--deep)" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+      <span class="wand"></span>
+    </span>
+  </LivingTile>
+
+  <LivingTile slug="hindi-typing" area="hindi" href={`${at}hindi-typing/`} name={w.typing[0]} line={w.typing[1]} deep>
+    <span class="art scene scene-hindi" aria-hidden="true">
+      <span class="typed" lang="hi">{letters.map((x, i) => <i style={`--i:${i}`}>{x}</i>)}<u></u></span>
+      <span class="keys">{keys.map((x, i) => <i style={`--i:${i}`}>{x}</i>)}</span>
+    </span>
+  </LivingTile>
+
+  <LivingTile slug="qr-generator" area="qr" href={`${at}qr-generator/`} name={w.qr[0]} line={w.qr[1]}>
+    <span class="art scene scene-qr" aria-hidden="true">
+      <svg viewBox={`-2 -2 ${size + 4} ${size + 4}`} shape-rendering="crispEdges">
+        <path d={`M-2-2h${size + 4}v${size + 4}h-${size + 4}z`} fill="#fff" />
+        {[[0, 0], [size - 7, 0], [0, size - 7]].map(([x, y], i) => (
+          <g class="eye" style={`--i:${i}`}><path d={`M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z`} fill-rule="evenodd" fill="#3b1d00" /><path d={`M${x + 2} ${y + 2}h3v3h-3z`} fill="#c2571a" /></g>
+        ))}
+        <g fill="#3b1d00">{bits.map((d, i) => <path class="bit" style={`--i:${i}`} d={d} />)}</g>
+      </svg>
+    </span>
+  </LivingTile>
+
+  <LivingTile slug="pdf-merge" area="join" href={`${at}pdf-merge/`} name={w.join[0]} line={w.join[1]}>
+    <span class="art scene scene-join" aria-hidden="true">
+      <svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMin slice"><g class="sheet" style="--i:0"><g transform="translate(26 30) rotate(-13 56 80)"><path d="M10 0h72l30 30v130H0V10A10 10 0 0 1 10 0z" fill="var(--pale)" stroke="var(--tile)" stroke-width="5"/><path d="M16 24h50v11H16zM16 48h80v7H16zM16 64h80v7H16zM16 80h56v7H16z" fill="var(--mid)"/></g></g><g class="sheet" style="--i:1"><g transform="translate(162 30) rotate(13 56 80)"><path d="M10 0h72l30 30v130H0V10A10 10 0 0 1 10 0z" fill="var(--pale)" stroke="var(--tile)" stroke-width="5"/><path d="M44 26h52v52H44z" fill="var(--cat)"/><path d="M44 78l20-26 14 16 8-9 10 12v7z" fill="var(--deep)"/></g></g><g class="sheet" style="--i:2"><g transform="translate(94 20) rotate(0 56 80)"><path d="M10 0h72l30 30v130H0V10A10 10 0 0 1 10 0z" fill="var(--paper)" stroke="var(--tile)" stroke-width="5"/><path d="M82 0v30h30z" fill="var(--mid)"/><path d="M16 44h46v13H16z" fill="var(--cat)"/><path d="M16 70h80v7H16zM16 86h80v7H16zM16 102h56v7H16z" fill="var(--mid)"/></g></g><g class="clip"><path d="M126 12h48v18a8 8 0 0 1-8 8h-32a8 8 0 0 1-8-8z" fill="var(--deep)"/><path d="M137 12a13 10 0 0 1 26 0" fill="none" stroke="var(--deep)" stroke-width="5"/></g></svg>
+    </span>
+  </LivingTile>
+
+  <LivingTile slug="resume-builder" area="cv" href={`${at}resume-builder/`} name={w.cv[0]} line={w.cv[1]}>
+    <span class="art scene" aria-hidden="true">
+      <svg preserveAspectRatio="xMidYMid meet" viewBox="26 6 292 176" class="scene-cv"><path d="M34 12h214v168H34z" fill="var(--paper)"/><path d="M34 12h74v168H34z" fill="var(--cat)"/><circle cx="71" cy="50" r="25" fill="var(--paper)"/><circle cx="71" cy="43" r="10" fill="var(--deep)"/><path d="M53 66c2-20 34-20 36 0-10 12-26 12-36 0z" fill="var(--deep)"/><path d="M46 92h50v9H46zM46 118h50v9H46zM46 144h50v9H46z" fill="var(--deep)"/><path d="M46 92h42v9H46zM46 118h26v9H46zM46 144h35v9H46z" fill="var(--paper)"/><text x="121" y="46" font-weight="700" font-size="28" fill="var(--deep)">Asha Rao</text><path d="M121 58h64v9h-64z" fill="var(--cat)"/><path d="M121 80h115v82H121z" fill="var(--pale)"/><g class="in"><path d="M164 82l134-18 11 82-134 18z" fill="var(--deep)"/><path d="M178 97l58-8 2 12-58 8z" fill="var(--paper)"/><path d="M181 120l104-14 1 9-104 14zM183 138l78-10 1 9-78 10z" fill="var(--mid)"/></g></svg>
+    </span>
+  </LivingTile>
+
+  <LivingTile slug="password-generator" area="s1" href={`${at}password-generator/`} name={w.password} small>
+    <span class="tile" slot="icon"><Icon name="key-round" /></span>
+    <span slot="line" data-scramble>Kesar#72-Nadi</span>
+  </LivingTile>
+  {lang === 'hi' ? (
+    <LivingTile slug="age-calculator" area="s2" href="/hi/tools/age-calculator/" name="उम्र" small>
+      <span class="tile" slot="icon"><Icon name="cake" /></span>
+      <span slot="line">25 साल 4 महीने</span>
+    </LivingTile>
+  ) : (
+    <LivingTile slug="json-formatter" area="s2" name="JSON" small>
+      <span class="tile" slot="icon"><Icon name="braces" /></span>
+      <span slot="line">No errors</span>
+    </LivingTile>
+  )}
+  <LivingTile slug="word-counter" area="s3" href={`${at}word-counter/`} name={w.words[0]} small>
+    <span class="tile" slot="icon"><Icon name="text-cursor-input" /></span>
+    <span slot="line"><span data-count="0,1248,int">1,248</span> {w.words[1]}</span>
+  </LivingTile>
+</section>
+</div>

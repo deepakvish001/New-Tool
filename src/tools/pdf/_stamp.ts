@@ -191,7 +191,7 @@ export function stampTool(cfg: StampConfig) {
     const fileList = h('div', { class: 'tk-files' });
     const canvasBox = h('div', { class: 'pdfx-stamp-prev' }, h('span', { class: 'tk-hint' }, 'Preview appears here'));
     const prevErr = h('div');
-    const pageSel = select([], { attrs: { 'aria-label': 'Preview page', style: 'height:30px;width:auto;font-size:.8rem' }, onChange: () => refreshPreview() });
+    const pageSel = select([], { attrs: { 'aria-label': 'Preview page', style: 'height:30px;width:auto;font-size:.9rem' }, onChange: () => refreshPreview() });
     let previewBytes: { key: string; bytes: Uint8Array } | null = null;
     let extraState: () => any = () => null;
 

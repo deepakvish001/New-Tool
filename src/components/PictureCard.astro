@@ -1,0 +1,19 @@
+---
+// A tool with its picture, name and one line.
+import Art from './Art.astro';
+import { TOOL_MAP } from '../tools/registry';
+interface Props {
+  slug: string;
+  line?: string;
+  href?: string;
+  name?: string;
+  /** xl: a tall lead picture. wide: picture left, words right. */
+  size?: 'xl' | 'wide';
+}
+const { slug, line, href, name, size } = Astro.props;
+const t = TOOL_MAP[slug];
+---
+<a class:list={['picture-card', size]} href={href ?? `/tools/${slug}/`} data-c={t.category}>
+  <Art slug={slug} tall={size === 'xl'} />
+  <span class="caption"><strong>{name ?? t.name}</strong><small>{line ?? t.description}</small></span>
+</a>

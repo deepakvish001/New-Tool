@@ -109,7 +109,7 @@ export function linePlot(
   const sy = (y: number) => H - B - ((y - y0) / (y1 - y0)) * (H - B - T);
   const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.title, style: 'width:100%;height:auto;display:block' });
   const txt = (x: number, y: number, t: string, anchor: string, extra: Record<string, string> = {}) =>
-    svg('text', { x, y, 'text-anchor': anchor, style: 'fill:var(--text-3);font-size:11px;font-family:var(--font)', ...extra }, t);
+    svg('text', { x, y, 'text-anchor': anchor, style: 'fill:var(--text-3);font-size:12.5px;font-family:var(--font)', ...extra }, t);
   for (const t of niceTicks(y0, y1)) {
     s.append(svg('line', { x1: L, x2: W - R, y1: sy(t), y2: sy(t), style: 'stroke:var(--border)' }), txt(L - 8, sy(t) + 4, sig(t, 3), 'end'));
   }
@@ -256,14 +256,14 @@ export function solverTool(cfg: SolverConfig): ToolMount {
         parts.push(
           h(
             'div',
-            { style: 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px' },
+            { style: 'background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px 14px' },
             h('div', { class: 'tk-label' }, 'Formula'),
             h('div', { class: 'tk-mono', style: 'margin-top:4px;font-size:1rem' }, mode.formula),
             h('div', { class: 'tk-hint', style: 'margin-top:6px' }, 'With ' + mode.needs.map((k) => `${cfg.q[k].sym} = ${sig(Number(rows[k].num.value), 10)} ${findUnit(k).id}`.trim()).join(', ')),
           ),
         );
         const n = cfg.note?.(all, mode);
-        if (n) parts.push(h('p', { class: 'tk-hint', style: 'margin:0;font-size:.84rem' }, n));
+        if (n) parts.push(h('p', { class: 'tk-hint', style: 'margin:0;font-size:.9rem' }, n));
         const el = cfg.element?.(all, mode);
         if (el) parts.push(el);
         if (mq.units.length > 2) {

@@ -11,7 +11,7 @@ const CSS = `
 @media (max-width:900px){.pdfx-conv{grid-template-columns:minmax(0,1fr)}}
 .pdfx-conv .tk-textarea{min-height:420px}
 .pdfx-conv iframe{width:100%;height:520px;border:1px solid var(--border);border-radius:10px;background:#fff}
-.pdfx-conv .pdfx-pdfprev{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;min-height:300px}
+.pdfx-conv .pdfx-pdfprev{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface-2);border:1.5px solid transparent;border-radius:10px;padding:12px;min-height:300px}
 .pdfx-conv .pdfx-pdfprev canvas{max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.16)}
 `;
 

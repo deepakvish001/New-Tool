@@ -324,7 +324,7 @@ const mount: ToolMount = (root, ctx) => {
     .hx-view .b{cursor:pointer;border-radius:3px}
     .hx-view .b:hover{background:var(--accent-soft)}
     .hx-view .b.z{color:var(--text-3)}
-    .hx-view .b.s{background:var(--accent);color:var(--accent-ink)}
+    .hx-view .b.s{background:var(--pick);color:var(--pick-ink)}
   `);
 
   const workspace = h(

@@ -43,7 +43,7 @@ const mount: ToolMount = (root) => {
     `.dv-grid-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}
 .dv-grid{border-collapse:collapse;min-width:100%}
 .dv-grid td{border:1px solid var(--border);padding:0;min-width:110px}
-.dv-grid td input{width:100%;border:0;background:transparent;padding:7px 9px;font:inherit;font-size:13.5px;color:var(--text);outline:none}
+.dv-grid td input{width:100%;border:0;background:transparent;padding:7px 9px;font:inherit;font-size:14.5px;color:var(--text);outline:none}
 .dv-grid td input:focus{background:var(--accent-soft)}
 .dv-grid tr.hd input{font-weight:700}
 .dv-grid td.rh input{font-weight:700}

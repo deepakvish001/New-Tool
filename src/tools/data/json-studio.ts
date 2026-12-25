@@ -13,9 +13,9 @@ injectCss(
   `
 .js-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
 @media (max-width:1000px){.js-wrap{grid-template-columns:minmax(0,1fr)}}
-.js-path{font-family:var(--mono);font-size:.8rem;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;overflow:auto;white-space:nowrap;flex:1;min-width:0}
+.js-path{font-family:var(--mono);font-size:.9rem;color:var(--text-2);background:var(--surface-2);border:1.5px solid transparent;border-radius:8px;padding:6px 10px;overflow:auto;white-space:nowrap;flex:1;min-width:0}
 .js-results{display:flex;flex-direction:column;gap:2px;max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius)}
-.js-res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 10px;font-size:.82rem;cursor:pointer;border-bottom:1px solid var(--border);background:var(--surface);text-align:left;border-left:0;border-right:0;border-top:0;font-family:inherit;color:var(--text)}
+.js-res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 10px;font-size:.9rem;cursor:pointer;border-bottom:1px solid var(--border);background:var(--surface);text-align:left;border-left:0;border-right:0;border-top:0;font-family:inherit;color:var(--text)}
 .js-res:hover{background:var(--surface-2)}
 .js-res code{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .js-res span{color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}

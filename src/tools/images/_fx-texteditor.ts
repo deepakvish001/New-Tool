@@ -238,11 +238,11 @@ export function textEditor(cfg: EditorCfg): ToolMount {
           g.setLineDash([lw * 4, lw * 3]);
           g.strokeStyle = '#ffffff';
           g.strokeRect(-m.bw / 2 - p, -m.bh / 2 - p, m.bw + 2 * p, m.bh + 2 * p);
-          g.strokeStyle = '#6d5efc';
+          g.strokeStyle = '#1f7aff';
           g.lineDashOffset = lw * 3.5;
           g.strokeRect(-m.bw / 2 - p, -m.bh / 2 - p, m.bw + 2 * p, m.bh + 2 * p);
           g.setLineDash([]);
-          g.fillStyle = '#6d5efc';
+          g.fillStyle = '#1f7aff';
           g.strokeStyle = '#fff';
           g.beginPath();
           g.arc(m.bw / 2 + p, m.bh / 2 + p, Math.max(6, W / 120), 0, Math.PI * 2);

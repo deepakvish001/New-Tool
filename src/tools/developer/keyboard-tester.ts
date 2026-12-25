@@ -33,18 +33,18 @@ const mount: ToolMount = (root, ctx) => {
   injectStyle(
     'dv-kb',
     `.dv-kb-wrap{overflow-x:auto;padding-bottom:4px}
-.dv-kb{display:flex;gap:18px;--u:clamp(26px,3.4vw,44px);width:max-content}
+.dv-kb{display:flex;gap:18px;--u:clamp(26px,2.55vw,42px);width:max-content}
 .dv-kb-main,.dv-kb-nav{display:flex;flex-direction:column;gap:5px}
 .dv-kb-row{display:flex;gap:5px}
 .dv-key{height:var(--u);border:1px solid var(--border-strong);border-bottom-width:3px;border-radius:7px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-2);-webkit-user-select:none;user-select:none;transition:background .08s,transform .08s;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .dv-key.gap{border:0;background:transparent}
-.dv-key.seen{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
-.dv-key.down{background:var(--accent);color:var(--accent-ink);transform:translateY(2px);border-bottom-width:1px}
+.dv-key.seen{background:var(--accent-soft);color:var(--ink);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
+.dv-key.down{background:var(--pick);color:var(--pick-ink);transform:translateY(2px);border-bottom-width:1px}
 .dv-kb-big{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .dv-kb-key{font-family:var(--mono);font-size:clamp(36px,7vw,64px);font-weight:700;min-width:120px;text-align:center;padding:8px 18px;border:2px solid var(--border-strong);border-bottom-width:6px;border-radius:16px;background:var(--surface)}
 .dv-mods{display:flex;gap:6px;flex-wrap:wrap}
-.dv-mods span{padding:3px 10px;border-radius:999px;border:1px solid var(--border);font-size:12.5px;color:var(--text-3)}
-.dv-mods span.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}`,
+.dv-mods span{padding:3px 10px;border-radius:999px;border:1px solid var(--border);font-size:13.5px;color:var(--text-3)}
+.dv-mods span.on{background:var(--pick);color:var(--pick-ink);border-color:var(--cat)}`,
   );
   const keyEls = new Map<string, HTMLElement>();
   const seen = new Set<string>();
@@ -147,7 +147,7 @@ const mount: ToolMount = (root, ctx) => {
         { title: 'Keyboard', actions: [button('Reset', { size: 'sm', variant: 'ghost', icon: 'rotate-ccw', onClick: () => { seen.clear(); keyEls.forEach((el) => el.classList.remove('seen', 'down')); log.length = 0; renderLog(); counter.textContent = 'Press any key…'; } })] },
         h('div', { class: 'dv-kb-wrap' }, kb),
         h('div', { class: 'dv-flex', style: 'margin-top:12px;gap:18px' }, prevent, logKeyup),
-        h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'Keys you have pressed turn purple, so you can check every key works. Layout shown is US QWERTY; event.code always reports the physical key position.'),
+        h('p', { class: 'tk-hint', style: 'margin:8px 0 0' }, 'Keys you have pressed change colour, so you can check every key works. Layout shown is US QWERTY; event.code always reports the physical key position.'),
       ),
       panel('Event log (latest first)', logBox),
     ),

@@ -1,0 +1,24 @@
+---
+// One photo, dull before the slider and bright after it.
+---
+<svg viewBox="0 0 320 180" class="a-photo-editor">
+  <defs>
+    <clipPath id="a-pe-r"><path d="M169 22h106a9 9 0 0 1 9 9v118a9 9 0 0 1 -9 9h-106a9 9 0 0 1 -9 -9v-118a9 9 0 0 1 9 -9z" /></clipPath>
+    <g id="a-pe-f">
+      <path d="M45 22h230a9 9 0 0 1 9 9v118a9 9 0 0 1 -9 9h-230a9 9 0 0 1 -9 -9v-118a9 9 0 0 1 9 -9z" fill="var(--a)" />
+      <path d="M160 90h0a6 6 0 0 1 6 6v58a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-58a6 6 0 0 1 6 -6z" fill="var(--c)" /><path d="M160 150c4-26 26-38 62-34-6 26-30 38-62 34zM160 150c-4-26-26-38-62-34 6 26 30 38 62 34z" fill="var(--c)" />
+      <g fill="var(--b)"><ellipse cx="160" cy="80" rx="18" ry="54" transform="rotate(22.5 160 80)" /><ellipse cx="160" cy="80" rx="18" ry="54" transform="rotate(67.5 160 80)" /><ellipse cx="160" cy="80" rx="18" ry="54" transform="rotate(112.5 160 80)" /><ellipse cx="160" cy="80" rx="18" ry="54" transform="rotate(157.5 160 80)" /></g>
+      <circle cx="160" cy="80" r="23" fill="var(--d)" />
+    </g>
+  </defs>
+  <path d="M35 12h250a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-250a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <use href="#a-pe-f" style="--a:var(--pale);--b:var(--mid);--c:var(--shade);--d:var(--paper)" />
+  <g class="win" clip-path="url(#a-pe-r)"><g class="in"><use href="#a-pe-f" style="--a:#ffcf3a;--b:#e8432e;--c:#14794d;--d:#ffcf3a" /></g></g>
+  <g class="bar"><path d="M160 4h0a4 4 0 0 1 4 4v164a4 4 0 0 1 -4 4h0a4 4 0 0 1 -4 -4v-164a4 4 0 0 1 4 -4z" fill="var(--deep)" /><circle cx="160" cy="138" r="17" fill="var(--deep)" /><path d="M155 130v16l-9-8zM165 130v16l9-8z" fill="var(--paper)" /></g>
+</svg>
+<style is:global>
+  .art.playing .a-photo-editor .bar, .art.playing .a-photo-editor .win { animation: a-pe-a 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+  .art.playing .a-photo-editor .in { animation: a-pe-b 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+  @keyframes a-pe-a { 0% { transform: translateX(114px); } }
+  @keyframes a-pe-b { 0% { transform: translateX(-114px); } }
+</style>

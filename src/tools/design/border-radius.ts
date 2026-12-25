@@ -7,7 +7,7 @@ const CSS = `
 .br-box{position:relative;touch-action:none}
 .br-shape{position:absolute;inset:0;transition:border-radius .05s}
 .br-outline{position:absolute;inset:0;border:1px dashed color-mix(in srgb,var(--text) 35%,transparent);pointer-events:none}
-.br-h{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:grab;touch-action:none;z-index:2}
+.br-h{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--cat);box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:grab;touch-action:none;z-index:2}
 .br-h:focus-visible{outline:none;box-shadow:var(--ring)}
 `;
 
@@ -53,7 +53,7 @@ const mount: ToolMount = (root) => {
     () => update(),
     { stack: true },
   );
-  const fill = colorInput({ value: '#6d5efc', onInput: () => update() });
+  const fill = colorInput({ value: '#0a7a5a', onInput: () => update() });
   const st = stage({ height: 400 });
   const shape = h('div', { class: 'br-shape' });
   const handles = h('div');

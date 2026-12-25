@@ -6,7 +6,7 @@ import { h, stack, panel, button, textarea, statGrid, setChildren, debounce, fmt
 import { words, sentences, paragraphs, graphemes, readability, easeLabel, STOP_WORDS, fmtTime, escapeRegExp } from './_text';
 import { highlightRanges, meter, injectCss, openTextButton } from '../data/_kit';
 
-injectCss('txt-count', `.tc-hl{font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}.tc-limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.tc-limit{display:flex;flex-direction:column;gap:5px;font-size:.82rem}.tc-limit b{font-variant-numeric:tabular-nums}`);
+injectCss('txt-count', `.tc-hl{font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;padding:12px 14px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2)}.tc-limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.tc-limit{display:flex;flex-direction:column;gap:5px;font-size:.9rem}.tc-limit b{font-variant-numeric:tabular-nums}`);
 
 const SAMPLE = `Reading is to the mind what exercise is to the body. Good writing is clear, simple and direct. Short sentences help readers understand complex ideas quickly.
 

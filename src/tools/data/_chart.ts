@@ -10,12 +10,12 @@ export async function loadChart() {
   return chartMod;
 }
 
-export const PALETTE = ['#6d5efc', '#10b981', '#f97316', '#0ea5e9', '#ec4899', '#eab308', '#ef4444', '#14b8a6', '#8b5cf6', '#84cc16', '#64748b', '#f43f5e'];
+export const PALETTE = ['#0a8f6a', '#ff9f43', '#4d8dff', '#ea7aae', '#b68cf2', '#e0b400', '#f2685c', '#0db5e5', '#7bbf3a', '#7a4a12', '#5f7480', '#c23f7f'];
 
 export function themeColors() {
-  const cs = getComputedStyle(document.documentElement);
+  const cs = getComputedStyle(document.getElementById('tool-root') ?? document.documentElement);
   const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d;
-  return { text: v('--text-2', '#4b4b58'), grid: v('--border', '#e3e3ea'), surface: v('--surface', '#ffffff'), accent: v('--accent', '#6d5efc') };
+  return { text: v('--text-2', '#4b4b58'), grid: v('--border', '#e3e3ea'), surface: v('--surface', '#ffffff'), accent: v('--cat', '#0a8f6a') };
 }
 
 export async function makeChart(canvas: HTMLCanvasElement, cfg: ChartConfiguration): Promise<ChartT> {

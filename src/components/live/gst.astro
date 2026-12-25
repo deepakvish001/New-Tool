@@ -1,0 +1,53 @@
+---
+// Exemplar for the small tools: server-rendered with a real result, then kept live by the script.
+---
+<div class="live lv-gs" data-live-gst>
+  <h3>GST calculator</h3>
+  <div class="lv-gs-in">
+    <fieldset class="seg"><legend class="sr-only">Add GST or take it out</legend><label><input type="radio" name="lv-gs-mode" value="add" checked /><span>Add GST</span></label><label><input type="radio" name="lv-gs-mode" value="remove" /><span>Take GST out</span></label></fieldset>
+    <label class="lv-gs-amount"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" value="2500" aria-label="Amount in rupees" data-amount /></label>
+    <fieldset class="seg"><legend class="sr-only">GST rate</legend>{[5, 18, 40].map((r) => <label><input type="radio" name="lv-gs-rate" value={r} checked={r === 18} /><span>{r}%</span></label>)}</fieldset>
+  </div>
+  <dl class="lv-gs-sum">
+    <div><dt>CGST <span data-half>9%</span></dt><dd data-cgst>₹225.00</dd></div>
+    <div><dt>SGST <span data-half>9%</span></dt><dd data-cgst>₹225.00</dd></div>
+    <div class="lv-gs-total"><dt data-label>Total with GST</dt><dd data-total>₹2,950.00</dd></div>
+  </dl>
+  <div class="live-foot"><a href="/tools/gst-calculator/" data-more>Open the full calculator</a></div>
+</div>
+<style is:global>
+  .lv-gs-in { display: grid; gap: 12px; }
+  .live .lv-gs-amount { display: flex; align-items: center; gap: 8px; height: 58px; padding: 0 16px; border-radius: 17px; background: var(--surface); color: var(--text); font: 600 1.5rem/1 var(--display); }
+  .lv-gs-amount:focus-within { outline: 3px solid var(--ink); }
+  .live.lv-gs .lv-gs-amount input { min-height: 0; padding: 0; outline: 0; background: none; font: inherit; font-variant-numeric: tabular-nums; }
+  .lv-gs-sum { margin: 0; }
+  .lv-gs-sum div { display: flex; justify-content: space-between; padding: 4px 2px; font-variant-numeric: tabular-nums; }
+  .lv-gs-sum dd { margin: 0; }
+  .lv-gs-sum .lv-gs-total { align-items: baseline; margin-top: 4px; font-weight: 600; }
+  .lv-gs-total dd { font: 600 1.9rem/1.1 var(--display); }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  whenNear('[data-live-gst]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const amount = $<HTMLInputElement>('[data-amount]');
+    const chosen = (name: string) => $<HTMLInputElement>(`[name=${name}]:checked`).value;
+    const rs = (v: number) => '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const run = () => {
+      const a = Math.max(0, Number(amount.value.replace(/[^\d.]/g, '')) || 0);
+      const r = Number(chosen('lv-gs-rate'));
+      const mode = chosen('lv-gs-mode');
+      const net = mode === 'add' ? a : a / (1 + r / 100);
+      const tax = (net * r) / 100;
+      $('[data-label]').textContent = mode === 'add' ? 'Total with GST' : 'Price before GST';
+      $('[data-total]').textContent = rs(mode === 'add' ? net + tax : net);
+      box.querySelectorAll('[data-half]').forEach((x) => (x.textContent = `${r / 2}%`));
+      box.querySelectorAll('[data-cgst]').forEach((x) => (x.textContent = rs(tax / 2)));
+      $<HTMLAnchorElement>('[data-more]').href = '/tools/gst-calculator/' + presetQuery({ amount: a, mode, rate: r });
+    };
+    box.addEventListener('input', run);
+    // A browser may put back what was typed before the page was left.
+    run();
+  });
+</script>

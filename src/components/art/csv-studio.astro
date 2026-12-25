@@ -1,0 +1,24 @@
+---
+// Loose rows of a table slide into order, longest bar first.
+---
+<svg viewBox="0 0 320 180" class="a-csv-studio">
+  <path d="M28 12h264a6 6 0 0 1 6 6v18a6 6 0 0 1 -6 6h-264a6 6 0 0 1 -6 -6v-18a6 6 0 0 1 6 -6z" fill="var(--deep)" />
+  <path d="M276 22h12l-6 11z" fill="var(--paper)" />
+  <g class="r1"><path d="M28 45h264a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-264a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--paper)" /><path d="M102 45h190a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-190a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--cat)" /></g>
+  <g class="r2"><path d="M28 77h264a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-264a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--paper)" /><path d="M102 77h140a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-140a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--cat)" /></g>
+  <g class="r3"><path d="M28 109h264a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-264a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--paper)" /><path d="M102 109h92a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-92a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--cat)" /></g>
+  <g class="r4"><path d="M28 141h264a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-264a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--paper)" /><path d="M102 141h46a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-46a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--cat)" /></g>
+  <g font-family="var(--display)" font-weight="700" font-size="20" fill="var(--paper)">
+    <text x="32" y="34">City</text><text x="106" y="34">Sales</text>
+    <g fill="var(--deep)"><text class="r1" x="32" y="67">Pune</text><text class="r2" x="32" y="99">Surat</text><text class="r3" x="32" y="131">Delhi</text><text class="r4" x="32" y="163">Kochi</text></g>
+    <text class="r1" x="106" y="67">940</text><text class="r2" x="106" y="99">710</text><text class="r3" x="106" y="131">480</text><text class="r4" x="106" y="163">260</text>
+  </g>
+</svg>
+<style is:global>
+  .art.playing .a-csv-studio :is(.r1, .r2, .r3, .r4) { animation: a-csv-studio 0.8s 0.25s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+  .a-csv-studio .r1 { --y: 64px; }
+  .a-csv-studio .r2 { --y: -32px; }
+  .a-csv-studio .r3 { --y: 32px; }
+  .a-csv-studio .r4 { --y: -64px; }
+  @keyframes a-csv-studio { from { transform: translateY(var(--y)); } }
+</style>

@@ -15,13 +15,13 @@ injectStyle(
 .ub-ringwrap .ub-clock{font-size:clamp(2.6rem,9vw,4.4rem)}
 .ub-ctrl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .ub-ctrl .tk-btn{min-width:120px}
-.ub-phase{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--ph,var(--accent))}
+.ub-phase{font-weight:700;letter-spacing:.08em;font-size:.9rem;color:var(--ph,var(--accent))}
 .ub-dots{display:flex;gap:6px;justify-content:center}
 .ub-dots i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);display:block}
 .ub-dots i.on{background:var(--ph,var(--accent))}
 .ub-presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.ub-kbd{font-size:.76rem;color:var(--text-3);text-align:center}
-.ub-kbd kbd{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+.ub-kbd{font-size:.86rem;color:var(--text-3);text-align:center}
+.ub-kbd kbd{font-family:var(--mono);background:var(--surface-2);border:1.5px solid transparent;border-radius:5px;padding:1px 5px}
 `,
 );
 

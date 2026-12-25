@@ -104,9 +104,9 @@ const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'thread',
     css: `.th-list{display:flex;flex-direction:column;gap:10px}
-.th-post{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.th-post{border:1.5px solid transparent;border-radius:14px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:8px}
 .th-post p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:.95rem}
-.th-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--text-3)}
+.th-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem;color:var(--text-3)}
 .th-meta b{color:var(--text-2)}
 .th-over{color:var(--danger)!important}
 .th-line{width:2px;height:12px;background:var(--border-strong);margin:-10px 0 -10px 22px}`,

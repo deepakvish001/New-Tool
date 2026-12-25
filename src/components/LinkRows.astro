@@ -1,0 +1,16 @@
+---
+// Tools by name only, in columns. Tools that do not exist are left out.
+import Icon from './Icon.astro';
+import { CATEGORY_MAP, TOOL_MAP } from '../tools/registry';
+interface Props {
+  slugs: string[];
+  /** Shorter names where the full one does not fit. */
+  names?: Record<string, string>;
+  prefix?: string;
+}
+const { slugs, names = {}, prefix = '/tools/' } = Astro.props;
+const list = slugs.map((s) => TOOL_MAP[s]).filter(Boolean);
+---
+<ul class="link-rows">
+  {list.map((t) => <li><a class="link-row" href={`${prefix}${t.slug}/`} data-c={t.category}><span class="tile"><Icon name={t.icon ?? CATEGORY_MAP[t.category].icon} /></span><span>{names[t.slug] ?? t.name}</span></a></li>)}
+</ul>

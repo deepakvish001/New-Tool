@@ -14,16 +14,16 @@ injectCss(
   'csv-ops',
   `
 .co-prof{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.co-card{border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.co-card{border:1.5px solid transparent;border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-width:0}
 .co-card h4{margin:0;font-size:.92rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .co-card h4 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.8rem;margin:0}
+.co-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.9rem;margin:0}
 .co-kv dt{color:var(--text-3)}
 .co-kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .co-rules{display:flex;flex-direction:column;gap:8px}
 .co-rule{display:grid;grid-template-columns:minmax(110px,1.2fr) minmax(110px,1fr) minmax(110px,1.3fr) auto;gap:8px;align-items:center}
 @media (max-width:700px){.co-rule{grid-template-columns:1fr 1fr}}
-.co-issue{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.86rem;align-items:baseline}
+.co-issue{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.92rem;align-items:baseline}
 .co-issue:last-child{border-bottom:0}
 .co-issues{border:1px solid var(--border);border-radius:var(--radius);max-height:520px;overflow:auto}
 .co-corr td{text-align:center !important;font-variant-numeric:tabular-nums}
@@ -185,7 +185,7 @@ const analyzer = csvOp({
           const ys: number[] = [];
           for (let i = 0; i < t.rows.length; i++) if (!Number.isNaN(vals[a][i]) && !Number.isNaN(vals[b][i])) (xs.push(vals[a][i]), ys.push(vals[b][i]));
           const r = pearson(xs, ys);
-          const cell = h('span', { style: { color: Math.abs(r) > 0.7 ? 'var(--accent)' : Math.abs(r) > 0.4 ? 'var(--text)' : 'var(--text-3)', fontWeight: Math.abs(r) > 0.7 ? '700' : '500' } }, Number.isFinite(r) ? r.toFixed(2) : '—');
+          const cell = h('span', { style: { color: Math.abs(r) > 0.7 ? 'var(--ink)' : Math.abs(r) > 0.4 ? 'var(--text)' : 'var(--text-3)', fontWeight: Math.abs(r) > 0.7 ? '700' : '500' } }, Number.isFinite(r) ? r.toFixed(2) : '—');
           return cell;
         }),
       ]);

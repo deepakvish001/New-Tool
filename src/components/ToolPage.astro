@@ -186,6 +186,13 @@ const FETCHES = new Set(['video-edit', 'video-trim', 'image-to-text']);
             <p>{tool.about}</p>
           </section>
         )}
+        {!job && lang === 'en' && SEO[base.slug]?.more?.map((s) => (
+          <section class="prose">
+            <h2>{s.h}</h2>
+            {s.p?.map((x) => <p>{x}</p>)}
+            {s.table && <DataTable table={s.table} />}
+          </section>
+        ))}
         <Faq title={t.questions} faq={faq} />
       </div>
       <aside class="aside">

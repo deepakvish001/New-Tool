@@ -5,5 +5,7 @@ export interface SeoText {
   about?: string;
   steps?: string[];
   faq?: { q: string; a: string }[];
+  /** Parts under the tool with something to look up: a worked example, a table of values, the formula. */
+  more?: { h: string; p?: string[]; table?: { head: string[]; rows: string[][] } }[];
 }
 export type SeoFile = Record<string, SeoText>;

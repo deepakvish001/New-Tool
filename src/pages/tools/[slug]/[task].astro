@@ -1,0 +1,9 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import { TOOL_MAP } from '../../../tools/registry';
+import { TASKS } from '../../../content/tasks';
+export function getStaticPaths() {
+  return TASKS.map((task) => ({ params: { slug: task.tool, task: task.id }, props: { task, tool: TOOL_MAP[task.tool] } }));
+}
+---
+<ToolPage tool={Astro.props.tool} task={Astro.props.task} />

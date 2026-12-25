@@ -90,7 +90,7 @@ const mount: ToolMount = (root, ctx) => {
     else tone.start();
     setChildren(playBtn, icon(tone.playing ? 'square' : 'play'), h('span', null, tone.playing ? 'Stop' : 'Play'));
   }
-  const scope = h('canvas', { style: 'width:100%;height:90px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
+  const scope = h('canvas', { style: 'width:100%;height:90px;display:block;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent' });
   function drawScope() {
     const r = scope.getBoundingClientRect();
     if (r.width < 10) return;
@@ -99,7 +99,7 @@ const mount: ToolMount = (root, ctx) => {
     scope.height = Math.round(r.height * dpr);
     const g = scope.getContext('2d')!;
     g.clearRect(0, 0, scope.width, scope.height);
-    g.strokeStyle = themeColor('--accent', '#6d5efc');
+    g.strokeStyle = themeColor('--cat', '#6d5efc');
     g.lineWidth = 2.5 * dpr;
     g.beginPath();
     const W = scope.width,

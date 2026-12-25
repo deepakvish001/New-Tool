@@ -73,7 +73,7 @@ const paletteSim: ToolMount = (root) => {
         'div',
         { style: 'display:grid;grid-template-columns:150px 1fr;gap:8px 12px;align-items:center;min-width:520px' },
         rows.flatMap(([id, name, list]) => [
-          h('div', null, h('div', { style: 'font-weight:600;font-size:.85rem' }, name), id !== 'normal' ? h('div', { class: 'tk-hint', style: 'font-size:.72rem' }, `${CVD_MAP[id].severity}% severity`) : null),
+          h('div', null, h('div', { style: 'font-weight:600;font-size:.9rem' }, name), id !== 'normal' ? h('div', { class: 'tk-hint', style: 'font-size:.86rem' }, `${CVD_MAP[id].severity}% severity`) : null),
           h(
             'div',
             { style: 'display:flex;gap:6px;align-items:center' },
@@ -109,10 +109,10 @@ const paletteSim: ToolMount = (root) => {
                 { class: 'tk-row', style: 'gap:10px' },
                 badge(t.name, d < 6 ? 'bad' : 'warn'),
                 h('span', { style: `display:inline-block;width:18px;height:18px;border-radius:5px;background:${a};border:1px solid rgba(0,0,0,.1)` }),
-                h('span', { class: 'tk-mono', style: 'font-size:.8rem' }, a),
+                h('span', { class: 'tk-mono', style: 'font-size:.9rem' }, a),
                 h('span', null, 'and'),
                 h('span', { style: `display:inline-block;width:18px;height:18px;border-radius:5px;background:${b};border:1px solid rgba(0,0,0,.1)` }),
-                h('span', { class: 'tk-mono', style: 'font-size:.8rem' }, b),
+                h('span', { class: 'tk-mono', style: 'font-size:.9rem' }, b),
                 h('span', { class: 'tk-hint' }, `difference ${d.toFixed(1)} (normally ${normal.toFixed(1)})`),
               ),
             );

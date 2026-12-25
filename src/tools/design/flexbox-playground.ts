@@ -17,7 +17,7 @@ const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'flexbox',
     css: `.fx-stage{border-radius:var(--radius);border:2px dashed var(--border-strong);background:var(--surface-2);padding:12px;overflow:auto;transition:all .15s}
-.fx-item{display:grid;place-items:center;min-width:56px;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;border:3px solid transparent;transition:all .15s;font-size:1.05rem;user-select:none}
+.fx-item{display:grid;place-items:center;min-width:56px;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;border:3px solid transparent;transition:all .15s;font-size:1.05rem;-webkit-user-select:none;user-select:none}
 .fx-item[aria-selected=true]{border-color:var(--text);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--text)}`,
   });
   let items: Item[] = Array.from({ length: 5 }, newItem);

@@ -3,7 +3,7 @@
  */
 import type { ToolMount } from '../types';
 import { renderOptions } from '../../lib/options';
-import { h, stack, panel, button, createCanvas, downloadBlob, canvasToBlob, copyText, toast, setChildren, debounce, escapeHtml, readDataURL, notice, codeBlock } from '../../lib/ui';
+import { h, stack, panel, button, createCanvas, downloadBlob, canvasToBlob, copyText, toast, setChildren, debounce, escapeHtml, readDataURL, notice, codeBlock, canEncode } from '../../lib/ui';
 import { luma, hexToRgb } from './_fx-core';
 
 const PRESETS: { value: string; label: string; w?: number; h?: number }[] = [
@@ -174,7 +174,10 @@ const mount: ToolMount = (root) => {
     { class: 'tk-row' },
     button('PNG', { variant: 'primary', icon: 'download', onClick: safe(async () => downloadBlob(await canvasToBlob(canvas()), name('png'))) }),
     button('JPG', { icon: 'download', onClick: safe(async () => downloadBlob(await canvasToBlob(canvas(), 'image/jpeg', 0.92), name('jpg'))) }),
-    button('WebP', { icon: 'download', onClick: safe(async () => downloadBlob(await canvasToBlob(canvas(), 'image/webp', 0.92), name('webp'))) }),
+    button('WebP', { icon: 'download', onClick: safe(async () => {
+        if (!(await canEncode('image/webp'))) throw new Error('This browser cannot write WebP files. Use PNG or JPG.');
+        downloadBlob(await canvasToBlob(canvas(), 'image/webp', 0.92), name('webp'));
+      }) }),
     button('SVG', { icon: 'download', onClick: safe(() => downloadBlob(new Blob([svg()], { type: 'image/svg+xml' }), name('svg'))) }),
   );
   const copies = h(

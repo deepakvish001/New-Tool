@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, setChildren, dropzone, loadImage, checkbox, select, field, button, busy, downloadBlob, downloadZip, canvasToBlob, createCanvas, toast, baseName, colorInput, sideLayout, segmented, canEncode, range } from '../../lib/ui';
+import { h, panel, stack, setChildren, dropzone, loadImage, checkbox, select, field, button, busy, downloadBlob, downloadZip, canvasToBlob, createCanvas, toast, baseName, colorInput, sideLayout, segmented, canEncode, range, withFilter } from '../../lib/ui';
 import { ensureStyles } from '../design/_css';
 import { SIZES, type PlatformSize } from './_platforms';
 
@@ -34,9 +34,7 @@ function render(st: State, size: PlatformSize, W: number, H: number): HTMLCanvas
   } else {
     if (st.mode === 'blur') {
       const s = Math.max(W / iw, H / ih) * 1.1;
-      g.filter = `blur(${Math.round(Math.min(W, H) / 22)}px) brightness(0.85)`;
-      g.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
-      g.filter = 'none';
+      withFilter(g, `blur(${Math.round(Math.min(W, H) / 22)}px) brightness(0.85)`, (x) => x.drawImage(img, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s));
     } else {
       g.fillStyle = st.color;
       g.fillRect(0, 0, W, H);
@@ -73,14 +71,14 @@ const mount: ToolMount = (root, ctx) => {
 .rz-orig img{max-width:100%;max-height:340px;border-radius:8px;display:block}
 .rz-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:rgba(109,94,252,.85);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.35);pointer-events:none}
 .rz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.rz-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:10px;display:flex;flex-direction:column;gap:8px}
+.rz-card{border:1.5px solid transparent;border-radius:14px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px}
 .rz-card .rz-c{display:grid;place-items:center;background:var(--checker);border-radius:8px;height:200px;overflow:hidden}
 .rz-card canvas{max-width:100%;max-height:200px;display:block}
-.rz-card b{font-size:.84rem}
-.rz-card span{font-size:.75rem;color:var(--text-3)}
+.rz-card b{font-size:.9rem}
+.rz-card span{font-size:.86rem;color:var(--text-3)}
 .rz-sizes{display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto}
-.rz-sizes .tk-check{min-height:30px;font-size:.84rem}
-.rz-group{font-size:.72rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}`,
+.rz-sizes .tk-check{min-height:30px;font-size:.9rem}
+.rz-group{font-size:.86rem;font-weight:700;color:var(--text-3);letter-spacing:.05em;margin-top:8px}`,
   });
   const st: State = { img: null, name: 'image', fx: 0.5, fy: 0.5, mode: 'cover', color: '#ffffff', zoom: 1 };
   const chosen = new Set(DEFAULTS);

@@ -1,0 +1,50 @@
+---
+// The menu on the left: search, home, all tools and the categories in four groups. A drawer on small screens.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../site.config';
+import { CATEGORY_MAP } from '../tools/categories';
+import { SECTIONS } from '../tools/sections';
+import { categoryCounts, TOOLS } from '../tools/registry';
+import { HI_CATS, hiCategories, hiToolsIn } from '../i18n/hi/categories';
+import { SHELL } from '../i18n/shell';
+import type { Lang } from '../i18n/chrome';
+
+interface Props {
+  lang: Lang;
+  category?: string;
+  nav?: string;
+}
+const { lang, category, nav } = Astro.props;
+const t = SHELL[lang];
+const hi = lang === 'hi';
+const counts = categoryCounts();
+const links = [
+  { id: 'home', href: `${t.root}/`, icon: 'house', name: t.home },
+  ...(hi ? [{ id: 'guides', href: '/hi/guides/', icon: 'book-open', name: t.guides }] : [{ id: 'all', href: '/all-tools/', icon: 'layout-grid', name: t.all, count: TOOLS.length.toLocaleString('en-US') }]),
+];
+const groups = SECTIONS.map((s) => ({ name: t.groups[s.name], cats: s.cats.filter((id) => !hi || hiCategories.includes(id)) })).filter((g) => g.cats.length);
+let n = 0;
+---
+<aside class="side" id="menu" aria-label={t.menu}>
+  <div class="side-top">
+    <a class="brand" href={`${t.root}/`} aria-label={`${SITE.name} ${t.home}`}><Logo /></a>
+    <button class="icon-btn menu-narrow" type="button" data-menu-narrow data-narrow={t.narrow} data-wide={t.wide} aria-label={t.narrow} title={t.narrow}><Icon name="panel-left" /></button>
+    <button class="icon-btn menu-close" type="button" data-menu-close aria-label={t.closeMenu}><Icon name="x" /></button>
+  </div>
+  <button class="side-find" type="button" data-open-search aria-label={t.search}><Icon name="search" /><span>{t.search}</span><kbd>/</kbd></button>
+  <nav aria-label={t.categories}>
+    <ul>
+      {links.map((l) => <li><a class="menu-row" href={l.href} title={l.name} aria-current={nav === l.id && !category ? 'page' : undefined}><span class="tile plain"><Icon name={l.icon} /></span><span>{l.name}</span>{'count' in l && <small>{l.count}</small>}</a></li>)}
+    </ul>
+    {groups.map((g) => (
+      <ul aria-label={g.name}>
+        {g.cats.map((id) => {
+          const name = hi ? HI_CATS[id] : CATEGORY_MAP[id].name;
+          return <li><a class="menu-row cat" href={`${t.root}/${id}/`} data-c={id} title={name} aria-current={category === id ? 'page' : undefined}><span class="tile" style={`--n:${n++}`}><Icon name={CATEGORY_MAP[id].icon} /></span><span>{name}</span><small>{hi ? hiToolsIn(id).length : counts[id]}</small></a></li>;
+        })}
+      </ul>
+    ))}
+  </nav>
+</aside>
+<div class="menu-scrim" data-menu-close></div>

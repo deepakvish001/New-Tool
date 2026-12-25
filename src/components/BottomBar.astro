@@ -1,0 +1,19 @@
+---
+// Four thumbs-reach buttons on phones.
+import Icon from './Icon.astro';
+import { SHELL } from '../i18n/shell';
+import type { Lang } from '../i18n/chrome';
+interface Props {
+  lang: Lang;
+  nav?: string;
+  english?: string;
+}
+const { lang, nav, english = '/' } = Astro.props;
+const t = SHELL[lang];
+---
+<nav class="bottom-bar" aria-label={t.quick}>
+  <a href={`${t.root}/`} aria-current={nav === 'home' ? 'page' : undefined}><Icon name="house" /><span>{t.home}</span></a>
+  <button type="button" data-menu-open aria-controls="menu"><Icon name="layout-grid" /><span>{t.browse}</span></button>
+  <button type="button" data-open-search><Icon name="search" /><span>{t.find}</span></button>
+  {lang === 'hi' ? <a href={english} lang="en"><Icon name="globe" /><span>English</span></a> : <a href="/favorites/" aria-current={nav === 'favorites' ? 'page' : undefined}><Icon name="star" /><span>{t.saved}</span></a>}
+</nav>

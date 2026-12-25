@@ -1,6 +1,6 @@
 // Format converters: YAML ⇄ JSON, XML ⇄ JSON, TOML ⇄ JSON.
 import { textTool, tools } from '../../lib/factories';
-import { parseJson, type JsonError } from './_json';
+import { parseJson, toJson, type JsonError } from './_json';
 import { toYaml, fromYaml, toXml, fromXml, toToml, fromToml } from './_convert';
 
 const SAMPLE_YAML = `# Service configuration
@@ -92,9 +92,9 @@ export default tools({
       if (dir === 'auto') dir = /^\s*[[{]/.test(s) ? 'j2y' : 'y2j';
       const ind = Number(o.indent);
       if (dir === 'j2y') return toYaml(json(s), ind, { sortKeys: o.sort });
-      const v = await fromYaml(s);
+      const v = await fromYaml(s, true, true);
       const sortDeep = (x: any): any => (Array.isArray(x) ? x.map(sortDeep) : x && typeof x === 'object' && !(x instanceof Date) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sortDeep(x[k])])) : x);
-      return JSON.stringify(o.sort ? sortDeep(v) : v, (_k, val) => (val instanceof Date ? val.toISOString() : val), ind);
+      return toJson(o.sort ? sortDeep(v) : v, ind);
     },
     mono: true,
     swap: true,
@@ -115,7 +115,7 @@ export default tools({
     transform: async (s, o) => {
       if (!s.trim()) return '';
       const v = await fromXml(s, { ignoreAttrs: !o.attrs, attrPrefix: o.prefix ?? '@_', parseNumbers: o.numbers, alwaysArray: o.arrays });
-      return JSON.stringify(v, null, Number(o.indent));
+      return toJson(v, Number(o.indent));
     },
     mono: true,
     sample: SAMPLE_XML,
@@ -139,7 +139,7 @@ export default tools({
   }),
   'toml-to-json': textTool({
     options: [indentOpt],
-    transform: async (s, o) => (s.trim() ? JSON.stringify(await fromToml(s), null, Number(o.indent)) : ''),
+    transform: async (s, o) => (s.trim() ? toJson(await fromToml(s), Number(o.indent)) : ''),
     mono: true,
     sample: SAMPLE_TOML,
     downloadName: 'data.json',

@@ -1,0 +1,19 @@
+---
+// The left half of the page can be read, the locked half cannot.
+---
+<svg viewBox="0 0 320 180" class="a-encrypt-file">
+  <path d="M31 14h120a9 9 0 0 1 9 9v134a9 9 0 0 1 -9 9h-120a9 9 0 0 1 -9 -9v-134a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path d="M160 14h116l22 22v130H160z" fill="var(--deep)" />
+  <path d="M276 14v22h22z" fill="var(--mid)" />
+  <g font-family="var(--display)" font-weight="700" font-size="22.5">
+    <g fill="var(--deep)"><text x="28" y="50">Salary</text><text x="28" y="98">Asha</text><text x="28" y="146">₹42,500</text></g>
+    <g fill="var(--mid)"><text x="212" y="50">x8#Q</text><text x="212" y="98">%k2&</text><text x="212" y="146">z7@!5</text></g>
+  </g>
+  <path class="k" d="M132 88V66a28 28 0 0 1 56 0v22h-14V66a14 14 0 0 0-28 0v22z" fill="var(--mid)" />
+  <path d="M133 82h54a9 9 0 0 1 9 9v44a9 9 0 0 1 -9 9h-54a9 9 0 0 1 -9 -9v-44a9 9 0 0 1 9 -9z" fill="var(--cat)" />
+  <path d="M160 98a10 10 0 0 1 5 19l3 14h-16l3-14a10 10 0 0 1 5-19z" fill="var(--paper)" />
+</svg>
+<style is:global>
+  .art.playing .a-encrypt-file .k { animation: a-encrypt 0.5s 0.4s cubic-bezier(0.5, 0, 0.3, 1.4) backwards; }
+  @keyframes a-encrypt { from { transform: translateY(-20px); } }
+</style>

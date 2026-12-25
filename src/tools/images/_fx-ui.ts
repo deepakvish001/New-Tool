@@ -13,6 +13,7 @@ import {
   toast,
   baseName,
   createCanvas,
+  copyImage,
 } from '../../lib/ui';
 
 export type OutFormat = 'png' | 'jpeg' | 'webp';
@@ -45,12 +46,9 @@ export async function encodeCanvas(c: HTMLCanvasElement, fmt: OutFormat, quality
 }
 
 /** Copy a canvas to the clipboard as PNG (where supported). */
-export async function copyCanvas(c: HTMLCanvasElement): Promise<boolean> {
+export async function copyCanvas(c: HTMLCanvasElement | Promise<HTMLCanvasElement>): Promise<boolean> {
   try {
-    const CI = (window as any).ClipboardItem;
-    if (!CI || !navigator.clipboard?.write) throw new Error('unsupported');
-    const blob = await canvasToBlob(c, 'image/png');
-    await navigator.clipboard.write([new CI({ 'image/png': blob })]);
+    await copyImage(Promise.resolve(c).then((x) => canvasToBlob(x, 'image/png')));
     toast('Image copied to clipboard');
     return true;
   } catch {
@@ -107,28 +105,28 @@ export function exportControls(o: { sameAs?: boolean; value?: OutFormat | 'same'
 export function compareView() {
   let pos = 50;
   const stage = h('div', {
-    style: 'position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none;cursor:ew-resize;user-select:none',
+    style: 'position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none;cursor:ew-resize;-webkit-user-select:none;user-select:none',
   });
   const afterHolder = h('div', { style: 'line-height:0' });
   const beforeHolder = h('div', { style: 'position:absolute;inset:0;line-height:0;pointer-events:none' });
   const line = h('div', {
     style:
-      'position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none',
+      'position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;pointer-events:none',
   });
   const knob = h(
     'div',
     {
       style:
-        'position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;color:#333;font:700 12px/1 system-ui',
+        'position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#17303b',
+      html: '<svg class="icon" viewBox="0 0 24 24" style="font-size:20px" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg>',
     },
-    '⇔',
   );
   line.append(knob);
   const tag = (t: string, side: 'left' | 'right') =>
     h(
       'span',
       {
-        style: `position:absolute;top:8px;${side}:8px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:600 11px/1.4 system-ui;pointer-events:none;letter-spacing:.02em`,
+        style: `position:absolute;top:12px;${side}:12px;padding:5px 13px;border-radius:99px;background:rgb(15 28 34/.74);color:#fff;font:400 .92rem/1.3 var(--font);pointer-events:none`,
       },
       t,
     );

@@ -1,0 +1,19 @@
+---
+// One design, a certificate for every name on the list.
+---
+<svg viewBox="0 0 320 180" class="a-certificate-maker">
+  <g font-family="var(--display)" font-weight="700" font-size="27">
+    <g class="c1"><path d="M19 8h204a9 9 0 0 1 9 9v82a9 9 0 0 1 -9 9h-204a9 9 0 0 1 -9 -9v-82a9 9 0 0 1 9 -9z" fill="var(--mid)" /><text x="22" y="35" fill="var(--deep)">Kabir</text></g>
+    <g class="c2"><path d="M49 42h204a9 9 0 0 1 9 9v82a9 9 0 0 1 -9 9h-204a9 9 0 0 1 -9 -9v-82a9 9 0 0 1 9 -9z" fill="var(--cat)" /><text x="52" y="69" fill="var(--paper)">Meera</text></g>
+    <path d="M79 76h222a9 9 0 0 1 9 9v78a9 9 0 0 1 -9 9h-222a9 9 0 0 1 -9 -9v-78a9 9 0 0 1 9 -9z" fill="var(--paper)" /><path d="M74.5 76h231a4.5 4.5 0 0 1 4.5 4.5v0a4.5 4.5 0 0 1 -4.5 4.5h-231a4.5 4.5 0 0 1 -4.5 -4.5v0a4.5 4.5 0 0 1 4.5 -4.5z" fill="var(--deep)" />
+    <text x="84" y="126" font-size="42" fill="var(--deep)">Riya</text>
+  </g>
+  <path d="M88.5 136h105a4.5 4.5 0 0 1 4.5 4.5v0a4.5 4.5 0 0 1 -4.5 4.5h-105a4.5 4.5 0 0 1 -4.5 -4.5v0a4.5 4.5 0 0 1 4.5 -4.5zM88.5 152h67a4.5 4.5 0 0 1 4.5 4.5v0a4.5 4.5 0 0 1 -4.5 4.5h-67a4.5 4.5 0 0 1 -4.5 -4.5v0a4.5 4.5 0 0 1 4.5 -4.5z" fill="var(--mid)" />
+  <path d="M236 122h24v46l-12-10-12 10zM264 122h24v46l-12-10-12 10z" fill="var(--deep)" />
+  <path d="M262 82l9 8 12-2 4 12 11 6-4 12 4 12-11 6-4 12-12-2-9 8-9-8-12 2-4-12-11-6 4-12-4-12 11-6 4-12 12 2z" fill="var(--cat)" /><circle cx="262" cy="118" r="17" fill="var(--paper)" />
+</svg>
+<style is:global>
+  .art.playing .a-certificate-maker .c1 { animation: a-cm 0.8s cubic-bezier(0.3, 1.2, 0.5, 1); --x: 56px, 62px; }
+  .art.playing .a-certificate-maker .c2 { animation: a-cm 0.6s cubic-bezier(0.3, 1.2, 0.5, 1); --x: 28px, 29px; }
+  @keyframes a-cm { 0% { transform: translate(var(--x)); } }
+</style>

@@ -15,7 +15,13 @@ export default defineConfig({
   trailingSlash: 'always',
   // OUT_DIR / VITE_CACHE_DIR let several builds or dev servers run side by side.
   outDir: process.env.OUT_DIR || './dist',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Personal pages are not for search engines; Hindi pages point to their English twin and back.
+      filter: (page) => !/\/(settings|favorites|recent)\/$/.test(page),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', hi: 'hi' } },
+    }),
+  ],
   build: { format: 'directory' },
   devToolbar: { enabled: false },
   vite: {

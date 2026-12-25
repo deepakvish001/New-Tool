@@ -1,0 +1,13 @@
+---
+// A quick action: icon and a short name in one press.
+import Icon from './Icon.astro';
+import { CATEGORY_MAP, TOOL_MAP } from '../tools/registry';
+interface Props {
+  slug: string;
+  name?: string;
+  href?: string;
+}
+const { slug, name, href } = Astro.props;
+const t = TOOL_MAP[slug];
+---
+<a class="quick-link" href={href ?? `/tools/${slug}/`} data-c={t.category}><span class="tile"><Icon name={t.icon ?? CATEGORY_MAP[t.category].icon} /></span><span>{name ?? t.name}</span></a>

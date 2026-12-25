@@ -277,7 +277,7 @@ async function printFrame(title: string, css: string, nodes: HTMLElement[], size
 // ---------------------------------------------------------------------------
 /** Also used for the on-screen preview. A receipt is black ink on white paper in both themes. */
 export const RECEIPT_CSS = `
-.sk-rcpt{box-sizing:border-box;background:#fff;color:#000;font:11px/1.35 Arial,Helvetica,"Noto Sans","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sk-rcpt{box-sizing:border-box;background:#fff;color:#000;font:12.5px/1.35 Arial,Helvetica,"Noto Sans","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .sk-rcpt[data-paper="58"]{width:58mm;padding:3mm 5mm 5mm}
 .sk-rcpt[data-paper="80"]{width:80mm;padding:4mm 4mm 6mm;font-size:12.5px}
 .sk-rcpt .c{text-align:center}

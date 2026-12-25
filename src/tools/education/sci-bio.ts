@@ -104,7 +104,7 @@ const dna: ToolMount = (root) => {
       const a = full[i];
       const at = frame + i * 3;
       const tone = a === 'M' ? 'var(--success-soft)' : a === '*' ? 'var(--danger-soft)' : 'var(--surface-2)';
-      chips.push(h('span', { title: `${NAME[a][1]}, bases ${at + 1} to ${at + 3}`, style: `display:inline-flex;flex-direction:column;align-items:center;padding:4px 7px;border:1px solid var(--border);border-radius:var(--radius-xs);background:${tone}` }, h('span', { class: 'tk-mono', style: 'font-size:.74rem;color:var(--text-2)' }, code.slice(at, at + 3).replace(/T/g, 'U')), h('b', { style: 'font-size:.8rem' }, NAME[a][0])));
+      chips.push(h('span', { title: `${NAME[a][1]}, bases ${at + 1} to ${at + 3}`, style: `display:inline-flex;flex-direction:column;align-items:center;padding:4px 7px;border:1px solid var(--border);border-radius:var(--radius-xs);background:${tone}` }, h('span', { class: 'tk-mono', style: 'font-size:.86rem;color:var(--text-2)' }, code.slice(at, at + 3).replace(/T/g, 'U')), h('b', { style: 'font-size:.9rem' }, NAME[a][0])));
     }
     const frames: (string | number)[][] = [];
     const rc = reverse(complement(code));
@@ -128,7 +128,7 @@ const dna: ToolMount = (root) => {
       bottom,
       panel('Codon by codon', h('div', { style: 'display:flex;flex-wrap:wrap;gap:5px;max-height:320px;overflow:auto' }, chips), chips.length >= LIMIT ? h('p', { class: 'tk-hint' }, `Showing the first ${LIMIT} codons.`) : null),
       panel('Longest open reading frame in all six frames', h('p', { class: 'tk-hint', style: 'margin:0 0 8px' }, 'Counted from a start codon to the next stop or the end of the sequence. Positions in the reverse frames count from the start of the reverse complement.'), table(['Frame', 'Amino acids', 'Starts at base', 'Protein'], frames)),
-      panel('Strands', h('div', { class: 'tk-col' }, field('Complement', h('div', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.82rem' }, chunk(complement(s).slice(0, 600), 10) + (s.length > 600 ? ' …' : ''))), field('Reverse complement', h('div', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.82rem' }, chunk(reverse(complement(s)).slice(0, 600), 10) + (s.length > 600 ? ' …' : ''))))),
+      panel('Strands', h('div', { class: 'tk-col' }, field('Complement', h('div', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.9rem' }, chunk(complement(s).slice(0, 600), 10) + (s.length > 600 ? ' …' : ''))), field('Reverse complement', h('div', { class: 'tk-mono', style: 'overflow-wrap:anywhere;font-size:.9rem' }, chunk(reverse(complement(s)).slice(0, 600), 10) + (s.length > 600 ? ' …' : ''))))),
     );
   }
   root.append(stack(panel({ title: 'Sequence', actions: [button('Sample', { size: 'sm', onClick: () => { src.value = SAMPLE; run(); } })] }, src, h('div', { style: 'margin-top:12px' }, opts.el)), top, h('div', { class: 'tk-grid-2' }, rna.el, prot.el), bottom));
@@ -227,7 +227,7 @@ const punnett = calcTool({
         c1.map((a, i) => h('tr', null, h('th', { style: th }, a), cells[i].map((c) => h('td', { title: c.ph, style: `${tint(c.ph)};${size};border:1px solid var(--border);text-align:center;white-space:nowrap` }, c.gt)))),
       ),
     );
-    const legend = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, phs.map(([p, n]) => h('span', { style: `${tint(p)};border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.82rem` }, `${p}: ${n}/${total} (${fmt((100 * n) / total, 2)}%)`)));
+    const legend = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, phs.map(([p, n]) => h('span', { style: `${tint(p)};border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.9rem` }, `${p}: ${n}/${total} (${fmt((100 * n) / total, 2)}%)`)));
     return {
       results: [
         { label: 'Phenotype ratio', value: ratio(lk.map((x) => x[1])), big: true, hint: lk.length <= 4 ? lk.map((x) => x[0]).join(' : ') : `${lk.length} different phenotypes` },

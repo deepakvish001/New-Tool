@@ -80,7 +80,7 @@ const mount: ToolMount = async (root, ctx) => {
     () => void tickNow(),
   );
   const codeEl = h('div', { class: 'tk-big-result', style: 'font-size:2.6rem;letter-spacing:.12em;font-family:var(--mono)', 'aria-live': 'polite', 'data-testid': 'totp-code' }, '——————');
-  const bar = h('div', { style: 'height:100%;background:var(--accent);transition:width .25s linear;width:100%' });
+  const bar = h('div', { style: 'height:100%;background:var(--cat);transition:width .25s linear;width:100%' });
   const barWrap = h('div', { style: 'height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden' }, bar);
   const remainEl = h('span', { class: 'tk-hint' });
   const nextEl = h('span', { class: 'tk-hint' });

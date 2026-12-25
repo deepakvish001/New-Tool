@@ -6,7 +6,8 @@
 import type { ToolContext } from '../types';
 import { h, button, icon, setChildren, dropzone, toast, select, colorInput, range, busy, pickFiles, loadImage, formatBytes, debounce, type Child } from '../../lib/ui';
 import { PdfSource, PDFDocument, PL, saveLib } from './_doc';
-import { assemble, drawUpright, uprightMatrix, winAnsiSafe, needsShaping } from './_build';
+import { assemble, drawUpright, uprightMatrix, plainText, needsPicture, drawPicture } from './_build';
+import { hindiFont, type PicFont } from './_textpic';
 import { thumbImage, newKey, type PageRef } from './_thumbs';
 import { signatureDialog, type SigImage } from './_sigpad';
 import { PDF_ACCEPT, resultPanel, showError, plural, outName, injectCss, PAPER } from './_ui';
@@ -103,48 +104,49 @@ export interface EditorApi {
 const CSS = `
 .pdfx-ed{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
 .pdfx-ed.nosb{grid-template-columns:minmax(0,1fr)}
-@media (max-width:860px){.pdfx-ed{grid-template-columns:minmax(0,1fr)}.pdfx-ed-side{display:none}}
+@media (max-width:860px){.pdfx-ed{grid-template-columns:minmax(0,1fr)}}
 .pdfx-ed-side{position:sticky;top:calc(var(--header-h) + 12px);max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
-.pdfx-ed-st{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:5px;cursor:pointer;position:relative}
-.pdfx-ed-st.cur{border-color:var(--accent);box-shadow:var(--ring)}
+.pdfx-ed-st{border:1.5px solid transparent;border-radius:10px;background:var(--card);padding:5px;cursor:pointer;position:relative}
+.pdfx-ed-st.cur{border-color:var(--cat);box-shadow:var(--ring)}
 .pdfx-ed-st .pdfx-ti{aspect-ratio:1;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
 .pdfx-ed-st .pdfx-ti img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
 .pdfx-ed-st .pdfx-ti .pdfx-blank{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.pdfx-ed-st .pdfx-stbar{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--text-2);padding-top:4px}
+.pdfx-ed-st .pdfx-stbar{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--text-2);padding-top:4px}
 .pdfx-ed-st .pdfx-stacts{display:flex;gap:2px}
-.pdfx-ed-st .pdfx-stacts button{width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;padding:0;font-size:12px}
+.pdfx-ed-st .pdfx-stacts button{width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;padding:0;font-size:13.5px}
 .pdfx-ed-st .pdfx-stacts button:hover{background:var(--surface-3);color:var(--text)}
-.pdfx-ed-bar{position:sticky;top:calc(var(--header-h) + 6px);z-index:20;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+@media (max-width:860px){.pdfx-ed-side{position:static;flex-direction:row;max-height:none;padding:0 0 4px}.pdfx-ed-st{flex:0 0 212px}.pdfx-ed-st .pdfx-ti{aspect-ratio:16/10}.pdfx-ed-st .pdfx-stacts button{width:36px;height:40px;font-size:16px}}
+.pdfx-ed-bar{position:sticky;top:calc(var(--header-h) + 6px);z-index:20;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1.5px solid transparent;border-radius:14px;padding:8px;box-shadow:var(--shadow)}
 .pdfx-ed-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.pdfx-ed-tools .pdfx-tool{height:36px;min-width:36px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.pdfx-ed-tools .pdfx-tool{height:36px;min-width:36px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}
 .pdfx-ed-tools .pdfx-tool:hover{background:var(--surface-2);color:var(--text)}
-.pdfx-ed-tools .pdfx-tool[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft-2)}
+.pdfx-ed-tools .pdfx-tool[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent-soft-2)}
 .pdfx-ed-tools .pdfx-sep{width:1px;height:24px;background:var(--border);margin:0 4px}
-.pdfx-ed-props{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.8rem;color:var(--text-2)}
-.pdfx-ed-props .tk-select{height:32px;width:auto;font-size:.82rem}
+.pdfx-ed-props{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem;color:var(--text-2)}
+.pdfx-ed-props .tk-select{height:32px;width:auto;font-size:.9rem}
 .pdfx-ed-props .tk-color .tk-input{height:32px}
 .pdfx-ed-props .tk-color .tk-input[type=text]{width:86px}
 .pdfx-ed-props .tk-range{width:90px;height:32px}
 .pdfx-ed-props label{display:inline-flex;align-items:center;gap:6px}
-.pdfx-ed-main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:16px 8px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;overflow:auto;max-height:calc(100vh - var(--header-h) - 150px);min-height:420px}
+.pdfx-ed-main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:16px 8px;background:var(--surface-2);border:1.5px solid transparent;border-radius:14px;overflow:auto;max-height:calc(100vh - var(--header-h) - 150px);min-height:420px}
 .pdfx-ed-page{position:relative;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);flex:0 0 auto}
 .pdfx-ed-page canvas{position:absolute;inset:0;width:100%;height:100%}
-.pdfx-ed-page .pdfx-ed-num{position:absolute;top:-1px;left:-46px;font-size:.72rem;color:var(--text-3)}
+.pdfx-ed-page .pdfx-ed-num{position:absolute;top:-1px;left:-46px;font-size:.86rem;color:var(--text-3)}
 .pdfx-ed-layer{position:absolute;inset:0;touch-action:none}
 .pdfx-ed-layer.creating{cursor:crosshair}
 .pdfx-ed-layer.texting{cursor:text}
 .pdfx-obj{position:absolute;box-sizing:border-box}
-.pdfx-obj.sel{outline:1.5px solid var(--accent);outline-offset:2px}
+.pdfx-obj.sel{outline:1.5px solid var(--cat);outline-offset:2px}
 .pdfx-obj.t{white-space:pre;line-height:1.2;cursor:move;min-width:4px}
-.pdfx-obj.t[contenteditable=plaintext-only],.pdfx-obj.t[contenteditable=true]{cursor:text;outline:1.5px dashed var(--accent)}
+.pdfx-obj.t[contenteditable=plaintext-only],.pdfx-obj.t[contenteditable=true]{cursor:text;outline:1.5px dashed var(--cat)}
 .pdfx-obj img,.pdfx-obj svg{width:100%;height:100%;display:block;pointer-events:none}
 .pdfx-obj.note{background:#fde047;border:1px solid #ca8a04;border-radius:4px;display:grid;place-items:center;color:#713f12;font-size:14px}
-.pdfx-h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--accent);border-radius:3px;z-index:5;touch-action:none}
+.pdfx-h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--cat);border-radius:3px;z-index:5;touch-action:none}
 .pdfx-h.nw{left:-8px;top:-8px;cursor:nwse-resize}.pdfx-h.ne{right:-8px;top:-8px;cursor:nesw-resize}.pdfx-h.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.pdfx-h.se{right:-8px;bottom:-8px;cursor:nwse-resize}
 .pdfx-h.p1,.pdfx-h.p2{border-radius:50%;cursor:move}
 .pdfx-ed-pop{position:absolute;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:6px;width:240px}
 .pdfx-ed-pop textarea{min-height:90px}
-.pdfx-ed-draft{position:absolute;border:1.5px dashed var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none}
+.pdfx-ed-draft{position:absolute;border:1.5px dashed var(--cat);background:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none}
 `;
 
 const FAMILY_CSS: Record<Family, string> = {
@@ -154,6 +156,8 @@ const FAMILY_CSS: Record<Family, string> = {
 };
 /** Baseline offset from the top of a CSS line box (line-height 1.2), as a fraction of font size. */
 const BASELINE: Record<Family, number> = { Helvetica: 0.9465, Times: 0.9375, Courier: 0.8665 };
+
+const PIC_FAMILY: Record<Family, PicFont['family']> = { Helvetica: 'sans', Times: 'serif', Courier: 'mono' };
 
 const TOOL_INFO: Record<ToolId, { label: string; icon: string; title: string }> = {
   select: { label: '', icon: 'move', title: 'Select and move (V)' },
@@ -212,28 +216,6 @@ function arrowHead(x1: number, y1: number, x2: number, y2: number, sw: number) {
 // ---------------------------------------------------------------------------
 // Vector export
 // ---------------------------------------------------------------------------
-/** Text in Hindi and other joined scripts goes into the PDF as a sharp picture drawn by the browser. */
-async function textPicture(doc: PDFDocument, o: Obj) {
-  const size = o.size ?? 14;
-  const k = 4;
-  const lines = (o.text ?? '').split('\n');
-  const key = o.family ?? 'Helvetica';
-  const css = `${o.italic ? 'italic ' : ''}${o.bold ? '700 ' : ''}${size}px ${/Times/.test(key) ? 'serif' : /Courier/.test(key) ? 'monospace' : 'sans-serif'}`;
-  const c = document.createElement('canvas');
-  const g = c.getContext('2d')!;
-  g.font = css;
-  const w = Math.max(1, ...lines.map((l) => g.measureText(l).width)) + 4;
-  const h = lines.length * size * 1.2 + size * 0.5;
-  c.width = Math.ceil(w * k);
-  c.height = Math.ceil(h * k);
-  g.scale(k, k);
-  g.font = css;
-  g.fillStyle = o.color ?? '#000000';
-  lines.forEach((l, i) => g.fillText(l, 0, size * (1 + 1.2 * i)));
-  const blob = await new Promise<Blob>((r) => c.toBlob((b) => r(b!), 'image/png'));
-  return { im: await doc.embedPng(await blob.arrayBuffer()), w, h };
-}
-
 export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdPage, images: Map<string, SigImage>, cache: { fonts: Map<string, PL.PDFFont>; imgs: Map<string, PL.PDFImage> }) {
   const font = async (o: Obj) => {
     const k = fontKey(o);
@@ -254,10 +236,9 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
   // Pre-embed resources (async) before entering the synchronous drawing block.
   const fonts = new Map<Obj, PL.PDFFont>();
   const imgs = new Map<Obj, PL.PDFImage>();
-  const shaped = new Map<Obj, { im: PL.PDFImage; w: number; h: number }>();
+  if (ep.objs.some((o) => o.type === 'text')) await hindiFont();
   for (const o of ep.objs) {
-    if (o.type === 'text' && needsShaping(o.text ?? '')) shaped.set(o, await textPicture(doc, o));
-    else if (o.type === 'text') fonts.set(o, await font(o));
+    if (o.type === 'text') fonts.set(o, await font(o));
     if (o.type === 'image' && o.img) {
       const im = await img(o.img);
       if (im) imgs.set(o, im);
@@ -273,18 +254,16 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
       const op = o.opacity ?? 1;
       switch (o.type) {
         case 'text': {
-          const pic = shaped.get(o);
-          if (pic) {
-            pdfPage.drawImage(pic.im, { x: X(o.x), y: Y(o.y + pic.h), width: pic.w * sx, height: pic.h * sy, opacity: op });
-            break;
-          }
           const f = fonts.get(o)!;
           const size = (o.size ?? 14) * sy;
           const lines = (o.text ?? '').split('\n');
           lines.forEach((line, k) => {
-            const t = winAnsiSafe(line);
+            const t = plainText(line);
             if (!t.trim()) return;
-            pdfPage.drawText(t, { x: X(o.x), y: Y(o.y) - size * (BASELINE[o.family ?? 'Helvetica'] + 1.2 * k), size, font: f, color: hexRgb(o.color ?? '#000000'), opacity: op });
+            const at = { x: X(o.x), y: Y(o.y) - size * (BASELINE[o.family ?? 'Helvetica'] + 1.2 * k), size, opacity: op };
+            // Hindi, the rupee sign and other letters the PDF fonts do not have go in as a sharp picture.
+            if (needsPicture(t)) drawPicture(pdfPage, t, { family: PIC_FAMILY[o.family ?? 'Helvetica'], bold: o.bold, italic: o.italic }, { ...at, color: o.color ?? '#000000' });
+            else pdfPage.drawText(t, { ...at, font: f, color: hexRgb(o.color ?? '#000000') });
           });
           break;
         }
@@ -388,7 +367,6 @@ export async function drawObjects(doc: PDFDocument, pdfPage: PL.PDFPage, ep: EdP
         F: 4,
         Open: false,
         M: PL.PDFString.fromDate(new Date()),
-        T: PL.PDFHexString.fromText('Tuloza'),
       });
       pdfPage.node.addAnnot(doc.context.register(annot));
     }

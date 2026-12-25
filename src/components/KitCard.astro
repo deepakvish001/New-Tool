@@ -1,0 +1,18 @@
+---
+// A kit: one page that finishes a whole job. Tinted card with the parts it covers.
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import { TOOL_MAP } from '../tools/registry';
+interface Props {
+  slug: string;
+  title: string;
+  text: string;
+  parts?: string[];
+  href?: string;
+}
+const { slug, title, text, parts = [], href } = Astro.props;
+---
+<a class="kit-card" href={href ?? `/tools/${slug}/`} data-c={TOOL_MAP[slug].category}>
+  <Art slug={slug} />
+  <span class="kit-text"><strong>{title}</strong><small>{text}</small>{parts.length > 0 && <span class="kit-steps">{parts.map((p) => <span><Icon name="check" />{p}</span>)}</span>}</span>
+</a>

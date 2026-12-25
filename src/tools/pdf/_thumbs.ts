@@ -65,33 +65,33 @@ export interface PageGrid {
 
 const CSS = `
 .pdfx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw,132px),1fr));gap:14px;user-select:none;-webkit-user-select:none}
-.pdfx-thumb{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:6px 6px 4px;cursor:pointer;outline:none;transition:border-color .15s,box-shadow .15s,opacity .15s;min-width:0}
+.pdfx-thumb{position:relative;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding:6px 6px 4px;cursor:pointer;outline:none;transition:border-color .15s,box-shadow .15s,opacity .15s;min-width:0}
 .pdfx-thumb:hover{border-color:var(--border-strong)}
 .pdfx-thumb:focus-visible{box-shadow:var(--ring)}
-.pdfx-thumb.sel{border-color:var(--accent);box-shadow:var(--ring);background:var(--accent-soft)}
+.pdfx-thumb.sel{border-color:var(--cat);box-shadow:var(--ring);background:var(--accent-soft)}
 .pdfx-thumb .pdfx-ti{aspect-ratio:1;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;position:relative}
 .pdfx-thumb .pdfx-ti img{width:100%;height:100%;object-fit:contain;transition:transform .2s;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.18))}
 .pdfx-thumb .pdfx-ti .pdfx-blank{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s}
-.pdfx-thumb .pdfx-cap{display:flex;justify-content:space-between;gap:6px;font-size:.74rem;color:var(--text-2);padding:5px 2px 1px;white-space:nowrap;overflow:hidden}
+.pdfx-thumb .pdfx-cap{display:flex;justify-content:space-between;gap:6px;font-size:.86rem;color:var(--text-2);padding:5px 2px 1px;white-space:nowrap;overflow:hidden}
 .pdfx-thumb .pdfx-cap span:last-child{color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
-.pdfx-thumb .pdfx-check{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;display:none;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:13px;z-index:2}
+.pdfx-thumb .pdfx-check{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;display:none;place-items:center;background:var(--pick);color:var(--pick-ink);font-size:14px;z-index:2}
 .pdfx-thumb.sel .pdfx-check{display:grid}
 .pdfx-thumb .pdfx-acts{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:opacity .15s;z-index:2}
 .pdfx-thumb:hover .pdfx-acts,.pdfx-thumb:focus-within .pdfx-acts{opacity:1}
 @media (hover:none){.pdfx-thumb .pdfx-acts{opacity:1}}
-.pdfx-acts button{width:26px;height:26px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(20,20,30,.72);color:#fff;cursor:pointer;font-size:13px;padding:0}
+.pdfx-acts button{width:26px;height:26px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(20,20,30,.72);color:#fff;cursor:pointer;font-size:14px;padding:0}
 .pdfx-acts button:hover{background:rgba(20,20,30,.92)}
 .pdfx-acts button.danger:hover{background:#dc2626}
 .pdfx-thumb.marked .pdfx-ti img,.pdfx-thumb.marked .pdfx-blank{opacity:.28}
 .pdfx-thumb.marked .pdfx-ti::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--danger) 14%,transparent) 10px 20px)}
-.pdfx-thumb .pdfx-markbadge{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--danger);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;display:none;z-index:2}
+.pdfx-thumb .pdfx-markbadge{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--danger);color:#fff;font-size:.86rem;font-weight:700;padding:3px 8px;border-radius:6px;display:none;z-index:2}
 .pdfx-thumb.marked .pdfx-markbadge{display:block}
 .pdfx-thumb.dragging{opacity:.35}
-.pdfx-thumb.drop-before::before,.pdfx-thumb.drop-after::after{content:'';position:absolute;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--accent);z-index:3}
+.pdfx-thumb.drop-before::before,.pdfx-thumb.drop-after::after{content:'';position:absolute;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--cat);z-index:3}
 .pdfx-thumb.drop-before::before{left:-10px}
 .pdfx-thumb.drop-after::after{right:-10px}
 .pdfx-ghost{position:fixed;z-index:400;pointer-events:none;opacity:.9;transform:rotate(3deg);box-shadow:var(--shadow-lg);border-radius:12px}
-.pdfx-ghost .pdfx-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:var(--accent-ink);border-radius:99px;font-size:.75rem;font-weight:700;padding:2px 8px}
+.pdfx-ghost .pdfx-count{position:absolute;top:-8px;right:-8px;background:var(--pick);color:var(--pick-ink);border-radius:99px;font-size:.86rem;font-weight:700;padding:2px 8px}
 .pdfx-spin{width:22px;height:22px;border-radius:50%;border:2px solid var(--border-strong);border-top-color:var(--accent);animation:pdfx-spin .8s linear infinite}
 @keyframes pdfx-spin{to{transform:rotate(360deg)}}
 `;

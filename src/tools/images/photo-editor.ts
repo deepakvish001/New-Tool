@@ -551,7 +551,7 @@ const mount: ToolMount = (root, ctx) => {
   display.style.maxWidth = '100%';
   display.style.display = 'block';
   display.style.boxShadow = '0 2px 14px rgba(0,0,0,.18)';
-  const stage = h('div', { class: 'ia-stage', style: 'min-height:clamp(240px,50vh,420px)' }, display);
+  const stage = h('div', { class: 'ia-stage', style: 'min-height:clamp(200px,28vw,420px)' }, display);
   const crop = cropBox();
   const cropWrap = h('div', null, crop.el);
   cropWrap.hidden = true;
@@ -616,7 +616,7 @@ const mount: ToolMount = (root, ctx) => {
       g.lineWidth = 1.5 / previewScale;
       g.strokeStyle = '#ffffff';
       g.strokeRect(b.x, b.y, b.w, b.h);
-      g.strokeStyle = '#6d5efc';
+      g.strokeStyle = '#1f7aff';
       g.lineDashOffset = 5 / previewScale;
       g.strokeRect(b.x, b.y, b.w, b.h);
       g.restore();

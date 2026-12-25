@@ -1,0 +1,70 @@
+---
+// Same scale as the full calculator: 75 distinction, 60 first, 45 second, 33 third.
+const STEPS = [33, 45, 60, 75];
+const { lang = 'en' } = Astro.props;
+const w = {
+  en: { title: 'Marks to percentage', got: 'Marks you got', total: 'Total marks', more: 'Add it up subject by subject', names: ['Distinction', 'First division', 'Second division', 'Third division', 'Below pass'], bad: ['Fill in both numbers', 'Marks cannot be below zero', 'The total must be above zero', 'Marks are higher than the total'] },
+  hi: { title: 'नंबर से प्रतिशत', got: 'मिले नंबर', total: 'कुल नंबर', more: 'हर विषय के नंबर जोड़ें', names: ['डिस्टिंक्शन', 'फ़र्स्ट डिवीज़न', 'सेकंड डिवीज़न', 'थर्ड डिवीज़न', 'पास से नीचे'], bad: ['दोनों नंबर भरें', 'नंबर शून्य से कम नहीं हो सकते', 'कुल नंबर शून्य से ज़्यादा हों', 'मिले नंबर कुल से ज़्यादा हैं'] },
+}[lang as 'en' | 'hi'];
+---
+<div class="live lv-mk" data-live-marks data-names={w.names.join('|')} data-bad={w.bad.join('|')}>
+  <h3>{w.title}</h3>
+  <div class="lv-mk-top">
+    <output class="live-out lv-mk-pc" data-pc>80.4%</output>
+    <p class="lv-mk-div" aria-live="polite" data-div>{w.names[0]}</p>
+  </div>
+  <div class="lv-mk-bar" aria-hidden="true">
+    <i style="--p:80.4%" data-fill></i>
+    {STEPS.map((s) => <b style={`left:${s}%`}>{s}</b>)}
+  </div>
+  <div class="lv-mk-in">
+    <label>{w.got}<input type="number" inputmode="decimal" min="0" step="any" value="402" data-got /></label>
+    <span aria-hidden="true">/</span>
+    <label>{w.total}<input type="number" inputmode="decimal" min="0" step="any" value="500" data-total /></label>
+  </div>
+  <div class="live-foot"><a href={`${lang === 'hi' ? '/hi' : ''}/tools/marks-percentage-calculator/`}>{w.more}</a></div>
+</div>
+<style is:global>
+  .live.lv-mk { container: lv-mk / inline-size; }
+  .lv-mk-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 74px; }
+  .lv-mk .lv-mk-pc { font-size: clamp(3.2rem, 19cqw, 5rem); white-space: nowrap; }
+  .lv-mk-div { margin: 0; flex: 0 1 9.5em; text-align: right; font-weight: 600; line-height: 1.25; }
+  .lv-mk-bar { position: relative; height: 22px; margin: 8px 0 34px; border-radius: 99px; background: var(--surface); }
+  .lv-mk-bar i { display: block; height: 100%; background: var(--cat); clip-path: inset(0 calc(100% - var(--p)) 0 0 round 99px); }
+  .lv-mk-bar b { position: absolute; top: 100%; padding-top: 8px; transform: translateX(-50%); font-size: 0.82rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .lv-mk-bar b::before { content: ''; position: absolute; left: 50%; top: 0; width: 2px; height: 6px; margin-left: -1px; background: currentColor; }
+  .lv-mk-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 10px; }
+  .live.lv-mk input { margin-top: 4px; }
+  .live.lv-mk input:focus-visible { outline-offset: 0; }
+  .lv-mk-in > span { font: 600 1.9rem/48px var(--display); }
+  @media (prefers-reduced-motion: no-preference) { .lv-mk-bar i { transition: clip-path 0.25s cubic-bezier(0.2, 0.9, 0.3, 1); } }
+  @container lv-mk (min-width: 600px) {
+    .lv-mk-div { font-size: 1.3rem; flex-basis: auto; }
+    .lv-mk-in { max-width: 460px; }
+  }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  whenNear('[data-live-marks]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const got = $<HTMLInputElement>('[data-got]');
+    const total = $<HTMLInputElement>('[data-total]');
+    const names = box.dataset.names!.split('|');
+    const wrong = box.dataset.bad!.split('|');
+    const run = () => {
+      const o = Number(got.value);
+      const m = Number(total.value);
+      const bad = got.value === '' || total.value === '' ? wrong[0]
+        : o < 0 ? wrong[1]
+        : !(m > 0) ? wrong[2]
+        : o > m ? wrong[3] : '';
+      const pc = bad ? 0 : (o * 100) / m;
+      $('[data-pc]').textContent = bad ? '–' : `${pc.toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
+      $('[data-fill]').style.setProperty('--p', `${pc}%`);
+      $('[data-div]').textContent = bad || names[pc >= 75 ? 0 : pc >= 60 ? 1 : pc >= 45 ? 2 : pc >= 33 ? 3 : 4];
+    };
+    got.addEventListener('input', run);
+    total.addEventListener('input', run);
+    run();
+  });
+</script>

@@ -7,52 +7,52 @@ import { h, button, toast, copyText, setChildren, notice, type Child } from '../
 // Styles: one stylesheet for all developer tools (classes prefixed dv-).
 // ---------------------------------------------------------------------------
 const CSS = `
-.dv-mono{font-family:var(--mono);font-size:13px}
+.dv-mono{font-family:var(--mono);font-size:14px}
 #tool-root .tk-code,#tool-root .tk-textarea.tk-mono,#tool-root .tk-input.tk-mono,.dv-pre,.dv-token,.dv-editor{font-variant-ligatures:none}
 .dv-muted{color:var(--text-3)}
-.dv-small{font-size:12.5px}
+.dv-small{font-size:13.5px}
 .dv-break{word-break:break-all;overflow-wrap:anywhere}
-.dv-pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
-.dv-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.dv-pre{margin:0;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.dv-box{background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:10px 12px}
 .dv-scroll{max-height:520px;overflow:auto}
 .dv-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dv-grow{flex:1 1 auto;min-width:0}
-.dv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;line-height:1.4;font-family:inherit}
+.dv-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid transparent;background:var(--card);color:var(--text-2);border-radius:999px;padding:4px 11px;font-size:14px;cursor:pointer;line-height:1.4;font-family:inherit}
 .dv-chip:hover{border-color:var(--border-strong);color:var(--text)}
-.dv-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.dv-chip .dv-count{font-size:11px;color:var(--text-3)}
-.dv-kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
-.dv-tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:6px;background:var(--surface-3);color:var(--text-2)}
+.dv-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--cat);color:var(--ink)}
+.dv-chip .dv-count{font-size:12.5px;color:var(--text-3)}
+.dv-kbd{font-family:var(--mono);font-size:13.5px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
+.dv-tag{display:inline-block;font-family:var(--mono);font-size:13.5px;padding:1px 7px;border-radius:6px;background:var(--surface-3);color:var(--text-2)}
 .dv-copyable{cursor:pointer}
-.dv-copyable:hover{color:var(--accent)}
+.dv-copyable:hover{color:var(--ink)}
 .dv-rowbtns{display:flex;gap:6px;align-items:center}
 .dv-kvrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
 .dv-kvrow:last-child{border-bottom:0}
-.dv-kvrow > .k{color:var(--text-2);font-size:13px}
-.dv-kvrow > .v{font-family:var(--mono);font-size:13px;word-break:break-all;overflow-wrap:anywhere;min-width:0}
+.dv-kvrow > .k{color:var(--text-2);font-size:14px}
+.dv-kvrow > .v{font-family:var(--mono);font-size:14px;word-break:break-all;overflow-wrap:anywhere;min-width:0}
 @media (max-width:640px){.dv-kvrow{grid-template-columns:1fr auto}.dv-kvrow > .k{grid-column:1/-1}}
 .dv-hero{font-family:var(--mono);font-size:clamp(26px,5vw,44px);font-weight:600;letter-spacing:-.01em;line-height:1.15;word-break:break-all}
 .dv-sub{color:var(--text-2);font-size:14px}
 .dv-list{display:flex;flex-direction:column;gap:8px}
-.dv-card{border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;background:var(--surface)}
+.dv-card{border:1.5px solid transparent;border-radius:var(--radius);padding:12px 14px;background:var(--card)}
 .dv-card h4{margin:0 0 4px;font-size:15px}
-.dv-card p{margin:4px 0;color:var(--text-2);font-size:13.5px;line-height:1.5}
+.dv-card p{margin:4px 0;color:var(--text-2);font-size:14.5px;line-height:1.5}
 .dv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .dv-ok{color:var(--success)}
 .dv-bad{color:var(--danger)}
 .dv-warn{color:var(--warning)}
-.dv-editor{font-family:var(--mono);font-size:13px;line-height:1.55;tab-size:2;white-space:pre;overflow:auto}
-.dv-table td.mono, .dv-table .mono{font-family:var(--mono);font-size:12.5px}
+.dv-editor{font-family:var(--mono);font-size:14px;line-height:1.55;tab-size:2;white-space:pre;overflow:auto}
+.dv-table td.mono, .dv-table .mono{font-family:var(--mono);font-size:13.5px}
 .dv-kv-editor{display:flex;flex-direction:column;gap:6px}
 .dv-kv-editor .dv-kv-line{display:grid;grid-template-columns:auto 1fr 1.6fr auto;gap:6px;align-items:center}
 .dv-kv-editor .dv-kv-line input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
 @media (max-width:640px){.dv-kv-editor .dv-kv-line{grid-template-columns:auto 1fr auto}.dv-kv-editor .dv-kv-line > :nth-child(3){grid-column:2/3}}
 .dv-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:900px){.dv-split{grid-template-columns:1fr}}
-.dv-token{font-family:var(--mono);font-size:13px;word-break:break-all;line-height:1.6}
-.dv-token .t1{color:#e5484d}.dv-token .t2{color:#8e4ec6}.dv-token .t3{color:#0b8fd6}.dv-token .dot{color:var(--text-3)}
+.dv-token{font-family:var(--mono);font-size:14px;word-break:break-all;line-height:1.6}
+.dv-token .t1{color:#c22f35}.dv-token .t2{color:#8442bd}.dv-token .t3{color:#0a6fa8}.dv-token .dot{color:var(--text-3)}
 :root[data-theme=dark] .dv-token .t1{color:#ff6b6f}:root[data-theme=dark] .dv-token .t2{color:#c79bff}:root[data-theme=dark] .dv-token .t3{color:#4cc2ff}
-.dv-section-title{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);margin:4px 0}
+.dv-section-title{font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--text-3);margin:4px 0}
 .dv-mark{background:color-mix(in srgb,var(--accent) 26%,transparent);border-radius:3px;color:inherit}
 .dv-mark.alt{background:color-mix(in srgb,#0ea5e9 28%,transparent)}
 .dv-details summary{cursor:pointer;font-weight:600;font-size:14px;padding:2px 0}

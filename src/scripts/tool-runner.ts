@@ -29,6 +29,18 @@ function errorBox(root: HTMLElement, message: string) {
   root.append(box);
 }
 
+/** Ties a control to the words above it where a tool only put them side by side, so screen readers say them. */
+let named = 0;
+function nameControls(root: HTMLElement) {
+  for (const el of root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type=hidden]), select, textarea')) {
+    if (el.labels?.length || el.matches('[aria-label], [aria-labelledby], [title]')) continue;
+    const near = [el.closest('.tk-field')?.querySelector('.tk-label'), el.closest('.tk-panel')?.querySelector('.tk-panel-title > span')];
+    const name = near.find((x) => x?.textContent) ?? document.querySelector('h1')!;
+    name.id ||= `control-name-${++named}`;
+    el.setAttribute('aria-labelledby', name.id);
+  }
+}
+
 export async function mountTool(root: HTMLElement) {
   const slug = root.dataset.slug!;
   const mod = root.dataset.module!;
@@ -50,7 +62,11 @@ export async function mountTool(root: HTMLElement) {
     root.innerHTML = '';
     const cleanup = await mount(root, ctx);
     root.dataset.ready = '1';
-    addEventListener('pagehide', () => {
+    nameControls(root);
+    root.addEventListener('focusin', () => nameControls(root)); // parts that a tool adds later
+    addEventListener('pagehide', (e) => {
+      // Kept in memory: Back brings the page back as it was, so the tool must stay alive.
+      if (e.persisted) return;
       controller.abort();
       if (typeof cleanup === 'function') cleanup();
     });

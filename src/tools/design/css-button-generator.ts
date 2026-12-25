@@ -58,7 +58,7 @@ export default cssGenerator({
       ],
       default: 'solid',
     },
-    { key: 'bg', label: 'Main color', type: 'color', default: '#6d5efc' },
+    { key: 'bg', label: 'Main color', type: 'color', default: '#0a7a5a' },
     { key: 'bg2', label: 'Gradient end color', type: 'color', default: '#ec4899', showIf: (v) => v.fill === 'gradient' },
     { key: 'angle', label: 'Gradient angle', type: 'range', min: 0, max: 360, default: 135, unit: '°', showIf: (v) => v.fill === 'gradient' },
     { key: 'text', label: 'Text color', type: 'color', default: '#ffffff' },
@@ -112,7 +112,7 @@ export default cssGenerator({
     { key: 'speed', label: 'Transition', type: 'range', min: 0, max: 600, step: 10, default: 150, unit: 'ms' },
   ],
   presets: [
-    { name: 'Primary', values: { fill: 'solid', bg: '#6d5efc', text: '#ffffff', radius: 10, shadow: 'soft', hoverFx: 'darken', borderW: 0, upper: false }, swatch: '#6d5efc' },
+    { name: 'Primary', values: { fill: 'solid', bg: '#0a7a5a', text: '#ffffff', radius: 10, shadow: 'soft', hoverFx: 'darken', borderW: 0, upper: false }, swatch: '#0a7a5a' },
     { name: 'Pill gradient', values: { fill: 'gradient', bg: '#6d5efc', bg2: '#ec4899', text: '#ffffff', radius: 40, shadow: 'strong', hoverFx: 'lift', borderW: 0 }, swatch: 'linear-gradient(135deg,#6d5efc,#ec4899)' },
     { name: 'Outline', values: { fill: 'outline', bg: '#0f172a', text: '#ffffff', radius: 8, shadow: 'none', hoverFx: 'darken' }, swatch: '#0f172a' },
     { name: '3D', values: { fill: 'solid', bg: '#22c55e', text: '#ffffff', radius: 12, shadow: 'hard', hoverFx: 'darken', borderW: 0 }, swatch: '#22c55e' },

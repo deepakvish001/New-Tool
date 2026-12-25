@@ -4,13 +4,14 @@ import type { ToolMount } from '../types';
 import { textTool, tools } from '../../lib/factories';
 import { h, stack, panel, button, textarea, debounce, readText, statGrid, fmt, checkbox } from '../../lib/ui';
 import { copyCard, injectCss } from '../data/_kit';
+import { words } from './_text';
 
 /** Split an identifier or phrase into words (handles camelCase, ACRONYMS, snake_case, kebab-case…). */
 export function splitWords(s: string): string[] {
   return s
     .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
     .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
-    .split(/[^\p{L}\p{N}]+/u)
+    .split(/[^\p{L}\p{N}\p{M}\u200c\u200d]+/u)
     .filter(Boolean);
 }
 const cap = (w: string) => (w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w);
@@ -33,6 +34,8 @@ export function titleCase(s: string, style: 'smart' | 'all' = 'smart'): string {
     .split('\n')
     .map((line) => {
       const parts = line.split(/(\s+)/);
+      // In a line typed all in capitals, capitals do not mark an acronym.
+      const shout = /\S\s+\S/.test(line) && !/[\p{Ll}\p{Lo}]/u.test(line);
       const wordIdx = parts.map((p, i) => (/\S/.test(p) ? i : -1)).filter((i) => i >= 0);
       const first = wordIdx[0];
       const last = wordIdx[wordIdx.length - 1];
@@ -44,7 +47,7 @@ export function titleCase(s: string, style: 'smart' | 'all' = 'smart'): string {
           const prev = parts[i - 2] ?? '';
           const afterColon = /[:.!?—–]$/.test(prev);
           if (style !== 'all' && i !== first && i !== last && !afterColon && SMALL.has(bare)) return lower;
-          if (/^[\p{Lu}\d]{2,}$/u.test(p.replace(/[^\p{L}\d]/gu, '')) && p.length <= 6) return p; // keep acronyms like NASA, USA
+          if (!shout && /^[\p{Lu}\d]{2,}$/u.test(p.replace(/[^\p{L}\d]/gu, '')) && p.length <= 6) return p; // keep acronyms like NASA, USA
           return lower.replace(/(^|[-‐/])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/^([^\p{L}]*)(\p{L})/u, (_, a, b) => a + b.toUpperCase());
         })
         .join('');
@@ -120,7 +123,7 @@ const converter: ToolMount = (root, ctx) => {
       const out = c.mono && !perLineChk.input.checked ? c.fn(v.replace(/\s*\n\s*/g, ' ')) : c.fn(v);
       card.set(out);
     }
-    const w = v.match(/[\p{L}\p{N}]+/gu) ?? [];
+    const w = words(v);
     stats.update([
       { label: 'Characters', value: fmt([...v].length) },
       { label: 'Words', value: fmt(w.length) },

@@ -159,7 +159,7 @@ export function lineChart(title: string, series: Series[], xLabel = 'Yr'): HTMLE
     .join('');
   const legend = h(
     'div',
-    { class: 'tk-row', style: 'gap:14px;font-size:.82rem;color:var(--text-2)' },
+    { class: 'tk-row', style: 'gap:14px;font-size:.9rem;color:var(--text-2)' },
     series.map((s) =>
       h(
         'span',

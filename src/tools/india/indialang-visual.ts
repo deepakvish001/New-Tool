@@ -189,9 +189,9 @@ const alphabetChart: ToolMount = (root, ctx) => {
   const cell = (big: string, small: string, sub: string, onPick: () => void) => {
     const el = h(
       'button',
-      { type: 'button', style: 'padding:12px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:inherit;cursor:pointer;font:inherit;text-align:center' },
+      { type: 'button', style: 'padding:12px 6px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card);color:inherit;cursor:pointer;font:inherit;text-align:center' },
       h('div', { lang: 'hi', style: `font-size:2rem;font-weight:700;line-height:1.5;font-family:${SANS}` }, big),
-      h('div', { style: 'color:var(--text-2);font-size:.85rem' }, small),
+      h('div', { style: 'color:var(--text-2);font-size:.9rem' }, small),
       sub ? h('div', { lang: 'hi', style: 'font-size:.9rem;margin-top:2px' }, sub) : null,
     );
     const pick = () => {
@@ -371,7 +371,7 @@ const hindiKeyboard: ToolMount = (root, ctx) => {
   const keyStyle = 'flex:1 1 0;min-width:0;min-height:52px;padding:4px 2px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:inherit;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation';
   const noBlur = (e: Event) => e.preventDefault(); // keep the caret in the text box
   const special = (label: string, grow: number, fn: () => void, title = label) =>
-    h('button', { type: 'button', title, 'aria-label': title, style: `${keyStyle};flex-grow:${grow};color:var(--text-2);font-size:.85rem`, onMousedown: noBlur, onClick: fn }, label);
+    h('button', { type: 'button', title, 'aria-label': title, style: `${keyStyle};flex-grow:${grow};color:var(--text-2);font-size:.9rem`, onMousedown: noBlur, onClick: fn }, label);
   const shiftBtns = [special('⇧ Shift', 1.8, () => setShift(!shift), 'Shift'), special('⇧ Shift', 1.8, () => setShift(!shift), 'Shift')];
   const rows = KEYS.map((row, ri) => {
     const els: HTMLElement[] = row.map(([code, n, s, cap]) => {
@@ -388,7 +388,7 @@ const hindiKeyboard: ToolMount = (root, ctx) => {
           },
         },
         h('span', { lang: 'hi', style: 'font-size:1.2rem;line-height:1.4;font-weight:600' }, show(n)),
-        h('span', { lang: 'hi', style: 'font-size:.75rem;line-height:1.3;color:var(--text-2)' }, show(s)),
+        h('span', { lang: 'hi', style: 'font-size:.86rem;line-height:1.3;color:var(--text-2)' }, show(s)),
       );
       btns.set(code, b);
       return b;
@@ -448,9 +448,9 @@ const rupeeSymbol: ToolMount = (root) => {
   const tile = (s: string, label: string, size = '1.6rem') =>
     h(
       'button',
-      { type: 'button', title: `Copy ${s}`, style: 'padding:14px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:inherit;cursor:pointer;font:inherit;text-align:center', onClick: () => copy(s) },
+      { type: 'button', title: `Copy ${s}`, style: 'padding:14px 10px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card);color:inherit;cursor:pointer;font:inherit;text-align:center', onClick: () => copy(s) },
       h('div', { style: `font-size:${size};font-weight:650;line-height:1.4` }, s),
-      h('div', { style: 'color:var(--text-2);font-size:.8rem' }, label),
+      h('div', { style: 'color:var(--text-2);font-size:.9rem' }, label),
     );
   const grid = (...c: HTMLElement[]) => h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px' }, c);
   const amt = input({ value: '125000', placeholder: 'Amount, e.g. 125000', attrs: { inputmode: 'decimal', 'aria-label': 'Amount' } });
@@ -487,7 +487,7 @@ const rupeeSymbol: ToolMount = (root) => {
         h(
           'div',
           { class: 'tk-row', style: 'align-items:center;gap:20px' },
-          h('div', { style: 'font-size:6rem;line-height:1;font-weight:700;color:var(--accent)', 'aria-label': 'Indian rupee sign' }, '₹'),
+          h('div', { style: 'font-size:6rem;line-height:1;font-weight:700;color:var(--ink)', 'aria-label': 'Indian rupee sign' }, '₹'),
           h('div', { class: 'tk-col' }, button('Copy ₹', { variant: 'primary', size: 'lg', icon: 'copy', onClick: () => copy('₹') }), h('span', { class: 'tk-hint' }, 'Paste with Ctrl+V, or long press on a phone.')),
         ),
       ),

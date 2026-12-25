@@ -1,0 +1,18 @@
+---
+// A calm face breathes out and the circle grows, counting to four.
+---
+<svg viewBox="0 0 320 180" class="a-breathing-exercise">
+  <g class="c"><path d="M112 98L174.7 35A78 78 0 1 1 182.6 152z" fill="var(--mid)" /><circle cx="230" cy="90" r="54" fill="var(--cat)" /></g>
+  <path d="M0 18C22 0 66 4 84 28c10 14 11 28 10 38l14 23c2 4 0 7-5 7l-3 1 3 8-6 5 3 6c1 14-6 19-20 17l-14-2 2 249H0z" fill="var(--paper)" />
+  <path d="M0 14C28-6 76 4 88 34 70 30 54 38 50 56c-2 12-8 18-14 20v36L0 130z" fill="var(--deep)" />
+  <path d="M66 66c6 7 15 7 21 1-3 13-18 13-21-1z" fill="var(--deep)" />
+  <text x="230" y="112" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="64" fill="var(--paper)">4</text>
+</svg>
+<style is:global>
+  .a-breathing-exercise { overflow: visible; }
+  .a-breathing-exercise .c { transform-origin: 112px 98px; }
+  .art.playing .a-breathing-exercise .c { animation: a-breathing 1.4s cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+  .art.playing .a-breathing-exercise text { animation: a-breathing-n 0.4s 1s backwards; }
+  @keyframes a-breathing { from { transform: scale(0.25); } }
+  @keyframes a-breathing-n { from { opacity: 0; } }
+</style>

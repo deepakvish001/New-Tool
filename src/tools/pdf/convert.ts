@@ -1,8 +1,8 @@
 /** Text, Markdown, HTML and Word (.docx) to PDF. */
-import { needsShaping } from './_build';
 import type { ToolMount, ToolContext } from '../types';
 import { h, stack, panel, button, setChildren, textarea, select, segmented, checkbox, busy, debounce, notice, dropzone, readText, baseName, formatBytes, toast, type Child } from '../../lib/ui';
-import { typeset, htmlToBlocks, printHtml, docCss, needsUnicode, type Block, type TypesetOptions } from './_typeset';
+import { typeset, htmlToBlocks, printHtml, docCss, type Block, type TypesetOptions } from './_typeset';
+import { needsShaping } from './_textpic';
 import { openPdfjs, renderPage } from './_pdfjs';
 import { resultPanel, showError, group, injectCss, plural } from './_ui';
 
@@ -11,7 +11,7 @@ const CSS = `
 @media (max-width:900px){.pdfx-conv{grid-template-columns:minmax(0,1fr)}}
 .pdfx-conv .tk-textarea{min-height:420px}
 .pdfx-conv iframe{width:100%;height:520px;border:1px solid var(--border);border-radius:10px;background:#fff}
-.pdfx-conv .pdfx-pdfprev{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;min-height:300px}
+.pdfx-conv .pdfx-pdfprev{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface-2);border:1.5px solid transparent;border-radius:10px;padding:12px;min-height:300px}
 .pdfx-conv .pdfx-pdfprev canvas{max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.16)}
 `;
 
@@ -19,13 +19,14 @@ interface PageOpts {
   el: HTMLElement;
   get(): TypesetOptions;
 }
-function pageOptions(onChange: () => void, o: { family?: boolean; defaults?: Partial<TypesetOptions> } = {}): PageOpts {
+function pageOptions(onChange: () => void, o: { family?: boolean; spacing?: boolean; defaults?: Partial<TypesetOptions> } = {}): PageOpts {
   const d = { page: 'A4', marginMm: 20, fontSize: 11, family: 'sans', pageNumbers: true, ...o.defaults };
   const size = select(['A4', 'Letter', 'Legal', 'A5', 'A3'], { value: d.page, onChange });
   const orient = segmented([{ value: 'p', label: 'Portrait' }, { value: 'l', label: 'Landscape' }], { value: d.landscape ? 'l' : 'p', onChange });
   const margin = select(['10', '15', '20', '25', '30'].map((v) => ({ value: v, label: `${v} mm` })), { value: String(d.marginMm), onChange });
   const fsize = select(['9', '10', '11', '12', '13', '14', '16', '18'].map((v) => ({ value: v, label: `${v} pt` })), { value: String(d.fontSize), onChange });
   const fam = select([{ value: 'sans', label: 'Sans-serif' }, { value: 'serif', label: 'Serif' }, { value: 'mono', label: 'Monospace' }], { value: d.family as string, onChange });
+  const spacing = select([{ value: '1.2', label: 'Tight' }, { value: '1.45', label: 'Normal' }, { value: '1.75', label: 'Wide' }, { value: '2.2', label: 'Double' }], { value: '1.45', onChange });
   const nums = checkbox('Page numbers', { checked: d.pageNumbers, onChange });
   const el = h(
     'div',
@@ -34,12 +35,13 @@ function pageOptions(onChange: () => void, o: { family?: boolean; defaults?: Par
     group('Orientation', orient),
     group('Margins', margin),
     group('Font size', fsize),
+    o.spacing ? group('Line spacing', spacing) : null,
     o.family === false ? null : group('Font', fam),
     h('div', { class: 'tk-field is-check' }, nums),
   );
   return {
     el,
-    get: () => ({ page: size.value, landscape: orient.value === 'l', marginMm: Number(margin.value), fontSize: Number(fsize.value), family: fam.value as any, pageNumbers: nums.input.checked }),
+    get: () => ({ page: size.value, landscape: orient.value === 'l', marginMm: Number(margin.value), fontSize: Number(fsize.value), lineHeight: Number(spacing.value), family: fam.value as any, pageNumbers: nums.input.checked }),
   };
 }
 
@@ -61,6 +63,9 @@ function fileInput(accept: string, onFile: (f: File) => void) {
   });
   return { fi, open: () => fi.click() };
 }
+
+/** Hindi and other joined scripts go into the PDF as pictures: say so. */
+const pictureNote = (text: string) => (needsShaping(text) ? ' Hindi and other joined scripts are placed as sharp pictures: they print well but cannot be searched or copied.' : '');
 
 // ---------------------------------------------------------------------------
 // Text to PDF
@@ -92,7 +97,7 @@ const textToPdf: ToolMount = (root, ctx) => {
   const prev = h('div', { class: 'pdfx-pdfprev' });
   const out = h('div', { class: 'tk-col' });
   const keepLayout = checkbox('Keep exact spacing (monospace, no reflow)', { onChange: () => update() });
-  const opts = pageOptions(() => update());
+  const opts = pageOptions(() => update(), { spacing: true });
   let fileName = 'text';
   const file = fileInput('.txt,.text,.log,.csv,.md,text/*', async (f) => {
     ta.value = await readText(f);
@@ -129,7 +134,7 @@ const textToPdf: ToolMount = (root, ctx) => {
         try {
           if (!ta.value.trim()) throw new Error('Type or paste some text first.');
           const blob = await build();
-          setChildren(out, resultPanel({ files: [{ name: `${fileName}.pdf`, blob }], message: needsUnicode(ta.value) ? 'PDF created with a Unicode font (Latin, Greek and Cyrillic characters are supported).' : 'PDF created.' }));
+          setChildren(out, resultPanel({ files: [{ name: `${fileName}.pdf`, blob }], message: `PDF created.${pictureNote(ta.value)}` }));
         } catch (e) {
           showError(out, e);
         }
@@ -144,7 +149,7 @@ const textToPdf: ToolMount = (root, ctx) => {
         panel({ title: 'Text', actions: [file.fi, button('Open file', { size: 'sm', variant: 'ghost', icon: 'folder-open', onClick: file.open }), button('', { size: 'sm', variant: 'ghost', icon: 'x', title: 'Clear', onClick: () => ((ta.value = ''), update()) })] }, ta),
         panel('Preview (page 1)', prev),
       ),
-      h('div', { class: 'tk-row' }, dl, h('span', { class: 'tk-hint' }, 'Text stays selectable and searchable in the PDF.')),
+      h('div', { class: 'tk-row' }, dl, h('span', { class: 'tk-hint' }, 'Text stays selectable and searchable in the PDF, except Hindi and other joined scripts, which are placed as pictures.')),
       out,
     ),
   );
@@ -158,8 +163,11 @@ async function sanitize(html: string, o: { keepStyles?: boolean } = {}) {
   const { default: DOMPurify } = await import('dompurify');
   return DOMPurify.sanitize(html, {
     WHOLE_DOCUMENT: false,
+    // Keeps a <style> block from the <head> or the very start; the page title is not page text.
+    FORCE_BODY: true,
+    ADD_FORBID_CONTENTS: ['title'],
     ADD_TAGS: o.keepStyles ? ['style'] : [],
-    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'link', 'meta', 'base'],
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'link', 'meta', 'base', 'title'],
     FORBID_ATTR: ['onerror', 'onload', 'onclick'],
     ALLOW_DATA_ATTR: false,
   }) as string;
@@ -212,10 +220,9 @@ function docTool(cfg: DocToolConfig): ToolMount {
             holder.innerHTML = lastHtml;
             const blocks = await htmlToBlocks(holder);
             if (!blocks.length) throw new Error('There is no content to convert.');
-            if (needsShaping(holder.textContent ?? '')) throw new Error('This document has Hindi or another script that this button cannot draw. Use "Print / Save as PDF" instead: it keeps every letter.');
             const blob = await typeset(blocks, { ...opts.get(), title: src.name() });
             const prev = h('div', { class: 'pdfx-pdfprev', style: 'min-height:0' });
-            setChildren(out, resultPanel({ files: [{ name: `${src.name()}.pdf`, blob }], message: 'PDF created with selectable text.', extra: h('details', null, h('summary', { class: 'tk-hint', style: 'cursor:pointer' }, 'Preview first page'), prev) }));
+            setChildren(out, resultPanel({ files: [{ name: `${src.name()}.pdf`, blob }], message: `PDF created with selectable text.${pictureNote(holder.textContent ?? '')}`, extra: h('details', null, h('summary', { class: 'tk-hint', style: 'cursor:pointer' }, 'Preview first page'), prev) }));
             previewPdf(prev, blob).catch(() => {});
           } catch (e) {
             showError(out, e);
@@ -357,7 +364,7 @@ const SAMPLE_HTML = `<h1>Invoice #1042</h1>
 
 const htmlToPdf = docTool({
   exact: true,
-  intro: notice('Scripts are removed and the HTML is shown in a sandbox. External images and fonts are not downloaded.', 'info'),
+  intro: notice('Scripts are removed and the HTML is shown in a sandbox. Images and fonts linked from the web are loaded from their own server for the preview and for printing. "Download PDF" and "Exact look" leave them out.', 'info'),
   source: ({ update, ctx }) => {
     const ta = textarea({ rows: 22, mono: true, value: SAMPLE_HTML, placeholder: 'Paste HTML here…' });
     ta.addEventListener('input', update);

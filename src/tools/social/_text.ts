@@ -91,7 +91,7 @@ export function nonGsmChars(text: string): string[] {
   return [...new Set([...text].filter((c) => !GSM.includes(c) && !GSM_EXT.includes(c)))];
 }
 
-export const HASHTAG_RE = /(^|[^\p{L}\p{N}_&/])[#＃]([\p{L}\p{N}_\p{M}]*\p{L}[\p{L}\p{N}_\p{M}]*)/gu;
+export const HASHTAG_RE = /(^|[^\p{L}\p{N}_&/])[#＃]([\p{L}\p{N}_\p{M}\u200c\u200d]*\p{L}[\p{L}\p{N}_\p{M}\u200c\u200d]*)/gu;
 export function findHashtags(text: string): string[] {
   const out: string[] = [];
   for (const m of text.matchAll(HASHTAG_RE)) out.push(m[2]);
@@ -101,7 +101,7 @@ export function findMentions(text: string): string[] {
   return [...text.matchAll(/(^|[^\w@])@([A-Za-z0-9_](?:[A-Za-z0-9_.]{0,28}[A-Za-z0-9_])?)/g)].map((m) => m[2]);
 }
 export function countWords(text: string): number {
-  return (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’_-]*/gu) ?? []).length;
+  return (text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’_-]*/gu) ?? []).length;
 }
 
 /** Length of a text for a given counting rule. */

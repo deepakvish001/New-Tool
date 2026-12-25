@@ -9,10 +9,10 @@ const EXT: Record<Fmt, string> = { png: 'png', jpeg: 'jpg', webp: 'webp' };
 
 const CSS = `
 .pdfx-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.pdfx-gallery figure{margin:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pdfx-gallery figure{margin:0;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pdfx-gallery .pdfx-gimg{aspect-ratio:1;background:var(--checker);border-radius:8px;display:grid;place-items:center;overflow:hidden;cursor:pointer}
 .pdfx-gallery img{max-width:100%;max-height:100%;object-fit:contain}
-.pdfx-gallery figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.74rem;color:var(--text-2)}
+.pdfx-gallery figcaption{padding:0 4px 2px;line-height:1.35;font-size:.86rem;color:var(--text-2)}
 `;
 
 function make(fixed?: Fmt): ToolMount {
@@ -101,7 +101,7 @@ function make(fixed?: Fmt): ToolMount {
                 'figure',
                 null,
                 h('div', { class: 'pdfx-gimg', title: 'Download', onClick: () => downloadBlob(blob, name) }, h('img', { src: url, alt: `Page ${p.index + 1}`, loading: 'lazy' })),
-                h('figcaption', null, h('span', null, `Page ${p.index + 1}`), h('span', null, `${dims} · ${formatBytes(blob.size)}`)),
+                h('figcaption', null, h('strong', { style: 'display:block' }, `Page ${p.index + 1}`), h('span', null, `${dims} · ${formatBytes(blob.size)}`)),
               ),
             );
             await new Promise((r) => setTimeout(r));

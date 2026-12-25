@@ -120,9 +120,9 @@ const mount: ToolMount = (root) => {
   ensureStyles();
   injectStyle(
     'dv-hdr',
-    `.dv-hdr-card code{font-family:var(--mono);font-size:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 7px;display:block;word-break:break-all;margin-top:6px}
+    `.dv-hdr-card code{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border:1.5px solid transparent;border-radius:6px;padding:4px 7px;display:block;word-break:break-all;margin-top:6px}
 .dv-hdr-card h4{font-family:var(--mono);font-size:14px;cursor:pointer}
-.dv-hdr-card h4:hover{color:var(--accent)}`,
+.dv-hdr-card h4:hover{color:var(--ink)}`,
   );
   let kind = 'all';
   let cat = 'All';

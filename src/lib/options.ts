@@ -57,6 +57,25 @@ export interface RenderedOptions {
 
 let uid = 0;
 
+const hasMonthPicker = () => input({ type: 'month' }).type === 'month';
+/** A list of months and a year, for browsers without <input type="month">. Values look like "2025-04". */
+function monthFields(value: string, onInput: (v: string) => void) {
+  const lang = document.documentElement.lang || undefined;
+  const month = select(
+    Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1).padStart(2, '0'), label: new Date(2000, i, 1).toLocaleDateString(lang, { month: 'long' }) })),
+    { onChange: () => send(), attrs: { style: 'flex:2' } },
+  );
+  const year = numberInput({ min: 1900, max: 2200, step: 1, onInput: () => send(), attrs: { style: 'flex:1', inputmode: 'numeric' } });
+  const send = () => onInput(/^\d{4}$/.test(year.value) ? `${year.value}-${month.value}` : '');
+  const set = (v: string) => {
+    const m = /^(\d{4})-(\d{2})/.exec(v ?? '');
+    year.value = m?.[1] ?? '';
+    month.value = m?.[2] ?? '01';
+  };
+  set(value);
+  return { el: h('div', { style: 'display:flex;gap:6px' }, month, year), set };
+}
+
 export function defaultsOf(specs: OptionSpec[]): OptionValues {
   const v: OptionValues = {};
   for (const s of specs) {
@@ -223,6 +242,18 @@ export function renderOptions(
         control = c;
         break;
       }
+      case 'month':
+        // Firefox and Safari on computers have no month picker, only a bare text box.
+        if (!hasMonthPicker()) {
+          const c = monthFields(values[s.key], (v) => {
+            values[s.key] = v;
+            fire(s.key);
+          });
+          setters[s.key] = c.set;
+          control = c.el;
+          break;
+        }
+      // falls through
       default: {
         const type = s.type === 'text' ? 'text' : s.type;
         const c = input({

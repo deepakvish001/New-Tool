@@ -6,7 +6,7 @@ export function createBeeper() {
     unlock() {
       try {
         ac ??= new AudioContext();
-        if (ac.state === 'suspended') void ac.resume();
+        if (ac.state !== 'running') void ac.resume();
       } catch {
         ac = null;
       }

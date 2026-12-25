@@ -7,7 +7,7 @@ import { sig } from './_sci-core';
 const GRAV = [['9.80665', 'Earth (9.81 m/s²)'], ['1.62', 'Moon (1.62 m/s²)'], ['3.71', 'Mars (3.71 m/s²)'], ['24.79', 'Jupiter (24.79 m/s²)'], ['x', 'Custom']];
 
 const mount: ToolMount = (root, ctx) => {
-  const canvas = h('canvas', { style: 'width:100%;height:340px;display:block;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border)', role: 'img', 'aria-label': 'Projectile path' });
+  const canvas = h('canvas', { style: 'width:100%;height:340px;display:block;border-radius:var(--radius);background:var(--surface-2);border:1.5px solid transparent', role: 'img', 'aria-label': 'Projectile path' });
   const g2 = canvas.getContext('2d')!;
   const stats = statGrid();
   const live = h('div', { class: 'tk-hint', style: 'font-variant-numeric:tabular-nums;min-height:1.2em' });

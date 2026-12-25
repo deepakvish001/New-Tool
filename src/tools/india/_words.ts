@@ -122,6 +122,20 @@ export function toCase(s: string, mode: string): string {
   return s;
 }
 
+/** Rupees and two digits of paise, with the third decimal rounded half up: 100.999 is 101. */
+export function toPaise(p: { int: bigint; frac: string }): { rupees: bigint; paise: number } {
+  let rupees = p.int;
+  let paise = Number((p.frac + '00').slice(0, 2));
+  if (p.frac.length > 2 && Number(p.frac[2]) >= 5) {
+    paise += 1;
+    if (paise === 100) {
+      paise = 0;
+      rupees += 1n;
+    }
+  }
+  return { rupees, paise };
+}
+
 /** Rupees and paise in words, e.g. "Rupees One Lakh Twenty Thousand and Fifty Paise Only". */
 export function rupeesInWords(
   amount: string,
@@ -131,16 +145,7 @@ export function rupeesInWords(
   if (!p) throw new Error('Enter an amount like 125000.50');
   if (p.neg) throw new Error('Enter a positive amount.');
   const lang = o.lang ?? 'en';
-  let rupees = p.int;
-  let paise = Number((p.frac + '00').slice(0, 2));
-  // Round half up on the third decimal.
-  if (p.frac.length > 2 && Number(p.frac[2]) >= 5) {
-    paise += 1;
-    if (paise === 100) {
-      paise = 0;
-      rupees += 1n;
-    }
-  }
+  const { rupees, paise } = toPaise(p);
   const wo = { arab: o.arab, hyphen: o.hyphen };
   if (lang === 'hi') {
     const parts: string[] = [];

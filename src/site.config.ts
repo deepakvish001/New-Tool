@@ -8,6 +8,8 @@ export const SITE = {
   mark: 'T',
   author: 'Tuloza',
   twitter: '',
-  themeColor: '#0b6b4f',
+  themeColor: '#f0f5f8',
   locale: 'en',
+  // Codes from Google Search Console and Bing Webmaster Tools (HTML tag method, only the content value).
+  verify: { google: '', bing: '' },
 };

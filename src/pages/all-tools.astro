@@ -1,33 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/category.css';
 import { TOOLS, CATEGORY_MAP } from '../tools/registry';
+import { DRAWERS } from '../tools/drawers';
 import { SECTIONS } from '../tools/sections';
+import { crumbsLd } from '../lib/seo';
 const total = TOOLS.length.toLocaleString('en-US');
-const cats = SECTIONS.flatMap((s) => s.cats).map((id) => ({ c: CATEGORY_MAP[id], list: TOOLS.filter((t) => t.category === id) })).filter((x) => x.list.length);
+const cats = SECTIONS.flatMap((s) => s.cats).map((id) => ({ c: CATEGORY_MAP[id], list: TOOLS.filter((t) => t.category === id), line: DRAWERS.find((d) => d.id === id)?.line })).filter((x) => x.list.length);
+/** Height of a list before it is laid out: three columns of names on a computer, two on a phone. */
+const height = (n: number) => `--hd:${Math.max(170, Math.ceil(n / 3) * 32 + 28)}px;--hm:${Math.ceil(n / 2) * 45 + 78}px`;
 ---
-<Base title={`All ${total} Free Online Tools`} description={`Every one of our ${total} free browser tools, listed by category. No uploads, no sign-up.`} activeNav="all">
-  <div class="container">
-    <div class="page-head">
-      <div><h1>All {total} tools</h1><p class="ph-desc">Listed once each, under their main category.</p></div>
+<Base title={`All ${total} Free Online Tools`} description={`Every one of our ${total} free browser tools, listed by category. No uploads, no sign-up.`} activeNav="all" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['All tools', '/all-tools/']])}>
+  <header class="all-head">
+    <div class="all-head-top">
+      <div><h1>All {total} tools</h1><p>Every tool once, under its main category.</p></div>
+      <fieldset class="seg" data-order><legend class="sr-only">Order of the list</legend><label><input type="radio" name="order" value="category" checked /><span>By category</span></label><label><input type="radio" name="order" value="letter" /><span>A to Z</span></label></fieldset>
     </div>
-    <div class="filter-bar"><input class="tk-input" type="search" placeholder="Filter by name or task" data-filter aria-label="Filter all tools" /></div>
-    <div class="index-layout">
-      <nav class="index-nav" aria-label="Categories">{cats.map(({ c, list }) => <a href={`#${c.id}`} style={`--cat:${c.color}`}><i></i>{c.name}<span>{list.length}</span></a>)}</nav>
-      <div>
-        {cats.map(({ c, list }) => (
-          <section data-group class="cv" style={`--cat:${c.color};margin-bottom:36px`}>
-            <h2 class="group-title" id={c.id} style="margin-top:0"><a href={`/${c.id}/`} style="color:inherit">{c.name}</a> <span>{list.length}</span></h2>
-            <ul class="link-list">
-              {list.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}
-            </ul>
-          </section>
-        ))}
-        <p class="empty-state" data-empty hidden>No tool matches that. Try a shorter word.</p>
-      </div>
-    </div>
+    <nav class="all-cats" aria-label="Go to a category">{cats.map(({ c, list }) => <a href={`#${c.id}`} data-c={c.id}><Icon name={c.icon} /><small>{list.length}</small><strong>{c.name}</strong></a>)}</nav>
+  </header>
+  <div class="all-bar">
+    <label class="find-box"><Icon name="search" /><input type="search" placeholder="Find by name or task" data-filter aria-label="Find in all tools" autocomplete="off" spellcheck="false" enterkeyhint="go" /></label>
+    <nav class="jump" aria-label="Sections" data-jump><div>{cats.map(({ c, list }, i) => <a href={`#${c.id}`} data-c={c.id} class:list={{ on: i === 0 }}>{c.name} <small>{list.length}</small></a>)}</div></nav>
+  </div>
+  <p class="sr-only" role="status" data-found data-words="Tools found"></p>
+  <div class="empty-state cat-none" data-empty hidden><Icon name="search-x" /><p>No tool matches that. Try a shorter word, or tell us what is missing.</p><button class="btn btn-soft" type="button" data-request-tool>Request a tool</button></div>
+  <div class="all-list" data-list>
+    {cats.map(({ c, list, line }) => (
+      <section data-group class="index-group cv" data-c={c.id} id={c.id} style={height(list.length)}>
+        <a class="index-head" href={`/${c.id}/`}><Icon name={c.icon} /><span>{list.length}</span><h2>{c.name}</h2>{line && <small>{line}</small>}</a>
+        <ul class="index-list">{list.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.name}</a></li>)}</ul>
+      </section>
+    ))}
   </div>
 </Base>
 <script>
-  import { wireFilter } from '../scripts/filter';
-  wireFilter('li');
+  import { wireFilter, wireJump } from '../scripts/filter';
+  const filter = wireFilter('.index-list li');
+  let stop = wireJump();
+  // A to Z: the same names, moved into a section for each letter.
+  const home = document.querySelector<HTMLElement>('[data-list]')!;
+  const row = document.querySelector<HTMLElement>('[data-jump] > div')!;
+  const cats = [...home.children] as HTMLElement[];
+  const catLinks = [...row.children];
+  const names = cats.map((s) => [...s.querySelectorAll('li')]);
+  let letters: { section: HTMLElement; link: HTMLElement; list: HTMLElement[] }[] | null = null;
+  const make = () => {
+    const by = new Map<string, HTMLElement[]>();
+    names.forEach((list, i) => list.forEach((li) => (li.dataset.c = cats[i].dataset.c)));
+    for (const li of names.flat().sort((a, b) => a.textContent!.localeCompare(b.textContent!, 'en', { numeric: true }))) {
+      const first = li.textContent!.trim()[0].toUpperCase();
+      const key = /[A-Z]/.test(first) ? first : '0-9';
+      by.set(key, [...(by.get(key) ?? []), li]);
+    }
+    return [...by].map(([key, list]) => {
+      const section = document.createElement('section');
+      section.className = 'index-group cv';
+      section.dataset.group = '';
+      section.id = `letter-${key.toLowerCase()}`;
+      section.style.setProperty('--hd', `${Math.max(76, Math.ceil(list.length / 4) * 32 + 28)}px`);
+      section.style.setProperty('--hm', `${Math.ceil(list.length / 2) * 45 + 66}px`);
+      section.innerHTML = `<div class="index-head"><h2>${key}</h2></div><ul class="index-list"></ul>`;
+      const link = document.createElement('a');
+      link.href = `#${section.id}`;
+      link.textContent = key;
+      return { section, link, list };
+    });
+  };
+  // A category tile brings back the order by category.
+  document.querySelector('.all-cats')!.addEventListener('click', () => {
+    const by = document.querySelector<HTMLInputElement>('[name="order"][value="category"]')!;
+    if (!by.checked) by.click();
+  });
+  document.querySelector('[data-order]')!.addEventListener('change', (e) => {
+    const az = (e.target as HTMLInputElement).value === 'letter';
+    stop();
+    letters ??= make();
+    if (az) letters.forEach((l) => l.section.querySelector('ul')!.append(...l.list));
+    else names.forEach((list, i) => cats[i].querySelector('ul')!.append(...list));
+    home.classList.toggle('by-letter', az);
+    home.replaceChildren(...(az ? letters.map((l) => l.section) : cats));
+    row.replaceChildren(...(az ? letters.map((l) => l.link) : catLinks));
+    row.querySelector('.on')?.classList.remove('on');
+    row.firstElementChild!.classList.add('on');
+    stop = wireJump();
+    filter.again();
+  });
 </script>

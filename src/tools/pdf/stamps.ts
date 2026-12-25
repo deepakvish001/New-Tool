@@ -1,7 +1,8 @@
 /** Watermark, page numbers, header & footer, date stamp and Bates numbering. */
 import { h, button, loadImage, setChildren, downloadText } from '../../lib/ui';
 import { PL } from './_doc';
-import { stampTool, FONT_OPTIONS, POSITIONS, PAGE_SCOPE, hexToRgb, placeText, embedFont, safe } from './_stamp';
+import { stampTool, FONT_OPTIONS, POSITIONS, PAGE_SCOPE, hexToRgb, placeText, embedFont } from './_stamp';
+import { plainText } from './_build';
 import type { OptionSpec } from '../../lib/options';
 
 const { degrees } = PL;
@@ -84,12 +85,11 @@ const watermark = stampTool({
   draw: (page, c) => {
     const { o, res, width: W, height: H } = c;
     const opacity = o.opacity / 100;
-    const color = hexToRgb(o.color);
     // Item size
     let iw: number;
     let ih: number;
     let fontSize = 0;
-    const text = safe(String(o.text ?? '').trim() || ' ');
+    const text = plainText(String(o.text ?? '').trim() || ' ');
     if (res.kind === 'image' && res.img) {
       iw = (W * o.size) / 100;
       ih = (iw * res.img.height) / res.img.width;
@@ -108,7 +108,7 @@ const watermark = stampTool({
       const x = cx - (iw / 2) * cos + (ih / 2) * sin;
       const y = cy - (iw / 2) * sin - (ih / 2) * cos;
       if (res.kind === 'image' && res.img) page.drawImage(res.img, { x, y, width: iw, height: ih, rotate: degrees(angle), opacity });
-      else page.drawText(text, { x, y, size: fontSize, font: res.font, color, opacity, rotate: degrees(angle) });
+      else res.font.draw(page, text, { x, y, size: fontSize, color: o.color, opacity, rotate: angle });
     };
     if (o.layout === 'tile') {
       const stepX = iw * 1.6 + 40;
@@ -166,7 +166,7 @@ const pageNumbers = stampTool({
     },
     { key: 'custom', label: 'Custom text', type: 'text', default: 'Page {n} of {total}', hint: '{n} = page number, {total} = number of pages', showIf: (v) => v.format === 'custom' },
     { key: 'pos', label: 'Position', type: 'select', options: POSITIONS.filter((p) => !p.value.startsWith('middle')), default: 'bottom-center' },
-    { key: 'mirror', label: 'Mirror left/right on even pages (books)', type: 'checkbox', default: false },
+    { key: 'mirror', label: 'Mirror left/right on even pages (books)', type: 'checkbox', default: false, showIf: (v) => !String(v.pos).endsWith('center') },
     { key: 'start', label: 'First number', type: 'number', default: 1, min: 0 },
     { key: 'from', label: 'Start numbering on page', type: 'number', default: 1, min: 1, hint: 'Pages before it get no number (e.g. 2 to skip a cover).' },
     { key: 'countAll', label: 'Total counts only numbered pages', type: 'checkbox', default: true },
@@ -190,10 +190,10 @@ const pageNumbers = stampTool({
     else if (o.format === 'ROMAN') text = roman(n).toUpperCase();
     else if (o.format === 'letters') text = letters(n);
     else text = (o.format === 'custom' ? String(o.custom ?? '') : o.format).replace(/\{n\}/g, String(n)).replace(/\{total\}/g, String(total));
-    text = safe(text);
+    text = plainText(text);
     const tw = res.font.widthOfTextAtSize(text, o.size);
     const p = placeText(o.pos, W, H, tw, o.size, o.margin, o.mirror, c.index);
-    page.drawText(text, { x: p.x, y: p.y, size: o.size, font: res.font, color: hexToRgb(o.color) });
+    res.font.draw(page, text, { x: p.x, y: p.y, size: o.size, color: o.color });
   },
 });
 
@@ -248,14 +248,14 @@ const headerFooter = stampTool({
     for (const [k, pos] of slots) {
       const raw = String(o[k] ?? '').trim();
       if (!raw) continue;
-      let text = safe(fillTokens(raw, c, o));
+      let text = plainText(fillTokens(raw, c, o));
       // keep each slot within a third of the width
       const maxW = (W - 2 * o.margin) / (o[k.replace(/.$/, 'c')] ? 3 : 2) - 6;
       while (text.length > 3 && res.font.widthOfTextAtSize(text, o.size) > maxW) text = text.slice(0, -2) + '…';
-      text = safe(text);
+      text = plainText(text);
       const tw = res.font.widthOfTextAtSize(text, o.size);
       const p = placeText(pos, W, H, tw, o.size, o.margin);
-      page.drawText(text, { x: p.x, y: p.y, size: o.size, font: res.font, color });
+      res.font.draw(page, text, { x: p.x, y: p.y, size: o.size, color: o.color });
       if (pos.startsWith('top')) hasHeader = true;
       else hasFooter = true;
     }
@@ -338,13 +338,13 @@ const addDate = stampTool({
     const { o, res, width: W, height: H } = c;
     let text = String(o.prefix ?? '') + formatDate(o.date, o.fmt);
     if (o.time) text += ' ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    text = safe(text);
+    text = plainText(text);
     const tw = res.font.widthOfTextAtSize(text, o.size);
     const pad = o.box ? o.size * 0.5 : 0;
     const p = placeText(o.pos, W, H, tw + pad * 2, o.size + pad * 2, o.margin);
     const color = hexToRgb(o.color);
     if (o.box) page.drawRectangle({ x: p.x, y: p.y - pad * 0.2, width: tw + pad * 2, height: o.size * 0.72 + pad * 2, borderColor: color, borderWidth: Math.max(1, o.size / 10), opacity: 0 });
-    page.drawText(text, { x: p.x + pad, y: p.y + pad * 0.8, size: o.size, font: res.font, color });
+    res.font.draw(page, text, { x: p.x + pad, y: p.y + pad * 0.8, size: o.size, color: o.color });
   },
 });
 
@@ -371,11 +371,11 @@ const bates = stampTool({
   prepare: async (doc, o) => ({ font: await embedFont(doc, o.font) }),
   draw: (page, c) => {
     const { o, res, width: W, height: H } = c;
-    const text = safe(`${o.prefix ?? ''}${String(c.running).padStart(Math.max(1, o.digits), '0')}${o.suffix ?? ''}`);
+    const text = plainText(`${o.prefix ?? ''}${String(c.running).padStart(Math.max(1, o.digits), '0')}${o.suffix ?? ''}`);
     const tw = res.font.widthOfTextAtSize(text, o.size);
     const p = placeText(o.pos, W, H, tw, o.size, o.margin);
     if (o.box) page.drawRectangle({ x: p.x - 3, y: p.y - 3, width: tw + 6, height: o.size * 0.72 + 6, color: PL.rgb(1, 1, 1) });
-    page.drawText(text, { x: p.x, y: p.y, size: o.size, font: res.font, color: hexToRgb(o.color) });
+    res.font.draw(page, text, { x: p.x, y: p.y, size: o.size, color: o.color });
   },
   report: (log) => {
     const el = h('div', { class: 'tk-col' });

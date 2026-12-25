@@ -71,7 +71,7 @@ const mount: ToolMount = (root, ctx) => {
           'div',
           { class: 'mx-li', draggable: 'true' },
           icon('grip-vertical'),
-          h('span', { style: 'font:700 .8rem var(--mono);color:var(--text-3);width:22px' }, String(i + 1)),
+          h('span', { style: 'font:700 .9rem var(--mono);color:var(--text-3);width:22px' }, String(i + 1)),
           miniWave(c.buf, 120, 32),
           h('span', { class: 'mx-li-name', title: c.file.name }, c.file.name),
           h('span', { class: 'tk-file-size' }, fmtTime(c.buf.duration, 1)),

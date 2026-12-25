@@ -1,0 +1,72 @@
+---
+// The first code is drawn at build time; the qrcode package is only fetched once somebody uses the field.
+import QRCode from 'qrcode';
+const first = Astro.site?.href ?? 'https://example.com/';
+const svg = await QRCode.toString(first, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 });
+const n = Number(/viewBox="0 0 (\d+)/.exec(svg)![1]);
+const shown = first.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<div class="live lv-qr" data-live-qr>
+  <h3>Make a QR code</h3>
+  <div class="lv-qr-grid">
+    <label>Link or text<input type="text" value={first} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-text /></label>
+    <div class="lv-qr-code" role="img" aria-label={`QR code for ${first}`} style={`--qr:${Math.floor(176 / n) * n}px`} set:html={svg} data-code />
+    <p class="live-note lv-qr-note" aria-live="polite" data-note>Opens {shown}</p>
+    <div class="live-foot"><a href="/tools/qr-generator/" data-more>Open the QR code generator</a></div>
+  </div>
+</div>
+<style is:global>
+  .live.lv-qr { justify-content: flex-start; }
+  .lv-qr-grid { flex: 1; display: grid; grid-template: auto minmax(196px, 1fr) auto auto / minmax(0, 1fr); gap: 12px; }
+  .live.lv-qr input { margin-top: 4px; }
+  .lv-qr-code { display: grid; place-items: center; padding: 10px; border-radius: 16px; overflow: hidden; background: #fff; }
+  .lv-qr-code svg { display: block; width: var(--qr); height: var(--qr); }
+  .lv-qr-code.off svg { visibility: hidden; }
+  .lv-qr-note { margin: 0; line-height: 1.45; text-align: center; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  whenNear('[data-live-qr]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const text = $<HTMLInputElement>('[data-text]');
+    const code = $('[data-code]');
+    const note = $('[data-note]');
+    const load = () => import('qrcode').then((m) => m.default);
+    let turn = 0;
+    const blank = (why: string) => {
+      code.classList.add('off');
+      code.setAttribute('aria-label', 'No QR code');
+      note.textContent = why;
+    };
+    const run = async () => {
+      const my = ++turn;
+      const s = text.value.trim();
+      // "example.com" is meant as a link; anything else is stored the way it was typed.
+      const bare = /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#:]\S*)?$/i.test(s);
+      const link = bare || /^[a-z][a-z0-9+.-]*:\S+$/i.test(s);
+      const data = bare ? `https://${s}` : link ? s : text.value;
+      // The address carries at most 200 characters of a setting.
+      $<HTMLAnchorElement>('[data-more]').href = '/tools/qr-generator/' + (s && data.length <= 200 ? presetQuery(link ? { type: 'url', url: data } : { type: 'text', text: data }) : '');
+      if (!s) return blank('Type a link or a few words to get a code.');
+      try {
+        const QR = await load();
+        const svg = await QR.toString(data, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 });
+        if (my !== turn) return;
+        const n = Number(/viewBox="0 0 (\d+)/.exec(svg)![1]);
+        // Whole pixels per square keep the edges sharp.
+        code.innerHTML = svg;
+        code.style.setProperty('--qr', `${Math.floor(176 / n) * n || 176}px`);
+        code.classList.remove('off');
+        code.setAttribute('aria-label', `QR code for ${data.slice(0, 120)}`);
+        note.textContent = link ? `Opens ${data.replace(/^https?:\/\//i, '').replace(/^([^/]+)\/$/, '$1')}` : 'Shows the text you typed';
+      } catch (e) {
+        if (my === turn) blank(/too big/i.test(String(e)) ? 'This is too much for one QR code. Use a shorter text.' : 'The QR maker did not load. Check your connection and type again.');
+      }
+    };
+    text.addEventListener('focus', () => void load().catch(() => {}), { once: true });
+    text.addEventListener('input', run);
+    // A browser may put back what was typed before the page was left.
+    if (text.value !== text.defaultValue) run();
+  });
+</script>

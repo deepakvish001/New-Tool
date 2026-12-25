@@ -6,15 +6,15 @@ import { makeChart, PALETTE } from './_chart';
 import { injectCss } from './_kit';
 import type { Chart as ChartT } from 'chart.js';
 
-injectCss('dt-stats', `.st-chart{position:relative;height:260px}.st-steps{font-family:var(--mono);font-size:.84rem;line-height:1.7;white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin:0;overflow:auto}`);
+injectCss('dt-stats', `.st-chart{position:relative;height:260px}.st-steps{font-family:var(--mono);font-size:.9rem;line-height:1.7;white-space:pre-wrap;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);padding:12px 14px;margin:0;overflow:auto}`);
 
 export function parseNumbers(text: string, thousands = false): { nums: number[]; bad: string[] } {
-  const src = thousands ? text.replace(/(\d),(?=\d{3}(\D|$))/g, '$1') : text;
+  const src = thousands ? text.replace(/(\d),(?=(?:\d{2},)*\d{3}(?!\d))/g, '$1') : text;
   const tokens = src.split(/[\s;,|]+/).filter(Boolean);
   const nums: number[] = [];
   const bad: string[] = [];
   for (const t of tokens) {
-    const c = t.replace(/^[(\["']+|[)\]"']+$/g, '').replace(/%$/, '');
+    const c = t.replace(/^[(\["'₹$€£]+|[)\]"']+$/g, '').replace(/%$/, '');
     if (!c) continue;
     const n = Number(c);
     if (Number.isFinite(n) && /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(c)) nums.push(n);
@@ -76,7 +76,7 @@ const SAMPLE = '12, 15, 11, 18, 21, 15, 14, 19, 22, 15, 13, 17, 30, 16, 18, 14, 
 
 function numberInput(onChange: () => void, value = SAMPLE) {
   const ta = textarea({ rows: 6, mono: true, value, placeholder: 'Enter numbers separated by commas, spaces or new lines' });
-  const thousands = checkbox('Commas are thousands separators (1,234)', { onChange });
+  const thousands = checkbox('Commas are thousands separators (1,234 or 1,50,000)', { onChange });
   ta.addEventListener('input', debounce(onChange, 150));
   const fi = h('input', { type: 'file', accept: '.txt,.csv,text/plain', style: 'display:none' }) as HTMLInputElement;
   fi.addEventListener('change', async () => {

@@ -1,21 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { TOOLS, CATEGORY_MAP, relatedTools, moduleId } from '../tools/registry';
+import DataTable from './DataTable.astro';
+import Faq from './Faq.astro';
+import GuideRow from './GuideRow.astro';
+import LinkRows from './LinkRows.astro';
+import type { Crumb } from './TopLine.astro';
+import '../styles/prose.css';
+import '../styles/tool.css';
+import '../styles/toolkit.css';
+import { CATEGORY_MAP, categoryCounts, relatedTools, moduleId } from '../tools/registry';
 import type { ToolMeta, FileKind } from '../tools/types';
 import { CHROME, type Lang } from '../i18n/chrome';
 import { HI, hasHindi } from '../i18n/hi';
 import { COMMON } from '../i18n/hi/common';
+import { HI_CATS, hiCategories, hiToolsIn } from '../i18n/hi/categories';
+import { SEO } from '../content/seo';
+import { tasksOf } from '../content/tasks';
+import type { TaskPage } from '../content/tasks/types';
+import { guidesFor } from '../content/guides';
+import { pageTitle, metaDescription, faqLd, crumbsLd } from '../lib/seo';
 
 interface Props {
   tool: ToolMeta;
   lang?: Lang;
+  /** One job of this tool on its own page. */
+  task?: TaskPage;
 }
-const { tool: base, lang = 'en' } = Astro.props;
+const { tool: base, lang = 'en', task } = Astro.props;
+const job = task?.text[lang];
 const t = CHROME[lang];
 const hi = lang === 'hi' ? HI[base.slug] : undefined;
 // The same tool, with its words in the page's language.
-const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.description, steps: hi.steps, about: hi.about, faq: hi.faq, title: undefined } : base;
+const tool: ToolMeta = hi ? { ...base, name: hi.name, description: hi.description, steps: hi.steps, about: hi.about, faq: hi.faq, title: undefined } : { ...base, about: base.about ?? SEO[base.slug]?.about, steps: base.steps ?? SEO[base.slug]?.steps, faq: base.faq?.length ? base.faq : SEO[base.slug]?.faq, title: SEO[base.slug]?.title ?? base.title };
 const prefix = lang === 'hi' ? '/hi/tools/' : '/tools/';
 const names = lang === 'hi' ? Object.fromEntries(Object.entries(HI).map(([s, x]) => [s, x.name])) : {};
 const cat = CATEGORY_MAP[tool.category];
@@ -38,10 +55,11 @@ const kindNames: Record<FileKind, string> = {
 };
 const HI_KIND: Partial<Record<FileKind, string>> = { image: 'फ़ोटो', text: 'टेक्स्ट', audio: 'ऑडियो', video: 'वीडियो', font: 'फ़ॉन्ट' };
 if (lang === 'hi') Object.assign(kindNames, HI_KIND);
-const HI_CAT: Record<string, string> = { images: 'फ़ोटो', pdf: 'PDF', data: 'डेटा', developer: 'डेवलपर', text: 'टेक्स्ट', design: 'डिज़ाइन', files: 'फ़ाइलें', utilities: 'रोज़ के काम', business: 'बिज़नेस', social: 'सोशल', security: 'सुरक्षा', media: 'ऑडियो-वीडियो', india: 'भारत', ai: 'AI', education: 'पढ़ाई', health: 'सेहत', documents: 'कागज़ात', converters: 'कन्वर्टर' };
-const catName = lang === 'hi' ? HI_CAT[cat.id] : cat.name;
+const catName = lang === 'hi' ? HI_CATS[cat.id] : cat.name;
+const catPath = lang === 'hi' ? (hiCategories.includes(cat.id) ? `/hi/${cat.id}/` : '/hi/') : `/${cat.id}/`;
 const kindLabel = accepts.filter((k) => k !== 'any').map((k) => kindNames[k]).join(', ');
 const steps =
+  job?.steps ??
   tool.steps ??
   (accepts.length
     ? [
@@ -54,7 +72,7 @@ const steps =
         'Adjust the options to get exactly what you need.',
         'Copy or download the result with one click.',
       ]);
-const own = tool.faq ?? [];
+const own = job?.faq ?? tool.faq ?? [];
 const generic = [
   {
     q: `Is ${tool.name} free?`,
@@ -71,104 +89,117 @@ const generic = [
     a: 'Yes. After the page has loaded once it keeps working without an internet connection, and it works in modern browsers on phones, tablets and computers.',
   },
 ];
-// Skip a generic question when the tool already answers it.
+// Skip a generic question when the tool already answers it. The patterns match whole questions about this,
+// so "fuel cost", "restore", "private key" or "phone number" do not hide one.
 const covered = (re: RegExp) => own.some((f) => re.test(f.q));
+const FREE = /\b(?:is|are) (?:it|this|these|the tool)(?: \w+)? free\b|\bfree to use\b|\b(?:does|will) (?:it|this) cost\b/i;
+const PRIVATE = /\buploaded\b|\b(?:my|the) .*\b(?:sent|stored|private)\b(?! keys?\b| details\b)/i;
+const OFFLINE = /\boffline\b|\b(?:it|this|the tool) works? .*\b(?:phones?|mobiles?|internet)\b/i;
 const faq = [
   ...own,
-  ...(lang === 'hi' ? [] : generic).filter((f, i) => !(i === 0 ? covered(/free|cost/i) : i === 1 ? covered(/upload|sent|private|server|store/i) : covered(/offline|mobile|phone/i))),
+  ...(lang === 'hi' ? [] : generic).filter((f, i) => !covered([FREE, PRIVATE, OFFLINE][i])),
 ];
-const title = lang === 'hi' ? `${tool.name} – मुफ़्त ऑनलाइन टूल` : tool.title ?? `${tool.name}${accepts.length ? ' Online – Free, No Upload' : ' – Free Online Tool'}`;
-const pageUrl = new URL(`${prefix}${tool.slug}/`, Astro.site).toString();
+const free = accepts.length ? [' Online – Free, No Upload', ' – Free, No Upload', ' Online Free', ' – Free'] : [' – Free Online Tool', ' – Free Online', ' – Free'];
+const { title, raw } = job
+  ? pageTitle(job.title, [''])
+  : lang === 'hi'
+    ? pageTitle(tool.name, [' – मुफ़्त ऑनलाइन टूल', ' – मुफ़्त'])
+    : pageTitle(tool.title ?? tool.name, tool.title ? [' – Free', ''] : free);
+const description = job?.description ?? (lang === 'hi' ? tool.description : metaDescription(tool.description, accepts.length ? 'Free, no sign-up, and your files stay on your device.' : 'Free, no sign-up, works in your browser.'));
+const toolPath = `${prefix}${tool.slug}/`;
+const here = task ? `${toolPath}${task.id}/` : toolPath;
+const tasks = tasksOf(tool.slug, lang);
+const ready = tasks.filter((x) => x.id !== task?.id).map((x) => ({ href: `${toolPath}${x.id}/`, label: x.text[lang]!.label }));
+// The picture or video a tool works on stands on the left, its settings on the right.
+const stage = accepts.some((k) => k === 'image' || k === 'video' || k === 'svg');
+const inCategory = lang === 'hi' ? hiToolsIn(cat.id).length : categoryCounts()[cat.id];
+const guides = guidesFor(tool.slug);
+const hiHere = task ? !!task.text.hi : hasHindi(tool.slug);
+const enPath = `/tools/${tool.slug}/${task ? task.id + '/' : ''}`;
+const heading = job?.h1 ?? tool.name;
+const crumbs: Crumb[] = [...(catPath === '/hi/' ? [] : [[catName, catPath] as Crumb]), ...(job ? [[tool.name, toolPath], [job.label]] as Crumb[] : [[tool.name] as Crumb])];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: tool.name,
-    description: tool.description,
+    '@type': 'WebApplication',
+    name: heading,
+    description,
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (web browser)',
-    url: pageUrl,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: lang,
+    isAccessibleForFree: true,
+    url: new URL(here, Astro.site).toString(),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
-      { '@type': 'ListItem', position: 2, name: cat.name, item: new URL(`/${cat.id}/`, Astro.site).toString() },
-      { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  },
+  crumbsLd(Astro.site, [[t.home, lang === 'hi' ? '/hi/' : '/'], ...(catPath === '/hi/' ? [] : [[catName, catPath] as [string, string]]), [tool.name, toolPath], ...(job ? [[job.label, here] as [string, string]] : [])]),
+  faqLd(faq),
 ];
 ---
-<Base lang={lang} alternate={hasHindi(tool.slug) ? { en: `/tools/${tool.slug}/`, hi: `/hi/tools/${tool.slug}/` } : undefined} title={title} description={tool.description} activeCategory={tool.category} jsonLd={jsonLd}>
-  <div class="container" style={`--cat:${cat.color}`}>
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href={lang === 'hi' ? '/hi/' : '/'}>{t.home}</a><span>/</span><a href={`/${cat.id}/`}>{catName}</a><span>/</span><span>{tool.name}</span>
-    </nav>
-    <div class="page-head tool-head">
-      <div class="ph-icon"><Icon name={tool.icon ?? cat.icon} /></div>
-      <div>
-        <h1>{tool.name}</h1>
-        <p class="ph-desc">{tool.description}</p>
-        <ul class="facts">
-          {kindLabel && <li><Icon name="file" /> {t.opens} {kindLabel}</li>}
-          <li><Icon name="shield-check" /> {t.device}</li>
-          <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : t.offline}</li>
-          {tool.requires && <li><Icon name="info" /> {t.needs}: {tool.requires}</li>}
-        </ul>
+<Base lang={lang} alternate={hiHere ? { en: enPath, hi: `/hi${enPath}` } : undefined} title={title} rawTitle={raw} description={description} image={cat.id} activeCategory={tool.category} crumbs={crumbs} jsonLd={jsonLd}>
+  <div data-c={cat.id}>
+    <header class="tool-head">
+      <span class="tile tile-xl"><Icon name={tool.icon ?? cat.icon} /></span>
+      <div><h1>{heading}</h1><p>{job?.description ?? tool.description}</p></div>
+      <div class="tool-head-buttons">
+        <button class="btn btn-soft" type="button" data-fav={tool.slug} aria-pressed="false" title={t.save} aria-label={t.save}><Icon name="star" /><span>{t.saveShort}</span></button>
+        <button class="btn btn-soft" type="button" data-share title={t.copyLink} aria-label={t.copyLink}><Icon name="link" /></button>
       </div>
-      <div class="ph-actions">
-        <button class="icon-btn" type="button" data-fav={tool.slug} aria-pressed="false" title={t.save} aria-label={t.save}><Icon name="star" /></button>
-        <button class="icon-btn" type="button" data-share title={t.copyLink} aria-label={t.copyLink}><Icon name="link" /></button>
-      </div>
+    </header>
+
+    <div id="tool-root" class="tool-root" data-slug={tool.slug} data-stage={stage || undefined} data-module={moduleId(tool)} data-set={task ? JSON.stringify(Object.fromEntries(Object.entries(task.set).map(([k, v]) => [k, String(v)]))) : undefined}>
+      <div class="tool-loading"><span class="spinner"></span> {t.loading}</div>
+      <noscript><style is:inline>.tool-root ~ * { visibility: visible !important; }</style><div class="tk-notice warn">This tool needs JavaScript. Please enable it in your browser.</div></noscript>
     </div>
 
-    <div id="tool-root" class="tool-root" data-slug={tool.slug} data-module={moduleId(tool)}>
-      <div class="tool-loading"><span class="spinner"></span> {t.loading}</div>
-      <noscript><div class="tk-notice warn" style="margin-top:12px">This tool needs JavaScript. Please enable it in your browser.</div></noscript>
-    </div>
+    <ul class="tool-facts">
+      {kindLabel && <li><Icon name="file" /> {t.opens} {kindLabel}</li>}
+      <li><Icon name="shield-check" /> {t.device}</li>
+      <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : t.offline}</li>
+      {tool.requires && <li><Icon name="info" /> {t.needs}: {tool.requires}</li>}
+    </ul>
 
     <div class="next-step" data-next data-one={t.nextOne} data-many={t.nextMany} data-names={JSON.stringify(names)} data-prefix={prefix} hidden>
       <p data-next-label></p>
-      <div class="task-chips" data-next-list></div>
+      <div class="chips" data-next-list></div>
     </div>
     {hi && <script type="application/json" id="tool-dict" set:html={JSON.stringify({ ...COMMON, ...hi.ui }).replace(/</g, '\\u003c')} />}
 
-    <div class="tool-below">
+    <div class="tool-more">
       <div>
         <section>
           <h2>{t.howTo}</h2>
-          <ol class="steps">{steps.map((x) => <li>{x}</li>)}</ol>
+          <ol class="how">{steps.map((x) => <li>{x}</li>)}</ol>
         </section>
-        {tool.about && (
+        {job?.sections.map((s) => (
           <section class="prose">
-            <h2 style="margin-top:0">{t.about}</h2>
+            <h2>{s.h}</h2>
+            {s.p.map((x) => <p>{x}</p>)}
+            {s.table && <DataTable table={s.table} />}
+          </section>
+        ))}
+        {!job && tool.about && (
+          <section class="prose">
+            <h2>{t.about}</h2>
             <p>{tool.about}</p>
           </section>
         )}
-        <section class="faq">
-          <h2>{t.questions}</h2>
-          {faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </section>
+        <Faq title={t.questions} faq={faq} />
       </div>
-      <aside class="rail">
-        <h2>{t.related}</h2>
-        {related.map((r) => {
-          const c = CATEGORY_MAP[r.category];
-          return <a class="rail-link" href={`${prefix}${r.slug}/`} style={`--cat:${c.color}`}><span class="tile tile-sm"><Icon name={r.icon ?? c.icon} /></span>{names[r.slug] ?? r.name}</a>;
-        })}
-        {lang === 'en' && <p style="margin:16px 0 0"><a href={`/${cat.id}/`}>All {cat.name} tools</a></p>}
+      <aside class="aside">
+        {ready.length > 0 && (
+          <section class="aside-ready">
+            <h2>{t.ready}</h2>
+            <div class:list={['ready', { long: ready.some((x) => x.label.length > 11) }]}>{ready.map((x) => <a href={x.href}>{x.label}</a>)}</div>
+          </section>
+        )}
+        <section>
+          <h2>{t.next}</h2>
+          <LinkRows slugs={related.map((r) => r.slug)} names={names} prefix={prefix} />
+          {catPath !== '/hi/' && <a class="btn btn-soft" href={catPath}>{t.all.replace('{c}', catName).replace('{n}', String(inCategory))}</a>}
+        </section>
+        {guides.length > 0 && <section><h2>{t.guides}</h2>{guides.map((g) => <GuideRow guide={g} lang={lang} />)}</section>}
+        <p>{t.missing} <button type="button" class="link-btn" data-request-tool>{t.ask}</button></p>
       </aside>
     </div>
   </div>
@@ -188,6 +219,17 @@ const jsonLd = [
   // On a translated page the translator watches first, so English never flashes by.
   if (dict) import('../scripts/translate').then((m) => m.translateInside(root, JSON.parse(dict.textContent!))).finally(() => mountTool(root));
   else mountTool(root);
+  // Where the two columns of a tool stop when the page scrolls: a column taller than the window shows its end.
+  let columns = 0;
+  const stick = () => {
+    columns ||= requestAnimationFrame(() => {
+      columns = 0;
+      const tops = [...root.querySelectorAll<HTMLElement>('.tk-side > *')].map((el) => [el, Math.min(12, innerHeight - el.offsetHeight - 12)] as const);
+      for (const [el, top] of tops) el.style.setProperty('--stick', `${top}px`);
+    });
+  };
+  new ResizeObserver(stick).observe(root);
+  addEventListener('resize', stick);
   const next = document.querySelector<HTMLElement>('[data-next]')!;
   watchOutput(next, slug, next.dataset.prefix);
 
@@ -196,13 +238,16 @@ const jsonLd = [
     const sync = () => {
       const on = isFavorite(slug);
       fav.setAttribute('aria-pressed', String(on));
-      if (document.documentElement.lang === 'en') fav.title = on ? 'Remove from favorites' : 'Add to favorites';
+      if (document.documentElement.lang === 'en') {
+        fav.title = fav.ariaLabel = on ? 'Remove from saved tools' : 'Save this tool';
+        fav.querySelector('span')!.textContent = on ? 'Saved' : 'Save';
+      }
     };
     sync();
     fav.addEventListener('click', () => {
       const on = toggleFavorite(slug);
       sync();
-      toast(on ? 'Added to favorites' : 'Removed from favorites');
+      toast(on ? 'Saved. Find it under Saved' : 'Removed from saved tools');
     });
   }
   document.querySelector('[data-share]')?.addEventListener('click', async () => {

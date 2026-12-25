@@ -3,19 +3,19 @@ import type { ToolMount } from '../types';
 import { textTool, tools } from '../../lib/factories';
 import { h, stack, panel, button, input, select, checkbox, notice, setChildren, statGrid, copyText, toast, downloadText, debounce, formatBytes, fmt, readText, grid2, table, textarea } from '../../lib/ui';
 import { codeEditor, errorSnippet, openTextButton, injectCss } from './_kit';
-import { parseAst, printAst, astToValue, parseJson, stats, duplicateKeys, flatten, unflatten, jsonToTs, jsonSchema, diffJson, canonical, preview, SAMPLE_JSON, type JsonError } from './_json';
+import { parseAst, printAst, parseJson, toJson, stats, duplicateKeys, flatten, unflatten, jsonToTs, jsonSchema, diffJson, canonical, preview, SAMPLE_JSON, type JsonError } from './_json';
 import { jsonTree, pathString, copyPathButtons } from './_jsontree';
 
 injectCss(
   'json-tools',
   `
 .jd-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:560px}
-.jd-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:.83rem;align-items:baseline}
+.jd-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:.9rem;align-items:baseline}
 .jd-row:last-child{border-bottom:0}
-.jd-row code{font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-row .a{color:var(--danger);font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-row .b{color:var(--success);font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
-.jd-head{font-weight:650;color:var(--text-3);font-size:.75rem;background:var(--surface-2);position:sticky;top:0}
+.jd-row code{font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-row .a{color:var(--danger);font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-row .b{color:var(--success);font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}
+.jd-head{font-weight:650;color:var(--text-3);font-size:.86rem;background:var(--surface-2);position:sticky;top:0}
 @media (max-width:700px){.jd-row{grid-template-columns:1fr}}
 `,
 );
@@ -206,9 +206,8 @@ const jsonPath: ToolMount = (root, ctx) => {
       const res = JSONPath({ path, json: json as any, resultType: 'all', wrap: true, eval: 'safe' }) as { value: unknown; path: string }[];
       setChildren(info, notice(`${res.length} match${res.length === 1 ? '' : 'es'}`, res.length ? 'success' : 'info'));
       const m = mode.value;
-      out.value = JSON.stringify(
+      out.value = toJson(
         m === 'value' ? res.map((r) => r.value) : m === 'path' ? res.map((r) => r.path) : res.map((r) => ({ path: r.path, value: r.value })),
-        null,
         2,
       );
     } catch (e: any) {
@@ -309,7 +308,7 @@ const jsonDiffTool: ToolMount = (root) => {
           actions: [
             button('Swap', { size: 'sm', icon: 'arrow-left-right', onClick: () => { const t = a.value; a.set(b.value); b.set(t); run(); } }),
             button('Copy report', { size: 'sm', icon: 'copy', onClick: () => copyText(lastReport).then(() => toast('Copied')) }),
-            button('Canonicalize both', { size: 'sm', title: 'Sort keys and format both sides', onClick: () => { try { a.set(JSON.stringify(canonical(parseJson(a.value, true)), null, 2)); b.set(JSON.stringify(canonical(parseJson(b.value, true)), null, 2)); run(); } catch (e: any) { toast(e.message, 'error'); } } }),
+            button('Canonicalize both', { size: 'sm', title: 'Sort keys and format both sides', onClick: () => { try { a.set(toJson(canonical(parseJson(a.value, true)), 2)); b.set(toJson(canonical(parseJson(b.value, true)), 2)); run(); } catch (e: any) { toast(e.message, 'error'); } } }),
           ],
         },
         h('div', { class: 'tk-row' }, ignoreCase, h('span', { class: 'tk-hint' }, 'Number tolerance'), tol),
@@ -372,7 +371,7 @@ export default tools({
     ],
     transform: (s, o) => {
       if (!s.trim()) return '';
-      return JSON.stringify(flatten(parseOrThrow(s), { sep: o.sep, arrays: o.arrays }), null, 2);
+      return toJson(flatten(parseOrThrow(s), { sep: o.sep, arrays: o.arrays }), 2);
     },
     mono: true,
     sample: SAMPLE_JSON,
@@ -388,7 +387,7 @@ export default tools({
       if (!s.trim()) return '';
       const v = parseOrThrow(s);
       if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('Input must be a flat JSON object like {"a.b": 1}.');
-      return JSON.stringify(unflatten(v as Record<string, unknown>, { sep: o.sep, arrays: o.arrays }), null, 2);
+      return toJson(unflatten(v as Record<string, unknown>, { sep: o.sep, arrays: o.arrays }), 2);
     },
     mono: true,
     sample: SAMPLE_FLAT,
@@ -457,7 +456,7 @@ export default tools({
       { key: 'strict', label: 'No additional properties', type: 'checkbox', default: false },
     ],
     transform: (s, o) =>
-      s.trim() ? JSON.stringify(jsonSchema(parseOrThrow(s), { draft: o.draft, required: o.required, formats: o.formats, examples: o.examples, additional: !o.strict }), null, 2) : '',
+      s.trim() ? toJson(jsonSchema(parseOrThrow(s), { draft: o.draft, required: o.required, formats: o.formats, examples: o.examples, additional: !o.strict }), 2) : '',
     mono: true,
     sample: SAMPLE_JSON,
     downloadName: 'schema.json',

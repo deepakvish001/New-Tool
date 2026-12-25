@@ -45,7 +45,7 @@ const cleanUrl = (u: string) => {
   return x;
 };
 const EMAIL_RE = () => /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,24}\b/gi;
-const HASHTAG_RE = () => /(^|[^\p{L}\p{N}_&/#])#([\p{L}\p{N}_]*[\p{L}_][\p{L}\p{N}_]*)/gu;
+const HASHTAG_RE = () => /(^|[^\p{L}\p{N}_&/#])#([\p{L}\p{N}\p{M}\u200c\u200d_]*[\p{L}_][\p{L}\p{N}\p{M}\u200c\u200d_]*)/gu;
 const MENTION_RE = () => /(^|[^\p{L}\p{N}_.@/])@([A-Za-z0-9_](?:[A-Za-z0-9_.]{0,38}[A-Za-z0-9_])?)/gu;
 const PHONE_RE = () => /(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(\d{1,4}\)[\s.-]?)?\d[\d\s.-]{5,14}\d/g;
 
@@ -139,12 +139,12 @@ export default tools({
       { key: 'unique', label: 'Remove duplicates', type: 'checkbox', default: false },
       ...outputOpts.slice(1),
       { key: 'kind', label: 'Numbers', type: 'select', options: [{ value: 'all', label: 'All numbers' }, { value: 'int', label: 'Whole numbers only' }, { value: 'dec', label: 'Decimals only' }], default: 'all' },
-      { key: 'grouping', label: 'Understand 1,234 as one number', type: 'checkbox', default: true },
+      { key: 'grouping', label: 'Understand 1,234 and 1,50,000 as one number', type: 'checkbox', default: true },
       { key: 'plain', label: 'Output plain numbers (no commas)', type: 'checkbox', default: true },
       { key: 'sum', label: 'Append sum & average', type: 'checkbox', default: false },
     ],
     transform: (s, o) => {
-      const re = o.grouping ? /[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?|[-+]?\.\d+/g : /[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?|[-+]?\.\d+/g;
+      const re = o.grouping ? /[-+]?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d{1,2}(?:,\d{2})+,\d{3}(?!\d)|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?|[-+]?\.\d+/g : /[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?|[-+]?\.\d+/g;
       let list = (s.match(re) ?? []).map((n) => n.replace(/^\+/, ''));
       if (o.kind === 'int') list = list.filter((n) => !/[.eE]/.test(n));
       if (o.kind === 'dec') list = list.filter((n) => /\./.test(n));

@@ -1,0 +1,71 @@
+---
+// Cut-offs and the 12 to 45 scale are those of the full BMI calculator (WHO, adults).
+const at = (b: number) => ((Math.min(45, Math.max(12, b)) - 12) / 33) * 100;
+const BANDS = [['Under', 12, 18.5], ['Healthy', 18.5, 25], ['Over', 25, 30], ['Obese', 30, 45]] as const;
+const first = 66 / 1.68 ** 2;
+---
+<div class="live lv-bm" data-live-bmi>
+  <h3>Body mass index</h3>
+  <div class="lv-bm-top">
+    <div class="lv-bm-in">
+      <label><span>Height <b data-cm>168 cm</b></span><input type="range" min="120" max="210" value="168" aria-valuetext="168 cm" data-h /></label>
+      <label><span>Weight <b data-kg>66 kg</b></span><input type="range" min="30" max="160" value="66" aria-valuetext="66 kg" data-w /></label>
+    </div>
+    <p class="lv-bm-res"><output class="live-out" style="--n:4" data-bmi>{first.toFixed(1)}</output><span data-band>Healthy weight</span></p>
+  </div>
+  <div class="lv-bm-scale" aria-hidden="true">
+    {BANDS.map(([name, a, b]) => <i class:list={{ on: first >= a && first < b }} style={`left:${at(a)}%;width:calc(${at(b) - at(a)}% - 3px)`} data-to={b}></i>)}
+    <u style={`left:${at(first)}%`} data-mark></u>
+    {[18.5, 25, 30].map((c) => <b style={`left:${at(c)}%`}>{c}</b>)}
+  </div>
+  <p class="live-note">WHO cut-offs for adults: 18.5, 25 and 30.</p>
+  <div class="live-foot"><a href="/tools/bmi-calculator/?set=units%3Ametric%2Ccm%3A168%2Ckg%3A66" data-more>Open the BMI calculator</a></div>
+</div>
+<style is:global>
+  .live.lv-bm { container: lv-bm / inline-size; }
+  .lv-bm-top { display: grid; gap: 6px 8%; }
+  .lv-bm-in { display: grid; gap: 4px; min-width: 0; }
+  .lv-bm-in span { display: flex; justify-content: space-between; align-items: baseline; }
+  .lv-bm-in b { font: 600 1.25rem/1.3 var(--display); font-variant-numeric: tabular-nums; }
+  .lv-bm-res { margin: 0; display: flex; align-items: center; gap: 4px 14px; font-weight: 600; line-height: 1.25; min-height: 76px; }
+  .lv-bm-res { --size: min(7rem, 45cqw / 2.24); }
+  .lv-bm-res .live-out { display: flex; align-items: center; height: var(--size); font-size: calc(var(--size) * 4 / var(--n)); white-space: nowrap; margin-left: -0.04em; }
+  .lv-bm-scale { position: relative; height: 16px; margin: 20px -3px 26px 0; }
+  .lv-bm-scale i { position: absolute; inset-block: 0; border-radius: 6px; background: var(--ground); }
+  .lv-bm-scale .on { background: var(--cat); }
+  .lv-bm-scale u { position: absolute; top: -13px; margin-left: -8px; border: 8px solid transparent; border-top: 10px solid currentColor; border-bottom: 0; }
+  .lv-bm-scale b { position: absolute; top: 100%; margin-left: -1.5px; padding-top: 6px; transform: translateX(-50%); font-size: 0.82rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  @container lv-bm (min-width: 250px) {
+    .lv-bm-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .lv-bm-res { flex-direction: column; align-items: flex-start; }
+    .lv-bm-res span { height: 2.5em; }
+  }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  whenNear('[data-live-bmi]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const h = $<HTMLInputElement>('[data-h]');
+    const w = $<HTMLInputElement>('[data-w]');
+    const bands = [...box.querySelectorAll<HTMLElement>('[data-to]')];
+    const run = () => {
+      const cm = Number(h.value);
+      const kg = Number(w.value);
+      const b = kg / (cm / 100) ** 2;
+      h.ariaValueText = $('[data-cm]').textContent = `${cm} cm`;
+      w.ariaValueText = $('[data-kg]').textContent = `${kg} kg`;
+      const out = $('[data-bmi]');
+      out.textContent = b.toFixed(1);
+      out.style.setProperty('--n', String(Math.max(4, out.textContent.length)));
+      $('[data-band]').textContent = b < 16 ? 'Severely underweight' : b < 18.5 ? 'Underweight' : b < 25 ? 'Healthy weight' : b < 30 ? 'Overweight' : b < 35 ? 'Obese (class I)' : b < 40 ? 'Obese (class II)' : 'Obese (class III)';
+      const on = bands.find((x) => b < Number(x.dataset.to)) ?? bands[3];
+      bands.forEach((x) => x.classList.toggle('on', x === on));
+      $('[data-mark]').style.left = `${((Math.min(45, Math.max(12, b)) - 12) / 33) * 100}%`;
+      $<HTMLAnchorElement>('[data-more]').href = '/tools/bmi-calculator/' + presetQuery({ units: 'metric', cm, kg });
+    };
+    h.addEventListener('input', run);
+    w.addEventListener('input', run);
+    run();
+  });
+</script>

@@ -2,7 +2,7 @@
  * Media group: video helpers (load, reliable seeking, frame drawing, MediaRecorder re-encoding,
  * WebM duration fix, real-time audio capture).
  */
-import { supportedMime, hasMediaRecorder, makeBuffer } from './_audio';
+import { supportedMime, hasMediaRecorder, makeBuffer, startAudio, NO_SOUND } from './_audio';
 
 export const hasCaptureStream = () => typeof HTMLCanvasElement !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype;
 export const canReencode = () => hasMediaRecorder() && hasCaptureStream();
@@ -30,11 +30,32 @@ export async function loadVideo(src: Blob | string, o: { muted?: boolean } = {})
       );
     };
     const t = setTimeout(bad, 30000);
+    let settled = false;
     const cleanup = () => {
+      settled = true;
       clearTimeout(t);
       v.removeEventListener('loadeddata', ok);
       v.removeEventListener('error', bad);
     };
+    // iPhones load no picture data until something plays: start it without sound and stop at once.
+    const nudge = async () => {
+      if (settled || v.readyState >= 2) return;
+      v.removeEventListener('loadeddata', ok);
+      const { muted } = v;
+      v.muted = true;
+      try {
+        await v.play();
+        v.pause();
+        await seekTo(v, 0);
+        ok();
+      } catch {
+        v.addEventListener('loadeddata', ok);
+        if (v.readyState >= 2) ok();
+      } finally {
+        v.muted = muted;
+      }
+    };
+    v.addEventListener('loadedmetadata', () => setTimeout(() => void nudge(), 700), { once: true });
     v.addEventListener('loadeddata', ok);
     v.addEventListener('error', bad);
     v.src = url;
@@ -316,7 +337,12 @@ export async function reencodeVideo(o: ReencodeOptions): Promise<Blob> {
   if (o.audio) {
     const AC = window.AudioContext || (window as any).webkitAudioContext;
     ac = new AC();
-    await ac.resume().catch(() => {});
+    if (!(await startAudio(ac))) {
+      void ac.close().catch(() => {});
+      stream.getTracks().forEach((t) => t.stop());
+      disposeVideo(v);
+      throw new Error(NO_SOUND);
+    }
     const src = ac.createMediaElementSource(v);
     const dest = ac.createMediaStreamDestination();
     src.connect(dest);
@@ -400,6 +426,7 @@ export async function reencodeVideo(o: ReencodeOptions): Promise<Blob> {
     if (o.signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
     if (error) throw error;
     let blob = new Blob(chunks, { type: o.mime.split(';')[0] });
+    if (!blob.size) throw new Error('The browser produced an empty video. Try another output format.');
     if (blob.type.includes('webm')) blob = await fixWebmDuration(blob, span / speed);
     return blob;
   } finally {
@@ -422,7 +449,11 @@ export async function captureAudioRealtime(file: Blob, onProgress?: (f: number) 
   });
   const AC = window.AudioContext || (window as any).webkitAudioContext;
   const ac = new AC();
-  await ac.resume().catch(() => {});
+  if (!(await startAudio(ac))) {
+    void ac.close().catch(() => {});
+    URL.revokeObjectURL(url);
+    throw new Error(NO_SOUND);
+  }
   const src = ac.createMediaElementSource(v);
   const proc = ac.createScriptProcessor(4096, 2, 2);
   const mute = ac.createGain();

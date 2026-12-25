@@ -1,7 +1,7 @@
-import { h, stack, panel, button, setChildren, dropzone, toast, formatBytes } from '../../lib/ui';
+import { h, stack, panel, button, setChildren, dropzone, toast, formatBytes, toggleFullscreen } from '../../lib/ui';
 import type { ToolMount } from '../types';
 import { decodeImage, IMAGE_ACCEPT, type Decoded } from './_a-decode';
-import { ensureStyles, chips } from './_a-ui';
+import { ensureStyles, allowFolders, chips } from './_a-ui';
 import { ratioLabel } from './_a-img';
 
 interface Item {
@@ -19,7 +19,7 @@ const mount: ToolMount = (root, ctx) => {
   let tx = 0;
   let ty = 0;
   let rot = 0;
-  const img = h('img', { alt: '', draggable: 'false', style: 'position:absolute;left:50%;top:50%;transform-origin:center center;max-width:none;user-select:none;image-rendering:auto' });
+  const img = h('img', { alt: '', draggable: 'false', style: 'position:absolute;left:50%;top:50%;transform-origin:center center;max-width:none;-webkit-user-select:none;user-select:none;image-rendering:auto' });
   const viewport = h(
     'div',
     { tabindex: 0, 'aria-label': 'Image viewer. Arrow keys: previous/next, + and -: zoom, 0: fit, 1: actual size, R: rotate, F: full screen.', style: 'position:relative;height:min(70vh,720px);overflow:hidden;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);cursor:grab;touch-action:none;outline:none' },
@@ -186,8 +186,8 @@ const mount: ToolMount = (root, ctx) => {
     fit(false);
   }
   function fullscreen() {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else viewport.requestFullscreen?.().then(() => setTimeout(() => fit(false), 120)).catch(() => toast('Full screen is not available here', 'error'));
+    toggleFullscreen(viewport);
+    onFs();
   }
   const onFs = () => setTimeout(() => items.length && fit(false), 120);
   document.addEventListener('fullscreenchange', onFs);
@@ -238,29 +238,31 @@ const mount: ToolMount = (root, ctx) => {
       },
     }),
   );
+  const add = async (files: File[]) => {
+    const start = items.length;
+    for (const f of files) {
+      try {
+        items.push({ file: f, dec: await decodeImage(f) });
+      } catch (e: any) {
+        toast(`${f.name}: ${e?.message ?? e}`, 'error', 3500);
+      }
+    }
+    if (items.length === start) return;
+    workspace.hidden = false;
+    drop.classList.add('compact');
+    renderStrip();
+    show(start);
+    viewport.focus({ preventScroll: true });
+  };
   const drop = dropzone({
     accept: IMAGE_ACCEPT,
     multiple: true,
     ctx,
     label: 'Drop images (or a folder) here or click to choose',
     hint: 'Opens JPG, PNG, WebP, AVIF, GIF, SVG, BMP, HEIC and ICO · Nothing is uploaded',
-    onFiles: async (files) => {
-      const start = items.length;
-      for (const f of files) {
-        try {
-          items.push({ file: f, dec: await decodeImage(f) });
-        } catch (e: any) {
-          toast(`${f.name}: ${e?.message ?? e}`, 'error', 3500);
-        }
-      }
-      if (items.length === start) return;
-      workspace.hidden = false;
-      drop.classList.add('compact');
-      renderStrip();
-      show(start);
-      viewport.focus({ preventScroll: true });
-    },
+    onFiles: add,
   });
+  allowFolders(drop, add);
   const workspace = panel(
     null,
     toolbar,

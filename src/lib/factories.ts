@@ -103,6 +103,8 @@ export function textTool(cfg: TextToolConfig): ToolMount {
     const extra = cfg.extra ? h('div') : null;
     const live = cfg.live !== false;
     let seq = 0;
+    // Kept outside the box, because a text box drops the \r of Windows line endings.
+    let result = '';
 
     async function run() {
       const my = ++seq;
@@ -110,11 +112,11 @@ export function textTool(cfg: TextToolConfig): ToolMount {
       try {
         const res = await cfg.transform(inp.value, values);
         if (my !== seq) return;
-        out.value = res;
+        out.value = result = res;
         setChildren(err);
       } catch (e: any) {
         if (my !== seq) return;
-        out.value = '';
+        out.value = result = '';
         setChildren(err, notice(e?.message ?? String(e), 'error'));
       }
       stats?.update(cfg.stats!(inp.value, out.value, values));
@@ -169,7 +171,7 @@ export function textTool(cfg: TextToolConfig): ToolMount {
       }),
     );
 
-    const outActions: HTMLElement[] = [copyButton(() => out.value)];
+    const outActions: HTMLElement[] = [copyButton(() => result)];
     if (cfg.swap)
       outActions.unshift(
         button('', {
@@ -187,7 +189,7 @@ export function textTool(cfg: TextToolConfig): ToolMount {
       outActions.push(
         downloadButton(
           'Download',
-          () => out.value,
+          () => result,
           () =>
             typeof cfg.downloadName === 'function'
               ? cfg.downloadName(opts?.values ?? {})

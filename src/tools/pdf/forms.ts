@@ -3,7 +3,8 @@ import type { ToolMount } from '../types';
 import { fileTool } from '../../lib/factories';
 import { h, stack, panel, dropzone, button, setChildren, input, textarea, select, notice, icon, busy, checkbox, formatBytes, type Child } from '../../lib/ui';
 import { PdfSource, PL, saveLib, type PDFDocument } from './_doc';
-import { winAnsiSafe, collectGarbage } from './_build';
+import { collectGarbage, plainText, needsPicture, textPicture } from './_build';
+import { hindiFont, picWidth } from './_textpic';
 import { PDF_ACCEPT, resultPanel, outName, plural, showError, injectCss } from './_ui';
 
 /** Draw annotation appearance streams into the page content and remove the annotations. */
@@ -91,6 +92,7 @@ const flatten = fileTool({
         fields = form.getFields().length;
         if (form.hasXFA()) form.deleteXFA();
         if (fields) {
+          await pictureFields(doc);
           try {
             form.flatten({ updateFieldAppearances: true });
           } catch {
@@ -110,15 +112,73 @@ const flatten = fileTool({
 });
 
 // ---------------------------------------------------------------------------
+/**
+ * Values the form fonts cannot write (Hindi, the rupee sign) stay in the file as real text; only their look
+ * in the box is a picture drawn by the browser.
+ */
+async function pictureFields(doc: PDFDocument) {
+  const form = doc.getForm();
+  for (const f of form.getFields()) {
+    const isText = f instanceof PL.PDFTextField;
+    if (!isText && !(f instanceof PL.PDFDropdown || f instanceof PL.PDFOptionList)) continue;
+    const lines = plainText((isText ? f.getText() : f.getSelected().join('\n')) ?? '').split(/\r\n?|\n/);
+    if (!lines.some(needsPicture) || !f.needsAppearancesUpdate()) continue;
+    await hindiFont();
+    for (const w of f.acroField.getWidgets()) {
+      const { width: W, height: H } = w.getRectangle();
+      const da = w.getDefaultAppearance() ?? f.acroField.getDefaultAppearance() ?? '';
+      const many = (isText && f.isMultiline()) || f instanceof PL.PDFOptionList;
+      const pad = 3;
+      let size = Number(/([\d.]+)\s+Tf/.exec(da)?.[1]) || (many ? 11 : Math.min(14, H * 0.62));
+      const widest = Math.max(0.01, ...lines.map((l) => picWidth(l, {})));
+      if (!many) size = Math.max(4, Math.min(size, (W - 2 * pad) / widest));
+      const rgb = /([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+rg/.exec(da)?.slice(1) ?? Array(3).fill(/([\d.]+)\s+g\b/.exec(da)?.[1] ?? '0');
+      const color = '#' + rgb.map((v) => Math.round(Math.min(1, Number(v)) * 255).toString(16).padStart(2, '0')).join('');
+      const rows = many
+        ? lines.flatMap((l) => {
+            const out = [''];
+            for (const word of l.split(' ')) {
+              const next = `${out[out.length - 1]} ${word}`.trimStart();
+              if (picWidth(next, {}) * size > W - 2 * pad && out[out.length - 1]) out.push(word);
+              else out[out.length - 1] = next;
+            }
+            return out;
+          })
+        : [lines.join(' ')];
+      const XObject: Record<string, PL.PDFRef> = {};
+      const ops: PL.PDFOperator[] = [PL.pushGraphicsState()];
+      const look = w.getAppearanceCharacteristics();
+      const bg = look?.getBackgroundColor();
+      if (bg?.length) ops.push(PL.setFillingColor(PL.componentsToColor(bg)!), PL.rectangle(0, 0, W, H), PL.fill());
+      const edge = look?.getBorderColor();
+      if (edge?.length) ops.push(PL.setStrokingColor(PL.componentsToColor(edge)!), PL.setLineWidth(1), PL.rectangle(0.5, 0.5, W - 1, H - 1), PL.stroke());
+      const align = isText ? f.getAlignment() : 0;
+      rows.forEach((row, i) => {
+        if (!row.trim()) return;
+        const { pic, ref } = textPicture(doc, row, {}, size, color);
+        XObject[`T${i}`] = ref;
+        const free = W - 2 * pad - picWidth(row, {}) * size;
+        const x = pad + (align === 1 ? free / 2 : align === 2 ? free : 0);
+        const y = many ? H - pad - size * (0.95 + 1.25 * i) : (H - size * 0.7) / 2;
+        ops.push(PL.pushGraphicsState(), PL.concatTransformationMatrix(pic.w, 0, 0, pic.h, x - pic.left, y + pic.up - pic.h), PL.drawObject(`T${i}`), PL.popGraphicsState());
+      });
+      ops.push(PL.popGraphicsState());
+      w.setNormalAppearance(doc.context.register(doc.context.formXObject(ops, { BBox: [0, 0, W, H], Resources: { XObject } } as any)));
+    }
+    form.markFieldAsClean(f.ref);
+  }
+}
+
+// ---------------------------------------------------------------------------
 const CSS = `
 .pdfx-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
 @media (max-width:900px){.pdfx-form{grid-template-columns:minmax(0,1fr)}}
 .pdfx-form-prev{position:sticky;top:calc(var(--header-h) + 12px)}
 .pdfx-form-prev .pdfx-fp{position:relative;display:inline-block;max-width:100%}
 .pdfx-form-prev canvas{max-width:100%;height:auto;display:block;box-shadow:0 2px 12px rgba(0,0,0,.16)}
-.pdfx-form-prev .pdfx-fhl{position:absolute;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:3px;pointer-events:none;transition:all .15s}
+.pdfx-form-prev .pdfx-fhl{position:absolute;border:2px solid var(--cat);background:color-mix(in srgb,var(--cat) 22%,transparent);border-radius:3px;pointer-events:none;transition:all .15s}
 .pdfx-fields{display:flex;flex-direction:column;gap:12px}
-.pdfx-fields .pdfx-fpage{font-size:.75rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.pdfx-fields .pdfx-fpage{font-size:.86rem;font-weight:700;color:var(--text-3);letter-spacing:.04em;margin-top:6px}
 `;
 
 const filler: ToolMount = (root, ctx) => {
@@ -208,10 +268,12 @@ const filler: ToolMount = (root, ctx) => {
       } else continue;
       if (ro) el.querySelectorAll?.('input,select,textarea').forEach((x) => ((x as HTMLInputElement).disabled = true));
       if (ro && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) el.disabled = true;
+      const before = get();
       const apply = (d: PDFDocument) => {
         const ff = d.getForm().getField(name);
         const v = get();
-        if (ff instanceof PL.PDFTextField) ff.setText(winAnsiSafe(String(v ?? '')) || undefined);
+        if (v === before) return; // untouched fields stay exactly as they were
+        if (ff instanceof PL.PDFTextField) ff.setText(plainText(String(v ?? '')) || undefined);
         else if (ff instanceof PL.PDFCheckBox) v ? ff.check() : ff.uncheck();
         else if (ff instanceof PL.PDFDropdown || ff instanceof PL.PDFOptionList) v ? ff.select(v) : ff.clear();
         else if (ff instanceof PL.PDFRadioGroup) v ? ff.select(v) : ff.clear();
@@ -278,6 +340,7 @@ const filler: ToolMount = (root, ctx) => {
             }
             const f2 = d.getForm();
             if (f2.hasXFA()) f2.deleteXFA();
+            await pictureFields(d);
             if (flat.input.checked) f2.flatten();
             else f2.updateFieldAppearances();
             const blob = await saveLib(d);

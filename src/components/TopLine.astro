@@ -1,0 +1,40 @@
+---
+// The slim line over the page: where you are (or the site's own links), language and theme.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../site.config';
+import { SHELL } from '../i18n/shell';
+import type { Lang } from '../i18n/chrome';
+export type Crumb = [name: string, href?: string];
+interface Props {
+  lang: Lang;
+  nav?: string;
+  /** The way to this page, without "Home". The last one is the page itself and has no address. */
+  crumbs?: Crumb[];
+  alternate?: { en: string; hi: string };
+}
+const { lang, nav, crumbs, alternate } = Astro.props;
+const t = SHELL[lang];
+const hi = lang === 'hi';
+const links = hi
+  ? [['guides', '/hi/guides/', t.guides]]
+  : [['guides', '/guides/', t.guides], ['favorites', '/favorites/', t.saved], ['recent', '/recent/', t.recent], ['about', '/about/', t.about]];
+const other = hi ? { href: alternate?.en ?? '/', lang: 'en', text: 'English' } : { href: alternate?.hi ?? '/hi/', lang: 'hi', text: 'हिन्दी' };
+---
+<header class="topline">
+  <button class="icon-btn menu-open" type="button" data-menu-open aria-label={t.openMenu} aria-controls="menu" aria-expanded="false"><Icon name="menu" /></button>
+  <a class="brand" href={`${t.root}/`} aria-label={`${SITE.name} ${t.home}`}><Logo /></a>
+  {crumbs && (
+    <nav class="crumbs" aria-label={t.path}>
+      <a href={`${t.root}/`}>{t.home}</a>
+      {crumbs.map(([name, href]) => <><Icon name="chevron-right" />{href ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</>)}
+    </nav>
+  )}
+  {!crumbs && <nav class="topline-links" aria-label={t.site}>{links.map(([id, href, name]) => <a href={href} aria-current={nav === id ? 'page' : undefined}>{name}</a>)}</nav>}
+  <div class="topline-end">
+    {crumbs && <nav class="topline-links" aria-label={t.site}>{links.slice(0, 3).map(([, href, name]) => <a href={href}>{name}</a>)}</nav>}
+    <button class="icon-btn topline-find" type="button" data-open-search aria-label={t.search}><Icon name="search" /></button>
+    <a class="lang-link hindi" href={other.href} hreflang={other.lang} lang={other.lang}>{other.text}</a>
+    <button class="icon-btn" type="button" data-theme-toggle title={t.theme} aria-label={t.theme}><Icon name="sun" class="when-light" /><Icon name="moon" class="when-dark" /></button>
+  </div>
+</header>

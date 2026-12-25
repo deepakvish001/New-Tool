@@ -102,9 +102,9 @@ const mount: ToolMount = (root, ctx) => {
     'dv-hash',
     `.dv-hash-row{display:grid;grid-template-columns:170px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
 .dv-hash-row:last-child{border-bottom:0}
-.dv-hash-row .n{font-weight:600;font-size:13.5px}
-.dv-hash-row .n small{display:block;font-weight:400;color:var(--text-3);font-size:11.5px}
-.dv-hash-row .v{font-family:var(--mono);font-size:12.5px;word-break:break-all;color:var(--text);min-width:0}
+.dv-hash-row .n{font-weight:600;font-size:14.5px}
+.dv-hash-row .n small{display:block;font-weight:400;color:var(--text-3);font-size:13px}
+.dv-hash-row .v{font-family:var(--mono);font-size:13.5px;word-break:break-all;color:var(--text);min-width:0}
 .dv-hash-row.match{background:var(--success-soft);border-radius:8px;padding-left:8px;padding-right:8px}
 .dv-hash-row.match .n{color:var(--success)}
 @media (max-width:640px){.dv-hash-row{grid-template-columns:1fr auto}.dv-hash-row .v{grid-column:1/-1;grid-row:2}}`,

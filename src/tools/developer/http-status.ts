@@ -20,8 +20,8 @@ const mount: ToolMount = (root) => {
 .dv-sc .code{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.1;cursor:pointer}
 .dv-sc .code.c1{color:var(--text-3)}.dv-sc .code.c2{color:var(--success)}.dv-sc .code.c3{color:var(--info)}.dv-sc .code.c4{color:var(--warning)}.dv-sc .code.c5{color:var(--danger)}
 .dv-sc h4{margin:0 0 2px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dv-sc p{margin:2px 0;font-size:13.5px;color:var(--text-2);line-height:1.5}
-.dv-sc .tip{font-size:12.5px;color:var(--text-3)}`,
+.dv-sc p{margin:2px 0;font-size:14.5px;color:var(--text-2);line-height:1.5}
+.dv-sc .tip{font-size:13.5px;color:var(--text-3)}`,
   );
   let cls = 'all';
   let showUnofficial = true;

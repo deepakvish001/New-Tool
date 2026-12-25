@@ -32,17 +32,17 @@ const mount: ToolMount = (root, ctx) => {
     css: `.fi-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 .fi-title{font-size:2.4rem;line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
 .fi-sub{color:var(--text-3);font-size:.9rem;margin-top:4px}
-.fi-prev{min-height:140px;padding:18px 20px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-2);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.3}
+.fi-prev{min-height:140px;padding:18px 20px;border-radius:var(--radius);border:1.5px solid transparent;background:var(--surface-2);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.3}
 .fi-water{display:flex;flex-direction:column;gap:6px}
 .fi-water>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:6px}
-.fi-water span{font-family:var(--mono);font-size:.72rem;color:var(--text-3)}
+.fi-water span{font-family:var(--mono);font-size:.86rem;color:var(--text-3)}
 .fi-water p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .fi-glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}
-.fi-g{display:flex;flex-direction:column;align-items:center;justify-content:center;height:68px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;font:inherit;color:var(--text);padding:2px}
-.fi-g:hover{border-color:var(--accent);background:var(--accent-soft)}
+.fi-g{display:flex;flex-direction:column;align-items:center;justify-content:center;height:68px;border:1.5px solid transparent;border-radius:8px;background:var(--card);cursor:pointer;font:inherit;color:var(--text);padding:2px}
+.fi-g:hover{border-color:var(--cat);background:var(--accent-soft)}
 .fi-g b{font-weight:400;font-size:1.7rem;line-height:1.2}
-.fi-g small{font-family:var(--mono);font-size:.6rem;color:var(--text-3)}
-.fi-block{font-size:.78rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.fi-g small{font-family:var(--mono);font-size:.8rem;color:var(--text-3)}
+.fi-block{font-size:.86rem;font-weight:700;color:var(--text-3);letter-spacing:.05em;margin:14px 0 6px}
 .fi-axes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px}
 .fi-feats{display:flex;flex-wrap:wrap;gap:4px 14px}`,
   });

@@ -1,53 +1,29 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import ToolCard from '../components/ToolCard.astro';
+import CategoryPage from '../components/CategoryPage.astro';
 import { CATEGORIES, toolsIn } from '../tools/registry';
-import { groupTools } from '../tools/groups';
 import type { CategoryMeta } from '../tools/types';
+import { CATEGORY_TEXT } from '../content/categories';
+import { crumbsLd, faqLd, metaDescription, pageTitle } from '../lib/seo';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.id }, props: { cat: c } }));
 }
 const { cat } = Astro.props as { cat: CategoryMeta };
 const tools = toolsIn(cat.id).sort((a, b) => Number(!!b.popular) - Number(!!a.popular));
-const groups = groupTools(cat.id, tools);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `${cat.name} tools`,
-  description: cat.description,
-  hasPart: tools.slice(0, 50).map((t) => ({ '@type': 'SoftwareApplication', name: t.name, url: new URL(`/tools/${t.slug}/`, Astro.site).toString() })),
-};
+const text = CATEGORY_TEXT.en[cat.id];
+const { title, raw } = pageTitle(text?.title ?? `Free ${cat.name} Tools Online`, ['']);
+const description = text?.description ?? metaDescription(cat.description, 'Free, no sign-up.');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${cat.name} tools`,
+    description,
+    url: new URL(`/${cat.id}/`, Astro.site).toString(),
+    mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.slice(0, 50).map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: new URL(`/tools/${t.slug}/`, Astro.site).toString() })) },
+  },
+  crumbsLd(Astro.site, [['Home', '/'], [cat.name, `/${cat.id}/`]]),
+  ...(text?.faq.length ? [faqLd(text.faq)] : []),
+];
 ---
-<Base title={`${tools.length} Free ${cat.name} Tools Online`} description={cat.description} activeCategory={cat.id} jsonLd={jsonLd}>
-  <div class="container" style={`--cat:${cat.color}`}>
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>{cat.name}</span></nav>
-    <header class="cat-hero">
-      <div class="cat-hero-text">
-        <h1>{cat.name}</h1>
-        <p>{cat.description}</p>
-        <div class="cat-hero-filter">
-          <Icon name="search" />
-          <input type="search" placeholder={`Search ${tools.length} tools here`} data-filter aria-label={`Search ${cat.name} tools`} autocomplete="off" />
-        </div>
-      </div>
-      <div class="cat-hero-tiles" aria-hidden="true">
-        {tools.slice(0, 9).map((t, i) => <span style={`--i:${i}`}><Icon name={t.icon ?? cat.icon} /></span>)}
-      </div>
-    </header>
-    {groups.length > 1 && <nav class="jump" aria-label="Sections">{groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.name}</a>)}</nav>}
-    {groups.map((g) => (
-      <section data-group class="cv">
-        {groups.length > 1 && <h2 class="group-title" id={g.id}>{g.name} <span>{g.tools.length}</span></h2>}
-        <div class="tool-grid">{g.tools.map((t) => <ToolCard tool={t} />)}</div>
-      </section>
-    ))}
-    <p class="empty-state" data-empty hidden>Nothing here matches. Press Ctrl K to search every category.</p>
-  </div>
-</Base>
-
-<script>
-  import { wireFilter } from '../scripts/filter';
-  wireFilter('.tool-card');
-</script>
+<CategoryPage lang="en" id={cat.id} tools={tools} title={title} rawTitle={raw} description={description} jsonLd={jsonLd} text={text} />

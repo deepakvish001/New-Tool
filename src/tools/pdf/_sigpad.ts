@@ -17,11 +17,11 @@ const CSS = `
 .pdfx-sigpad{width:100%;height:220px;border:1px dashed var(--border-strong);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;display:block}
 .pdfx-sigfonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .pdfx-sigfonts button{height:70px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#111;font-size:30px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px}
-.pdfx-sigfonts button[aria-pressed=true]{border-color:var(--accent);box-shadow:var(--ring)}
+.pdfx-sigfonts button[aria-pressed=true]{border-color:var(--cat);box-shadow:var(--ring)}
 .pdfx-sigsaved{display:flex;gap:8px;flex-wrap:wrap}
 .pdfx-sigsaved .pdfx-sigitem{position:relative;border:1px solid var(--border);border-radius:10px;background:#fff;padding:6px;cursor:pointer;height:64px;display:grid;place-items:center}
 .pdfx-sigsaved img{max-height:50px;max-width:160px}
-.pdfx-sigsaved .pdfx-sigdel{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:0;background:var(--danger);color:#fff;font-size:11px;display:grid;place-items:center;cursor:pointer;padding:0}
+.pdfx-sigsaved .pdfx-sigdel{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:0;background:var(--danger);color:#fff;font-size:12.5px;display:grid;place-items:center;cursor:pointer;padding:0}
 .pdfx-sigprev{height:110px;border:1px dashed var(--border-strong);border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .pdfx-sigprev img{max-height:100px;max-width:100%}
 `;

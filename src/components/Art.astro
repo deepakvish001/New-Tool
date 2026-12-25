@@ -1,0 +1,18 @@
+---
+// The picture of a tool in its frame: src/components/art/<name>.astro. Falls back to the tool's icon.
+// The colours come from the nearest [data-c], so set data-c on the card around it.
+import Icon from './Icon.astro';
+import { TOOL_MAP, CATEGORY_MAP } from '../tools/registry';
+interface Props {
+  /** A tool's slug, or the name of a picture that belongs to no tool (device-only, no-account, install-app). */
+  slug: string;
+  /** In a tall frame: takes the picture drawn for it (<name>-xl), when there is one. */
+  tall?: boolean;
+  class?: string;
+}
+const { slug, tall, class: cls } = Astro.props;
+const files = import.meta.glob<{ default: any }>('./art/*.astro', { eager: true });
+const Picture = (tall && files[`./art/${slug}-xl.astro`]?.default) || files[`./art/${slug}.astro`]?.default;
+const t = TOOL_MAP[slug];
+---
+<span class:list={['art', cls]} aria-hidden="true">{Picture ? <Picture /> : <Icon name={t ? (t.icon ?? CATEGORY_MAP[t.category].icon) : 'circle'} class="art-icon" />}</span>

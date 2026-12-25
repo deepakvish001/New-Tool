@@ -1,0 +1,23 @@
+---
+// Sound goes in at the edge of the page and comes out as words.
+---
+<svg viewBox="0 0 320 180" class="a-ai-speech-to-text">
+  <g class="wave" fill="var(--cat)"><path d="M18 66h8a4 4 0 0 1 4 4v40a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-40a4 4 0 0 1 4 -4z" /><path d="M42 40h8a4 4 0 0 1 4 4v92a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-92a4 4 0 0 1 4 -4z" /><path d="M66 14h8a4 4 0 0 1 4 4v144a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-144a4 4 0 0 1 4 -4z" /><path d="M90 48h8a4 4 0 0 1 4 4v76a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-76a4 4 0 0 1 4 -4z" /><path d="M114 28h8a4 4 0 0 1 4 4v116a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-116a4 4 0 0 1 4 -4z" /></g>
+  <path d="M143 16h154a9 9 0 0 1 9 9v130a9 9 0 0 1 -9 9h-154a9 9 0 0 1 -9 -9v-130a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <g font-family="var(--display)" font-weight="700" font-size="42" fill="var(--deep)">
+    <text class="w" x="150" y="59">See you</text><text class="w two" x="150" y="101">at nine</text>
+  </g>
+  <path class="w three" d="M158 128h0a6 6 0 0 1 6 6v8a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-8a6 6 0 0 1 6 -6zM178 119h0a6 6 0 0 1 6 6v26a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-26a6 6 0 0 1 6 -6zM198 125h0a6 6 0 0 1 6 6v14a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-14a6 6 0 0 1 6 -6zM218 116h0a6 6 0 0 1 6 6v32a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-32a6 6 0 0 1 6 -6zM238 127h0a6 6 0 0 1 6 6v10a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-10a6 6 0 0 1 6 -6zM258 122h0a6 6 0 0 1 6 6v20a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-20a6 6 0 0 1 6 -6zM278 131h0a6 6 0 0 1 6 6v2a6 6 0 0 1 -6 6h0a6 6 0 0 1 -6 -6v-2a6 6 0 0 1 6 -6z" fill="var(--mid)" />
+</svg>
+<style is:global>
+  @keyframes a-ai-wave { 40% { transform: scaleY(0.35); } 70% { transform: scaleY(1.08); } }
+  @keyframes a-ai-word { from { transform: translateX(-30px); opacity: 0; } }
+  .a-ai-speech-to-text .wave path { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-ai-speech-to-text .wave path { animation: a-ai-wave 0.7s; }
+    .art.playing .a-ai-speech-to-text .wave path:nth-child(even) { animation-delay: 0.12s; }
+    .art.playing .a-ai-speech-to-text .w { animation: a-ai-word 0.4s 0.3s ease-out backwards; }
+    .art.playing .a-ai-speech-to-text .two { animation-delay: 0.6s; }
+    .art.playing .a-ai-speech-to-text .three { animation-delay: 0.9s; }
+  }
+</style>

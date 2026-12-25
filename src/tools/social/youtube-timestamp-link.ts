@@ -14,8 +14,8 @@ const mount: ToolMount = (root) => {
     id: 'ytts',
     css: `.yt-time{display:grid;grid-template-columns:repeat(3,minmax(0,90px)) 1fr;gap:8px;align-items:end}
 .yt-ch{display:flex;flex-direction:column;gap:6px}
-.yt-chr{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px 6px 12px;border:1px solid var(--border);border-radius:10px;font-size:.86rem}
-.yt-chr code{font-family:var(--mono);font-weight:700;color:var(--accent)}
+.yt-chr{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px 6px 12px;border:1px solid var(--border);border-radius:10px;font-size:.92rem}
+.yt-chr code{font-family:var(--mono);font-weight:700;color:var(--ink)}
 .yt-chr a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`,
   });
   const url = input({ placeholder: 'Paste a YouTube link, e.g. https://www.youtube.com/watch?v=…', mono: true });

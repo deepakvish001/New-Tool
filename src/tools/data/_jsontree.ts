@@ -1,18 +1,18 @@
 /** Collapsible JSON tree viewer with lazy rendering (works with large documents). */
 import { h, toast, copyText } from '../../lib/ui';
 import { injectCss } from './_kit';
-import { pathKey } from './_json';
+import { pathKey, toJson } from './_json';
 
 injectCss(
   'dt-jtree',
   `
-.jt{font-family:var(--mono);font-size:.83rem;line-height:1.65;overflow:auto;max-height:620px;padding:8px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.jt{font-family:var(--mono);font-size:.9rem;line-height:1.65;overflow:auto;max-height:620px;padding:8px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .jt-line{display:flex;align-items:baseline;gap:4px;padding:0 6px;border-radius:5px;cursor:default;white-space:nowrap}
 .jt-line:hover{background:var(--surface-2)}
 .jt-line.sel{background:var(--accent-soft)}
 .jt-line.flash{animation:jt-flash 1.4s ease-out}
 @keyframes jt-flash{0%{background:color-mix(in srgb,var(--accent) 40%,transparent)}100%{background:transparent}}
-.jt-caret{width:14px;flex:0 0 14px;color:var(--text-3);cursor:pointer;user-select:none;text-align:center;transition:transform .12s;display:inline-block}
+.jt-caret{width:14px;flex:0 0 14px;color:var(--text-3);cursor:pointer;-webkit-user-select:none;user-select:none;text-align:center;transition:transform .12s;display:inline-block}
 .jt-caret.open{transform:rotate(90deg)}
 .jt-caret.leaf{visibility:hidden}
 .jt-key{color:var(--text);font-weight:600}
@@ -24,7 +24,7 @@ injectCss(
 .jt-bool{color:#c2410c}
 [data-theme=dark] .jt-bool{color:#fb923c}
 .jt-null{color:var(--text-3);font-style:italic}
-.jt-meta{color:var(--text-3);font-size:.76rem}
+.jt-meta{color:var(--text-3);font-size:.86rem}
 .jt-children{padding-left:18px;border-left:1px dashed var(--border);margin-left:12px}
 .jt-more{margin:2px 0 2px 24px}
 .jt-val{overflow:hidden;text-overflow:ellipsis;max-width:70ch;display:inline-block;vertical-align:bottom}
@@ -57,7 +57,7 @@ export function jsonTree(o: TreeOpts = {}): Tree {
   function scalarEl(v: unknown): HTMLElement {
     if (v === null) return h('span', { class: 'jt-null' }, 'null');
     if (typeof v === 'string') return h('span', { class: 'jt-str jt-val', title: v.length > 70 ? v.slice(0, 2000) : undefined }, JSON.stringify(v));
-    if (typeof v === 'number') return h('span', { class: 'jt-num' }, String(v));
+    if (typeof v === 'number' || typeof v === 'bigint') return h('span', { class: 'jt-num' }, String(v));
     if (typeof v === 'boolean') return h('span', { class: 'jt-bool' }, String(v));
     return h('span', null, String(v));
   }
@@ -180,7 +180,7 @@ export function jsonTree(o: TreeOpts = {}): Tree {
 
 export function previewOf(v: unknown, max = 60): string {
   if (Array.isArray(v)) {
-    const s = JSON.stringify(v.slice(0, 5));
+    const s = toJson(v.slice(0, 5));
     return s.length > max ? s.slice(0, max) + '…' : v.length > 5 ? s.slice(0, -1) + ', …]' : s;
   }
   if (v && typeof v === 'object') {
@@ -188,7 +188,7 @@ export function previewOf(v: unknown, max = 60): string {
     const s = keys.slice(0, 6).join(', ');
     return '{ ' + (s.length > max ? s.slice(0, max) + '…' : s) + (keys.length > 6 ? ', …' : '') + ' }';
   }
-  return JSON.stringify(v);
+  return toJson(v);
 }
 
 /** Search keys and values; returns matching paths (capped). */
@@ -219,6 +219,6 @@ export function searchJson(v: unknown, q: string, o: { keys?: boolean; values?: 
 export function copyPathButtons(getPath: () => P | null, getValue: () => unknown) {
   return [
     h('button', { type: 'button', class: 'tk-btn sm', onClick: async () => { const p = getPath(); if (!p) return toast('Select a node first'); await copyText(pathString(p)); toast('Path copied'); } }, 'Copy path'),
-    h('button', { type: 'button', class: 'tk-btn sm', onClick: async () => { const p = getPath(); if (!p) return toast('Select a node first'); const v = getValue(); await copyText(typeof v === 'string' ? v : JSON.stringify(v, null, 2)); toast('Value copied'); } }, 'Copy value'),
+    h('button', { type: 'button', class: 'tk-btn sm', onClick: async () => { const p = getPath(); if (!p) return toast('Select a node first'); const v = getValue(); await copyText(typeof v === 'string' ? v : toJson(v, 2)); toast('Value copied'); } }, 'Copy value'),
   ];
 }

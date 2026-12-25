@@ -1,17 +1,18 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import '../styles/motion.css';
-import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
+import displayLatin from '../assets/fonts/baloo2-latin.woff2?url';
+import displayHindi from '../assets/fonts/baloo2-devanagari.woff2?url';
+import textLatin from '../assets/fonts/mukta-latin-400.woff2?url';
+import textHindi from '../assets/fonts/mukta-devanagari-400.woff2?url';
+import SideMenu from '../components/SideMenu.astro';
+import TopLine, { type Crumb } from '../components/TopLine.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BottomBar from '../components/BottomBar.astro';
 import { SITE } from '../site.config';
-import { CATEGORY_MAP } from '../tools/categories';
+import { SHELL } from '../i18n/shell';
 import { SECTIONS } from '../tools/sections';
-import { categoryCounts, TOOLS } from '../tools/registry';
+
+const ogImages = [...SECTIONS.flatMap((s) => s.cats as string[]), 'guides'];
 
 interface Props {
   title: string;
@@ -19,21 +20,23 @@ interface Props {
   /** Use the title as-is (no " | Site" suffix). */
   rawTitle?: boolean;
   activeCategory?: string;
-  activeNav?: 'home' | 'all' | 'favorites' | 'recent' | 'settings';
+  activeNav?: 'home' | 'all' | 'favorites' | 'recent' | 'settings' | 'guides' | 'about';
+  /** The way to this page, shown in the top line. Leave out "Home"; the last one has no address. */
+  crumbs?: Crumb[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
   lang?: 'en' | 'hi';
   /** Paths of the same page in each language. */
   alternate?: { en: string; hi: string };
+  /** Picture for link previews: public/og/<image>.png */
+  image?: string;
+  type?: 'website' | 'article';
 }
-const { title, description = SITE.description, rawTitle, activeCategory, activeNav, jsonLd, noindex, lang = 'en', alternate } = Astro.props;
+const { title, description = SITE.description, rawTitle, activeCategory, activeNav, crumbs, jsonLd, noindex, lang = 'en', alternate, image, type = 'website' } = Astro.props;
 const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const counts = categoryCounts();
-const total = TOOLS.length.toLocaleString('en-US');
-const year = new Date().getFullYear();
+const ogImage = new URL(image && ogImages.includes(image) ? `/og/${image}.png` : '/og.png', Astro.site).toString();
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
 ---
 <!doctype html>
 <html lang={lang} data-theme="light">
@@ -41,135 +44,65 @@ const cur = (c: string) => (activeCategory === c ? 'page' : undefined);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lang === 'hi' ? displayHindi : displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lang === 'hi' ? textHindi : textLatin} as="font" type="font/woff2" crossorigin />
+    {/* Hindi pages have figures and words like PDF in every line, so they need both scripts at once. */}
+    {lang === 'hi' && [displayLatin, textLatin].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternate && <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="hi" href={new URL(alternate.hi, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="x-default" href={new URL(alternate.en, Astro.site).toString()} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
+    {SITE.verify.google && <meta name="google-site-verification" content={SITE.verify.google} />}
+    {SITE.verify.bing && <meta name="msvalidate.01" content={SITE.verify.bing} />}
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
     {/* Fetch the next page while the pointer rests on its link, so it opens at once. */}
     <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }] }, eagerness: 'moderate' }] })} />
+    {/* Before the first paint: theme, narrow menu, and whether the menu has already made its entrance. */}
     <script is:inline>
-      (function () {
+      (function (d) {
         try {
           var t = localStorage.getItem('tn:theme') || 'system';
-          var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          d.theme = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          if (localStorage.getItem('tn:menu') === 'narrow') d.menu = 'narrow';
+          if (sessionStorage.getItem('tn:seen')) d.seen = '';
+          sessionStorage.setItem('tn:seen', '1');
         } catch (e) {}
-      })();
+        // A page transition that the browser drops is not an error worth reporting.
+        addEventListener('unhandledrejection', function (e) {
+          if (/transition/i.test((e.reason && e.reason.message) || '')) e.preventDefault();
+        });
+      })(document.documentElement.dataset);
     </script>
+    <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href={lang === 'hi' ? '/hi/' : '/'} aria-label={`${SITE.name} home`}><Logo /></a>
-        {lang === 'hi' && <a class="nav-link hide-sm" href="/hi/">सभी हिन्दी टूल</a>}
-        {lang === 'en' && <>
-        <button class="nav-link hide-sm" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega">
-          Tools <Icon name="chevron-down" class="chev" />
-        </button>
-        <a class="nav-link hide-sm nav-extra" href="/india/" aria-current={cur('india')}>India</a>
-        <a class="nav-link hide-sm nav-extra" href="/ai/" aria-current={cur('ai')}>AI</a>
-        <a class="nav-link hide-sm nav-extra" href="/documents/" aria-current={cur('documents')}>Documents</a>
-        <a class="nav-link hide-sm nav-extra" href="/all-tools/" aria-current={activeNav === 'all' ? 'page' : undefined}>All tools</a>
-        </>}
-        <button class="header-search" type="button" hidden={lang === 'hi'} data-open-palette aria-label="Search tools">
-          <Icon name="search" />
-          <span class="label">Search {total} tools</span>
-          <kbd class="kbd-hint">Ctrl K</kbd>
-        </button>
-        <div class="header-actions">
-          <a class="lang-link" href={lang === 'hi' ? (alternate?.en ?? '/') : (alternate?.hi ?? '/hi/')} hreflang={lang === 'hi' ? 'en' : 'hi'} lang={lang === 'hi' ? 'en' : 'hi'}>{lang === 'hi' ? 'English' : 'हिन्दी'}</a>
-          <a class="icon-btn hide-sm" href="/favorites/" title="Favorites" aria-label="Favorites"><Icon name="star" /></a>
-          <a class="icon-btn hide-sm" href="/recent/" title="Recently used" aria-label="Recently used"><Icon name="clock" /></a>
-          <button class="icon-btn" type="button" data-theme-toggle title="Switch theme" aria-label="Switch between light and dark theme">
-            <Icon name="moon" class="when-light" />
-            <Icon name="sun" class="when-dark" />
-          </button>
-        </div>
+    <a class="skip-link" href="#main">{SHELL[lang].skip}</a>
+    <div class="app">
+      <SideMenu lang={lang} category={activeCategory} nav={activeNav} />
+      <div class="page">
+        <TopLine lang={lang} nav={activeNav} crumbs={crumbs} alternate={alternate} />
+        <main id="main" class="main"><slot /></main>
+        <SiteFooter lang={lang} />
       </div>
-      {lang === 'en' && <nav class="mega" id="mega" aria-label="Tool categories" hidden>
-        <div class="wrap" style="height:auto;display:block">
-          <div class="mega-grid">
-            {SECTIONS.map((s) => (
-              <div>
-                <h2>{s.name}</h2>
-                {s.cats.map((id) => {
-                  const c = CATEGORY_MAP[id];
-                  return <a href={`/${c.id}/`} style={`--cat:${c.color}`}><span class="tile tile-sm"><Icon name={c.icon} /></span>{c.name}<span class="count">{counts[c.id]}</span></a>;
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </nav>}
-    </header>
-    <main id="main" class="main"><slot /></main>
-    <footer class="site-footer">
-      <div class="wrap">
-        {lang === 'hi' ? (
-          <p>मुफ़्त टूल, बिना अकाउंट और बिना वॉटरमार्क। फ़ाइलें आपके डिवाइस पर ही रहती हैं। <a href="/privacy/">प्राइवेसी (अंग्रेज़ी में)</a></p>
-        ) : (
-        <div class="footer-grid">
-          <div>
-            <a class="brand" href="/" aria-label={`${SITE.name} home`}><Logo /></a>
-            <p style="margin:14px 0 0;max-width:300px">{total} free tools that work on your own device. No account, no uploads, no watermark.</p>
-          </div>
-          {SECTIONS.slice(0, 3).map((s) => (
-            <div>
-              <h2>{s.name}</h2>
-              <ul>{s.cats.map((id) => <li><a href={`/${id}/`}>{CATEGORY_MAP[id].name}</a></li>)}</ul>
-            </div>
-          ))}
-          <div>
-            <h2>{SITE.name}</h2>
-            <ul>
-              <li><a href="/all-tools/">All tools</a></li>
-              <li><a href="/about/">About</a></li>
-              <li><a href="/privacy/">Privacy</a></li>
-              <li><a href="/settings/">Settings</a></li>
-            </ul>
-          </div>
-        </div>
-        )}
-        <p class="footer-note">© {year} {SITE.name}</p>
-      </div>
-    </footer>
-    {lang === 'en' ? (
-    <nav class="mobile-nav" aria-label="Main">
-      <a href="/"><Icon name="house" /><span>Home</span></a>
-      <a href="/all-tools/"><Icon name="layout-grid" /><span>Browse</span></a>
-      <button type="button" data-open-palette><Icon name="search" /><span>Search</span></button>
-      <a href="/favorites/"><Icon name="star" /><span>Saved</span></a>
-    </nav>
-    ) : (
-    <nav class="mobile-nav" style="grid-template-columns:repeat(3,1fr)" aria-label="मुख्य">
-      <a href="/hi/"><Icon name="house" /><span>होम</span></a>
-      <a href="/favorites/"><Icon name="star" /><span>पसंदीदा</span></a>
-      <a href={alternate?.en ?? '/'}><Icon name="globe" /><span>English</span></a>
-    </nav>
-    )}
-    <style is:global>
-      [data-theme='light'] .when-dark,
-      [data-theme='dark'] .when-light {
-        display: none;
-      }
-    </style>
+    </div>
+    <BottomBar lang={lang} nav={activeNav} english={alternate?.en} />
     <script>
       import '../scripts/app';
     </script>

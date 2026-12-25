@@ -1,6 +1,6 @@
 /** Text analysis helpers: words, sentences, syllables, readability, stop words. */
 
-export const WORD_RE = /[\p{L}\p{N}][\p{L}\p{N}\p{M}'’_-]*/gu;
+export const WORD_RE = /[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d'’_-]*/gu;
 export function words(t: string): string[] {
   return t.match(WORD_RE) ?? [];
 }
@@ -23,6 +23,15 @@ export function graphemes(t: string): number {
     return n;
   }
   return [...t].length;
+}
+
+/** Is the zero-width joiner or non-joiner at this position part of an emoji or of Hindi, Persian or similar text? */
+export function joinerNeeded(t: string, at: number): boolean {
+  const before = [...t.slice(Math.max(0, at - 4), at)].pop() ?? '';
+  const prev = before === '\ufe0f' ? '\u{1F3F3}' : before;
+  const next = String.fromCodePoint(t.codePointAt(at + 1) ?? 32);
+  if (/\p{Extended_Pictographic}|\p{Emoji_Modifier}/u.test(prev) && /\p{Extended_Pictographic}/u.test(next)) return true;
+  return /[\u0600-\u0dff\u0e00-\u109f\u1780-\u18af]/.test(prev);
 }
 
 /** English syllable estimate (heuristic, good enough for readability formulas). */

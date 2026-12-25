@@ -2,6 +2,7 @@
 import {
   h, stack, panel, button, busy, tabs, table, badge, notice, kv, previewBox, setChildren, createCanvas,
   debounce, downloadBlob, downloadZip, toast, clamp,
+  withFilter,
 } from '../../lib/ui';
 import { renderOptions, type OptionSpec, type OptionValues } from '../../lib/options';
 import type { ToolContext, ToolMount } from '../types';
@@ -141,6 +142,7 @@ function buildSlot(spec: SlotSpec, form: FormSpec, ctx: ToolContext, onResult: (
     if (['quick', 'w', 'h', 'dpi', 'unit', 'fit', 'strip', 'name', 'date', 'stripH'].includes(key)) applyAspect();
     schedule();
   }, { stack: true });
+  unit = opts.values.unit; // a page can open the tool in another unit
 
   function validDpi(v: OptionValues) {
     return Number.isFinite(v.dpi) && v.dpi >= 30 ? clamp(v.dpi, 30, 1200) : spec.dpi;
@@ -201,13 +203,9 @@ function buildSlot(spec: SlotSpec, form: FormSpec, ctx: ToolContext, onResult: (
     g.fillStyle = edge;
     g.fillRect(0, 0, W, H);
     g.imageSmoothingQuality = 'high';
-    if (v.bright && !isInk) g.filter = `brightness(${100 + v.bright}%)`;
-    if (k) {
-      const kk = Math.min(W / c.width, PH / c.height);
-      const s = resizeHQ(c, Math.max(1, c.width * kk), Math.max(1, c.height * kk));
-      g.drawImage(s, Math.round((W - s.width) / 2), Math.round((PH - s.height) / 2));
-    } else g.drawImage(resizeHQ(c, W, PH), 0, 0);
-    g.filter = 'none';
+    const kk = k ? Math.min(W / c.width, PH / c.height) : 0;
+    const s = k ? resizeHQ(c, Math.max(1, c.width * kk), Math.max(1, c.height * kk)) : resizeHQ(c, W, PH);
+    withFilter(g, v.bright && !isInk ? `brightness(${100 + v.bright}%)` : 'none', (t) => t.drawImage(s, Math.round((W - s.width) / 2), Math.round((PH - s.height) / 2)));
     if (strip) drawStrip(g, 0, PH, W, strip, lines);
     return o;
   }

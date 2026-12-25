@@ -467,7 +467,7 @@ const paperTool: ToolMount = (root) => {
   const orient = segmented([{ value: 'p', label: 'Portrait' }, { value: 'l', label: 'Landscape' }], { value: 'p', onChange: (v) => { landscape = v === 'l'; draw(); show2(); } });
   const box = h('div');
   const count = h('div', { class: 'tk-hint' });
-  const stage = h('div', { style: 'position:relative;height:260px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);overflow:hidden' });
+  const stage = h('div', { style: 'position:relative;height:260px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2);overflow:hidden' });
   const stats = statGrid([]);
   const dpiOk = () => {
     const d = Number(dpi.value);
@@ -502,7 +502,7 @@ const paperTool: ToolMount = (root) => {
       h(
         'div',
         { style: `position:absolute;left:16px;bottom:16px;width:${(wOf(p) * k).toFixed(1)}px;height:${(hOf(p) * k).toFixed(1)}px;border:2px solid ${color};border-radius:2px;box-sizing:border-box;display:flex;align-items:${right ? 'flex-end' : 'flex-start'};justify-content:${right ? 'flex-end' : 'flex-start'};overflow:hidden` },
-        h('span', { style: `font-size:12px;padding:2px 5px;color:${color};white-space:nowrap` }, p.n),
+        h('span', { style: `font-size:13.5px;padding:2px 5px;color:${color};white-space:nowrap` }, p.n),
       );
     setChildren(stage, sheet(a, 'var(--accent)', false), sheet(b, 'var(--text-2)', true));
     const ratio = (b.w * b.h) / (a.w * a.h);

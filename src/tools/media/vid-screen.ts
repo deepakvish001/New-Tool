@@ -1,6 +1,6 @@
 /** Video screenshot tool and teleprompter. */
 import type { ToolMount } from '../types';
-import { h, stack, panel, row, button, notice, dropzone, setChildren, baseName, formatBytes, downloadBlob, downloadZip, canvasToBlob, createCanvas, textarea, statGrid, toast, icon, persisted, clamp } from '../../lib/ui';
+import { h, stack, panel, row, button, notice, dropzone, setChildren, baseName, formatBytes, downloadBlob, downloadZip, canvasToBlob, createCanvas, textarea, statGrid, toast, icon, persisted, clamp, copyImage, toggleFullscreen } from '../../lib/ui';
 import { renderOptions } from '../../lib/options';
 import { VIDEO_ACCEPT, fmtTime } from './_audio';
 import { disposeVideo, loadVideo, measureFps, seekTo } from './_video';
@@ -88,7 +88,7 @@ const screenshot: ToolMount = (root, ctx) => {
     try {
       const k = createCanvas(video.videoWidth || 1, video.videoHeight || 1);
       k.getContext('2d')!.drawImage(video, 0, 0);
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': canvasToBlob(k, 'image/png') })]);
+      await copyImage(canvasToBlob(k, 'image/png'));
       toast('Frame copied to the clipboard');
     } catch {
       toast('Your browser did not allow copying images', 'error');
@@ -311,11 +311,7 @@ const teleprompter: ToolMount = (root, ctx) => {
     opts.set('wpm', clamp(opts.values.wpm + d, 40, 300));
     update();
   }
-  function full() {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else if (view.requestFullscreen) void view.requestFullscreen().catch(() => toast('Full screen is not available here', 'error'));
-    else toast('Full screen is not available in this browser', 'error');
-  }
+  const full = () => toggleFullscreen(view);
   let drag: { y: number; pos: number } | null = null;
   view.addEventListener('pointerdown', (e) => {
     if (bar.contains(e.target as Node)) return;

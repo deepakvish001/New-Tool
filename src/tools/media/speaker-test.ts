@@ -91,8 +91,8 @@ const mount: ToolMount = (root, ctx) => {
     ),
   );
   // pan sweep with moving ball
-  const ball = h('div', { style: 'position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .2s;left:50%' });
-  const track = h('div', { style: 'position:relative;height:28px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border)' }, h('span', { class: 'mx-sub', style: 'position:absolute;left:10px;top:4px' }, 'L'), h('span', { class: 'mx-sub', style: 'position:absolute;right:10px;top:4px' }, 'R'), ball);
+  const ball = h('div', { style: 'position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--cat);opacity:0;transition:opacity .2s;left:50%' });
+  const track = h('div', { style: 'position:relative;height:28px;border-radius:99px;background:var(--surface-2);border:1.5px solid transparent' }, h('span', { class: 'mx-sub', style: 'position:absolute;left:10px;top:4px' }, 'L'), h('span', { class: 'mx-sub', style: 'position:absolute;right:10px;top:4px' }, 'R'), ball);
   const panBuf = () => {
     const rate = sr();
     const n = Math.round(rate * 6);

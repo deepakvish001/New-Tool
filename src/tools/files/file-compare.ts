@@ -8,7 +8,7 @@ const CH = 4 * 1024 * 1024;
 function dumpRow(b: Uint8Array, start: number, diffs: Set<number>): HTMLElement {
   return h(
     'div',
-    { style: 'font-family:var(--mono);font-size:12.5px;white-space:pre;display:flex;gap:2px;flex-wrap:wrap' },
+    { style: 'font-family:var(--mono);font-size:13.5px;white-space:pre;display:flex;gap:2px;flex-wrap:wrap' },
     Array.from(b, (x, i) =>
       h('span', { style: `padding:1px 3px;border-radius:3px;${diffs.has(start + i) ? 'background:var(--danger-soft);color:var(--danger);font-weight:700' : 'color:var(--text-2)'}` }, x.toString(16).padStart(2, '0').toUpperCase()),
     ),

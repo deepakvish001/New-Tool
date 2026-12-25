@@ -149,7 +149,7 @@ const mount: ToolMount = (root, ctx) => {
       { key: 'bar', label: 'Bar width', type: 'range', min: 1, max: 30, default: 6, unit: ' px', showIf: (v) => v.style === 'bars' },
       { key: 'gap', label: 'Bar gap', type: 'range', min: 0, max: 20, default: 3, unit: ' px', showIf: (v) => v.style === 'bars' },
       { key: 'rounded', label: 'Rounded bars', type: 'checkbox', default: true, showIf: (v) => v.style === 'bars' },
-      { key: 'color', label: 'Wave color', type: 'color', default: '#6d5efc' },
+      { key: 'color', label: 'Wave color', type: 'color', default: '#a24bb0' },
       { key: 'bg', label: 'Background', type: 'color', default: '#ffffff', showIf: (v) => !v.transparent },
       { key: 'transparent', label: 'Transparent background', type: 'checkbox', default: false },
       { key: 'channel', label: 'Channel', type: 'select', default: 'mix', options: [{ value: 'mix', label: 'All channels' }, { value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }] },

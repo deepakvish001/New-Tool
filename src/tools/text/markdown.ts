@@ -9,17 +9,18 @@ import { parseCsv } from '../data/_csv';
 injectCss(
   'md-tools',
   `
-.mdp-prev{border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;max-height:640px;overflow:auto;background:var(--surface)}
+.mdp-prev{border:1.5px solid transparent;border-radius:var(--radius);padding:14px 18px;max-height:640px;overflow:auto;background:var(--card)}
 .mtg{overflow:auto;border:1px solid var(--border);border-radius:var(--radius)}
 .mtg table{border-collapse:collapse;min-width:100%}
 .mtg td,.mtg th{border:1px solid var(--border);padding:0;min-width:110px}
 .mtg th{background:var(--surface-2)}
-.mtg input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:.88rem;padding:7px 9px;outline:none}
+.mtg input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:.92rem;padding:7px 9px;outline:none}
 .mtg input:focus{background:var(--accent-soft)}
 .mtg th input{font-weight:650}
 .mtg .al{display:flex;gap:2px;padding:3px;justify-content:center;background:var(--surface-2)}
-.mtg .al button{border:0;background:transparent;color:var(--text-3);font-size:.72rem;padding:2px 6px;border-radius:5px;cursor:pointer;font-weight:700}
-.mtg .al button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.mtg .al button{border:0;background:transparent;color:var(--text-3);font-size:.86rem;padding:2px 6px;border-radius:5px;cursor:pointer;font-weight:700}
+@media (max-width:700px){.mtg .al button{min-width:36px;min-height:40px}.mtg input{min-height:42px}}
+.mtg .al button[aria-pressed=true]{background:var(--accent-soft);color:var(--ink)}
 `,
 );
 
@@ -95,14 +96,16 @@ function headingsOf(md: string) {
       return;
     }
     if (fence) return;
-    const m = l.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    const m = l.match(/^\s{0,3}(#{1,6})\s+(.+?)(?:\s+#+)?\s*$/);
     if (m) out.push({ level: m[1].length, text: m[2], line: i });
     else if (i > 0 && /^\s{0,3}(=+|-+)\s*$/.test(l) && lines[i - 1].trim() && !/^\s*([-*+]|\d+\.)\s/.test(lines[i - 1]) && !/^\s{0,3}#/.test(lines[i - 1]) && !/^\s*$/.test(lines[i - 1]) && !/^\s*-+\s*$/.test(lines[i - 1]))
       out.push({ level: l.trim()[0] === '=' ? 1 : 2, text: lines[i - 1].trim(), line: i - 1 });
   });
   return out;
 }
-const plainHeading = (t: string) => t.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`~]/g, '').trim();
+// An underscore inside a word, as in snake_case, is not emphasis and stays.
+const plainHeading = (t: string) =>
+  t.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/(?<![\p{L}\p{N}_])(_+)(?=\S)(.+?)\1(?![\p{L}\p{N}_])/gu, '$2').replace(/[*`~]/g, '').trim();
 function toc(md: string, o: Record<string, any>) {
   const hs = headingsOf(md).filter((x) => x.level >= Number(o.min) && x.level <= Number(o.max));
   if (!hs.length) return '';
@@ -127,7 +130,7 @@ function toc(md: string, o: Record<string, any>) {
 
 // --- formatter ---------------------------------------------------------------------------------
 function formatMd(md: string, o: Record<string, any>): string {
-  const src = md.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n');
+  const src = md.replace(/\r\n?/g, '\n').split('\n');
   const out: string[] = [];
   let fence: string | null = null;
   let olCounter: number[] = [];
@@ -154,8 +157,10 @@ function formatMd(md: string, o: Record<string, any>): string {
     if (out.length && out[out.length - 1] !== '') out.push('');
   };
   for (let i = 0; i < src.length; i++) {
-    let l = src[i];
-    const f = l.match(/^\s{0,3}(```+|~~~+)/);
+    // Tabs become spaces, but code keeps its own.
+    const spaced = src[i].replace(/\t/g, '    ');
+    let l = fence ? src[i] : spaced;
+    const f = spaced.match(/^\s{0,3}(```+|~~~+)/);
     if (fence) {
       out.push(l);
       if (f && l.trim().startsWith(fence)) fence = null;
@@ -183,7 +188,7 @@ function formatMd(md: string, o: Record<string, any>): string {
       i++;
       continue;
     }
-    const hm = l.match(/^\s{0,3}(#{1,6})\s*(.*?)\s*#*\s*$/);
+    const hm = l.match(/^\s{0,3}(#{1,6})\s*(.*?)(?:\s+#+)?\s*$/);
     if (hm && (hm[2] || /^#{1,6}\s*$/.test(l.trim()))) {
       pushBlank();
       out.push(`${hm[1]} ${hm[2]}`.trimEnd());

@@ -171,7 +171,7 @@ export function gauge(value: number, from: number, bands: Band[], text: string):
     ),
     h(
       'div',
-      { style: 'display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.78rem;color:var(--text-2)' },
+      { style: 'display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.86rem;color:var(--text-2)' },
       bands.map((b) =>
         h(
           'span',
@@ -189,7 +189,7 @@ export function bars(items: { label: string; value: number; text: string; tone?:
   const top = max ?? Math.max(...items.map((i) => i.value), 1e-9);
   return h(
     'div',
-    { style: 'display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;font-size:.84rem' },
+    { style: 'display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;font-size:.9rem' },
     items.flatMap((i) => [
       h('span', { style: 'color:var(--text-2)' }, i.label),
       h(

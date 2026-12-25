@@ -12,7 +12,7 @@ injectCss(
   'handwriting',
   `.hw-pages{display:flex;flex-direction:column;gap:16px;align-items:center}
 .hw-pages canvas{width:100%;max-width:760px;height:auto;box-shadow:0 4px 24px rgba(0,0,0,.18);border-radius:4px;background:#fff}
-.hw-cap{font-size:.78rem;color:var(--text-3);margin-top:-8px}`,
+.hw-cap{font-size:.86rem;color:var(--text-3);margin-top:-8px}`,
 );
 
 let fontsReady: Promise<void> | null = null;
@@ -65,7 +65,7 @@ function renderPages(text: string, o: Opts, seed: number): HTMLCanvasElement[] {
   const size = o.size * (o.font === 'kalam' ? 0.82 : 1);
   const lineH = Math.round(o.size * o.spacing);
   const top = 150;
-  const left = o.paper === 'ruled' ? 170 + o.margin : 90 + o.margin;
+  const left = o.paper === 'ruled' || o.paper === 'yellow' ? 170 + o.margin : 90 + o.margin;
   const right = PAPER.w - 90;
   const width = right - left;
   const linesPerPage = Math.floor((PAPER.h - top - 90) / lineH);

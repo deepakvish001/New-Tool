@@ -1,0 +1,22 @@
+---
+// The same page twice; one line on the left has grown into a block on the right.
+---
+<svg viewBox="0 0 320 180" class="a-diff-checker">
+  <path d="M23 12h104a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-104a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path d="M32 28h70a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-70a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4zM32 52h86a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-86a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4zM32 112h52a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-52a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4zM32 136h78a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-78a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="var(--mid)" />
+  <path d="M193 12h104a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-104a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path d="M202 28h70a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-70a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4zM202 136h52a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-52a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="var(--mid)" />
+  <path class="link" d="M136 74C160 74 160 52 184 52V126C160 126 160 104 136 104z" fill="var(--mid)" />
+  <path d="M20 74h110a6 6 0 0 1 6 6v18a6 6 0 0 1 -6 6h-110a6 6 0 0 1 -6 -6v-18a6 6 0 0 1 6 -6z" fill="var(--deep)" /><path d="M60 85h30a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-30a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z" fill="var(--paper)" />
+  <g class="new"><path d="M193 52h104a9 9 0 0 1 9 9v56a9 9 0 0 1 -9 9h-104a9 9 0 0 1 -9 -9v-56a9 9 0 0 1 9 -9z" fill="var(--cat)" /><path d="M241 70h8v15h15v8h-15v15h-8V93h-15v-8h15z" fill="var(--paper)" /></g>
+</svg>
+<style is:global>
+  @keyframes a-diff { from { transform: scaleY(0.4); } }
+  @keyframes a-diff-link { from { transform: scaleX(0); } }
+  .a-diff-checker .link { transform-origin: 136px 0; }
+  .a-diff-checker .new { transform-origin: 0 89px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-diff-checker .link { animation: a-diff-link 0.3s 0.1s ease-in backwards; }
+    .art.playing .a-diff-checker .new { animation: a-diff 0.4s 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+  }
+</style>

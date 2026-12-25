@@ -5,10 +5,12 @@
 
 export type ColType = 'integer' | 'number' | 'boolean' | 'date' | 'text' | 'empty';
 
-const NUM_RE = /^[+-]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?([eE][+-]?\d+)?$/;
-/** Parse a number from a cell ("1,234.5" ok). NaN when not numeric. */
+const NUM_RE = /^[+-]?(\d{1,3}(,\d{3})+|\d{1,2}(,\d{2})+,\d{3}|\d+)?(\.\d+)?([eE][+-]?\d+)?$/;
+const MONEY_RE = /^([+-]?)(₹|rs\.?|inr|[$€£¥])\s*(?=[\d.+-])/i;
+/** Parse a number from a cell ("1,234.5", "1,50,000" and "₹2,000" ok). NaN when not numeric. */
 export function toNumber(v: string): number {
-  const s = v.trim();
+  let s = v.trim();
+  if (!NUM_RE.test(s)) s = s.replace(MONEY_RE, '$1');
   if (!s || s === '.' || s === '+' || s === '-' || !NUM_RE.test(s)) return NaN;
   return Number(s.replace(/,/g, ''));
 }
@@ -26,11 +28,15 @@ export function inferType(values: string[]): ColType {
     nums = 0,
     bools = 0,
     dates = 0;
+  const money = new Set<string>();
   for (const raw of values) {
     if (raw === undefined || isMissing(raw)) continue;
     n++;
     const v = raw.trim();
+    if (/^[+-]?0\d+$|^\+\d{8,}$/.test(v)) return 'text'; // a code such as 001001 or a phone number, not an amount
     const x = toNumber(v);
+    const sign = MONEY_RE.exec(v)?.[2].toLowerCase();
+    if (sign) money.add(/^[ri]/.test(sign) ? '₹' : sign);
     if (Number.isFinite(x)) {
       nums++;
       if (Number.isInteger(x) && !/[.eE]/.test(v)) ints++;
@@ -38,6 +44,7 @@ export function inferType(values: string[]): ColType {
     else if (DATE_RE.test(v)) dates++;
   }
   if (!n) return 'empty';
+  if (money.size > 1) return 'text'; // amounts in different currencies cannot be added up
   if (nums === n) return ints === n ? 'integer' : 'number';
   if (bools === n) return 'boolean';
   if (dates === n) return 'date';

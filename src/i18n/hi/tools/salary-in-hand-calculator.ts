@@ -25,6 +25,7 @@ export default {
     'Provident fund': 'प्रोविडेंट फ़ंड (PF)',
     '#% of basic (employee + employer)': 'बेसिक का #% (आपका + कंपनी का)',
     'Capped at ₹# a month each': 'हर एक का ज़्यादा से ज़्यादा ₹# महीना',
+    '#% of the ₹# wage ceiling is ₹#. Before # September # the cap was ₹#.': 'सैलरी की सीमा का #%: ₹# पर ₹#। # सितंबर # से पहले यह सीमा ₹# थी।',
     'No PF': 'PF नहीं है',
     'CTC includes gratuity (#% of basic)': 'CTC में ग्रेच्युटी शामिल है (बेसिक का #%)',
     'Professional tax (₹ per year)': 'प्रोफ़ेशनल टैक्स (₹ सालाना)',
@@ -34,7 +35,7 @@ export default {
     New: 'नई',
     Old: 'पुरानी',
     'Rent paid (₹ per month)': 'दिया हुआ किराया (₹ हर महीने)',
-    'Metro city (#% HRA rule)': 'मेट्रो शहर (HRA का #% वाला नियम)',
+    'Living in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (#% HRA rule)': 'दिल्ली, मुंबई, कोलकाता, चेन्नई, बेंगलुरु, हैदराबाद, पुणे या अहमदाबाद में रहते हैं (HRA का #% वाला नियम)',
     'Other #C investments (₹ per year)': '#C के दूसरे निवेश (₹ सालाना)',
     'Your PF is added automatically.': 'आपका PF अपने आप जुड़ जाता है।',
     '#D health insurance (₹ per year)': '#D हेल्थ इंश्योरेंस (₹ सालाना)',
@@ -50,8 +51,8 @@ export default {
     'Income tax': 'इनकम टैक्स',
     'PF (yours + employer)': 'PF (आपका + कंपनी का)',
     'Gratuity, PT & other': 'ग्रेच्युटी, PT और दूसरी',
-    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. Salary structures differ between employers. Tax uses FY #-# slabs with the standard deduction; bonuses, perquisites and reimbursements are not modelled.':
-      'ये आँकड़े सिर्फ़ प्लानिंग के लिए अनुमान हैं, वित्तीय या टैक्स सलाह नहीं। असल नतीजा आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करता है। हर कंपनी में सैलरी का ढाँचा अलग होता है। टैक्स FY #-# के स्लैब और स्टैंडर्ड डिडक्शन से निकाला गया है; बोनस, पर्क्स और रीइंबर्समेंट इसमें शामिल नहीं हैं।',
+    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. Salary structures differ between employers. Tax uses the slabs and standard deduction of FY #-#, which are the same as for FY #-#; bonuses, perquisites and reimbursements are not modelled.':
+      'ये आँकड़े सिर्फ़ प्लानिंग के लिए अनुमान हैं, वित्तीय या टैक्स सलाह नहीं। असल नतीजा आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करता है। हर कंपनी में सैलरी का ढाँचा अलग होता है। टैक्स FY #-# के स्लैब और स्टैंडर्ड डिडक्शन से निकाला गया है, जो FY #-# जैसे ही हैं; बोनस, पर्क्स और रीइंबर्समेंट इसमें शामिल नहीं हैं।',
     'Salary breakup': 'सैलरी ब्रेकअप',
     Component: 'हिस्सा',
     'Per year': 'साल का',

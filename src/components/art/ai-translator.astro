@@ -1,0 +1,19 @@
+---
+// One strip of paper: fold it and the same words are in another language.
+---
+<svg viewBox="0 0 320 180" class="a-ai-translator">
+  <path d="M302 72H176L18 102h126z" fill="var(--deep)" />
+  <path d="M27 12h266a9 9 0 0 1 9 9v46a9 9 0 0 1 -9 9h-266a9 9 0 0 1 -9 -9v-46a9 9 0 0 1 9 -9z" fill="var(--cat)" />
+  <g class="back"><path d="M18 98h284l-20 36 20 36H18z" fill="var(--paper)" /></g>
+  <g font-family="var(--display)" font-weight="700">
+    <text x="33" y="62" font-size="54" fill="var(--paper)">Thank you</text>
+    <text class="word" x="34" y="157" font-size="72" fill="var(--deep)">धन्यवाद</text>
+  </g>
+</svg>
+<style is:global>
+  @keyframes a-ai-fold { from { transform: scaleX(0); } }
+  @keyframes a-ai-said { from { opacity: 0; } }
+  .a-ai-translator .back { transform-box: fill-box; transform-origin: left; }
+  .art.playing .a-ai-translator .back { animation: a-ai-fold 0.6s 0.1s cubic-bezier(0.3, 0.9, 0.3, 1) backwards; }
+  .art.playing .a-ai-translator .word { animation: a-ai-said 0.3s 0.6s backwards; }
+</style>

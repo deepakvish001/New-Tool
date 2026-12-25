@@ -1,0 +1,20 @@
+---
+// Two colours at the ends, cut strips stepping from one to the other. Three real colours: this tool is about them.
+const n = 13;
+const strips = Array.from({ length: n }, (_, i) => {
+  const t = i / (n - 1);
+  const mix = t < 0.5 ? `color-mix(in oklab,#e8357a ${Math.round(t * 200)}%,#ffb52e)` : `color-mix(in oklab,#4b3fd4 ${Math.round(t * 200 - 100)}%,#e8357a)`;
+  return { x: 17 + i * 22, y: Math.round(34 - 20 * Math.sin(t * 6.28)), mix };
+});
+---
+<svg viewBox="0 0 320 180" class="a-gradient-generator">
+  {strips.map((s) => <path d={`M${s.x} ${s.y}h22.5v112h-22.5z`} fill={s.mix} />)}
+  <g class="stop" style="--from:121px"><circle cx="39" cy="86" r="27" fill="var(--paper)" /><circle cx="39" cy="86" r="17" fill="#ffb52e" /></g>
+  <g class="stop" style="--from:-121px"><circle cx="281" cy="94" r="27" fill="var(--paper)" /><circle cx="281" cy="94" r="17" fill="#4b3fd4" /></g>
+</svg>
+<style is:global>
+  @keyframes a-gradient { from { transform: translateX(var(--from)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-gradient-generator .stop { animation: a-gradient 0.9s 0.1s cubic-bezier(0.3, 0.9, 0.3, 1) backwards; }
+  }
+</style>

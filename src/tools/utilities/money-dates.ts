@@ -13,7 +13,7 @@ const ymdText = (o: { y: number; m: number; d: number }) => [o.y && plural(o.y, 
 function clockBoxes() {
   const cells = ['days', 'hours', 'minutes', 'seconds'].map((l) => {
     const n = h('div', { style: 'font-size:clamp(1.7rem,6vw,3rem);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1' }, '0');
-    return { n, el: h('div', { style: 'flex:1 1 90px;text-align:center;padding:16px 8px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border)' }, n, h('div', { style: 'color:var(--text-3);font-size:.8rem' }, l)) };
+    return { n, el: h('div', { style: 'flex:1 1 90px;text-align:center;padding:16px 8px;border-radius:var(--radius);background:var(--surface-2);border:1.5px solid transparent' }, n, h('div', { style: 'color:var(--text-3);font-size:.9rem' }, l)) };
   });
   return {
     el: h('div', { class: 'tk-row', style: 'gap:10px', role: 'timer' }, cells.map((c) => c.el)),
@@ -491,7 +491,7 @@ const moon = calcTool({
     const count = new Date(y, mo + 1, 0).getDate();
     const cal = h(
       'div',
-      { style: 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.75rem' },
+      { style: 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.86rem' },
       WEEKDAYS.map((w) => h('div', { style: 'color:var(--text-3)' }, w.slice(0, 2))),
       Array.from({ length: new Date(y, mo, 1).getDay() }, () => h('div')),
       Array.from({ length: count }, (_, i) => {

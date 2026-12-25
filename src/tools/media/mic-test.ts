@@ -22,7 +22,7 @@ const mount: ToolMount = (root, ctx) => {
   const verdictHint = h('div', { class: 'mx-sub' }, 'Click "Test my microphone" and allow access when asked.');
   const settingsBox = h('div', null, h('div', { class: 'tk-hint' }, 'Shown after the test starts.'));
   const devicesBox = h('div');
-  const scope = h('canvas', { style: 'width:100%;height:120px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
+  const scope = h('canvas', { style: 'width:100%;height:120px;display:block;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent' });
   let analyser: AnalyserNode | null = null;
   let src: MediaStreamAudioSourceNode | null = null;
   let raf = 0;
@@ -46,7 +46,7 @@ const mount: ToolMount = (root, ctx) => {
     g.moveTo(0, H / 2);
     g.lineTo(W, H / 2);
     g.stroke();
-    g.strokeStyle = themeColor('--accent', '#6d5efc');
+    g.strokeStyle = themeColor('--cat', '#6d5efc');
     g.lineWidth = 2 * dpr;
     g.beginPath();
     for (let i = 0; i < buf.length; i++) {

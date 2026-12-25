@@ -100,7 +100,7 @@ function features(): [string, boolean, string][] {
 
 const mount: ToolMount = (root, ctx) => {
   ensureStyles();
-  injectStyle('dv-feat', `.dv-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.dv-feat div{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px}.dv-feat .y{color:var(--success);font-weight:700}.dv-feat .n{color:var(--text-3);font-weight:700}`);
+  injectStyle('dv-feat', `.dv-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.dv-feat div{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px}.dv-feat .y{color:var(--success);font-weight:700}.dv-feat .n{color:var(--text-3);font-weight:700}`);
   const sections = h('div', { class: 'tk-col' });
   const featBox = h('div');
   const featSearch = input({ placeholder: 'Filter features', attrs: { type: 'search', 'aria-label': 'Filter features' } });

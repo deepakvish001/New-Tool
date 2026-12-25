@@ -1,0 +1,61 @@
+---
+// EMI of a loan with three sliders, in Hindi. Reducing balance, as in the full calculator.
+const emi = (p: number, rate: number, years: number) => { const i = rate / 1200; const f = (1 + i) ** (years * 12); return (p * i * f) / (f - 1); };
+const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+const first = emi(2_000_000, 8.5, 20);
+const paid = first * 240;
+---
+<div class="live lv-em" data-live-emi>
+  <h3>लोन की EMI</h3>
+  <div class="lv-em-top">
+    <p class="lv-em-out"><output class="live-out" data-emi>{rs(first)}</output> <span>हर महीने</span></p>
+    <svg class="lv-em-ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" /><circle cx="21" cy="21" r="15.9" pathLength="100" stroke-dasharray={`${((paid - 2_000_000) / paid) * 100} 100`} data-ring /></svg>
+  </div>
+  <div class="lv-em-in">
+    <label><span>लोन <b data-a>₹20 लाख</b></span><input type="range" min="1" max="100" value="20" aria-valuetext="₹20 लाख" data-amount /></label>
+    <label><span>ब्याज दर <b data-r>8.5%</b></span><input type="range" min="6" max="24" step="0.25" value="8.5" aria-valuetext="8.5%" data-rate /></label>
+    <label><span>समय <b data-y>20 साल</b></span><input type="range" min="1" max="30" value="20" aria-valuetext="20 साल" data-years /></label>
+  </div>
+  <p class="live-note">कुल ब्याज <b data-interest>{rs(paid - 2_000_000)}</b>, यानी पूरे भुगतान का <span data-share>{Math.round(((paid - 2_000_000) / paid) * 100)}</span>%</p>
+  <div class="live-foot"><a href="/hi/tools/emi-calculator/" data-more>हर महीने का शेड्यूल देखें</a></div>
+</div>
+<style is:global>
+  .lv-em-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lv-em-out { margin: 0; line-height: 1.2; }
+  .lv-em-out .live-out { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lv-em-ring { flex: none; width: 74px; height: 74px; transform: rotate(-90deg); }
+  .lv-em-ring circle { fill: none; stroke: var(--surface); stroke-width: 8.5; }
+  .lv-em-ring circle + circle { stroke: var(--cat); }
+  .lv-em-in { display: grid; gap: 2px; }
+  .lv-em-in span { display: flex; justify-content: space-between; align-items: baseline; }
+  .lv-em-in b { font: 600 1.2rem/1.3 var(--display); font-variant-numeric: tabular-nums; }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  whenNear('[data-live-emi]', (box) => {
+    const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
+    const [amount, rate, years] = ['amount', 'rate', 'years'].map((k) => $<HTMLInputElement>(`[data-${k}]`));
+    const group = (n: number) => '₹' + String(Math.round(n)).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,');
+    const run = () => {
+      const p = Number(amount.value) * 1e5;
+      const r = Number(rate.value);
+      const y = Number(years.value);
+      const i = r / 1200;
+      const f = (1 + i) ** (y * 12);
+      const e = (p * i * f) / (f - 1);
+      const interest = e * y * 12 - p;
+      const share = (interest / (interest + p)) * 100;
+      $('[data-emi]').textContent = group(e);
+      $('[data-interest]').textContent = group(interest);
+      $('[data-share]').textContent = String(Math.round(share));
+      $('[data-ring]').setAttribute('stroke-dasharray', `${share} 100`);
+      amount.ariaValueText = $('[data-a]').textContent = p === 1e7 ? '₹1 करोड़' : `₹${amount.value} लाख`;
+      rate.ariaValueText = $('[data-r]').textContent = `${r}%`;
+      years.ariaValueText = $('[data-y]').textContent = `${y} साल`;
+      $<HTMLAnchorElement>('[data-more]').href = '/hi/tools/emi-calculator/' + presetQuery({ amount: p, rate: r, tenure: y, unit: 'y' });
+    };
+    box.addEventListener('input', run);
+    run();
+  });
+</script>

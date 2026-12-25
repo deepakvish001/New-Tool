@@ -30,8 +30,8 @@ const mount: ToolMount = (root) => {
     id: 'typescale',
     css: `.ts-row{display:grid;grid-template-columns:70px 110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--border)}
 .ts-row:last-child{border-bottom:0}
-.ts-name{font-family:var(--mono);font-size:.78rem;color:var(--accent);font-weight:700}
-.ts-size{font-family:var(--mono);font-size:.76rem;color:var(--text-3)}
+.ts-name{font-family:var(--mono);font-size:.86rem;color:var(--ink);font-weight:700}
+.ts-size{font-family:var(--mono);font-size:.86rem;color:var(--text-3)}
 .ts-sample{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);line-height:1.15}`,
   });
   const opts = renderOptions(

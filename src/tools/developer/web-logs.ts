@@ -168,11 +168,11 @@ function mark(s: string, other: string | undefined): Child {
   if (p + e < Math.min(s.length, other.length) * 0.25) return s || ' ';
   return [s.slice(0, p), h('mark', null, s.slice(p, s.length - e)), s.slice(s.length - e)];
 }
-const DIFF_CSS = `.wb-diff{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}.wb-diff table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12.5px;line-height:1.55;font-variant-ligatures:none}
-.wb-diff td{padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top}.wb-diff td.n{width:1%;min-width:38px;text-align:right;color:var(--text-3);user-select:none;white-space:nowrap}
+const DIFF_CSS = `.wb-diff{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}.wb-diff table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.55;font-variant-ligatures:none}
+.wb-diff td{padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top}.wb-diff td.n{width:1%;min-width:38px;text-align:right;color:var(--text-3);-webkit-user-select:none;user-select:none;white-space:nowrap}
 .wb-diff .add{background:color-mix(in srgb,var(--success) 13%,transparent)}.wb-diff .del{background:color-mix(in srgb,var(--danger) 13%,transparent)}.wb-diff mark{color:inherit;border-radius:2px}
 .wb-diff .add mark{background:color-mix(in srgb,var(--success) 34%,transparent)}.wb-diff .del mark{background:color-mix(in srgb,var(--danger) 34%,transparent)}.wb-diff .hunk td{background:var(--surface-2);color:var(--text-3);padding:4px 8px}.wb-diff .nil{background:var(--surface-2)}
-.wb-diff.split table{table-layout:fixed;min-width:640px}.wb-diff.split td.n{width:46px}.wb-file summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}`;
+.wb-diff.split table{table-layout:fixed;min-width:640px}.wb-diff.split td.n{width:46px}.wb-file summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}`;
 type Pair = [Line | null, Line | null];
 const pairsOf = (lines: Line[]): Pair[] => {
   const out: Pair[] = [];

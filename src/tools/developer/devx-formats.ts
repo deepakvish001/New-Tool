@@ -560,7 +560,7 @@ const yamlToml = textTool({
   transform: async (s, o) => {
     if (!s.trim()) return '';
     if (o.mode === 'from') return toYaml(await fromToml(s), Number(o.indent) || 2);
-    const v = await fromYaml(s, false);
+    const v = await fromYaml(s, false, true);
     const fix = (x: any): any => {
       if (Array.isArray(x)) return x.filter((y) => o.nulls === 'empty' || y !== null).map((y) => (y === null ? '' : fix(y)));
       if (isObj(x) && !(x instanceof Date)) {

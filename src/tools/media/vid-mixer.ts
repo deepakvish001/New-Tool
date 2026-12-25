@@ -335,7 +335,7 @@ const mount: ToolMount = (root, ctx) => {
     SOUNDS.forEach((s, i) => {
       const on = vol[s.id] > 0;
       labels[s.id].textContent = on ? `${vol[s.id]}%` : 'Off';
-      cards[i].style.borderColor = on ? 'var(--accent)' : 'var(--border)';
+      cards[i].style.borderColor = on ? 'var(--cat)' : 'transparent';
     });
   }
   const setMix = (v: Record<string, number>) => {

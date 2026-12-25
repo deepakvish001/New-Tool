@@ -1,0 +1,28 @@
+---
+import CategoryPage from '../../components/CategoryPage.astro';
+import type { CategoryId } from '../../tools/types';
+import { HI } from '../../i18n/hi';
+import { HI_CATS, hiCategories, hiToolsIn } from '../../i18n/hi/categories';
+import { CATEGORY_TEXT } from '../../content/categories';
+import { crumbsLd, faqLd, pageTitle } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return hiCategories.map((id) => ({ params: { category: id }, props: { id } }));
+}
+const { id } = Astro.props as { id: CategoryId };
+const name = HI_CATS[id];
+const tools = hiToolsIn(id).sort((a, b) => Number(b.category === id) - Number(a.category === id) || Number(!!b.popular) - Number(!!a.popular));
+const text = CATEGORY_TEXT.hi[id];
+const { title, raw } = pageTitle(text?.title ?? `${name} के मुफ़्त ऑनलाइन टूल`, ['']);
+const description = text?.description ?? `${name} के ${tools.length} मुफ़्त टूल हिन्दी में: ${tools.slice(0, 4).map((t) => HI[t.slug].name).join(', ')} और दूसरे।`;
+const path = `/hi/${id}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} के टूल`, description, inLanguage: 'hi', url: new URL(path, Astro.site).toString(),
+    mainEntity: { '@type': 'ItemList', numberOfItems: tools.length, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: HI[t.slug].name, url: new URL(`/hi/tools/${t.slug}/`, Astro.site).toString() })) },
+  },
+  crumbsLd(Astro.site, [['होम', '/hi/'], [name, path]]),
+  ...(text?.faq.length ? [faqLd(text.faq)] : []),
+];
+---
+<CategoryPage lang="hi" id={id} tools={tools} title={title} rawTitle={raw} description={description} jsonLd={jsonLd} text={text} intro={description} />

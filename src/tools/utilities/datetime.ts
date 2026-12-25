@@ -291,7 +291,7 @@ const isoFormatter = calcTool({
       results: [{ label: `ISO 8601 in ${tz}`, value: rows[0][1], big: true }],
       element: dataTable(
         ['Format', 'Value', ''],
-        rows.map(([k, val]) => [k, h('code', { style: 'font-family:var(--mono);font-size:.85rem' }, val), copyButton(() => val)]),
+        rows.map(([k, val]) => [k, h('code', { style: 'font-family:var(--mono);font-size:.9rem' }, val), copyButton(() => val)]),
         { title: 'All formats', maxRows: 50 },
       ),
     };

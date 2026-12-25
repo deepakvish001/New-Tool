@@ -2,7 +2,8 @@
 import { h, notice, input, button, checkbox, select, toast, segmented, range } from '../../lib/ui';
 import { pdfEditor, type EditorApi } from './_editor';
 import { PL, type PDFDocument } from './_doc';
-import { collectGarbage, drawUpright, winAnsiSafe } from './_build';
+import { collectGarbage, drawUpright, plainText } from './_build';
+import { embedFont } from './_stamp';
 import { charSpan } from './_pdfjs';
 import { plural } from './_ui';
 
@@ -215,19 +216,19 @@ const studio = (() => {
     },
     postProcess: async (doc: PDFDocument, _ed: EditorApi) => {
       if (!state.wm && !state.numbers) return;
-      const font = await doc.embedFont(PL.StandardFonts.HelveticaBold);
+      const font = await embedFont(doc, 'Helvetica-Bold');
       const reg = await doc.embedFont(PL.StandardFonts.Helvetica);
       const pages = doc.getPages();
       pages.forEach((p, i) => {
         drawUpright(p, ({ width: W, height: H }) => {
           if (state.wm && state.wmText.trim()) {
-            const t = winAnsiSafe(state.wmText.trim());
+            const t = plainText(state.wmText.trim());
             const size = Math.min(140, (W * 0.6) / Math.max(1, font.widthOfTextAtSize(t, 1)));
             const tw = font.widthOfTextAtSize(t, size);
             const ang = Math.atan2(H, W);
             const cx = W / 2 - (tw / 2) * Math.cos(ang) + (size * 0.35) * Math.sin(ang);
             const cy = H / 2 - (tw / 2) * Math.sin(ang) - (size * 0.35) * Math.cos(ang);
-            p.drawText(t, { x: cx, y: cy, size, font, color: PL.rgb(0.5, 0.5, 0.5), opacity: state.wmOpacity, rotate: PL.degrees((ang * 180) / Math.PI) });
+            font.draw(p, t, { x: cx, y: cy, size, color: '#808080', opacity: state.wmOpacity, rotate: (ang * 180) / Math.PI });
           }
           if (state.numbers) {
             const t = state.numFmt.replace('{n}', String(i + 1)).replace('{total}', String(pages.length));

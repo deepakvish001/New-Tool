@@ -133,7 +133,7 @@ const inspector = fileTool({
           h(
             'div',
             { style: 'display:flex;align-items:flex-end;gap:3px;height:90px' },
-            bars.map((n, i) => h('div', { title: `0x${(i * 16).toString(16).padStart(2, '0')}–0x${(i * 16 + 15).toString(16).padStart(2, '0')}: ${n.toLocaleString('en-US')} bytes`, style: `flex:1;background:var(--accent);opacity:.8;border-radius:3px 3px 0 0;height:${Math.max(2, (n / maxBar) * 100)}%` })),
+            bars.map((n, i) => h('div', { title: `0x${(i * 16).toString(16).padStart(2, '0')}–0x${(i * 16 + 15).toString(16).padStart(2, '0')}: ${n.toLocaleString('en-US')} bytes`, style: `flex:1;background:var(--cat);opacity:.8;border-radius:3px 3px 0 0;height:${Math.max(2, (n / maxBar) * 100)}%` })),
           ),
           h('div', { class: 'tk-row between tk-hint', style: 'margin-top:4px' }, h('span', null, '0x00'), h('span', null, '0x7F'), h('span', null, '0xFF')),
         ),
@@ -162,7 +162,7 @@ const detector = fileTool({
       rows.push([f.name, d.name, d.mime, d.ext ? `.${d.ext}` : '—', m === null ? 'unknown' : m ? 'yes' : 'NO']);
       nodes.push([
         f.name,
-        h('span', null, d.name, d.by === 'signature' ? h('div', { class: 'tk-hint', style: 'font-family:var(--mono);font-size:.72rem' }, d.signature ?? '') : null),
+        h('span', null, d.name, d.by === 'signature' ? h('div', { class: 'tk-hint', style: 'font-family:var(--mono);font-size:.86rem' }, d.signature ?? '') : null),
         d.mime,
         d.ext ? `.${d.ext}` : '—',
         m === null ? badge('?', '') : m ? badge('matches', 'ok') : badge(`should be .${d.ext}`, 'bad'),

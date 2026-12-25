@@ -2,7 +2,7 @@ import { defineTools } from '../define';
 
 const docFaq = [
   { q: 'Is the PDF a real, editable document?', a: 'It is a real PDF with selectable text, created in your browser. To change it, edit the form and download again; your details are kept in this browser.' },
-  { q: 'Where are my business details stored?', a: 'Only in your browser’s local storage on this device, so the next document is quicker to fill in. Nothing is uploaded. Untick "Remember my details" to stop saving them.' },
+  { q: 'Where are my business details stored?', a: 'Only in your browser’s local storage on this device, so the next document is quicker to fill in. Nothing is uploaded. Untick "Remember my details" and the page stops saving and deletes the details and unfinished documents it had saved.' },
 ];
 
 export default defineTools('business', [

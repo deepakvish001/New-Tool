@@ -1,0 +1,53 @@
+---
+// One group of the Hindi home page: every tool of the group is linked, the first ones with a picture.
+// The layouts are those of components/CategorySection.astro.
+import Art from '../Art.astro';
+import LinkRows from '../LinkRows.astro';
+import Live from '../Live.astro';
+import PictureCard from '../PictureCard.astro';
+import SectionHead from '../SectionHead.astro';
+import { HI } from '../../i18n/hi';
+import { TOOL_MAP } from '../../tools/registry';
+import type { CategoryId } from '../../tools/types';
+
+export interface HindiGroup {
+  /** Colours come from this category. */
+  id: CategoryId;
+  icon: string;
+  title: string;
+  line: string;
+  layout: 'live' | 'flip' | 'lead' | 'band' | 'half' | 'shelf';
+  /** A working mini tool (src/components/live). */
+  live?: string;
+  /** Tools with a picture, and the line under it. */
+  art: [slug: string, line: string][];
+  links: string[];
+  /** Page with all tools of the kind. */
+  href?: string;
+  more?: string;
+}
+interface Props {
+  group: HindiGroup;
+  names: Record<string, string>;
+}
+const { group: g, names } = Astro.props;
+const at = (slug: string) => `/hi/tools/${slug}/`;
+const art = g.art.filter(([s]) => HI[s] && TOOL_MAP[s]);
+const links = g.links.filter((s) => HI[s]);
+---
+{g.layout === 'shelf' ? (
+  <section class="shelf-column" data-c={g.id}>
+    {g.live ? <Live name={g.live} lang="hi" /> : <a class="shelf-picture" href={at(art[0][0])}><Art slug={art[0][0]} /><span class="caption"><strong>{names[art[0][0]]}</strong><small>{art[0][1]}</small></span></a>}
+    <div class="shelf-head"><h2>{g.href ? <a href={g.href}>{g.title}</a> : g.title}</h2>{g.href && <a class="btn btn-soft" href={g.href}>{g.more}</a>}<p>{g.line}</p></div>
+    <LinkRows slugs={links} names={names} prefix="/hi/tools/" />
+  </section>
+) : (
+  <section class:list={['cat-section', `lay-${g.layout}`]} data-c={g.id}>
+    <SectionHead title={g.title} line={g.line} icon={g.icon} href={g.href} more={g.more} moreHidden={g.title} />
+    <div class="cat-body">
+      {g.live && <Live name={g.live} lang="hi" />}
+      {art.map(([slug, line], i) => <PictureCard slug={slug} href={at(slug)} name={names[slug]} line={line} size={g.layout === 'lead' && i === 0 ? 'xl' : g.layout === 'half' ? 'wide' : undefined} />)}
+      <LinkRows slugs={links} names={names} prefix="/hi/tools/" />
+    </div>
+  </section>
+)}

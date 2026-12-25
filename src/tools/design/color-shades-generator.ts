@@ -18,15 +18,15 @@ const mount: ToolMount = (root) => {
     id: 'shades',
     css: `.sh-scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
 .sh-sw{display:flex;flex-direction:column;gap:6px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:var(--text-2);min-width:0}
-.sh-sw i{display:flex;align-items:flex-end;justify-content:center;height:120px;border-radius:12px;font-style:normal;font-weight:700;font-size:.78rem;padding-bottom:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent);transition:transform .12s}
+.sh-sw i{display:flex;align-items:flex-end;justify-content:center;height:120px;border-radius:12px;font-style:normal;font-weight:700;font-size:.86rem;padding-bottom:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent);transition:transform .12s}
 .sh-sw:hover i{transform:translateY(-3px)}
-.sh-sw b{font-size:.78rem;text-align:center}
-.sh-sw span{font-family:var(--mono);font-size:.68rem;text-align:center;color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
+.sh-sw b{font-size:.86rem;text-align:center}
+.sh-sw span{font-family:var(--mono);font-size:.8rem;text-align:center;color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
 .sh-sw[data-base=true] i{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:760px){.sh-scale{grid-template-columns:repeat(4,minmax(0,1fr))}}`,
   });
-  const saved = persisted<string>('shades:color', '#6d5efc');
-  let base: RGBA = parseColor(saved.get()) ?? parseColor('#6d5efc')!;
+  const saved = persisted<string>('shades:color', '#0a7a5a');
+  let base: RGBA = parseColor(saved.get()) ?? parseColor('#0a7a5a')!;
   const field1 = colorField({ value: toHex(base), onInput: (c) => ((base = { ...c, a: 1 }), saved.set(toHex(base)), update()) });
   const opts = renderOptions(
     [
@@ -61,8 +61,8 @@ const mount: ToolMount = (root) => {
       scaleEl,
       list.map(({ step, color }) => {
         const hx = toHex(color);
-        const ink = readableOn(color);
         const cw = contrastRatio(color, WHITE);
+        const ink = cw >= 4.5 ? '#ffffff' : readableOn(color);
         const cb = contrastRatio(color, BLACK);
         return h(
           'button',
@@ -73,7 +73,7 @@ const mount: ToolMount = (root) => {
             title: `${hx} · ${cw.toFixed(2)}:1 on white · ${cb.toFixed(2)}:1 on black — click to copy`,
             onClick: async () => (await copyText(hx), toast(`Copied ${hx}`)),
           },
-          h('i', { style: { background: hx, color: ink } }, ink === '#ffffff' ? (cw >= 4.5 ? 'AA' : '') : cb >= 4.5 ? 'AA' : ''),
+          h('i', { style: { background: hx, color: ink } }, cw >= 4.5 ? 'AA' : ''),
           h('b', null, String(step)),
           h('span', null, hx),
         );
@@ -93,7 +93,7 @@ const mount: ToolMount = (root) => {
     stack(
       sideLayout(
         panel('Base color', field1.el, h('div', { style: 'margin-top:14px' }, opts.el)),
-        h('div', { class: 'tk-col' }, panel('Scale (click a swatch to copy)', scaleEl, h('div', { class: 'tk-hint', style: 'margin-top:10px' }, '“AA” marks shades where black or white text reaches a 4.5:1 contrast ratio.')), code.el),
+        h('div', { class: 'tk-col' }, panel('Scale (click a swatch to copy)', scaleEl, h('div', { class: 'tk-hint', style: 'margin-top:10px' }, '“AA” marks shades dark enough for white text on them, or as text on white (contrast of 4.5:1 or more).')), code.el),
       ),
     ),
   );

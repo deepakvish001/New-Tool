@@ -45,7 +45,7 @@ function compositionBar(parts: { sym: string; share: number }[]): HTMLElement {
       parts.map((p) =>
         h(
           'div',
-          { title: `${BY_SYMBOL.get(p.sym)!.name}: ${fmt(p.share, 3)}%`, style: `flex:${p.share} 1 0;min-width:3px;background:color-mix(in srgb, hsl(${hueOf(p.sym)} 70% 50%) 38%, var(--surface));color:var(--text);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:650;overflow:hidden;white-space:nowrap` },
+          { title: `${BY_SYMBOL.get(p.sym)!.name}: ${fmt(p.share, 3)}%`, style: `flex:${p.share} 1 0;min-width:3px;background:color-mix(in srgb, hsl(${hueOf(p.sym)} 70% 50%) 38%, var(--surface));color:var(--text);display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:650;overflow:hidden;white-space:nowrap` },
           p.share >= 6 ? `${p.sym} ${fmt(p.share, 1)}%` : '',
         ),
       ),
@@ -180,7 +180,7 @@ const balancer: ToolMount = (root) => {
   function run() {
     try {
       const b = balance(box.value);
-      const term = (p: Parsed, n: number) => h('span', { style: 'white-space:nowrap' }, n > 1 ? h('b', { style: 'color:var(--accent);margin-right:3px' }, String(n)) : null, p.pretty);
+      const term = (p: Parsed, n: number) => h('span', { style: 'white-space:nowrap' }, n > 1 ? h('b', { style: 'color:var(--ink);margin-right:3px' }, String(n)) : null, p.pretty);
       const side = (ps: Parsed[], off: number) => ps.flatMap((p, i): Child[] => [i ? h('span', { style: 'color:var(--text-3)' }, '+') : null, term(p, b.coef[off + i])]);
       const text = (ps: Parsed[], off: number) => ps.map((p, i) => (b.coef[off + i] > 1 ? `${b.coef[off + i]}` : '') + p.pretty).join(' + ');
       const plain = `${text(b.left, 0)} → ${text(b.right, b.left.length)}`;
@@ -196,7 +196,7 @@ const balancer: ToolMount = (root) => {
           'div',
           { style: 'background:linear-gradient(135deg,var(--accent-soft),var(--surface-2));border:1px solid var(--accent-soft-2);border-radius:var(--radius);padding:20px;font-size:1.45rem;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline' },
           side(b.left, 0),
-          h('span', { style: 'color:var(--accent)' }, '→'),
+          h('span', { style: 'color:var(--ink)' }, '→'),
           side(b.right, b.left.length),
         ),
         h('div', { class: 'tk-row' }, copyButton(() => plain, 'Copy equation')),
@@ -292,10 +292,10 @@ function phScale(pH: number): HTMLElement {
   const W = 600;
   const s = svg('svg', { viewBox: '0 0 640 84', role: 'img', 'aria-label': `pH scale, marker at ${fmt(pH, 2)}`, style: 'width:100%;height:auto;display:block' });
   for (let i = 0; i < 14; i++) s.append(svg('rect', { x: X + (i * W) / 14, y: 26, width: W / 14 + 0.5, height: 26, fill: `hsl(${i < 7 ? i * 17 : 119 + (i - 6) * 20} 72% 50%)` }));
-  for (let i = 0; i <= 14; i++) s.append(svg('text', { x: X + (i * W) / 14, y: 68, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:11px;font-family:var(--font)' }, String(i)));
+  for (let i = 0; i <= 14; i++) s.append(svg('text', { x: X + (i * W) / 14, y: 68, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:12.5px;font-family:var(--font)' }, String(i)));
   const x = X + (Math.min(14, Math.max(0, pH)) * W) / 14;
   s.append(svg('path', { d: `M${x} 26 l-8 -13 h16 z`, style: 'fill:var(--text)' }), svg('line', { x1: x, x2: x, y1: 26, y2: 52, style: 'stroke:var(--text);stroke-width:2.5' }));
-  s.append(svg('text', { x: X, y: 81, style: 'fill:var(--text-3);font-size:11px;font-family:var(--font)' }, 'acidic'), svg('text', { x: X + W, y: 81, 'text-anchor': 'end', style: 'fill:var(--text-3);font-size:11px;font-family:var(--font)' }, 'basic'));
+  s.append(svg('text', { x: X, y: 81, style: 'fill:var(--text-3);font-size:12.5px;font-family:var(--font)' }, 'acidic'), svg('text', { x: X + W, y: 81, 'text-anchor': 'end', style: 'fill:var(--text-3);font-size:12.5px;font-family:var(--font)' }, 'basic'));
   return h('div', null, s);
 }
 const m = (...ids: string[]) => (v: any) => ids.includes(v.mode);

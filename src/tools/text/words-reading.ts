@@ -1,6 +1,6 @@
 /** Reading aids: bold-start text and an adjustable, dyslexia-friendly reader. */
 import { tools } from '../../lib/factories';
-import { h, stack, panel, textarea, button, escapeHtml, copyButton, downloadButton, downloadBlob, setChildren, debounce, toast, readText, pickFiles, persisted } from '../../lib/ui';
+import { h, stack, panel, textarea, button, escapeHtml, copyButton, downloadButton, downloadBlob, setChildren, debounce, toast, readText, pickFiles, persisted, toggleFullscreen } from '../../lib/ui';
 import { renderOptions, type OptionValues } from '../../lib/options';
 import type { ToolMount } from '../types';
 import { STOP_WORDS } from './_text';
@@ -51,7 +51,7 @@ function boldParts(t: string, o: OptionValues): [string, string][] {
 }
 const bionic: ToolMount = (root, ctx) => {
   const st = saved('bionic-reading');
-  const view = h('div', { style: 'max-height:640px;overflow:auto;padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text)', tabindex: '0' });
+  const view = h('div', { style: 'max-height:640px;overflow:auto;padding:22px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--card);color:var(--text)', tabindex: '0' });
   const opts = renderOptions(
     [
       { key: 'fix', label: 'Bold part of each word', type: 'range', min: 20, max: 80, step: 5, default: 45, unit: '%' },
@@ -108,7 +108,7 @@ const THEMES: Record<string, [string, string]> = {
 const reader: ToolMount = (root, ctx) => {
   const st = saved('dyslexia-reader');
   const content = h('div');
-  const ruler = h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:0;right:0;pointer-events:none;display:none;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);z-index:2' });
+  const ruler = h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:0;right:0;pointer-events:none;display:none;border-top:2px solid var(--cat);border-bottom:2px solid var(--cat);z-index:2' });
   const shadeTop = h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:0;right:0;top:0;pointer-events:none;display:none;z-index:1' });
   const shadeBottom = h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:0;right:0;bottom:0;pointer-events:none;display:none;z-index:1' });
   const inner = h('div', { style: 'position:relative;min-height:100%' }, content, shadeTop, ruler, shadeBottom);
@@ -175,8 +175,8 @@ const reader: ToolMount = (root, ctx) => {
     const font = v.font === 'site' ? 'system-ui, sans-serif' : (FONTS[v.font] ?? FONTS.verdana);
     return `<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Easy reading copy</title>\n<style>body{background:${bg};color:${fg};font-family:${font};font-size:${v.size}px;line-height:${v.lh};letter-spacing:${v.ls}em;word-spacing:${v.ws}em;max-width:calc(${v.width} * ${(0.56 + Number(v.ls)).toFixed(2)}em);margin:40px auto;padding:0 20px}p{margin:0 0 ${v.ps}em;white-space:pre-line}</style>\n${[...content.children].map((p) => `<p>${escapeHtml(p.textContent ?? '')}</p>`).join('\n')}\n</html>`;
   };
-  const full = button('Full screen', { size: 'sm', icon: 'fullscreen', onClick: () => { view.style.maxHeight = 'none'; view.requestFullscreen?.().catch(() => { view.style.maxHeight = '680px'; toast('Full screen is not available here', 'error'); }); } });
-  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement !== view) view.style.maxHeight = '680px'; }, { signal: ctx.signal });
+  const full = button('Full screen', { size: 'sm', icon: 'fullscreen', onClick: () => toggleFullscreen(view) });
+  document.addEventListener('fullscreenchange', () => (view.style.maxHeight = document.fullscreenElement === view ? 'none' : '680px'), { signal: ctx.signal });
   root.append(
     stack(
       inp.el,

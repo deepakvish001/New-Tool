@@ -143,7 +143,8 @@ const splitBill = calcTool({
     for (const line of String(v.items).split('\n')) {
       const m = /^\s*([^:]+):(.*)$/.exec(line);
       if (!m) continue;
-      const amounts = (m[2].match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+      // "1,500" is one amount; any other comma separates two items
+      const amounts = (m[2].replace(/(^|[^\d,.])(\d),(\d{3})(?!,?\d)/g, '$1$2$3').match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
       const sum = amounts.reduce((a, b) => a + b, 0);
       if (/^shared$/i.test(m[1].trim())) shared += sum;
       else people.push({ name: m[1].trim(), sub: sum });
@@ -244,9 +245,8 @@ const VAT_PRESETS = [
   { value: '22', label: 'Italy VAT 22%' },
   { value: '25', label: 'Sweden / Denmark VAT 25%' },
   { value: '18', label: 'India GST 18%' },
-  { value: '12', label: 'India GST 12%' },
   { value: '5g', label: 'India GST 5%' },
-  { value: '28', label: 'India GST 28%' },
+  { value: '40', label: 'India GST 40%' },
   { value: '10', label: 'Australia GST 10%' },
   { value: '15', label: 'New Zealand GST 15%' },
   { value: '5c', label: 'Canada GST 5%' },
@@ -277,7 +277,7 @@ const vat = calcTool({
         { label: 'Net (before tax)', value: cur(net, c) },
         { label: `Tax at ${fmt(rate, 3)}%`, value: cur(tax, c) },
         { label: 'Gross (with tax)', value: cur(gross, c) },
-        ...(String(v.preset).match(/^(5g|12|18|28)$/) ? [{ label: 'CGST + SGST (each)', value: cur(tax / 2, c), hint: 'intra-state split in India' }] : []),
+        ...(String(v.preset).match(/^(5g|18|40)$/) ? [{ label: 'CGST + SGST (each)', value: cur(tax / 2, c), hint: 'intra-state split in India' }] : []),
       ],
       note:
         v.mode === 'add'
@@ -537,7 +537,7 @@ const currency = calcTool({
     { key: 'amount', label: 'Amount', type: 'number', default: 100, min: 0 },
     { key: 'from', label: 'From', type: 'select', options: CURRENCIES, default: 'USD' },
     { key: 'to', label: 'To', type: 'select', options: CURRENCIES, default: 'INR' },
-    { key: 'rate', label: 'Exchange rate (1 unit of "From" in "To")', type: 'number', default: 83.5, min: 0, hint: 'Look up today’s rate from your bank or a rate site and enter it here.' },
+    { key: 'rate', label: 'Exchange rate (1 unit of "From" in "To")', type: 'number', default: 83.5, min: 0, hint: 'The number shown first is only an example. Enter today’s rate from your bank or a rate site.' },
     { key: 'fee', label: 'Bank / card fee (% , optional)', type: 'number', default: 0, min: 0, step: 0.1 },
   ],
   compute: (v) => {
@@ -602,7 +602,7 @@ const meeting: ToolMount = (root, ctx) => {
   let start = 0;
   let elapsed = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
-  const big = h('div', { class: 'tk-big-result', style: 'color:var(--accent)' }, cur(0, meetingLatest.currency));
+  const big = h('div', { class: 'tk-big-result', style: 'color:var(--ink)' }, cur(0, meetingLatest.currency));
   const clock = h('div', { class: 'tk-hint', style: 'font-size:1rem;font-variant-numeric:tabular-nums' }, '00:00:00');
   const tick = () => {
     const secs = elapsed + (start ? (Date.now() - start) / 1000 : 0);

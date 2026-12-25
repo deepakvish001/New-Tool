@@ -4,8 +4,8 @@ import { ensureStyles } from '../design/_css';
 import { findHashtags, HASHTAG_RE } from './_text';
 
 const CHECKS: { name: string; max: number; kind: 'limit' | 'advice'; note: string }[] = [
-  { name: 'Instagram', max: 30, kind: 'limit', note: 'Hard limit of 30 per post; 3–5 relevant tags tend to work best.' },
-  { name: 'YouTube', max: 15, kind: 'limit', note: 'With more than 15, YouTube ignores all hashtags in the description.' },
+  { name: 'Instagram', max: 5, kind: 'limit', note: 'Up to 5 per post or reel since December 2025.' },
+  { name: 'YouTube', max: 60, kind: 'limit', note: 'With more than 60, YouTube ignores all hashtags on the video.' },
   { name: 'Pinterest', max: 20, kind: 'limit', note: 'Up to 20 per pin.' },
   { name: 'TikTok', max: 8, kind: 'advice', note: 'No fixed limit beyond the caption length; 3–8 is typical.' },
   { name: 'LinkedIn', max: 5, kind: 'advice', note: 'Around 3–5 hashtags is recommended.' },
@@ -20,12 +20,12 @@ const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'tagcount',
     css: `.hc-tags{display:flex;flex-wrap:wrap;gap:6px}
-.hc-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);font-size:.85rem;font-weight:600}
+.hc-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1.5px solid transparent;font-size:.9rem;font-weight:600}
 .hc-tag.dup{background:var(--warning-soft);border-color:color-mix(in srgb,var(--warning) 40%,transparent)}
 .hc-tag small{font-weight:700;color:var(--text-3)}
 .hc-checks{display:flex;flex-direction:column;gap:6px}
-.hc-check{display:grid;grid-template-columns:110px 80px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:.84rem}
-.hc-check span{color:var(--text-3);font-size:.78rem}
+.hc-check{display:grid;grid-template-columns:110px 80px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:.9rem}
+.hc-check span{color:var(--text-3);font-size:.86rem}
 @media (max-width:600px){.hc-check{grid-template-columns:1fr 80px}.hc-check span{grid-column:1/-1}}`,
   });
   const ta = textarea({ rows: 7, value: SAMPLE, placeholder: 'Paste a caption or a list of hashtags' });

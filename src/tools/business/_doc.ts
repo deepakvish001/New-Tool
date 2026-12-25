@@ -29,6 +29,7 @@ import {
 import { CURRENCIES, injectStyle, todayISO, parseISODate } from '../utilities/_kit';
 import { rowsEditor, type Row, type RowCol } from '../utilities/_rows';
 import { amountInWords, CURRENCY_WORDS } from '../utilities/_words';
+import { needsShaping, pictureText } from '../pdf/_textpic';
 // Unicode-capable fonts (Latin Extended, Greek, Cyrillic), only fetched when text needs them.
 import liberationRegularUrl from 'pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf?url';
 import liberationBoldUrl from 'pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf?url';
@@ -122,7 +123,7 @@ injectStyle(
 .ub-paper{width:794px;min-height:1050px;background:#fff;color:#1f2330;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:48px 52px;font:13px/1.45 Helvetica,Arial,sans-serif;box-sizing:border-box;position:relative}
 .ub-paper h1{font-size:28px;margin:0;letter-spacing:.02em;font-weight:700}
 .ub-paper .muted{color:#6b7080}
-.ub-paper .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a8fa0;font-weight:700;margin-bottom:4px}
+.ub-paper .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7080;font-weight:700;margin-bottom:4px}
 .ub-paper table{width:100%;border-collapse:collapse;margin-top:22px}
 .ub-paper th{color:#fff;text-align:left;font-size:11px;padding:8px 8px;font-weight:700}
 .ub-paper td{padding:7px 8px;border-bottom:1px solid #eceef3;vertical-align:top}
@@ -211,6 +212,7 @@ export function computeTotals(d: Pick<Draft, 'items' | 'taxMode' | 'taxRate' | '
 // ---------------------------------------------------------------------------
 const CP1252_EXTRA = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
 const needsUnicode = (s: string) => [...s].some((ch) => {
+  if (needsShaping(ch)) return false; // Hindi and similar scripts go into the PDF as pictures
   const c = ch.codePointAt(0)!;
   return !((c >= 0x20 && c <= 0x7e) || (c >= 0xa0 && c <= 0xff) || c === 10 || c === 13 || c === 9 || CP1252_EXTRA.includes(ch));
 });
@@ -310,12 +312,11 @@ export async function buildPdf(v: Variant, co: Company, d: Draft): Promise<{ blo
       doc.addFileToVFS('LiberationSans-Bold.ttf', bold);
       doc.addFont('LiberationSans-Bold.ttf', 'LiberationSans', 'bold');
       font = 'LiberationSans';
-      if (/[֐-ࣿऀ-෿฀-࿿ᄀ-ᇿ　-鿿가-힯\u{1f300}-\u{1faff}]/u.test(allText))
-        warn = 'Some characters (such as Indic, Arabic, Chinese scripts or emoji) cannot be shown by the PDF font and may appear blank. Use Latin letters for those fields.';
     } catch {
       warn = 'Some special characters may not appear correctly in the PDF.';
     }
   }
+  if (font !== 'helvetica' || needsShaping(allText)) await pictureText(doc, allText);
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const M = 42;
@@ -356,7 +357,7 @@ export async function buildPdf(v: Variant, co: Company, d: Draft): Promise<{ blo
     set(9.5, 'normal', muted);
     const vw = doc.getTextWidth(val);
     set(9.5, 'bold');
-    doc.text(val, W - M, y, { align: 'right' });
+    doc.text(val, W - M - doc.getTextWidth(val), y);
     set(9.5, 'normal', muted);
     doc.text(k, W - M - Math.max(vw, 80) - 10, y, { align: 'right' });
     y += 14;
@@ -489,7 +490,8 @@ export async function buildPdf(v: Variant, co: Company, d: Draft): Promise<{ blo
     doc.setLineWidth(0.8);
     doc.line(W - M - 200, y + 20, W - M, y + 20);
     set(9, 'normal', muted);
-    doc.text(d.signature.trim() || v.signatureLabel || 'Authorized signature', W - M - 100, y + 34, { align: 'center' });
+    const name = d.signature.trim() || v.signatureLabel || 'Authorized signature';
+    doc.text(name, W - M - 100 - doc.getTextWidth(name) / 2, y + 34);
     if (d.signature.trim() && v.signatureLabel) doc.text(v.signatureLabel, W - M - 100, y + 46, { align: 'center' });
   }
   if (v.footnote) {
@@ -572,7 +574,7 @@ function preview(v: Variant, co: Company, d: Draft): HTMLElement {
         'tbody',
         null,
         spec.body.length
-          ? spec.body.map((r) => h('tr', null, r.map((c, i) => h('td', { class: spec.right.includes(i) ? 'r' : undefined, style: i === 0 && spec.head[0] === '#' ? 'color:#8a8fa0;width:24px' : undefined }, c))))
+          ? spec.body.map((r) => h('tr', null, r.map((c, i) => h('td', { class: spec.right.includes(i) ? 'r' : undefined, style: i === 0 && spec.head[0] === '#' ? 'color:#6b7080;width:24px' : undefined }, c))))
           : h('tr', null, h('td', { colspan: spec.head.length, class: 'muted' }, 'No items yet')),
       ),
     ),
@@ -621,9 +623,9 @@ function sampleItems(mode: ItemMode, today: string): Row[] {
   }
 }
 
-export function documentTool(v: Variant): ToolMount {
+export function documentTool(v: Variant, keep?: { co: Company; d: Draft; picked: string }): ToolMount {
   return (root) => {
-    const coStore = persisted<Company>('doc-company', {
+    const blank: Company = {
       name: '',
       address: '',
       email: '',
@@ -636,13 +638,31 @@ export function documentTool(v: Variant): ToolMount {
       payment: '',
       page: 'a4',
       remember: true,
-    });
-    const co: Company = { ...coStore.get() };
+    };
+    const company = persisted<Company>('doc-company', blank);
+    // The employee on an expense report is a person, not the business that sends the invoices.
+    const person = v.items === 'expense';
+    const { logo, color, currency, page } = company.get();
+    const coStore = person ? persisted<Company>('doc-employee', { ...blank, logo, color, currency, page }) : company;
+    // Only a currency the user chose is shared; a tool's own default (INR on bills) is not.
+    let picked = keep?.picked ?? coStore.get().currency;
+    /** Delete the saved details and every saved document made with them. Colour, paper and currency stay. */
+    const forget = () => {
+      const { color, page } = coStore.get();
+      coStore.set({ ...blank, color, currency: picked, page, remember: false });
+      try {
+        for (const k of Object.keys(localStorage)) if (k.startsWith('tn:tool:doc-draft-') && k.endsWith('-expense-report') === person) localStorage.removeItem(k);
+      } catch {
+        /* storage is blocked, so nothing was saved */
+      }
+    };
+    if (!coStore.get().remember) forget();
+    const co: Company = keep?.co ?? { ...coStore.get() };
     if (!co.currency) co.currency = v.defaultCurrency ?? 'USD';
     if (!co.name && !co.address) {
-      co.name = 'Your Company Ltd';
-      co.address = '123 Market Street\nSpringfield, 10001';
-      co.email = 'billing@yourcompany.com';
+      co.name = person ? 'Your Name' : 'Your Company Ltd';
+      co.address = person ? '' : '123 Market Street\nSpringfield, 10001';
+      co.email = person ? '' : 'billing@yourcompany.com';
     }
     const draftStore = persisted<Draft | null>(`doc-draft-${v.slug}`, null);
     const numStore = persisted<number>(`doc-num-${v.slug}`, 1);
@@ -669,17 +689,19 @@ export function documentTool(v: Variant): ToolMount {
       signature: '',
       defaultRate: 85,
     });
-    let d: Draft = { ...fresh(numStore.get()), ...(draftStore.get() ?? {}) };
+    let d: Draft = keep?.d ?? { ...fresh(numStore.get()), ...(draftStore.get() ?? {}) };
     d.to = { ...emptyParty(), ...d.to };
     d.ship = { ...emptyParty(), ...d.ship };
 
     const previewBox = h('div', { class: 'ub-paperscale' });
     const paperWrap = h('div', { class: 'ub-paperwrap' }, previewBox);
     const msg = h('div');
-    const saveLater = debounce(() => {
+    const save = () => {
+      if (!co.remember) return;
       draftStore.set(d);
-      if (co.remember) coStore.set(co);
-    }, 400);
+      coStore.set({ ...co, currency: picked });
+    };
+    const saveLater = debounce(save, 400);
     function refresh() {
       setChildren(previewBox, preview(v, co, d));
       fit();
@@ -722,7 +744,7 @@ export function documentTool(v: Variant): ToolMount {
     const curSel = select(CURRENCIES, {
       value: co.currency,
       onChange: (x) => {
-        co.currency = x;
+        co.currency = picked = x;
         refresh();
       },
     });
@@ -813,8 +835,8 @@ export function documentTool(v: Variant): ToolMount {
         checked: co.remember,
         onChange: (x) => {
           co.remember = x;
-          if (!x) coStore.set({ ...coStore.get(), remember: false });
-          else coStore.set(co);
+          if (x) save();
+          else forget();
         },
       }),
     );
@@ -1036,7 +1058,6 @@ export function documentTool(v: Variant): ToolMount {
         if (!confirm('Start a new document? Your business details are kept; the client and items are cleared.')) return;
         const n = numStore.get();
         d = { ...fresh(n), to: emptyParty(), items: [], notes: v.notes ?? '', terms: v.terms ?? '' };
-        draftStore.set(d);
         rerender();
       },
     });
@@ -1050,11 +1071,10 @@ export function documentTool(v: Variant): ToolMount {
     });
 
     function rerender() {
-      draftStore.set(d);
-      if (co.remember) coStore.set(co);
+      save();
       root.replaceChildren();
       ro.disconnect();
-      documentTool(v)(root, { meta: {} as any, handoff: [], signal: new AbortController().signal });
+      documentTool(v, { co, d, picked })(root, { meta: {} as any, handoff: [], signal: new AbortController().signal });
     }
     const quickDl = button('Download PDF', { variant: 'primary', icon: 'download', onClick: () => dlBtn.click() });
     const quickBar = h('div', { class: 'ub-mobonly tk-row', style: 'justify-content:space-between' }, h('span', { class: 'tk-hint' }, 'Preview below'), quickDl);

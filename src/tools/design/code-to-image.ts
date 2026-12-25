@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, sideLayout, setChildren, textarea, select, field, input, checkbox, range, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, readText, persisted, debounce, segmented } from '../../lib/ui';
+import { h, panel, stack, sideLayout, setChildren, textarea, select, field, input, checkbox, range, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, readText, persisted, debounce, segmented, copyImage } from '../../lib/ui';
 import { ensureStyles } from './_css';
 import { defaultGradient, paintGradient, gradientCss, GRADIENT_PRESETS, type Gradient } from './_gradient';
 
@@ -134,7 +134,7 @@ function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number,
 const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'code2img',
-    css: `.ci-prev{display:grid;place-items:center;padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);overflow:auto;min-height:280px}
+    css: `.ci-prev{display:grid;place-items:center;padding:16px;border-radius:var(--radius);border:0;background:var(--checker);overflow:auto;min-height:280px}
 .ci-prev canvas{max-width:100%;height:auto;display:block}
 .ci-bgs{display:flex;flex-wrap:wrap;gap:6px}
 .ci-bg{width:34px;height:34px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
@@ -352,9 +352,7 @@ const mount: ToolMount = (root, ctx) => {
     onClick: () =>
       busy(cp, async () => {
         try {
-          const c = await render(Number(scale.value[0]));
-          const blob = await canvasToBlob(c);
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          await copyImage(render(Number(scale.value[0])).then((c) => canvasToBlob(c)));
           toast('Image copied to clipboard');
         } catch {
           toast('Your browser blocked copying images. Use Download instead.', 'error', 3500);

@@ -1,5 +1,5 @@
 import type { ToolMount } from '../types';
-import { h, panel, stack, setChildren, dropzone, loadImage, field, select, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, baseName, sideLayout } from '../../lib/ui';
+import { h, panel, stack, setChildren, dropzone, loadImage, field, select, button, busy, downloadBlob, canvasToBlob, createCanvas, toast, baseName, sideLayout, withFilter } from '../../lib/ui';
 import { renderOptions } from '../../lib/options';
 import { ensureStyles } from '../design/_css';
 
@@ -55,8 +55,8 @@ function draw(g: CanvasRenderingContext2D, S: number, st: St, v: Record<string, 
     const sc = base * st.zoom;
     g.translate(R + st.panX * photoR * 2, R + st.panY * photoR * 2);
     g.rotate((v.rotate * Math.PI) / 180);
-    if (v.grayscale) g.filter = 'grayscale(1)';
-    g.drawImage(st.img, (-iw * sc) / 2, (-ih * sc) / 2, iw * sc, ih * sc);
+    const img = st.img;
+    withFilter(g, v.grayscale ? 'grayscale(1)' : 'none', (x) => x.drawImage(img, (-iw * sc) / 2, (-ih * sc) / 2, iw * sc, ih * sc));
   }
   g.restore();
 }
@@ -64,10 +64,10 @@ function draw(g: CanvasRenderingContext2D, S: number, st: St, v: Record<string, 
 const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'pfp',
-    css: `.pf-edit{position:relative;display:grid;place-items:center;padding:16px;border-radius:var(--radius);background:var(--checker);border:1px solid var(--border)}
+    css: `.pf-edit{position:relative;display:grid;place-items:center;padding:16px;border-radius:var(--radius);background:var(--checker);border:0}
 .pf-edit canvas{width:min(380px,100%);height:auto;cursor:grab;touch-action:none;border-radius:4px}
 .pf-sm{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.pf-sm div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;color:var(--text-3)}
+.pf-sm div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.86rem;color:var(--text-3)}
 .pf-sm canvas{display:block}`,
   });
   const st: St = { img: null, name: 'avatar', zoom: 1, panX: 0, panY: 0 };

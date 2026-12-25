@@ -50,13 +50,22 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function saveHandoff(files: File[], key = 'pending'): Promise<void> {
+interface Packed {
+  name: string;
+  type: string;
+  lastModified: number;
+  data: ArrayBuffer;
+}
+
+export async function saveHandoff(list: File[], key = 'pending'): Promise<void> {
+  // Plain bytes, not File objects: Safari cannot store those in a private window.
+  const files: Packed[] = await Promise.all(list.map(async (f) => ({ name: f.name, type: f.type, lastModified: f.lastModified, data: await f.arrayBuffer() })));
   const db = await openDb();
   await new Promise<void>((res, rej) => {
     const tx = db.transaction(STORE, 'readwrite');
     tx.objectStore(STORE).put({ files, at: Date.now() }, key);
     tx.oncomplete = () => res();
-    tx.onerror = () => rej(tx.error);
+    tx.onerror = tx.onabort = () => rej(tx.error ?? new Error('The files could not be passed on.'));
   });
   db.close();
 }
@@ -76,7 +85,8 @@ export async function takeHandoff(key = 'pending'): Promise<File[]> {
     });
     db.close();
     if (!value || Date.now() - value.at > 5 * 60_000) return [];
-    return value.files as File[];
+    // The service worker of an earlier version stored the shared files as they are.
+    return (value.files as (Packed | File)[]).map((f) => (f instanceof File ? f : new File([f.data], f.name, { type: f.type, lastModified: f.lastModified })));
   } catch {
     return [];
   }

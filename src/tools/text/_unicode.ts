@@ -162,7 +162,16 @@ export function toPlain(s: string, o: { upsideDown?: boolean; marks?: boolean } 
   const r = reverseMap(['negCircled', 'negSquared', 'regional', 'smallCaps', 'superscript', 'subscript']);
   t = [...t].map((c) => r[c] ?? c).join('');
   t = t.replace(/\u200b/g, '');
-  if (o.marks !== false) t = t.normalize('NFC').replace(/[\u0300-\u036f\u0489\u20d0-\u20ff]/g, '');
+  if (o.marks !== false)
+    t = t
+      .normalize('NFD')
+      .replace(/(\P{M})([\u0300-\u036f\u0489\u20d0-\u20ff]+)/gu, (_, c, marks) => {
+        // Lines through, under and over the letter go first. Then a real accent joins its letter (é), and a loose mark means glitch text.
+        const [letter, ...loose] = (c + marks.replace(/[\u0305\u0330\u0332-\u0337]/g, '')).normalize('NFC');
+        return loose.every((m) => m === '\u0338') ? letter : c;
+      })
+      .normalize('NFC')
+      .replace(/[\u0300-\u036f\u0489\u20d0-\u20ff]/g, '');
   if (o.upsideDown) {
     const u = reverseMap(['upside'], true);
     t = [...t].reverse().map((c) => u[c] ?? c).join('');

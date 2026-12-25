@@ -1,7 +1,8 @@
 /**
  * Tiny document typesetter: turns a block model (headings, paragraphs with styled runs, lists,
  * code, quotes, tables, images) into a paginated PDF with selectable text (jsPDF).
- * Unicode text (Latin, Greek, Cyrillic…) uses the bundled Liberation Sans font.
+ * Unicode text (Latin, Greek, Cyrillic…) uses the bundled Liberation Sans font. Hindi and other
+ * letters that font does not have are drawn as pictures (see _textpic.ts).
  */
 import type { jsPDF } from 'jspdf';
 import sansRegular from 'pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf?url';
@@ -9,6 +10,8 @@ import sansBold from 'pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf?url';
 import sansItalic from 'pdfjs-dist/standard_fonts/LiberationSans-Italic.ttf?url';
 import sansBoldItalic from 'pdfjs-dist/standard_fonts/LiberationSans-BoldItalic.ttf?url';
 import { PAPER, mmToPt } from './_ui';
+import { needsShaping, pictureText } from './_textpic';
+import { graphemes } from '../documents/_docs-draw';
 
 export interface Run {
   text: string;
@@ -63,8 +66,8 @@ async function loadFonts() {
   return fontCache;
 }
 
-/** True when the text needs more than the Latin-1 standard fonts. */
-export const needsUnicode = (s: string) => /[^\u0000-ÿ–—‘’“”•…€]/.test(s);
+/** True when the text needs the bundled font: more than Latin-1, apart from letters that become pictures anyway. */
+export const needsUnicode = (s: string) => /[^\u0000-ÿ–—‘’“”•…€₹\u0590-\u08ff\u0900-\u0dff\u0e00-\u109f\u1780-\u17ff\u200b-\u200f]/.test(s);
 
 function blocksText(blocks: Block[]): string {
   let s = '';
@@ -90,7 +93,8 @@ export async function typeset(blocks: Block[], o: TypesetOptions = {}): Promise<
   let [W, H] = PAPER[o.page ?? 'A4'] ?? PAPER.A4;
   if (o.landscape) [W, H] = [H, W];
   const doc: jsPDF = new jsPDF({ unit: 'pt', format: [W, H], orientation: o.landscape ? 'landscape' : 'portrait', compress: true });
-  const unicode = needsUnicode(blocksText(blocks) + (o.title ?? ''));
+  const all = blocksText(blocks);
+  const unicode = needsUnicode(all);
   let body = o.family === 'serif' ? 'times' : o.family === 'mono' ? 'courier' : 'helvetica';
   let mono = 'courier';
   if (unicode) {
@@ -102,6 +106,7 @@ export async function typeset(blocks: Block[], o: TypesetOptions = {}): Promise<
     body = 'LiberationSans';
     mono = 'LiberationSans';
   }
+  await pictureText(doc, all);
   if (o.title) doc.setProperties({ title: o.title });
   const M = mmToPt(o.marginMm ?? 20);
   const base = o.fontSize ?? 11;
@@ -167,7 +172,7 @@ export async function typeset(blocks: Block[], o: TypesetOptions = {}): Promise<
         // break very long words by characters
         setRunFont(t.run, size);
         let chunk = '';
-        for (const ch of t.text) {
+        for (const ch of graphemes(t.text)) {
           const cw = doc.getTextWidth(chunk + ch);
           if (cw > width - lw && chunk) {
             line.push({ ...t, text: chunk, w: doc.getTextWidth(chunk) });
@@ -186,7 +191,21 @@ export async function typeset(blocks: Block[], o: TypesetOptions = {}): Promise<
       lw += t.w;
     }
     if (line.length || !lines.length) flush();
-    for (const ln of lines) {
+    for (let ln of lines) {
+      if (ln.some((t) => needsShaping(t.text))) {
+        // Join the words of a Hindi or Arabic line: one picture per line, and right-to-left words stay in order.
+        ln = ln.reduce<Tok[]>((a, t) => {
+          const prev = a[a.length - 1];
+          if (prev?.run === t.run) prev.text += t.text;
+          else a.push({ ...t });
+          return a;
+        }, []);
+        for (const t of ln) {
+          setRunFont(t.run, size);
+          t.w = doc.getTextWidth(t.text);
+          t.space = !t.text.trim();
+        }
+      }
       ensure(lh);
       const total = ln.reduce((a, t) => a + t.w, 0);
       let x = opts.align === 'center' ? x0 + (width - total) / 2 : opts.align === 'right' ? x1 - total : x0;
@@ -258,14 +277,15 @@ export async function typeset(blocks: Block[], o: TypesetOptions = {}): Promise<
         case 'code': {
           const size = base * 0.88;
           const lines = b.text.replace(/\n$/, '').split('\n');
-          const lh = size * 1.35;
+          const k = LH - 0.1; // code sits a little closer than text
+          const lh = size * k;
           y += 2;
           for (let i = 0; i < lines.length; i++) {
             ensure(lh);
             doc.setFillColor(245, 245, 248);
             doc.rect(x0, y, x1 - x0, lh + (i === lines.length - 1 ? 6 : 0) + (i === 0 ? 4 : 0), 'F');
             if (i === 0) y += 4;
-            writeRuns([{ text: lines[i] || ' ', code: true }], size, x0 + 8, x1 - 8, { lh: 1.35, color: [40, 40, 50] });
+            writeRuns([{ text: lines[i] || ' ', code: true }], size, x0 + 8, x1 - 8, { lh: k, color: [40, 40, 50] });
           }
           y += base * 0.9;
           break;

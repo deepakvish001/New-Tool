@@ -105,10 +105,11 @@ const mount: ToolMount = (root) => {
     'dv-chmod',
     `.dv-chmod{display:grid;grid-template-columns:140px repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
 .dv-chmod > div{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
-.dv-chmod > div.hd{background:var(--surface-2);font-weight:600;font-size:13px}
+.dv-chmod > div.hd{background:var(--surface-2);font-weight:600;font-size:14px}
 .dv-chmod label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px}
 .dv-chmod input{width:18px;height:18px;accent-color:var(--accent)}
-.dv-chmod .oct{font-family:var(--mono);font-weight:700;color:var(--accent);margin-left:auto}
+.dv-chmod .oct{font-family:var(--mono);font-weight:700;color:var(--ink);margin-left:auto}
+@media (max-width:700px){.dv-chmod{grid-template-columns:72px repeat(3,1fr)}.dv-chmod > div{padding:10px 6px;min-width:0}.dv-chmod label{min-height:40px;justify-content:center;width:100%;font-size:0}.dv-chmod input{width:24px;height:24px}.dv-chmod .oct{display:none}}
 .dv-perm-big{font-family:var(--mono);font-size:clamp(30px,6vw,48px);font-weight:700;letter-spacing:.04em}
 .dv-perm-sym{font-family:var(--mono);font-size:clamp(18px,3vw,24px);color:var(--text-2)}`,
   );

@@ -1,7 +1,7 @@
 /** Scanned images to one PDF that stays under a KB limit. */
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { fileTool } from '../../lib/factories';
-import { canvasToBlob, createCanvas, baseName } from '../../lib/ui';
+import { canvasToBlob, createCanvas, baseName, withFilter } from '../../lib/ui';
 import { decodeImage, decodedToCanvas, IMAGE_ACCEPT } from '../images/_a-decode';
 import { ctx2d, resizeHQ } from '../images/_a-img';
 import { kb, safeBand } from './_exam-engine';
@@ -49,9 +49,7 @@ export default fileTool({
         const g = ctx2d(c);
         g.fillStyle = '#ffffff';
         g.fillRect(0, 0, c.width, c.height);
-        if (o.look !== 'color') g.filter = o.look === 'scan' ? 'grayscale(1) brightness(1.18) contrast(1.45)' : 'grayscale(1)';
-        g.drawImage(src, 0, 0);
-        g.filter = 'none';
+        withFilter(g, o.look === 'color' ? 'none' : o.look === 'scan' ? 'grayscale(1) brightness(1.18) contrast(1.45)' : 'grayscale(1)', (t) => t.drawImage(src, 0, 0));
         pages.push({ c, w: o.page === 'a4' ? box[0] : iw, h: o.page === 'a4' ? box[1] : ih, iw, ih });
       } finally {
         dec.release();

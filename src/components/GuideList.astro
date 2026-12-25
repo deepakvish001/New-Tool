@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideCard from './GuideCard.astro';
+import '../styles/prose.css';
+import { CHROME, type Lang } from '../i18n/chrome';
+import { GUIDES } from '../content/guides';
+import { crumbsLd } from '../lib/seo';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const root = lang === 'hi' ? '/hi' : '';
+const t = CHROME[lang];
+const words = lang === 'hi'
+  ? { title: 'फ़ॉर्म, फ़ोटो और PDF की आसान गाइड', h1: 'गाइड', d: 'फ़ॉर्म की फ़ोटो और सिग्नेचर, PDF का साइज़, दुकान का बिल और रिज़्यूमे: हर काम के आसान स्टेप, साथ में वही टूल जो काम पूरा कर दे।', ask: 'किसी और काम की गाइड या टूल चाहिए?' }
+  : { title: 'Guides for Form Photos, PDFs and Bills', h1: 'Guides', d: 'Clear steps for everyday jobs: form photos and signatures, PDF sizes, shop bills and resumes, each with the tool that finishes it.', ask: 'Is there a job you could not find here?' };
+const lead = GUIDES.find((g) => g.slug === 'exam-form-photo-signature-size') ?? GUIDES[0];
+---
+<Base lang={lang} alternate={{ en: '/guides/', hi: '/hi/guides/' }} title={words.title} description={words.d} image="guides" activeNav="guides" jsonLd={crumbsLd(Astro.site, [[t.home, `${root}/`], [t.guides, `${root}/guides/`]])}>
+  <div class="page-head"><div><h1>{words.h1}</h1><p>{words.d}</p></div></div>
+  <div class="guide-cards"><GuideCard guide={lead} lang={lang} lead />{GUIDES.filter((g) => g !== lead).map((g) => <GuideCard guide={g} lang={lang} />)}</div>
+  <p class="guide-ask">{words.ask} <button class="btn" type="button" data-request-tool>{t.ask}</button></p>
+</Base>

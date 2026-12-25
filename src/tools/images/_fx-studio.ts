@@ -119,7 +119,7 @@ export function effectStudio(cfg: StudioConfig): ToolMount {
     const exp = exportControls({ sameAs: true });
     const dlOne = button('Download', { variant: 'primary', icon: 'download', onClick: () => busy(dlOne, downloadCurrent, 'Rendering…') });
     const dlAll = button('Download all (ZIP)', { icon: 'file-archive', onClick: () => busy(dlAll, downloadAll, 'Rendering…') });
-    const copyBtn = button('Copy', { icon: 'copy', onClick: () => busy(copyBtn, async () => void (await copyCanvas(await renderFull(items[current])))) });
+    const copyBtn = button('Copy', { icon: 'copy', onClick: () => busy(copyBtn, async () => void (await copyCanvas(renderFull(items[current])))) });
     const prog = progressBar();
     prog.hidden = true;
 

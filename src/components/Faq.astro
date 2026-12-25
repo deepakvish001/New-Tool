@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** Heading over the list. Leave out when the page has its own. */
+  title?: string;
+  faq: { q: string; a: string }[];
+}
+const { title, faq } = Astro.props;
+---
+{faq.length > 0 && (
+  <section class="faq">
+    {title && <h2>{title}</h2>}
+    {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+)}

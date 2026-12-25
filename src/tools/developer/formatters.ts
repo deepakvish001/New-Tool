@@ -20,26 +20,43 @@ const yamlMain = textTool({
   transform: async (s, o) => {
     if (!s.trim()) return '';
     const yaml = await import('js-yaml');
-    let docs: unknown[];
     try {
-      docs = yaml.loadAll(s) as unknown[];
+      yaml.loadAll(s);
     } catch (e: any) {
       const m = e?.mark;
       const where = m ? ` (line ${m.line + 1}, column ${m.column + 1})` : '';
       const snippet = m?.snippet ? `\n\n${m.snippet}` : '';
       throw new Error(`Invalid YAML${where}: ${e.reason ?? e.message}${snippet}`);
     }
-    const opts: any = {
+    // Lay out the parsed text itself, not JavaScript values: 0123, 1.0, long IDs, anchors and << stay as written.
+    const schema = yaml.DUMP_SCHEMA;
+    const docs = yaml.eventsToAst(yaml.parseEvents(s, {}), { source: s, schema });
+    const flow = Number(o.flow);
+    yaml.visit(docs, (node, ctx) => {
+      if (node.kind === 'scalar') {
+        if (node.style === yaml.SCALAR_STYLE.SINGLE_QUOTED || node.style === yaml.SCALAR_STYLE.DOUBLE_QUOTED) node.style = yaml.SCALAR_STYLE.PLAIN;
+      } else if (node.kind !== 'alias') {
+        node.style = flow >= 0 && ctx.depth >= flow ? yaml.COLLECTION_STYLE.FLOW : yaml.COLLECTION_STYLE.BLOCK;
+        const key = (n: any): string => (n.kind === 'scalar' ? n.value : '');
+        if (o.sortKeys && node.kind === 'mapping') node.items.sort((a, b) => (key(a.key) < key(b.key) ? -1 : key(a.key) > key(b.key) ? 1 : 0));
+      }
+    });
+    const out = yaml.present(docs, {
+      schema,
       indent: Number(o.indent),
-      sortKeys: o.sortKeys,
       quoteStyle: o.quoteStyle,
       forceQuotes: o.forceQuotes,
       lineWidth: Number(o.lineWidth),
-      flowLevel: Number(o.flow),
       seqNoIndent: o.seqNoIndent,
-      noRefs: false,
-    };
-    return docs.map((d) => (d === undefined ? '' : yaml.dump(d, opts).trimEnd())).join('\n---\n') + '\n';
+    });
+    if (o.sortKeys) {
+      try {
+        yaml.loadAll(out);
+      } catch {
+        throw new Error('Sorting would put an alias (*name) above the anchor (&name) it points to. Untick "Sort keys" for this file.');
+      }
+    }
+    return out;
   },
   initial: `# Service configuration
 name:   tuloza-api
@@ -164,6 +181,7 @@ function normTag(raw: string, o: { attrPerLine: boolean; pad: string; level: num
 
 export function prettyXml(xml: string, o: { indent: string; attrPerLine?: boolean; keepComments?: boolean; collapseEmpty?: boolean }): string {
   const toks = xmlTokens(xml);
+  const spaced = spacedElements(toks);
   const lines: string[] = [];
   let level = 0;
   const pad = o.indent;
@@ -191,7 +209,18 @@ export function prettyXml(xml: string, o: { indent: string; attrPerLine?: boolea
         const next = toks[k + 1];
         const next2 = toks[k + 2];
         const tag = normTag(t.v, { attrPerLine: !!o.attrPerLine, pad, level });
-        if (next?.t === 'close' && next.name === t.name) {
+        if (spaced.has(t) || PRESERVE.test(t.v)) {
+          // Text with tags inside it stays on one line, because new spaces would show between the words.
+          let depth = 1;
+          let end = k + 1;
+          for (; end < toks.length; end++) {
+            if (toks[end].t === 'open') depth++;
+            else if (toks[end].t === 'close' && !--depth) break;
+          }
+          const inside = toks.slice(k, end + 1).map((x) => x.v).join('');
+          lines.push(ind + (PRESERVE.test(t.v) ? inside : minifyXml(inside, o.keepComments !== false)));
+          k = end;
+        } else if (next?.t === 'close' && next.name === t.name) {
           lines.push(ind + (o.collapseEmpty ? tag.replace(/>$/, '/>') : tag + next.v));
           k += 1;
         } else if (next?.t === 'text' && next2?.t === 'close' && next2.name === t.name && !next.v.includes('\n')) {
@@ -215,9 +244,32 @@ export function prettyXml(xml: string, o: { indent: string; attrPerLine?: boolea
   return lines.join('\n');
 }
 
+const PRESERVE = /\sxml:space\s*=\s*["']preserve/;
+/** Opening tags of elements that hold text next to other tags. */
+function spacedElements(toks: XTok[]): Set<XTok | undefined> {
+  const out = new Set<XTok | undefined>();
+  const open: { tok: XTok; text: boolean; other: boolean }[] = [];
+  for (const t of toks) {
+    const at = open[open.length - 1];
+    if (t.t === 'close') open.pop();
+    else if (at && t.t === 'text') at.text ||= !!t.v.trim();
+    else if (at) at.other = true;
+    if (at?.text && at.other) out.add(at.tok);
+    if (t.t === 'open') open.push({ tok: t, text: false, other: false });
+  }
+  return out;
+}
+
 export function minifyXml(xml: string, keepComments: boolean): string {
-  return xmlTokens(xml)
+  const toks = xmlTokens(xml);
+  const spaced = spacedElements(toks);
+  const open: XTok[] = [];
+  return toks
     .map((t) => {
+      if (t.t === 'close') open.pop();
+      if (t.t === 'text' && open.some((p) => PRESERVE.test(p.v))) return t.v;
+      if (t.t === 'text' && spaced.has(open[open.length - 1])) return t.v.replace(/\s+/g, ' ');
+      if (t.t === 'open') open.push(t);
       if (t.t === 'text') return t.v.trim() ? t.v.replace(/\s+/g, ' ').trim() : '';
       if (t.t === 'comment') return keepComments ? t.v : '';
       if (t.t === 'open' || t.t === 'self' || t.t === 'close') return normTag(t.v, { attrPerLine: false, pad: '', level: 0 });
@@ -229,7 +281,24 @@ export function minifyXml(xml: string, keepComments: boolean): string {
 async function validateXml(xml: string): Promise<{ ok: true } | { ok: false; msg: string; line: number; col: number; code: string }> {
   const { XMLValidator } = await import('fast-xml-parser');
   const r = XMLValidator.validate(xml, { allowBooleanAttributes: true });
-  if (r === true) return { ok: true };
+  if (r === true) {
+    // The library lets text and a second root through next to a self-closing root, as in <a/><b/>.
+    let depth = 0;
+    let roots = 0;
+    let at = 0;
+    for (const t of xmlTokens(xml)) {
+      const second = !depth && (t.t === 'open' || t.t === 'self') && ++roots > 1;
+      if (second || (!depth && t.t === 'text' && t.v.trim())) {
+        const before = xml.slice(0, at + t.v.search(/\S/)).split('\n');
+        const msg = second ? `Only one root element is allowed. <${t.name}> starts a second one.` : 'Text is not allowed outside the root element.';
+        return { ok: false, msg, line: before.length, col: before[before.length - 1].length + 1, code: second ? 'MultipleRoots' : 'TextOutsideRoot' };
+      }
+      if (t.t === 'open') depth++;
+      else if (t.t === 'close') depth--;
+      at += t.v.length;
+    }
+    return { ok: true };
+  }
   return { ok: false, msg: r.err.msg, line: r.err.line, col: r.err.col, code: r.err.code };
 }
 
@@ -264,7 +333,7 @@ const xmlFormatter = textTool({
 
 const xmlValidator: ToolMount = (root, ctx) => {
   ensureStyles();
-  injectStyle('dv-xmlv', `.dv-ctx{font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 0}
+  injectStyle('dv-xmlv', `.dv-ctx{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre;overflow:auto;background:var(--surface-2);border:1.5px solid transparent;border-radius:8px;padding:8px 0}
 .dv-ctx div{padding:0 10px}.dv-ctx .bad{background:var(--danger-soft);color:var(--danger)}.dv-ctx .caret{color:var(--danger)}`);
   const inp = textarea({ rows: 14, mono: true, value: '<?xml version="1.0"?>\n<note priority="high">\n  <to>Asha</to>\n  <from>Ben</from>\n  <heading>Reminder</heading>\n  <body>Standup moved to 10:30 &amp; bring the <b>slides</b></body>\n</note>' });
   const out = h('div', { class: 'tk-col' });

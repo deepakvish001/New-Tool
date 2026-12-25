@@ -37,7 +37,7 @@ export default {
     'I, II, III': 'I, II, III',
     'Custom text…': 'अपना टेक्स्ट…',
     'Custom text': 'अपना टेक्स्ट',
-    '{n} = page number, {total} = number of pages': '{n} = पेज नंबर, {total} = कुल पेज। टेक्स्ट अंग्रेज़ी में लिखें, हिंदी अक्षर अभी PDF में नहीं आते।',
+    '{n} = page number, {total} = number of pages': '{n} = पेज नंबर, {total} = कुल पेज। हिंदी में भी लिख सकते हैं, जैसे: पृष्ठ {n}',
     Position: 'जगह',
     'Top left': 'ऊपर बाएँ',
     'Top center': 'ऊपर बीच में',

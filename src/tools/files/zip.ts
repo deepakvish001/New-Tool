@@ -356,16 +356,16 @@ function zipViewer(mode: 'extract' | 'browse'): ToolMount {
 
     const header = h('div', { class: `zt-row zt-head zt-${mode}` }, mode === 'extract' ? h('span') : null, h('span', null, 'Name'), h('span', { class: 'zt-num' }, 'Files'), h('span', { class: 'zt-num' }, 'Size'), ...(mode === 'browse' ? [h('span', { class: 'zt-num' }, 'Packed'), h('span', { class: 'zt-num' }, 'Saved'), h('span', { class: 'zt-num zt-hide' }, 'Method'), h('span', { class: 'zt-num zt-hide' }, 'Modified')] : [h('span')]));
     const style = h('style', null, `
-      .zt-row{display:grid;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--border);font-size:.86rem}
+      .zt-row{display:grid;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--border);font-size:.92rem}
       .zt-extract{grid-template-columns:22px minmax(0,1fr) 90px 90px 40px}
       .zt-browse{grid-template-columns:minmax(0,1fr) 90px 84px 84px 64px 80px 92px}
-      .zt-head{font-weight:650;color:var(--text-3);font-size:.75rem;text-transform:uppercase;height:32px;border:0}
+      .zt-head{font-weight:650;color:var(--text-3);font-size:.86rem;height:32px;border:0}
       .zt-name{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;text-align:left;padding:0;height:100%}
       .zt-name .icon{width:16px;height:16px;flex:none;color:var(--text-3)}
       .zt-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .zt-num{text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .zt-row:hover{background:var(--surface-2)}
-      @media (max-width:700px){.zt-browse{grid-template-columns:minmax(0,1fr) 70px 70px 70px 54px}.zt-hide{display:none}}
+      @media (max-width:700px){.zt-browse{grid-template-columns:minmax(0,1fr) 72px 72px;padding:0 6px}.zt-browse>:nth-child(2),.zt-browse>:nth-child(5),.zt-hide,.zt-extract>:nth-child(3){display:none}.zt-extract{grid-template-columns:26px minmax(0,1fr) 72px 40px;padding:0 6px}}
     `);
 
     const workspace = h(

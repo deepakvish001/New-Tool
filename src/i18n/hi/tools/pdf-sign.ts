@@ -59,7 +59,7 @@ export default {
     Fill: 'अंदर का रंग',
     Opacity: 'कितना गाढ़ा',
     'Click an item to select it. Drag to move, use the corner handles to resize. Double-click text to edit.': 'किसी चीज़ को चुनने के लिए उस पर क्लिक करें। खींचकर जगह बदलें, कोनों से छोटा-बड़ा करें। टेक्स्ट बदलने के लिए डबल-क्लिक करें।',
-    'Click on the page where the text should go, then type.': 'पेज पर जहाँ टेक्स्ट चाहिए वहाँ क्लिक करें, फिर टाइप करें। हिंदी अक्षर अभी सेव की हुई PDF में नहीं आते।',
+    'Click on the page where the text should go, then type.': 'पेज पर जहाँ टेक्स्ट चाहिए वहाँ क्लिक करें, फिर टाइप करें।',
     'Click on the page to place your signature.': 'सिग्नेचर लगाने के लिए पेज पर क्लिक करें।',
     'Click on the page to place your initials.': 'इनिशियल्स लगाने के लिए पेज पर क्लिक करें।',
     "Click on the page to add today's date.": 'आज की तारीख डालने के लिए पेज पर क्लिक करें।',

@@ -6,6 +6,7 @@ import { h, stack, panel, button, select, input, checkbox, notice, setChildren, 
 import { csvSource, csvResult, parseCsv, toCsv, columnTypes, isNumType, isMissing, toNumber, SAMPLE_CSV, fileBase, DELIMS, type Table } from './_csv';
 import { numSummary, type ColType } from './_csvcore';
 import { chipPicker, chipActions, meter, injectCss, csvCell } from './_kit';
+import { joinerNeeded } from '../text/_text';
 import { sparkHist } from './_chart';
 import Papa from 'papaparse';
 
@@ -13,16 +14,16 @@ injectCss(
   'csv-ops',
   `
 .co-prof{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.co-card{border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.co-card{border:1.5px solid transparent;border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-width:0}
 .co-card h4{margin:0;font-size:.92rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .co-card h4 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.8rem;margin:0}
+.co-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.9rem;margin:0}
 .co-kv dt{color:var(--text-3)}
 .co-kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .co-rules{display:flex;flex-direction:column;gap:8px}
 .co-rule{display:grid;grid-template-columns:minmax(110px,1.2fr) minmax(110px,1fr) minmax(110px,1.3fr) auto;gap:8px;align-items:center}
 @media (max-width:700px){.co-rule{grid-template-columns:1fr 1fr}}
-.co-issue{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.86rem;align-items:baseline}
+.co-issue{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.92rem;align-items:baseline}
 .co-issue:last-child{border-bottom:0}
 .co-issues{border:1px solid var(--border);border-radius:var(--radius);max-height:520px;overflow:auto}
 .co-corr td{text-align:center !important;font-variant-numeric:tabular-nums}
@@ -184,7 +185,7 @@ const analyzer = csvOp({
           const ys: number[] = [];
           for (let i = 0; i < t.rows.length; i++) if (!Number.isNaN(vals[a][i]) && !Number.isNaN(vals[b][i])) (xs.push(vals[a][i]), ys.push(vals[b][i]));
           const r = pearson(xs, ys);
-          const cell = h('span', { style: { color: Math.abs(r) > 0.7 ? 'var(--accent)' : Math.abs(r) > 0.4 ? 'var(--text)' : 'var(--text-3)', fontWeight: Math.abs(r) > 0.7 ? '700' : '500' } }, Number.isFinite(r) ? r.toFixed(2) : '—');
+          const cell = h('span', { style: { color: Math.abs(r) > 0.7 ? 'var(--ink)' : Math.abs(r) > 0.4 ? 'var(--text)' : 'var(--text-3)', fontWeight: Math.abs(r) > 0.7 ? '700' : '500' } }, Number.isFinite(r) ? r.toFixed(2) : '—');
           return cell;
         }),
       ]);
@@ -215,7 +216,7 @@ function titleCase(s: string) {
   return s.toLowerCase().replace(/(^|[\s\-_/(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 }
 function headerCase(s: string, mode: string) {
-  const words = s.trim().replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const words = s.trim().replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}\p{M}\u200c\u200d]+/u).filter(Boolean);
   if (mode === 'snake') return words.join('_').toLowerCase();
   if (mode === 'camel') return words.map((w, i) => (i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase())).join('');
   if (mode === 'title') return words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
@@ -274,7 +275,7 @@ const cleaner = csvOp({
     let rows = t.rows.map((r) =>
       r.map((c) => {
         let s = c;
-        if (v.nonPrint) s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200b-\u200d\u2060\ufeff]/g, '');
+        if (v.nonPrint) s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d]/g, (c, i, all) => (joinerNeeded(all, i) ? c : ''));
         if (v.quotes) s = s.replace(/[‘’‚′]/g, "'").replace(/[“”„″]/g, '"');
         if (v.collapse) s = s.replace(/[ \t\u00a0]{2,}/g, ' ');
         if (v.trim) s = s.trim();

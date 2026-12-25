@@ -202,7 +202,7 @@ const mount: ToolMount = (root, ctx) => {
     return files;
   }
   function readme(p: Record<string, any>) {
-    const lines = ['App icons generated with Tuloza (all processing done in your browser).', ''];
+    const lines = ['App icons, ready to copy into your project.', ''];
     if (p.ios) lines.push('ios/AppIcon.appiconset  -> drag into Assets.xcassets in Xcode (replace the existing AppIcon).');
     if (p.android) lines.push('android/res              -> copy the folders into app/src/main/res of your Android project.', 'android/playstore-icon.png -> 512 x 512 icon for the Google Play listing.');
     if (p.mac) lines.push('macos/AppIcon.appiconset -> drag into Assets.xcassets of your macOS target.');
@@ -214,7 +214,7 @@ const mount: ToolMount = (root, ctx) => {
     style: 'display:flex;flex-wrap:wrap;gap:22px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#2b5876,#4e4376);align-items:flex-end',
   });
   const status = h('div', { class: 'tk-hint' });
-  const label = (t: string) => h('span', { style: 'color:#fff;font:500 11px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.4)' }, t);
+  const label = (t: string) => h('span', { style: 'color:#fff;font:500 12.5px system-ui;text-shadow:0 1px 2px rgba(0,0,0,.4)' }, t);
   const tile = (c: HTMLCanvasElement, px: number, css: string, t: string) => {
     c.style.width = px + 'px';
     c.style.height = px + 'px';

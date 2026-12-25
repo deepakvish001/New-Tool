@@ -155,7 +155,7 @@ export const col = (...c: Child[]) => h('div', { class: 'tk-col' }, ...c);
 // ---------------------------------------------------------------------------
 // SVG charts (theme aware via CSS variables)
 // ---------------------------------------------------------------------------
-export const PALETTE = ['var(--accent)', '#f59e0b', '#10b981', '#ef4444', '#0ea5e9', '#ec4899', '#84cc16', '#a855f7'];
+export const PALETTE = ['var(--accent)', 'var(--cat)', '#4d8dff', '#f2685c', '#ea7aae', '#b68cf2', '#e0b400', '#0db5e5'];
 const SVGNS = 'http://www.w3.org/2000/svg';
 function s<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number | undefined> = {}, ...kids: (Node | string | null)[]) {
   const el = document.createElementNS(SVGNS, tag);
@@ -167,7 +167,7 @@ function s<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, s
 function legend(items: { label: string; color: string; value?: string }[]): HTMLElement {
   return h(
     'div',
-    { class: 'tk-row', style: 'gap:6px 16px;font-size:.82rem;color:var(--text-2)' },
+    { class: 'tk-row', style: 'gap:6px 16px;font-size:.9rem;color:var(--text-2)' },
     items.map((it) =>
       h(
         'span',
@@ -218,18 +218,18 @@ export function donutChart(
       s('text', { x: 90, y: o.centerLabel ? 86 : 95, 'text-anchor': 'middle', style: 'fill:var(--text);font-weight:700;font-size:15px' }, o.center),
     );
   if (o.centerLabel)
-    svg.append(s('text', { x: 90, y: 106, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:11px' }, o.centerLabel));
+    svg.append(s('text', { x: 90, y: 106, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:12.5px' }, o.centerLabel));
   return h(
     'div',
     { class: 'tk-row', style: 'gap:18px;align-items:center' },
     svg,
     h(
       'div',
-      { class: 'tk-col', style: 'gap:8px;flex:1 1 160px' },
+      { class: 'tk-col', style: 'gap:8px;flex:1 1 200px;min-width:0' },
       segments.map((seg, i) =>
         h(
           'div',
-          { style: 'display:flex;align-items:center;gap:8px;font-size:.86rem' },
+          { style: 'display:flex;align-items:center;gap:8px;font-size:.92rem' },
           h('span', { style: `width:12px;height:12px;border-radius:3px;flex:none;background:${seg.color ?? PALETTE[i % PALETTE.length]}` }),
           h('span', { style: 'color:var(--text-2);flex:1' }, seg.label),
           h('strong', { style: 'font-variant-numeric:tabular-nums' }, o.format ? o.format(seg.value) : fmt(seg.value)),
@@ -315,14 +315,14 @@ export function xyChart(o: {
   const f = o.format ?? compactNum;
   for (const t of ticks) {
     svg.append(s('line', { x1: pad.l, x2: W - pad.r, y1: Y(t), y2: Y(t), style: 'stroke:var(--border)', 'stroke-width': 1 }));
-    svg.append(s('text', { x: pad.l - 6, y: Y(t) + 4, 'text-anchor': 'end', style: 'fill:var(--text-3);font-size:11px' }, f(t)));
+    svg.append(s('text', { x: pad.l - 6, y: Y(t) + 4, 'text-anchor': 'end', style: 'fill:var(--text-3);font-size:12.5px' }, f(t)));
   }
   const every = Math.max(1, Math.ceil(n / 12));
   const slot = iw / Math.max(1, n);
   const X = (i: number) => (type === 'bar' ? pad.l + slot * i + slot / 2 : pad.l + (n <= 1 ? iw / 2 : (iw * i) / (n - 1)));
   o.labels.forEach((lab, i) => {
     if (i % every === 0 || (i === n - 1 && (n - 1) % every >= Math.ceil(every / 2)))
-      svg.append(s('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:11px' }, String(lab)));
+      svg.append(s('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', style: 'fill:var(--text-3);font-size:12.5px' }, String(lab)));
   });
   if (type === 'bar') {
     const groups = o.stacked ? 1 : o.series.length;
@@ -381,7 +381,7 @@ export function xyChart(o: {
   return h(
     'div',
     { class: 'tk-col', style: 'gap:8px' },
-    o.title ? h('div', { style: 'font-weight:650;font-size:.88rem' }, o.title) : null,
+    o.title ? h('div', { style: 'font-weight:650;font-size:.92rem' }, o.title) : null,
     o.series.length > 1 || o.title ? legend(o.series.map((se, i) => ({ label: se.name, color: colors[i] }))) : null,
     svg,
   );
@@ -418,7 +418,7 @@ export function gauge(
     ),
     h(
       'div',
-      { class: 'tk-row', style: 'justify-content:space-between;font-size:.74rem;color:var(--text-3)' },
+      { class: 'tk-row', style: 'justify-content:space-between;font-size:.86rem;color:var(--text-3)' },
       bands.map((b) => h('span', null, b.label)),
     ),
   );
@@ -474,6 +474,17 @@ export function yearly(rows: AmortRow[], perYear = 12) {
     out[y].balance = r.balance;
   });
   return out;
+}
+
+/**
+ * "1,500" and "1,50,000" as one number. A comma can also separate two numbers, so it is only taken out when
+ * the text separates its numbers in another way (spaces, new lines, ";") and every inner comma groups digits.
+ */
+export function joinThousands(text: string): string {
+  const parts = text.split(/([\s;]+)/);
+  const inner = parts.filter((p) => /\d,\d/.test(p));
+  if (!inner.length || parts.length < 3 || !inner.every((p) => /^[^\d,]*\d{1,3}(,\d{2})*,\d{3}(\.\d+)?[^\d]*$|^[^\d,]*\d{1,3}(,\d{3})+(\.\d+)?[^\d]*$/.test(p))) return text;
+  return parts.map((p) => p.replace(/(\d),(?=\d)/g, '$1')).join('');
 }
 
 /** Parse numbers from free text (commas, spaces, new lines). */

@@ -24,6 +24,7 @@ import {
   copyText,
   debounce,
   segmented,
+  copyImage,
 } from '../../lib/ui';
 import { injectStyle } from './_kit';
 import { presets } from '../../lib/preset';
@@ -33,10 +34,10 @@ injectStyle(
   `
 .ub-qrprev{display:flex;align-items:center;justify-content:center;padding:18px;border-radius:var(--radius);background:var(--checker)}
 .ub-qrprev canvas{width:min(340px,100%);height:auto;image-rendering:pixelated;border-radius:6px;box-shadow:var(--shadow-sm)}
-.ub-payload{font-family:var(--mono);font-size:.78rem;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
+.ub-payload{font-family:var(--mono);font-size:.86rem;color:var(--text-2);background:var(--surface-2);border:1.5px solid transparent;border-radius:9px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
 .ub-qrtypes{display:flex;flex-wrap:wrap;gap:6px}
-.ub-qrtypes button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--border);font-size:.84rem;font-weight:600;color:var(--text-2);background:var(--surface)}
-.ub-qrtypes button[aria-pressed='true']{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ub-qrtypes button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1.5px solid transparent;font-size:.9rem;font-weight:600;color:var(--text-2);background:var(--card)}
+.ub-qrtypes button[aria-pressed='true']{background:var(--pick);border-color:var(--cat);color:var(--pick-ink)}
 `,
 );
 
@@ -138,7 +139,7 @@ const FIELDS: Record<QrType, { k: string; label: string; type?: string; ph?: str
 };
 const DEFAULTS: Record<QrType, Fields> = {
   url: { url: 'https://example.com' },
-  text: { text: 'Hello from Tuloza!' },
+  text: { text: 'Hello!' },
   wifi: { ssid: 'MyHomeWiFi', pass: 'correct-horse-battery', sec: 'WPA', hidden: false },
   email: { to: 'hello@example.com', subject: 'Hi', body: '' },
   phone: { tel: '+15551234567' },
@@ -456,7 +457,7 @@ function qrStudio(types: QrType[], o: { card?: boolean; filename: string }): Too
                   img.onload = () => {
                     f.contentWindow!.focus();
                     f.contentWindow!.print();
-                    setTimeout(() => f.remove(), 2000);
+                    setTimeout(() => f.remove(), 60_000); // phones print later than they answer
                   };
                   img.src = url;
                   doc.body.append(img);
@@ -557,8 +558,7 @@ function qrStudio(types: QrType[], o: { card?: boolean; filename: string }): Too
       onClick: async () => {
         if (!matrix) return;
         try {
-          const blob = await canvasToBlob(drawCanvas(matrix, st, 1024, logo));
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          await copyImage(canvasToBlob(drawCanvas(matrix, st, 1024, logo)));
           toast('QR code copied as an image');
         } catch {
           toast('Your browser does not allow copying images', 'error');

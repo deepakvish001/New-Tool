@@ -1,0 +1,20 @@
+---
+// One long line of JSON at the top falls into indented steps below.
+---
+<svg viewBox="0 0 320 180" class="a-json-formatter">
+  <path d="M6 10h308a6 6 0 0 1 6 6v20a6 6 0 0 1 -6 6h-308a6 6 0 0 1 -6 -6v-20a6 6 0 0 1 6 -6z" fill="var(--deep)" />
+  <path d="M25.5 78h0a3.5 3.5 0 0 1 3.5 3.5v59a3.5 3.5 0 0 1 -3.5 3.5h0a3.5 3.5 0 0 1 -3.5 -3.5v-59a3.5 3.5 0 0 1 3.5 -3.5z" fill="var(--mid)" />
+  <path class="b" d="M28 50h28a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6zM28 143h28a6 6 0 0 1 6 6v17a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v-17a6 6 0 0 1 6 -6z" fill="var(--cat)" />
+  <path class="s" d="M72 82h224a6 6 0 0 1 6 6v16a6 6 0 0 1 -6 6h-224a6 6 0 0 1 -6 -6v-16a6 6 0 0 1 6 -6z" fill="var(--paper)" />
+  <path class="s t" d="M72 113h164a6 6 0 0 1 6 6v16a6 6 0 0 1 -6 6h-164a6 6 0 0 1 -6 -6v-16a6 6 0 0 1 6 -6z" fill="var(--paper)" />
+  <g font-family="var(--display)" font-weight="700" font-size="26" fill="var(--deep)">
+    <text x="160" y="34" text-anchor="middle" font-size="24" fill="var(--paper)">{'{"name":"Asha","marks":92}'}</text>
+    <text class="b" x="37" y="72" fill="var(--paper)">{'{'}</text><text class="b" x="37" y="165" fill="var(--paper)">{'}'}</text>
+    <text class="s" x="78" y="105">"name": "Asha",</text><text class="s t" x="78" y="136">"marks": 92</text>
+  </g>
+</svg>
+<style is:global>
+  .art.playing .a-json-formatter .s { animation: a-json 0.55s 0.25s cubic-bezier(0.3, 1.2, 0.5, 1) backwards; }
+  .art.playing .a-json-formatter .t { animation-delay: 0.4s; }
+  @keyframes a-json { from { transform: translateX(-44px); } }
+</style>

@@ -130,7 +130,7 @@ const binomial = calcTool({
 // ================================================================ normal
 function bell(mu: number, sd: number, areas: [number, number][]): HTMLElement {
   const f = (x: number) => normPdf((x - mu) / sd) / sd, p = createPlot({ height: 280, label: 'Normal curve with shaded probability', filename: 'normal-curve' });
-  p.set({ curves: [...areas.map((a) => ({ fn: f, shade: a, color: '#6d5efc' }))], vlines: [{ x: mu }] }, { xmin: mu - 4.2 * sd, xmax: mu + 4.2 * sd, ymin: -f(mu) * 0.12, ymax: f(mu) * 1.12 });
+  p.set({ curves: [...areas.map((a) => ({ fn: f, shade: a, color: '#3d7ae5' }))], vlines: [{ x: mu }] }, { xmin: mu - 4.2 * sd, xmax: mu + 4.2 * sd, ymin: -f(mu) * 0.12, ymax: f(mu) * 1.12 });
   return p.el;
 }
 const normal = calcTool({
@@ -328,7 +328,7 @@ const ttest = calcTool({
     const cr = v.tail === '2' ? tCrit(1 - al, df) : tCrit(1 - 2 * al, df), cu = tCrit(0.95, df), sig = p < al;
     const sh: [number, number][] = v.tail === '2' ? [[-Infinity, -Math.abs(t)], [Math.abs(t), Infinity]] : v.tail === 'g' ? [[t, Infinity]] : [[-Infinity, t]];
     const w = Math.max(5, Math.min(12, Math.abs(t) * 1.2)), pl = createPlot({ height: 240, label: 't distribution with the p-value shaded', filename: 't-test' });
-    pl.set({ curves: sh.map((s) => ({ fn: (q: number) => tPdf(q, df), shade: s, color: '#6d5efc' })), vlines: [{ x: t, color: '#e5484d', dash: [] }] }, { xmin: -w, xmax: w, ymin: -0.04, ymax: 0.43 });
+    pl.set({ curves: sh.map((s) => ({ fn: (q: number) => tPdf(q, df), shade: s, color: '#3d7ae5' })), vlines: [{ x: t, color: '#e5484d', dash: [] }] }, { xmin: -w, xmax: w, ymin: -0.04, ymax: 0.43 });
     return {
       results: [{ label: 'p-value', value: pv(p), big: true }, { label: `At the ${v.al} level`, value: sig ? 'Significant' : 'Not significant', big: true }, { label: 't statistic', value: num(t, 7) }, { label: 'Degrees of freedom', value: num(df, 6) }, { label: v.mode === 'one' ? 'Sample mean' : 'Mean difference', value: num(d, 7), hint: `95% interval ${num(d - cu * se, 5)} to ${num(d + cu * se, 5)}` }, { label: "Effect size (Cohen's d)", value: num(size, 4) }],
       note: sig ? `A result this extreme would be unusual if the true ${v.mode === 'one' ? 'mean' : 'difference'} were ${num(mu)}, so the null hypothesis is rejected.` : `The data are compatible with a true ${v.mode === 'one' ? 'mean' : 'difference'} of ${num(mu)}. That is not proof of equality.`,

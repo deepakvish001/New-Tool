@@ -81,7 +81,14 @@ export default cssGenerator({
     if (v.animate) css += `\n\n@keyframes text-shimmer {\n  to { background-position: 200% center; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .gradient-text { animation: none; }\n}`;
     return [
       { label: 'CSS', code: css, filename: 'gradient-text.css' },
-      { label: 'Tailwind', code: `bg-gradient-to-r from-[${v.c1}] ${v.three ? `via-[${v.c2}] to-[${v.c3}]` : `to-[${v.c2}]`} bg-clip-text text-transparent`, filename: '', plain: true },
+      {
+        label: 'Tailwind',
+        code:
+          `bg-[${gradient(v).replace(/, /g, ',')}] bg-clip-text text-transparent` +
+          (v.animate ? ` bg-[length:200%_auto] animate-[text-shimmer_${v.speed}s_linear_infinite] motion-reduce:animate-none\n\n/* Add this to your CSS file */\n@keyframes text-shimmer {\n  to { background-position: 200% center; }\n}` : ''),
+        filename: '',
+        plain: true,
+      },
     ];
   },
 });

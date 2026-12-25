@@ -2,11 +2,28 @@
  * pdf.js setup shared by every PDF tool: worker, standard fonts, CMaps and wasm
  * decoders are all served from our own build (no CDN), so rendering works offline.
  */
-import * as pdfjs from 'pdfjs-dist';
+// The "legacy" build brings its own copies of very new JavaScript features (Map.getOrInsertComputed,
+// Math.sumPrecise and others). Without them every PDF tool fails on phones that are not fully up to date.
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { canvasFits } from '../../lib/ui';
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+// Phones from before spring 2024 (Safari 17.3, Chrome 118) also lack three functions that the legacy build expects.
+// They are added here and, before the worker's own code runs, in the worker.
+const COMPAT = `
+Promise.withResolvers ??= function () { let resolve, reject; const promise = new this((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
+AbortSignal.any ??= function (list) { const c = new AbortController(); for (const s of list) { if (s.aborted) { c.abort(s.reason); break; } s.addEventListener('abort', () => c.abort(s.reason), { once: true, signal: c.signal }); } return c.signal; };
+ArrayBuffer.prototype.transferToFixedLength ??= function (n = this.byteLength) { const out = new Uint8Array(n); out.set(new Uint8Array(this, 0, Math.min(n, this.byteLength))); return out.buffer; };`;
+const moduleUrl = (code: string) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+if ('withResolvers' in Promise && 'any' in AbortSignal && 'transferToFixedLength' in ArrayBuffer.prototype) pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+else {
+  const compat = document.createElement('script');
+  compat.textContent = COMPAT;
+  document.head.append(compat);
+  const full = new URL(workerUrl, location.href).href;
+  pdfjs.GlobalWorkerOptions.workerSrc = moduleUrl(`import "${moduleUrl(COMPAT)}";import "${full}";export * from "${full}";`);
+}
 
 export { pdfjs };
 export type { PDFDocumentProxy, PDFPageProxy };
@@ -47,6 +64,12 @@ export class PasswordError extends Error {
 }
 
 /**
+ * Safari's engine (every browser on an iPhone uses it) loses a picture that is used on several pages, such as a
+ * logo or a scan, when pdf.js hands pictures over as bitmaps: they come out blank. Plain pixels work.
+ */
+const SAFARI = navigator.vendor === 'Apple Computer, Inc.';
+
+/**
  * Open a PDF with pdf.js. `bytes` is copied (pdf.js transfers its buffer to the worker).
  * Throws PasswordError when a password is needed or wrong.
  */
@@ -62,6 +85,7 @@ export async function openPdfjs(bytes: Uint8Array, password?: string): Promise<P
     useWorkerFetch: false,
     verbosity: 0,
     isEvalSupported: false,
+    ...(SAFARI ? { isOffscreenCanvasSupported: false } : {}),
   } as any);
   let pwReason = 0;
   task.onPassword = (_update: (pw: string) => void, reason: number) => {
@@ -108,8 +132,10 @@ export async function renderPage(page: PDFPageProxy, o: RenderOpts = {}): Promis
   else if (o.width) scale = o.width / base.width;
   // Keep canvases below browser limits (~16k px side, ~100 MP area).
   const maxSide = 12000;
-  const maxArea = 60e6;
-  scale = Math.min(scale, maxSide / base.width, maxSide / base.height, Math.sqrt(maxArea / (base.width * base.height)));
+  // iPhones draw nothing at all on a canvas that is too large for them, so ask first.
+  const cap = (maxArea: number) => Math.min(scale, maxSide / base.width, maxSide / base.height, Math.sqrt(maxArea / (base.width * base.height)));
+  scale = cap(60e6);
+  if (!canvasFits(base.width * scale, base.height * scale)) scale = cap(16e6);
   const vp = page.getViewport({ scale, rotation });
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(vp.width));

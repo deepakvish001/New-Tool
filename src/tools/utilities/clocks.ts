@@ -12,28 +12,28 @@ injectStyle(
 .ub-tzrow:first-child{border-top:0}
 .ub-tzname{display:flex;flex-direction:column;min-width:0}
 .ub-tzname b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ub-tzname span{font-size:.76rem;color:var(--text-3)}
+.ub-tzname span{font-size:.86rem;color:var(--text-3)}
 .ub-tztime{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
-.ub-tztime small{font-size:.75rem;font-weight:600;color:var(--text-3);margin-left:6px}
+.ub-tztime small{font-size:.86rem;font-weight:600;color:var(--text-3);margin-left:6px}
 .ub-hourswrap{min-width:0}
 .ub-hours{display:grid;grid-template-columns:repeat(24,minmax(22px,1fr));gap:2px;margin-top:6px;overflow-x:auto;padding-bottom:2px}
-.ub-hours button{all:unset;cursor:pointer;text-align:center;font-size:.66rem;padding:5px 0;border-radius:4px;font-variant-numeric:tabular-nums;color:var(--text-2);background:var(--surface-3)}
+.ub-hours button{all:unset;cursor:pointer;text-align:center;font-size:.8rem;padding:5px 0;border-radius:4px;font-variant-numeric:tabular-nums;color:var(--text-2);background:var(--surface-3)}
 .ub-hours button.work{background:color-mix(in srgb,#10b981 26%,var(--surface))}
 .ub-hours button.edge{background:color-mix(in srgb,#f59e0b 22%,var(--surface))}
 .ub-hours button.night{background:var(--surface-2);color:var(--text-3)}
-.ub-hours button.sel{outline:2px solid var(--accent);outline-offset:-1px;color:var(--text);font-weight:700}
+.ub-hours button.sel{outline:2px solid var(--cat);outline-offset:-1px;color:var(--text);font-weight:700}
 @media (max-width:760px){.ub-tzrow{grid-template-columns:1fr auto}.ub-tzrow .ub-hourswrap{grid-column:1/-1;order:3}}
 .ub-wc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.ub-wcard{position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ub-wcard{position:relative;border:1.5px solid transparent;border-radius:var(--radius-lg);background:var(--card);padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .ub-wcard .x{position:absolute;top:6px;right:6px}
 .ub-wcard .t{font-size:1.6rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .ub-wcard .c{font-weight:650}
-.ub-wcard .m{font-size:.78rem;color:var(--text-3)}
+.ub-wcard .m{font-size:.86rem;color:var(--text-3)}
 .ub-wcard.night{background:linear-gradient(160deg,var(--surface-2),var(--surface))}
 .ub-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center}
-.ub-cd div{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 8px}
-.ub-cd b{display:block;font-size:clamp(2rem,6vw,3.6rem);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
-.ub-cd span{font-size:.8rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.ub-cd div{background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius-lg);padding:18px 8px}
+.ub-cd b{display:block;font-size:clamp(2rem,6vw,3.6rem);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.ub-cd span{font-size:.9rem;color:var(--text-3);letter-spacing:.06em;font-weight:600}
 .ub-cdtitle{font-size:1.4rem;font-weight:750;text-align:center}
 `,
 );
@@ -225,7 +225,7 @@ function analog(p: { h: number; mi: number; s: number }, size = 96): SVGSVGEleme
     const a = (i * 30 * Math.PI) / 180;
     ticks += `<line x1="${50 + 40 * Math.sin(a)}" y1="${50 - 40 * Math.cos(a)}" x2="${50 + 45 * Math.sin(a)}" y2="${50 - 45 * Math.cos(a)}" stroke-width="${i % 3 ? 1.5 : 3}" style="stroke:var(--text-3)"/>`;
   }
-  svg.innerHTML = `<circle cx="50" cy="50" r="48" style="fill:var(--surface-2);stroke:var(--border)" stroke-width="2"/>${ticks}${hand(((p.h % 12) + p.mi / 60) * 30, 24, 4.5, 'var(--text)')}${hand((p.mi + p.s / 60) * 6, 35, 3, 'var(--text)')}${hand(p.s * 6, 38, 1.5, 'var(--accent)')}<circle cx="50" cy="50" r="3" style="fill:var(--accent)"/>`;
+  svg.innerHTML = `<circle cx="50" cy="50" r="48" style="fill:var(--surface-2);stroke:var(--border)" stroke-width="2"/>${ticks}${hand(((p.h % 12) + p.mi / 60) * 30, 24, 4.5, 'var(--text)')}${hand((p.mi + p.s / 60) * 6, 35, 3, 'var(--text)')}${hand(p.s * 6, 38, 1.5, 'var(--cat)')}<circle cx="50" cy="50" r="3" style="fill:var(--accent)"/>`;
   return svg;
 }
 const worldClock: ToolMount = (root, ctx) => {
@@ -334,6 +334,17 @@ const countdown: ToolMount = (root, ctx) => {
   const extra = h('div', { class: 'tk-hint', style: 'text-align:center' });
   const done = h('div');
   let fired = false;
+  // Sound is only allowed after a tap, so get it ready on the first one.
+  let ac: AudioContext | null = null;
+  const unlock = () => {
+    try {
+      ac ??= new AudioContext();
+      if (ac.state !== 'running') void ac.resume();
+    } catch {
+      /* audio not available */
+    }
+  };
+  root.addEventListener('click', unlock);
   function target(): Date | null {
     const d = parseISODate(dateIn.value);
     const m = /^(\d{2}):(\d{2})/.exec(timeIn.value || '00:00');
@@ -370,16 +381,16 @@ const countdown: ToolMount = (root, ctx) => {
       fired = true;
       setChildren(done, notice(`${nameIn.value || 'The countdown'} has arrived!`, 'success'));
       try {
-        const ac = new AudioContext();
+        const ctx = (ac ??= new AudioContext());
         [0, 0.25, 0.5].forEach((dt) => {
-          const o = ac.createOscillator();
-          const g = ac.createGain();
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
           o.frequency.value = 880;
-          g.gain.setValueAtTime(0.2, ac.currentTime + dt);
-          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dt + 0.2);
-          o.connect(g).connect(ac.destination);
-          o.start(ac.currentTime + dt);
-          o.stop(ac.currentTime + dt + 0.22);
+          g.gain.setValueAtTime(0.2, ctx.currentTime + dt);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dt + 0.2);
+          o.connect(g).connect(ctx.destination);
+          o.start(ctx.currentTime + dt);
+          o.stop(ctx.currentTime + dt + 0.22);
         });
       } catch {
         /* audio not available */

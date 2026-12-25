@@ -1,0 +1,88 @@
+---
+// Steps of the mixing scale in the full tool: elevenths towards white, then towards black.
+const STEPS = [9, 6, 3, 0, -3, -6, -9];
+const base = '#d2691e';
+const ch = [1, 3, 5].map((i) => parseInt(base.slice(i, i + 2), 16));
+const shades = STEPS.map((s) => {
+  const rgb = ch.map((c) => Math.round(c + ((s > 0 ? 255 : 0) - c) * (Math.abs(s) / 11)));
+  const lum = rgb.map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+  return { hex: '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase(), ink: 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2] > 0.179 ? '#000' : '#fff' };
+});
+---
+<div class="live lv-sh" data-live-shades data-steps={JSON.stringify(STEPS)}>
+  <div class="lv-sh-head">
+    <h3>Shades of one colour</h3>
+    <label><span>Pick a colour</span><input type="color" value={base} data-pick /></label>
+  </div>
+  <div class="lv-sh-strip" role="group" aria-label="Seven shades, light to dark">
+    {shades.map((s, i) => <button type="button" class:list={{ me: STEPS[i] === 0 }} style={`background:${s.hex};color:${s.ink}`} aria-label={`Copy ${s.hex}`}><span>{s.hex}</span></button>)}
+  </div>
+  <p class="live-note">Tap a shade to copy its HEX.</p>
+  <div class="live-foot"><a href="/tools/color-tools/" data-more>Open this colour in the colour tool</a></div>
+</div>
+<style is:global>
+  .live.lv-sh { container: lv-sh / inline-size; }
+  .lv-sh-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .live .lv-sh-head h3 { margin: 0; }
+  .lv-sh-head label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .lv-sh-head input { flex: none; width: 52px; height: 40px; padding: 4px; border: 0; border-radius: 10px; background: var(--surface); color: inherit; cursor: pointer; }
+  .lv-sh-head input::-webkit-color-swatch-wrapper { padding: 0; }
+  .lv-sh-head input::-webkit-color-swatch { border: 0; border-radius: 7px; }
+  .lv-sh-head input::-moz-color-swatch { border: 0; border-radius: 7px; }
+  .lv-sh-strip { flex: 1 1 auto; min-height: 142px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 22px -20px 8px; }
+  .lv-sh-strip button { position: relative; min-width: 0; margin-top: -14px; clip-path: inset(14px 0 0); padding: 12px 0; border: 0; display: grid; place-items: end center; cursor: pointer; }
+  /* The picked colour stands out of the row like a card pulled from a fan. */
+  .lv-sh-strip :is(.me, :focus-visible) { clip-path: inset(0 round 9px 9px 0 0); }
+  .lv-sh-strip span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .live .lv-sh-strip button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; z-index: 1; }
+  @container lv-sh (max-width: 330px) { .lv-sh-head label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @container lv-sh (min-width: 600px) { .lv-sh-strip span { writing-mode: horizontal-tb; transform: none; } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lv-sh-strip button { transition: clip-path 0.18s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .lv-sh-strip button:hover { clip-path: inset(0 round 9px 9px 0 0); }
+  }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  whenNear('[data-live-shades]', (box) => {
+    const pick = box.querySelector<HTMLInputElement>('[data-pick]')!;
+    const steps: number[] = JSON.parse(box.dataset.steps!);
+    const blocks = [...box.querySelectorAll<HTMLButtonElement>('.lv-sh-strip button')];
+    const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+    const run = () => {
+      const base = [1, 3, 5].map((i) => parseInt(pick.value.slice(i, i + 2), 16));
+      blocks.forEach((b, i) => {
+        const s = steps[i];
+        const rgb = base.map((c) => Math.round(c + ((s > 0 ? 255 : 0) - c) * (Math.abs(s) / 11)));
+        const hex = '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase();
+        b.style.background = hex;
+        b.style.color = 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]) > 0.179 ? '#000' : '#fff';
+        b.setAttribute('aria-label', `Copy ${hex}`);
+        b.firstElementChild!.textContent = hex;
+      });
+    };
+    pick.addEventListener('input', run);
+    blocks.forEach((b) =>
+      b.addEventListener('click', async () => {
+        const hex = b.textContent!.trim();
+        // Written before anything is awaited: Safari only allows it directly in the tap.
+        const done = navigator.clipboard?.writeText(hex).then(() => true, () => false);
+        const { copyText, toast } = await import('../../lib/ui');
+        if (!(await done)) await copyText(hex);
+        toast(`${hex} copied`);
+      }),
+    );
+    // The colour tool opens with the colour it had last; make that this one.
+    const keep = () => {
+      try {
+        localStorage.setItem('tn:tool:color-tools:last', JSON.stringify(pick.value));
+      } catch {
+        /* storage blocked: the tool opens with its own colour */
+      }
+    };
+    const more = box.querySelector('[data-more]')!;
+    more.addEventListener('click', keep);
+    more.addEventListener('auxclick', keep);
+    if (pick.value !== pick.defaultValue) run();
+  });
+</script>

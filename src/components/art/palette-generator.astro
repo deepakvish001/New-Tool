@@ -1,0 +1,15 @@
+---
+// Five cut cards fanned from one pin. Three real colours beside the category's own.
+const cards = [[-68, '#ffb52e'], [-34, '#f0603c'], [0, '#8e2f6b'], [34, 'var(--cat)'], [68, 'var(--mid)']];
+---
+<svg viewBox="0 0 320 180" class="a-palette-generator">
+  {cards.map(([a, c]) => <g transform={`translate(160 145) rotate(${a})`}><path style={`--r:${-a}deg`} d="M-31-133h62V0h-62z" fill={c} /></g>)}
+  <circle cx="160" cy="145" r="31" fill="var(--mid)" />
+  <circle cx="160" cy="145" r="9" fill="var(--paper)" />
+</svg>
+<style is:global>
+  @keyframes a-palette { from { transform: rotate(var(--r)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .art.playing .a-palette-generator path { animation: a-palette 0.8s 0.1s cubic-bezier(0.3, 1.2, 0.4, 1) backwards; }
+  }
+</style>

@@ -125,7 +125,7 @@ const notesPad: ToolMount = (root, ctx) => {
       persist();
     },
   });
-  const fileName = () => (titleOf(cur).replace(/[^\p{L}\p{N} _-]+/gu, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'note') + '.txt';
+  const fileName = () => (titleOf(cur).replace(/[^\p{L}\p{N}\p{M} _-]+/gu, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'note') + '.txt';
   const restore = async () => {
     const [f] = await pickFiles('.json,.txt,.md,text/*,application/json');
     if (!f) return;

@@ -190,7 +190,7 @@ const mount: ToolMount = (root, ctx) => {
       }
       g.restore();
       if (showSel && i === selected && photos.length > 1) {
-        g.strokeStyle = '#6d5efc';
+        g.strokeStyle = '#1f7aff';
         g.lineWidth = Math.max(3, c.width / 300);
         roundRectPath(g, r.x + g.lineWidth / 2, r.y + g.lineWidth / 2, r.w - g.lineWidth, r.h - g.lineWidth, v.radius * k);
         g.stroke();
@@ -214,7 +214,7 @@ const mount: ToolMount = (root, ctx) => {
       ls.map((L, i) => {
         const c = createCanvas(64, 64);
         const g = c.getContext('2d')!;
-        g.fillStyle = i === layoutIdx ? '#6d5efc' : '#9ca3af';
+        g.fillStyle = i === layoutIdx ? '#763153' : '#e0a3bf';
         for (const [x, y, w, hh] of L.cells) {
           roundRectPath(g, x * 64 + 2, y * 64 + 2, w * 64 - 4, hh * 64 - 4, 3);
           g.fill();
@@ -225,7 +225,7 @@ const mount: ToolMount = (root, ctx) => {
           {
             type: 'button',
             title: 'Layout ' + (i + 1),
-            style: `padding:6px;border-radius:10px;border:2px solid ${i === layoutIdx ? 'var(--accent)' : 'var(--border)'};background:var(--surface);cursor:pointer`,
+            style: `padding:6px;border-radius:10px;border:2px solid ${i === layoutIdx ? 'var(--cat)' : 'transparent'};background:var(--surface);cursor:pointer`,
             onClick: () => {
               layoutIdx = i;
               renderLayouts();
@@ -244,7 +244,7 @@ const mount: ToolMount = (root, ctx) => {
         h(
           'div',
           {
-            style: `position:relative;width:76px;border-radius:10px;border:2px solid ${i === selected ? 'var(--accent)' : 'var(--border)'};overflow:hidden;cursor:pointer;background:var(--surface)`,
+            style: `position:relative;width:76px;border-radius:10px;border:2px solid ${i === selected ? 'var(--cat)' : 'transparent'};overflow:hidden;cursor:pointer;background:var(--surface)`,
             onClick: () => select(i),
           },
           h('img', { src: p.url, alt: '', style: 'width:100%;height:56px;object-fit:cover;display:block' }),

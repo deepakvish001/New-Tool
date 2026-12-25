@@ -7,7 +7,7 @@ import { fluid, COMMON_WIDTHS } from './_fluid';
 const mount: ToolMount = (root) => {
   ensureStyles({
     id: 'clamp',
-    css: `.cl-view{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);padding:16px;overflow:hidden}
+    css: `.cl-view{border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2);padding:16px;overflow:hidden}
 .cl-frame{background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;padding:16px;margin:0 auto;transition:width .1s;overflow:hidden}
 .cl-bar{height:24px;border-radius:6px;background:linear-gradient(90deg,var(--accent),#ec4899)}`,
   });

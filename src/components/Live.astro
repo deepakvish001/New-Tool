@@ -1,0 +1,13 @@
+---
+// A small tool that already runs on the page: src/components/live/<name>.astro. Set data-c around it for its colours.
+import type { Lang } from '../i18n/chrome';
+interface Props {
+  name: string;
+  /** Only marks speaks both languages; emi, exam and rupees are made for the Hindi home page. */
+  lang?: Lang;
+}
+const { name, lang = 'en' } = Astro.props;
+const files = import.meta.glob<{ default: any }>('./live/*.astro', { eager: true });
+const Widget = files[`./live/${name}.astro`]?.default;
+---
+{Widget && <Widget lang={lang} />}

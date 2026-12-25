@@ -123,7 +123,7 @@ const mount: ToolMount = (root, ctx) => {
         { value: 'match', label: 'Same size as neighbour' },
         ...Object.keys(PAPER).map((k) => ({ value: k, label: k })),
       ],
-      { value: 'match', attrs: { 'aria-label': 'Blank page size', style: 'height:30px;width:auto;font-size:.8rem' } },
+      { value: 'match', attrs: { 'aria-label': 'Blank page size', style: 'height:30px;width:auto;font-size:.9rem' } },
     );
     const insertBlank = async () => {
       const sel = g.selectedPages();

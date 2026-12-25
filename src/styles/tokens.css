@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Tokens. Everything on the site, the 1,390 tools included, takes its colours,
+   radii and type from here. The 18 category palettes are in palettes.css.
+   ========================================================================== */
+:root {
+  /* Canvas and surfaces */
+  --bg: #f0f5f8;
+  --surface: #ffffff;
+  --surface-2: #f3f7f9;
+  --surface-3: #e5edf1;
+  --field: #f3f7f9;
+  --border: #dbe5ea;
+  --border-strong: #b6c5cd;
+  /* Words */
+  --text: #17303b;
+  --text-2: #4a5f69;
+  --text-3: #586d77;
+  /* Action green. --accent-text is green that can be read on --accent-soft. */
+  --accent: #0a7355;
+  --accent-hover: #085f46;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcf1ea;
+  --accent-soft-2: #c2e6da;
+  --accent-text: #07573f;
+  /* The green search tile and its yellow button */
+  --brand: #0a5f49;
+  --brand-ink: #ffffff;
+  --brand-ink-2: #cfe9df;
+  --sun: #ffcb52;
+  --sun-hover: #ffd877;
+  --sun-ink: #38240a;
+  /* Kept for tools that use them */
+  --band: #0a5f49;
+  --band-text: #ffffff;
+  --band-text-2: #cfe9df;
+  --success: #0b7048;
+  --success-soft: #dcf3e7;
+  --warning: #8a4a04;
+  --warning-soft: #fdeed6;
+  --danger: #bb2a2c;
+  --danger-soft: #fee8e6;
+  --info: #2458b0;
+  --info-soft: #e4eefe;
+  /* Defaults for parts that sit outside a category */
+  --cat: var(--accent);
+  --ink: var(--accent-text);
+  --deep: #07432f;
+  --tint: var(--accent-soft);
+  --tint-soft: #edf8f4;
+  --ground: #b9e6d6;
+  --vivid: #a5e3cd;
+  --mid: #7fcdb3;
+  --pale: #e6f6f0;
+  --pop: #ffcb52;
+  --paper: #ffffff;
+  /* Shape */
+  --radius-xs: 8px;
+  --radius-sm: 11px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --shadow-sm: none;
+  --shadow: 0 10px 28px -14px rgb(23 48 59 / 0.26);
+  --shadow-lg: 0 18px 50px -12px rgb(23 48 59 / 0.3);
+  --scrim: rgb(23 48 59 / 0.42);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  /* Type */
+  --font: 'Mukta', 'Mukta Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --display: 'Baloo 2', 'Baloo 2 Fallback', 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --display-site: 'Baloo 2 Site', var(--display);
+  --mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  /* Layout */
+  --header-h: 60px;
+  --menu-w: 244px;
+  --page: 1560px;
+  --gutter: clamp(16px, 1.5vw, 28px);
+  --checker: conic-gradient(#e1e9ed 25%, #fff 0 50%, #e1e9ed 0 75%, #fff 0) 0 0 / 16px 16px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0f181d;
+  --surface: #18242a;
+  --surface-2: #1f2d34;
+  --surface-3: #2b3b43;
+  --field: #111c21;
+  --border: #2b3b43;
+  --border-strong: #4a5f69;
+  --text: #e8f0f4;
+  --text-2: #b0c1c9;
+  --text-3: #96a9b2;
+  --accent: #4fcfa5;
+  --accent-hover: #74dcb9;
+  --accent-ink: #06281d;
+  --accent-soft: #143229;
+  --accent-soft-2: #1d483a;
+  --accent-text: #8fe3c6;
+  --brand: #0f4a3a;
+  --brand-ink-2: #bcded1;
+  --band: #0f4a3a;
+  --success: #62d394;
+  --success-soft: #133023;
+  --warning: #f2b95f;
+  --warning-soft: #332711;
+  --danger: #ff9b95;
+  --danger-soft: #3a1f1f;
+  --info: #93b8fb;
+  --info-soft: #1a2a44;
+  --deep: #06281d;
+  --tint-soft: #15262a;
+  --ground: #1f6b55;
+  --vivid: #1b5c49;
+  --mid: #5fb99b;
+  --pale: #c9e6db;
+  --paper: #eef4f6;
+  --shadow: 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 18px 50px -12px rgb(0 0 0 / 0.8);
+  --scrim: rgb(0 0 0 / 0.6);
+  --checker: conic-gradient(#233138 25%, #18242a 0 50%, #233138 0 75%, #18242a 0) 0 0 / 16px 16px;
+  color-scheme: dark;
+}

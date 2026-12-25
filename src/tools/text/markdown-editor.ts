@@ -9,11 +9,11 @@ import { words } from './_text';
 injectCss(
   'md-editor',
   `
-.mde{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden;box-shadow:var(--shadow-sm)}
+.mde{border:1.5px solid transparent;border-radius:var(--radius-lg);background:var(--card);overflow:hidden;box-shadow:var(--shadow-sm)}
 .mde.full{position:fixed;inset:0;z-index:200;border-radius:0;display:flex;flex-direction:column}
 .mde-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--surface-2)}
 .mde-bar .sep{width:1px;height:22px;background:var(--border);margin:0 4px}
-.mde-b{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 7px;border:0;border-radius:7px;background:transparent;color:var(--text-2);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.mde-b{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 7px;border:0;border-radius:7px;background:transparent;color:var(--text-2);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 .mde-b:hover{background:var(--surface-3);color:var(--text)}
 .mde-b .icon{font-size:16px}
 .mde-panes{display:grid;grid-template-columns:1fr 1fr;height:min(70vh,720px);min-height:380px}
@@ -25,7 +25,7 @@ injectCss(
 @media (max-width:860px){.mde-panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:auto}.mde-panes>*{min-height:320px}}
 .mde-ta{border:0;resize:none;padding:16px 18px;font-family:var(--mono);font-size:.9rem;line-height:1.65;background:var(--surface);color:var(--text);outline:none;border-right:1px solid var(--border);tab-size:2}
 .mde-prev{overflow:auto;padding:16px 22px}
-.mde-status{display:flex;flex-wrap:wrap;gap:14px;padding:6px 12px;border-top:1px solid var(--border);background:var(--surface-2);font-size:.76rem;color:var(--text-3);align-items:center}
+.mde-status{display:flex;flex-wrap:wrap;gap:14px;padding:6px 12px;border-top:1px solid var(--border);background:var(--surface-2);font-size:.86rem;color:var(--text-3);align-items:center}
 .mde-status .grow{flex:1}
 .mde-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 `,
@@ -232,7 +232,7 @@ const mount: ToolMount = (root, ctx) => {
   const breaks = checkbox('Line breaks as <br>', { checked: p.breaks, onChange: () => (savePrefs(), render()) });
   const savePrefs = () => prefs.set({ view: view.value, sync: syncChk.input.checked, breaks: breaks.input.checked });
   const title = () => (ta.value.match(/^#\s+(.+)$/m)?.[1] ?? 'document').trim();
-  const fname = () => title().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'document';
+  const fname = () => title().toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'document';
   const fi = h('input', { type: 'file', accept: '.md,.markdown,.txt,text/markdown,text/plain', style: 'display:none' }) as HTMLInputElement;
   fi.addEventListener('change', async () => {
     const f = fi.files?.[0];

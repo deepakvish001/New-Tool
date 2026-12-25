@@ -1,5 +1,5 @@
 /** Conversions between JSON values and tables, YAML, XML, TOML and SQL. Libraries load lazily. */
-import { flatten, typeOf } from './_json';
+import { flatten, toJson, typeOf } from './_json';
 import { inferType, toNumber, isNumType, type ColType } from './_csvcore';
 
 // --- JSON -> table ----------------------------------------------------------------
@@ -50,23 +50,30 @@ export function jsonToRows(value: unknown, o: RowsOpts = {}): { headers: string[
 function cellOf(v: unknown, o: RowsOpts): unknown {
   if (v === undefined) return 'missing' in o ? o.missing : '';
   if (Array.isArray(v)) {
-    if (o.arrays === 'json') return JSON.stringify(v);
+    if (o.arrays === 'json') return toJson(v);
     if (v.every((x) => x === null || typeof x !== 'object')) return v.join(o.joinWith ?? '; ');
-    return JSON.stringify(v);
+    return toJson(v);
   }
-  if (v && typeof v === 'object') return JSON.stringify(v);
+  if (v && typeof v === 'object') return toJson(v);
   return v;
 }
 
 // --- YAML -------------------------------------------------------------------------
 export async function toYaml(v: unknown, indent = 2, o: { sortKeys?: boolean; flowLevel?: number; lineWidth?: number } = {}): Promise<string> {
   const yaml = await import('js-yaml');
-  return yaml.dump(v, { indent, sortKeys: o.sortKeys, flowLevel: o.flowLevel ?? -1, lineWidth: o.lineWidth ?? 120, noRefs: true, skipInvalid: true });
+  const int = yaml.DUMP_SCHEMA.tags.find((t) => t.tagName === yaml.intCoreTag.tagName) as typeof yaml.intCoreTag;
+  const schema = yaml.DUMP_SCHEMA.withTags({ ...int, identify: (x: unknown) => typeof x === 'bigint' || !!int.identify?.(x), represent: String });
+  return yaml.dump(v, { schema, indent, sortKeys: o.sortKeys, flowLevel: o.flowLevel ?? -1, lineWidth: o.lineWidth ?? 120, noRefs: true, skipInvalid: true });
 }
-export async function fromYaml(text: string, multi = true): Promise<unknown> {
+/** big: whole numbers too long for a JS number come back as BigInt (write the value with toJson). */
+export async function fromYaml(text: string, multi = true, big = false): Promise<unknown> {
   const yaml = await import('js-yaml');
+  const int = yaml.intCoreTag;
+  const bigInt = { ...int, resolve: (s: string, explicit: boolean, tag: string) => (/^[-+]?\d{16,}$/.test(s) && !Number.isSafeInteger(Number(s)) ? BigInt(s) : int.resolve(s, explicit, tag)) };
   try {
-    const docs = yaml.loadAll(text).filter((d) => d !== undefined);
+    // The library reads << as an ordinary key unless it is told to merge.
+    const schema = yaml.CORE_SCHEMA.withTags(yaml.mergeTag, big ? (bigInt as unknown as typeof int) : int);
+    const docs = yaml.loadAll(text, { schema }).filter((d) => d !== undefined);
     if (multi && docs.length > 1) return docs;
     return docs[0] ?? null;
   } catch (e: any) {
@@ -106,6 +113,7 @@ export async function fromXml(text: string, o: XmlOpts = {}): Promise<unknown> {
     textNodeName: o.textKey ?? '#text',
     parseTagValue: o.parseNumbers !== false,
     parseAttributeValue: o.parseNumbers !== false,
+    numberParseOptions: { hex: true, leadingZeros: false, skipLike: /^\+/ }, // 001001 and +91... stay text
     trimValues: o.trim !== false,
     allowBooleanAttributes: true,
     ignoreDeclaration: true,
@@ -149,7 +157,7 @@ function sanitizeXmlNames(v: unknown): unknown {
 export async function fromToml(text: string): Promise<unknown> {
   const toml = await import('smol-toml');
   try {
-    return tomlPlain(toml.parse(text));
+    return tomlPlain(toml.parse(text, { integersAsBigInt: 'asNeeded' }));
   } catch (e: any) {
     const err = new Error(String(e?.message ?? e).split('\n')[0]) as Error & { line?: number; col?: number };
     if (e?.line) {
@@ -168,7 +176,6 @@ function tomlPlain(v: any): unknown {
     for (const [k, x] of Object.entries(v)) o[k] = tomlPlain(x);
     return o;
   }
-  if (typeof v === 'bigint') return Number(v);
   return v;
 }
 export async function toToml(v: unknown): Promise<string> {
@@ -176,6 +183,7 @@ export async function toToml(v: unknown): Promise<string> {
   if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('TOML needs an object at the top level (e.g. { "items": [...] }).');
   const clean = (x: unknown): unknown => {
     if (x === null) throw new Error('TOML has no null value. Remove null fields or replace them with "" first.');
+    if (typeof x === 'bigint' && x !== BigInt.asIntN(64, x)) throw new Error(`TOML has no whole number as large as ${x}. Put it in quotes first.`);
     if (Array.isArray(x)) return x.map(clean);
     if (x && typeof x === 'object') {
       const o: Record<string, unknown> = {};
@@ -211,7 +219,21 @@ export function quoteIdent(name: string, d: Dialect) {
   if (d === 'sqlserver') return '[' + name.replace(/]/g, ']]') + ']';
   return '"' + name.replace(/"/g, '""') + '"';
 }
-function sqlType(t: ColType, d: Dialect, maxLen: number): string {
+type SqlColType = ColType | 'datetime' | 'datetimetz';
+const isTime = (t: SqlColType) => t === 'datetime' || t === 'datetimetz';
+/** Column type for SQL: dates need the ISO order, times need a type that keeps them, huge numbers do not fit BIGINT. */
+function sqlColType(vals: string[], d: Dialect): SqlColType {
+  const t = inferType(vals);
+  const filled = vals.filter((v) => v.trim());
+  if (isNumType(t)) return filled.some((v) => Number.isNaN(toNumber(v)) || (t === 'integer' && v.replace(/\D/g, '').length > 18)) ? 'text' : t;
+  if (t !== 'date') return t;
+  if (!filled.every((v) => /^\d{4}-\d\d-\d\d([ T]|$)/.test(v))) return 'text';
+  if (!filled.some((v) => v.includes(':'))) return t;
+  const zones = filled.filter((v) => /(Z|[+-]\d\d:?\d\d)$/.test(v.slice(10)));
+  if (!zones.length) return 'datetime';
+  return d === 'mysql' && !zones.every((v) => v.endsWith('Z')) ? 'text' : 'datetimetz';
+}
+function sqlType(t: SqlColType, d: Dialect, maxLen: number): string {
   switch (t) {
     case 'integer':
       return d === 'oracle' ? 'NUMBER(19)' : maxLen > 9 ? 'BIGINT' : 'INTEGER';
@@ -220,7 +242,11 @@ function sqlType(t: ColType, d: Dialect, maxLen: number): string {
     case 'boolean':
       return d === 'mysql' ? 'TINYINT(1)' : d === 'sqlserver' ? 'BIT' : d === 'oracle' ? 'NUMBER(1)' : 'BOOLEAN';
     case 'date':
-      return d === 'sqlite' ? 'TEXT' : d === 'sqlserver' ? 'DATETIME2' : d === 'oracle' ? 'DATE' : 'DATE';
+      return d === 'sqlite' ? 'TEXT' : 'DATE';
+    case 'datetime':
+      return d === 'sqlite' ? 'TEXT' : d === 'sqlserver' ? 'DATETIME2' : d === 'mysql' ? 'DATETIME' : 'TIMESTAMP';
+    case 'datetimetz':
+      return d === 'sqlite' ? 'TEXT' : d === 'sqlserver' ? 'DATETIMEOFFSET' : d === 'mysql' ? 'DATETIME' : d === 'postgres' ? 'TIMESTAMPTZ' : 'TIMESTAMP WITH TIME ZONE';
     default: {
       const n = Math.max(1, Math.min(4000, Math.ceil((maxLen || 1) * 1.5 / 10) * 10));
       if (d === 'sqlite') return 'TEXT';
@@ -231,36 +257,41 @@ function sqlType(t: ColType, d: Dialect, maxLen: number): string {
     }
   }
 }
-function sqlValue(v: unknown, t: ColType, d: Dialect, o: SqlOpts): string {
+function sqlValue(v: unknown, t: SqlColType, d: Dialect, o: SqlOpts): string {
   if (v === null || v === undefined) return 'NULL';
   if (typeof v === 'number') return Number.isFinite(v) ? String(v) : 'NULL';
   if (typeof v === 'boolean') return d === 'postgres' || d === 'sqlite' ? (v ? 'TRUE' : 'FALSE') : v ? '1' : '0';
-  if (typeof v === 'object') v = JSON.stringify(v);
+  if (typeof v === 'object') v = toJson(v);
   const s = String(v);
-  if (s === '' && o.emptyAsNull) return 'NULL';
+  // An empty text fits only a text column: databases refuse '' as a number or a date.
+  if (s === '' && (o.emptyAsNull || (o.typed !== false && t !== 'text' && t !== 'empty'))) return 'NULL';
   if (o.typed !== false) {
-    if (isNumType(t) && s.trim() !== '') {
+    if ((t === 'integer' || t === 'number') && s.trim() !== '') {
       const n = toNumber(s);
-      if (Number.isFinite(n)) return String(n);
+      if (Number.isFinite(n)) return /^[+-]?\d{16,}$/.test(s.trim()) ? s.trim() : String(n);
     }
+    // MySQL has no time zone in DATETIME and refuses the Z at the end. Oracle wants typed literals.
+    if (isTime(t) && d === 'mysql') v = s.replace(/^(\S+)T/, '$1 ').replace(/Z$/, '');
+    if (d === 'oracle' && t === 'date' && s) return `DATE '${s}'`;
+    if (d === 'oracle' && isTime(t) && s) return `TIMESTAMP '${s.replace('T', ' ').replace(/( \d{1,2}:\d{2})(?!:|\d)/, '$1:00').replace(/Z$/, ' +00:00')}'`;
     if (t === 'boolean') {
       const b = /^(true|yes|1)$/i.test(s.trim());
       return d === 'postgres' || d === 'sqlite' ? (b ? 'TRUE' : 'FALSE') : b ? '1' : '0';
     }
   }
-  const esc = s.replace(/'/g, "''");
+  const esc = String(v).replace(/'/g, "''");
   const lit = d === 'mysql' ? esc.replace(/\\/g, '\\\\') : esc;
   return (d === 'sqlserver' ? "N'" : "'") + lit + "'";
 }
 export function toSql(t: { headers: string[]; rows: unknown[][] }, o: SqlOpts): string {
   const d = o.dialect;
   const table = quoteIdent(o.table || 'my_table', d);
-  const types: ColType[] = t.headers.map((_, j) => {
-    const vals = t.rows.slice(0, 5000).map((r) => {
+  const types: SqlColType[] = t.headers.map((_, j) => {
+    const vals = t.rows.map((r) => {
       const v = r[j];
-      return v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+      return v === null || v === undefined ? '' : typeof v === 'object' ? toJson(v) : String(v);
     });
-    return o.typed === false ? 'text' : inferType(vals);
+    return o.typed === false ? 'text' : sqlColType(vals, d);
   });
   const maxLen = t.headers.map((_, j) => t.rows.reduce<number>((m, r) => Math.max(m, String(r[j] ?? '').length), 0));
   const out: string[] = [];

@@ -240,7 +240,7 @@ const timesTable: ToolMount = (root) => {
       }
       const tabs = ns.map((n): Tab => { const o = [...ks]; if (v.mix) for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return { n, rows: o.map((k) => [`${n} × ${k}`, v.blank ? '' : String(n * k)]) }; });
       last = { tabs, grid: null };
-      setChildren(out, h('div', { style: `display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(100%/${v.cols} - 14px)),1fr));gap:14px` }, tabs.map((t) => h('div', { style: 'border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)' }, h('div', { style: 'background:var(--accent-soft);color:var(--accent);font-weight:700;padding:8px 14px' }, `Table of ${t.n}`), h('div', { style: 'padding:8px 14px' }, t.rows.map(([l, r]) => h('div', { style: 'display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-variant-numeric:tabular-nums;font-size:15px' }, h('span', { style: 'color:var(--text-2)' }, `${l} =`), r ? h('strong', null, r) : h('span', { style: 'border-bottom:1px solid var(--border-strong);min-width:46px' })))))))) ;
+      setChildren(out, h('div', { style: `display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(100%/${v.cols} - 14px)),1fr));gap:14px` }, tabs.map((t) => h('div', { style: 'border:1.5px solid transparent;border-radius:var(--radius);overflow:hidden;background:var(--card)' }, h('div', { style: 'background:var(--accent-soft);color:var(--ink);font-weight:700;padding:8px 14px' }, `Table of ${t.n}`), h('div', { style: 'padding:8px 14px' }, t.rows.map(([l, r]) => h('div', { style: 'display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-variant-numeric:tabular-nums;font-size:15px' }, h('span', { style: 'color:var(--text-2)' }, `${l} =`), r ? h('strong', null, r) : h('span', { style: 'border-bottom:1px solid var(--border-strong);min-width:46px' })))))))) ;
     } catch (e: any) { last = { tabs: [], grid: null }; setChildren(out, notice(e.message, 'warn')); }
   }
   function print() {
@@ -336,7 +336,7 @@ const lcmSteps = calcTool({
       el = steps(st);
     } else {
       const cap = 60;
-      el = wrap(...a.map((n) => { const k = L / BigInt(n), m = Number(k < BigInt(cap) ? k : BigInt(cap)); return h('div', null, h('strong', null, `Multiples of ${n}: `), h('span', { style: 'font-family:var(--mono);font-size:14px;color:var(--text-2)' }, Array.from({ length: m }, (_, i) => n * (i + 1)).slice(0, k <= cap ? -1 : undefined).join(', ') + (k > cap ? ', … ' : k > 1n ? ', ' : '')), h('span', { style: 'font-family:var(--mono);background:var(--accent-soft);color:var(--accent);font-weight:700;padding:2px 6px;border-radius:6px' }, String(L))); }), h('div', { class: 'tk-hint' }, 'The highlighted number is the first one that appears in every list.'));
+      el = wrap(...a.map((n) => { const k = L / BigInt(n), m = Number(k < BigInt(cap) ? k : BigInt(cap)); return h('div', null, h('strong', null, `Multiples of ${n}: `), h('span', { style: 'font-family:var(--mono);font-size:14px;color:var(--text-2)' }, Array.from({ length: m }, (_, i) => n * (i + 1)).slice(0, k <= cap ? -1 : undefined).join(', ') + (k > cap ? ', … ' : k > 1n ? ', ' : '')), h('span', { style: 'font-family:var(--mono);background:var(--accent-soft);color:var(--ink);font-weight:700;padding:2px 6px;border-radius:6px' }, String(L))); }), h('div', { class: 'tk-hint' }, 'The highlighted number is the first one that appears in every list.'));
     }
     return { results: [{ label: 'Least common multiple', value: group(String(L)), big: true }, { label: 'Greatest common divisor', value: group(String(G)) }, { label: 'How many times each fits', value: big.map((b) => String(L / b)).join(', ') }], element: el };
   },
@@ -410,7 +410,7 @@ const sigfig = calcTool({
   compute: (v): CalcResult => {
     if (v.mode === 'one') {
       const d = parseDec(v.n), c = countSig(d), r = roundSig(d, v.k);
-      const vis = h('div', { style: 'font-family:var(--mono);font-size:28px;letter-spacing:1px;overflow-wrap:anywhere' }, [...d.raw].map((ch, i) => h('span', { style: c.marks[i] ? 'color:var(--accent);background:var(--accent-soft);font-weight:700;border-radius:4px;padding:2px 3px' : 'color:var(--text-3)' }, ch)));
+      const vis = h('div', { style: 'font-family:var(--mono);font-size:28px;letter-spacing:1px;overflow-wrap:anywhere' }, [...d.raw].map((ch, i) => h('span', { style: c.marks[i] ? 'color:var(--ink);background:var(--accent-soft);font-weight:700;border-radius:4px;padding:2px 3px' : 'color:var(--text-3)' }, ch)));
       const why: Step[] = [['Digits from 1 to 9 always count, and so do zeros between them', '']];
       if (/^0*\.?0*[1-9]/.test(d.raw) && /^0/.test(d.raw)) why.push(['Leading zeros never count. They only place the decimal point', '']);
       if (/0$/.test(d.raw)) why.push([d.dot ? 'Trailing zeros count here because the number has a decimal point' : 'Trailing zeros in a whole number without a decimal point are treated as not significant', d.dot ? '' : `Write ${d.raw}. with a point, or use scientific notation, if they are measured`]);
@@ -572,7 +572,7 @@ const bodmas = calcTool({
     const strip0 = (n: X): X => (n.k === 'n' ? n : n.k === 'p' ? (n.x.k === 'n' ? n.x : { k: 'p', x: strip0(n.x) }) : n.k === 'neg' ? { k: 'neg', x: strip0(n.x) } : { ...n, l: strip0(n.l), r: strip0(n.r) });
     let x = strip0(parseArith(String(v.e)));
     const dec = v.d === 'd', st: Step[] = [], start = showX(x, dec);
-    for (let i = 0; i < 200 && x.k !== 'n'; i++) { const r = reduceOnce(x, dec); if (!r) break; const same = r.title === 'Apply the minus sign' && showX(x, dec) === showX(r.x, dec); x = r.x; if (!same) st.push([r.title, r.line, h('div', { style: 'font-family:var(--mono);font-size:15px;font-weight:600;overflow-wrap:anywhere;color:var(--accent)' }, showX(x, dec))]); }
+    for (let i = 0; i < 200 && x.k !== 'n'; i++) { const r = reduceOnce(x, dec); if (!r) break; const same = r.title === 'Apply the minus sign' && showX(x, dec) === showX(r.x, dec); x = r.x; if (!same) st.push([r.title, r.line, h('div', { style: 'font-family:var(--mono);font-size:15px;font-weight:600;overflow-wrap:anywhere;color:var(--ink)' }, showX(x, dec))]); }
     if (x.k !== 'n') throw new Error('This expression could not be simplified.');
     return { results: [{ label: 'Answer', value: dec ? num(x.v.toNumber(), 12) : fr(x.v), big: true, hint: x.v.isInt ? undefined : dec ? (x.v.toString().length > 22 ? undefined : `Exact: ${fr(x.v)}`) : `≈ ${num(x.v.toNumber(), 12)}` }, { label: 'Operations', value: st.length }], note: 'BODMAS, PEMDAS and BIDMAS describe the same order. Multiplication and division have equal rank, as do addition and subtraction, and each pair is worked from left to right.', element: st.length ? steps(st, `Start: ${start}`) : undefined };
   },

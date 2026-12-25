@@ -4,11 +4,11 @@ export default defineTools('india', [
   {
     slug: 'income-tax-calculator',
     name: 'Income Tax Calculator (India)',
-    title: 'Income Tax Calculator FY 2025-26 – New vs Old Regime',
-    description: 'Compare your income tax under the new and old regimes for FY 2025-26 (AY 2026-27), with slabs, 87A rebate, surcharge and cess.',
+    title: 'Income Tax Calculator FY 2026-27: New vs Old Regime',
+    description: 'Compare your income tax under the new and old regimes for FY 2026-27 and FY 2025-26, with slabs, 87A rebate, surcharge and cess.',
     icon: 'receipt-indian-rupee',
     module: 'income-tax-calculator',
-    keywords: ['income tax', 'new regime', 'old regime', 'tax slab', 'fy 2025-26', 'ay 2026-27', '87a rebate', 'itr', 'tds', 'salary tax', '12 lakh tax free'],
+    keywords: ['income tax', 'new regime', 'old regime', 'tax slab', 'fy 2026-27', 'fy 2025-26', 'ay 2026-27', 'tax year 2026-27', '87a rebate', 'itr', 'tds', 'salary tax', '12 lakh tax free'],
     popular: true,
     featured: true,
     isNew: true,
@@ -19,11 +19,11 @@ export default defineTools('india', [
       'Compare both regimes side by side and see which one saves you more tax.',
     ],
     faq: [
-      { q: 'Is income up to ₹12 lakh tax-free in FY 2025-26?', a: 'Under the new regime, the 87A rebate of up to ₹60,000 makes tax nil when taxable income is up to ₹12,00,000. For salaried people the ₹75,000 standard deduction means a salary of up to ₹12,75,000 pays no tax. Just above ₹12 lakh, marginal relief caps the tax at the amount by which income exceeds ₹12 lakh.' },
+      { q: 'Is income up to ₹12 lakh tax-free in FY 2026-27?', a: 'Yes, as in FY 2025-26. Under the new regime, the 87A rebate of up to ₹60,000 makes tax nil when taxable income is up to ₹12,00,000. For salaried people the ₹75,000 standard deduction means a salary of up to ₹12,75,000 pays no tax. Just above ₹12 lakh, marginal relief caps the tax at the amount by which income exceeds ₹12 lakh.' },
       { q: 'Which regime should I choose?', a: 'The new regime has lower rates but almost no deductions. The old regime wins only if your exemptions and deductions (HRA, 80C, 80D, home-loan interest, NPS) are large. The calculator shows your break-even deduction amount.' },
       { q: 'Does this include surcharge and cess?', a: 'Yes. Surcharge of 10%, 15%, 25% or 37% (capped at 25% in the new regime) applies above ₹50 lakh, ₹1 crore, ₹2 crore and ₹5 crore with marginal relief, and 4% health and education cess applies to all tax.' },
     ],
-    about: 'A free income tax calculator for resident individuals in India for FY 2025-26 (AY 2026-27). It applies the new regime slabs announced in Budget 2025 (nil up to ₹4 lakh, then 5% to 30%), the ₹75,000 standard deduction, the enhanced 87A rebate with marginal relief, and the old regime with 80C, 80D, HRA, 24(b) and NPS deductions. Everything is calculated in your browser.',
+    about: 'A free income tax calculator for resident individuals in India for FY 2026-27 (tax year 2026-27) and FY 2025-26 (AY 2026-27), which have the same rates. It applies the new regime slabs (nil up to ₹4 lakh, then 5% to 30%), the ₹75,000 standard deduction, the enhanced 87A rebate with marginal relief, and the old regime with 80C, 80D, HRA, 24(b) and NPS deductions. Everything is calculated in your browser.',
   },
   {
     slug: 'gst-calculator',

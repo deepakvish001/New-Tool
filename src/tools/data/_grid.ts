@@ -9,7 +9,7 @@ import { injectCss } from './_kit';
 injectCss(
   'dt-grid',
   `
-.dt-grid{position:relative;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;font-size:.84rem;font-variant-numeric:tabular-nums}
+.dt-grid{position:relative;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;font-size:.9rem;font-variant-numeric:tabular-nums}
 .dt-grid-scroll{overflow:auto;position:relative;outline:none}
 .dt-grid-sizer{position:relative}
 .dt-grid-head{position:sticky;top:0;z-index:3;display:flex;background:var(--surface-2);border-bottom:1px solid var(--border)}
@@ -20,15 +20,15 @@ injectCss(
 .dt-gc{flex:0 0 auto;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:var(--surface);color:var(--text);box-sizing:border-box}
 .dt-gc.num{text-align:right}
 .dt-gc.empty{color:var(--text-3)}
-.dt-gc.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.dt-gc.sel{outline:2px solid var(--cat);outline-offset:-2px}
 .dt-gc.loading{color:var(--text-3)}
-.dt-gh{position:relative;flex:0 0 auto;padding:0 22px 0 10px;font-weight:650;color:var(--text-2);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border);box-sizing:border-box;cursor:pointer;user-select:none;background:var(--surface-2)}
+.dt-gh{position:relative;flex:0 0 auto;padding:0 22px 0 10px;font-weight:650;color:var(--text-2);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border);box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none;background:var(--surface-2)}
 .dt-gh:hover{color:var(--text)}
-.dt-gh .dt-gh-type{display:block;font-size:.66rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;line-height:1}
-.dt-gh .dt-gh-sort{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:.8rem}
+.dt-gh .dt-gh-type{display:block;font-size:.8rem;font-weight:600;color:var(--text-3);letter-spacing:.04em;line-height:1}
+.dt-gh .dt-gh-sort{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--ink);font-size:.9rem}
 .dt-gh .dt-gh-rs{position:absolute;right:-3px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:2}
 .dt-gh .dt-gh-rs:hover{background:color-mix(in srgb,var(--accent) 40%,transparent)}
-.dt-rn{position:sticky;left:0;z-index:2;flex:0 0 auto;text-align:right;padding:0 8px;color:var(--text-3);font-size:.74rem;background:var(--surface-2) !important;border-right:1px solid var(--border);box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.dt-rn{position:sticky;left:0;z-index:2;flex:0 0 auto;text-align:right;padding:0 8px;color:var(--text-3);font-size:.86rem;background:var(--surface-2) !important;border-right:1px solid var(--border);box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .dt-grid-head .dt-rn{z-index:4}
 .dt-grid-empty{position:absolute;inset:40px 0 auto;text-align:center;color:var(--text-3);font-size:.9rem;pointer-events:none}
 `,

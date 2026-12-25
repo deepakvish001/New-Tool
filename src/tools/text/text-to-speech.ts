@@ -5,7 +5,7 @@ import { injectCss } from '../data/_kit';
 
 injectCss(
   'tts',
-  `.tts-read{font-size:1.02rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}
+  `.tts-read{font-size:1.02rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;padding:12px 14px;border:1.5px solid transparent;border-radius:var(--radius);background:var(--surface-2)}
 .tts-read mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px}
 .tts-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}`,
 );

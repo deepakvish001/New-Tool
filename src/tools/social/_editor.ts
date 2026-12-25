@@ -4,7 +4,7 @@
  * are fractions of the canvas, sizes are "units" where 1 unit = 1px at a 1000px short side.
  */
 import type { ToolContext } from '../types';
-import { h, panel, stack, sideLayout, setChildren, button, select, segmented, checkbox, field, busy, downloadBlob, canvasToBlob, createCanvas, toast, pickFiles, loadImage, icon, canEncode, type Child } from '../../lib/ui';
+import { h, panel, stack, sideLayout, setChildren, button, select, segmented, checkbox, field, busy, downloadBlob, canvasToBlob, createCanvas, toast, pickFiles, loadImage, icon, canEncode, type Child, withFilter } from '../../lib/ui';
 import { renderOptions, type OptionSpec } from '../../lib/options';
 import { ensureStyles } from '../design/_css';
 import { paintGradient, defaultGradient, GRADIENT_PRESETS, gradientCss, type Gradient } from '../design/_gradient';
@@ -343,9 +343,8 @@ function drawBg(g: CanvasRenderingContext2D, bg: Bg, W: number, H: number) {
     const dy = (H - dh) * (bg.py / 100);
     g.save();
     if (bg.blur > 0) {
-      g.filter = `blur(${(bg.blur * Math.min(W, H)) / 1000}px)`;
       // overdraw edges so blur doesn't fade to transparent
-      g.drawImage(img, dx - 20, dy - 20, dw + 40, dh + 40);
+      withFilter(g, `blur(${(bg.blur * Math.min(W, H)) / 1000}px)`, (x) => x.drawImage(img, dx - 20, dy - 20, dw + 40, dh + 40));
     } else g.drawImage(img, dx, dy, dw, dh);
     g.restore();
   }
@@ -442,15 +441,15 @@ export function renderDesign(g: CanvasRenderingContext2D, bg: Bg, layers: Layer[
 // Editor UI
 // ---------------------------------------------------------------------------
 const CSS = `
-.se-canvas-wrap{position:relative;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);padding:14px;display:grid;place-items:center}
+.se-canvas-wrap{position:relative;border-radius:var(--radius);border:0;background:var(--checker);padding:14px;display:grid;place-items:center}
 .se-canvas-wrap canvas{max-width:100%;max-height:72vh;height:auto;display:block;box-shadow:0 4px 20px rgba(0,0,0,.2);touch-action:none;cursor:default}
 .se-templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.se-tpl{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);border-radius:10px;padding:5px;background:var(--surface);cursor:pointer;font:inherit;font-size:.72rem;font-weight:600;color:var(--text-2)}
-.se-tpl:hover{border-color:var(--accent)}
+.se-tpl{overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px;border:1.5px solid transparent;border-radius:10px;padding:5px;background:var(--card);cursor:pointer;font:inherit;font-size:.86rem;font-weight:600;color:var(--text-2)}
+.se-tpl:hover{border-color:var(--cat)}
 .se-tpl canvas{width:100%;height:auto;border-radius:6px;display:block}
 .se-layers{display:flex;flex-direction:column;gap:5px}
-.se-layer{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.84rem;min-width:0}
-.se-layer[aria-selected=true]{border-color:var(--accent);box-shadow:var(--ring)}
+.se-layer{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border:1.5px solid transparent;border-radius:10px;background:var(--card);cursor:pointer;font-size:.9rem;min-width:0}
+.se-layer[aria-selected=true]{border-color:var(--cat);box-shadow:var(--ring)}
 .se-layer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .se-layer .icon{color:var(--text-3)}
 .se-gp{display:flex;flex-wrap:wrap;gap:6px}
@@ -556,7 +555,7 @@ export function mountEditor(root: HTMLElement, o: EditorOptions) {
       g.save();
       g.setLineDash([6, 4]);
       g.lineWidth = 2;
-      g.strokeStyle = '#6d5efc';
+      g.strokeStyle = '#1f7aff';
       g.strokeRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
       g.restore();
     }

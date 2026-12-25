@@ -90,7 +90,7 @@ export const printView: View = (app) => {
             num.value = String(s.copies[i.id]);
             change();
           } });
-          return h('div', { class: 'sk-tags' }, tick, h('div', { style: 'min-width:0' }, h('div', { style: 'font-weight:600;font-size:.88rem;overflow-wrap:anywhere', dataset: { noTranslate: '1' } }, i.name), h('div', { class: 'tk-hint' }, rupees(i.price))), num);
+          return h('div', { class: 'sk-tags' }, tick, h('div', { style: 'min-width:0' }, h('div', { style: 'font-weight:600;font-size:.92rem;overflow-wrap:anywhere', dataset: { noTranslate: '1' } }, i.name), h('div', { class: 'tk-hint' }, rupees(i.price))), num);
         }),
       );
     };

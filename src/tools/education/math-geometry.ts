@@ -500,7 +500,7 @@ function linePlot(o: { m?: Frac; b?: Frac; vx?: Frac; pts: { x: number; y: numbe
   const m = o.m?.toNumber(), b = o.b?.toNumber();
   p.set({
     curves: [...(m !== undefined ? [{ fn: (q: number) => m * q + b!, dash: o.seg ? [6, 6] : undefined, width: o.seg ? 1.5 : 2.5 }] : []), ...(o.extra ?? []).filter((e) => e.m).map((e) => { const mm = e.m!.toNumber(), bb = e.b.toNumber(); return { fn: (q: number) => mm * q + bb, color: e.color, dash: [6, 5] }; })],
-    vlines: [...(o.vx ? [{ x: o.vx.toNumber(), dash: [] as number[], color: '#6d5efc' }] : []), ...(o.extra ?? []).filter((e) => !e.m).map((e) => ({ x: e.x.toNumber(), color: e.color, dash: [6, 5] }))],
+    vlines: [...(o.vx ? [{ x: o.vx.toNumber(), dash: [] as number[], color: '#3d7ae5' }] : []), ...(o.extra ?? []).filter((e) => !e.m).map((e) => ({ x: e.x.toNumber(), color: e.color, dash: [6, 5] }))],
     segments: o.seg ? [{ x1: xs[0], y1: ys[0], x2: xs[1], y2: ys[1], width: 3.5 }] : [],
     points: o.pts,
   }, { xmin: cx - s, xmax: cx + s, ymin: cy - s, ymax: cy + s });

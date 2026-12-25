@@ -500,7 +500,7 @@ const nameExtractor: ToolMount = (root, ctx) => {
     setChildren(
       out,
       row(
-        Object.values(TYPES).map((t) => h('span', { style: 'display:inline-flex;gap:6px;align-items:center;font-size:.85rem' }, h('span', { style: `width:10px;height:10px;border-radius:3px;background:${t.color}` }), t.label)),
+        Object.values(TYPES).map((t) => h('span', { style: 'display:inline-flex;gap:6px;align-items:center;font-size:.9rem' }, h('span', { style: `width:10px;height:10px;border-radius:3px;background:${t.color}` }), t.label)),
         downloadButton('CSV', () => toCsv([['name', 'type', 'times'], ...groups.flatMap((g) => g.list.map(([n, c]) => [n, TYPES[g.t].label, c]))]), 'names.csv', 'text/csv'),
       ),
       panel('Highlighted text', h('div', { style: 'white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere' }, marked)),

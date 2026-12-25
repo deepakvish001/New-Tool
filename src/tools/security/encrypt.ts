@@ -30,11 +30,11 @@ function formatDetails(): HTMLElement {
     h('summary', { style: 'cursor:pointer;font-weight:650' }, 'How the encryption works (file format)'),
     h(
       'div',
-      { style: 'font-size:.88rem;color:var(--text-2);line-height:1.6;margin-top:10px' },
+      { style: 'font-size:.92rem;color:var(--text-2);line-height:1.6;margin-top:10px' },
       h('p', { style: 'margin:0 0 8px' }, 'Your password is stretched into a 256-bit key with PBKDF2-HMAC-SHA256 (600,000 iterations by default) and a random 16-byte salt. The data is encrypted with AES-256-GCM in 1 MiB chunks, each with its own nonce and authentication tag, so any change, truncation or wrong password is detected. Everything happens in your browser with the Web Crypto API.'),
       h(
         'pre',
-        { class: 'tk-code', style: 'font-size:.78rem' },
+        { class: 'tk-code', style: 'font-size:.86rem' },
         [
           'offset  size  field',
           '0       5     magic "TNENC"',

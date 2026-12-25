@@ -178,7 +178,7 @@ function escapeUnicode(s: string, fmt: string, onlyNonAscii: boolean, upper: boo
   return fmt === 'uplus' || fmt === 'css' ? out.trimEnd() : out;
 }
 
-function unescapeUnicode(s: string) {
+function unescapeUnicode(s: string, css: boolean) {
   let out = s
     .replace(/\\u\{([0-9a-fA-F]{1,6})\}/g, (_, x) => cp(parseInt(x, 16)))
     .replace(/\\U([0-9a-fA-F]{8})/g, (_, x) => cp(parseInt(x, 16)))
@@ -188,7 +188,8 @@ function unescapeUnicode(s: string) {
     .replace(/&#(\d{1,7});/g, (_, x) => cp(parseInt(x, 10)))
     .replace(/U\+([0-9a-fA-F]{4,6}) ?/g, (_, x) => cp(parseInt(x, 16)))
     .replace(/\\x([0-9a-fA-F]{2})/g, (_, x) => String.fromCharCode(parseInt(x, 16)));
-  out = out.replace(/\\([0-9a-fA-F]{1,6}) ?/g, (_, x) => cp(parseInt(x, 16)));
+  // Only on request: C:\data would be read as the CSS escape \da.
+  if (css) out = out.replace(/\\([0-9a-fA-F]{1,6}) ?/g, (_, x) => cp(parseInt(x, 16)));
   return out;
 }
 function cp(n: number) {
@@ -256,7 +257,7 @@ function playMorse(morse: string, wpm: number, freq: number, onEnd: () => void) 
   stopMorse();
   audioCtx ??= new AudioContext();
   const ctx = audioCtx;
-  if (ctx.state === 'suspended') void ctx.resume();
+  if (ctx.state !== 'running') void ctx.resume();
   const unit = 1.2 / wpm;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -479,9 +480,10 @@ function unicodeTool() {
       },
       { key: 'onlyNonAscii', label: 'Keep ASCII characters as is', type: 'checkbox', default: true, showIf: (v) => v.dir === 'enc' },
       { key: 'upper', label: 'Uppercase hex', type: 'checkbox', showIf: (v) => v.dir === 'enc' },
+      { key: 'css', label: 'Read CSS escapes such as \\2615', type: 'checkbox', hint: 'Leave off for text with Windows paths like C:\\data.', showIf: (v) => v.dir === 'dec' },
     ],
     encode: (s, o) => escapeUnicode(s, o.fmt, o.onlyNonAscii, o.upper),
-    decode: (s) => unescapeUnicode(s),
+    decode: (s, o) => unescapeUnicode(s, o.css),
     sampleEnc: 'Café ☕ – naïve 😀 日本',
     sampleDec: 'Caf\\u00e9 \\u2615 \\u2013 na\\u00efve \\ud83d\\ude00 \\u65e5\\u672c',
   });

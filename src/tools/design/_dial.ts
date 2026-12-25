@@ -6,8 +6,8 @@ const CSS = `
 .ds-dial-wrap{display:flex;align-items:center;gap:12px}
 .ds-dial{position:relative;width:64px;height:64px;flex:none;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong);cursor:pointer;touch-action:none;outline:none}
 .ds-dial:focus-visible{box-shadow:var(--ring)}
-.ds-dial>i{position:absolute;left:50%;top:50%;width:2px;height:26px;margin-left:-1px;background:var(--accent);transform-origin:50% 0;border-radius:2px}
-.ds-dial>b{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}
+.ds-dial>i{position:absolute;left:50%;top:50%;width:2px;height:26px;margin-left:-1px;background:var(--cat);transform-origin:50% 0;border-radius:2px}
+.ds-dial>b{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cat)}
 .ds-dial-wrap .tk-input{width:90px}
 `;
 

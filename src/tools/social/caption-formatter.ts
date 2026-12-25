@@ -3,6 +3,9 @@ import { h, copyButton, textarea, panel } from '../../lib/ui';
 import { findHashtags, HASHTAG_RE } from './_text';
 
 const FILLERS: Record<string, string> = { braille: '⠀', hangul: 'ㅤ', dot: '.', none: '' };
+/** Hashtags Instagram accepts on one post or reel. */
+const IG_TAGS = 5;
+let leftOut = 0;
 let firstComment = '';
 
 const SAMPLE = `Sunday reset ☀️
@@ -54,28 +57,33 @@ export default textTool({
     },
     { key: 'gap', label: 'Lines between caption and hashtags', type: 'range', min: 1, max: 5, default: 3, showIf: (v) => v.tags === 'end' },
     { key: 'dedupe', label: 'Remove duplicate hashtags', type: 'checkbox', default: true },
-    { key: 'limit', label: 'Keep at most 30 hashtags', type: 'checkbox', default: true },
+    { key: 'limit', label: 'Keep at most 5 hashtags (the Instagram limit)', type: 'checkbox', default: true },
   ],
   transform: (input, o) => {
     const filler = FILLERS[o.filler] ?? '⠀';
     let text = input.replace(/\r\n?/g, '\n');
     // Collect hashtags
     let tags = findHashtags(text).map((t) => '#' + t);
+    const all = tags.length;
     if (o.dedupe) {
       const seen = new Set<string>();
       tags = tags.filter((t) => (seen.has(t.toLowerCase()) ? false : (seen.add(t.toLowerCase()), true)));
     }
-    if (o.limit) tags = tags.slice(0, 30);
+    leftOut = o.limit && o.tags !== 'remove' ? Math.max(0, tags.length - IG_TAGS) : 0;
+    if (o.limit) tags = tags.slice(0, IG_TAGS);
     if (o.tags !== 'keep') {
-      text = text.replace(HASHTAG_RE, '$1').replace(/[ \t]+$/gm, '');
-    } else if (o.dedupe) {
+      if (all) text = text.replace(HASHTAG_RE, '$1').replace(/[ \t]{2,}/g, ' ').replace(/^[ \t]+|[ \t]+$/gm, '');
+    } else if (o.dedupe || o.limit) {
       const seen = new Set<string>();
+      let n = 0;
       text = text.replace(HASHTAG_RE, (m, pre, tag) => {
         const k = String(tag).toLowerCase();
-        if (seen.has(k)) return pre;
+        if ((o.dedupe && seen.has(k)) || (o.limit && n >= IG_TAGS)) return pre;
         seen.add(k);
+        n++;
         return m;
       });
+      if (n < all) text = text.replace(/[ \t]{2,}/g, ' ');
     }
     // Trim trailing spaces (they make Instagram drop the line break) and leading blank lines
     let lines = text.split('\n').map((l) => l.replace(/[ \t ]+$/g, ''));
@@ -103,7 +111,7 @@ export default textTool({
     const chars = [...out].length;
     return [
       { label: 'Characters', value: `${chars.toLocaleString()} / 2,200`, hint: chars > 2200 ? 'Over Instagram’s limit' : `${(2200 - chars).toLocaleString()} left` },
-      { label: 'Hashtags', value: String(findHashtags(out + ' ' + firstComment).length), hint: 'Instagram allows up to 30' },
+      { label: 'Hashtags', value: String(findHashtags(out + ' ' + firstComment).length), hint: leftOut ? `${leftOut} left out: Instagram allows up to ${IG_TAGS}` : `Instagram allows up to ${IG_TAGS}` },
       { label: 'Lines', value: String(out ? out.split('\n').length : 0) },
     ];
   },

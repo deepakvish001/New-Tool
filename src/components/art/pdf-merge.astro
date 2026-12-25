@@ -1,0 +1,16 @@
+---
+// Three numbered pages cut like a jigsaw lock into one document.
+---
+<svg viewBox="0 0 320 180" class="a-merge">
+  <g class="p3"><path d="M210 14h72l22 22v130h-94v-60a14 14 0 1 0 0-20z" fill="var(--deep)" /><path d="M282 14v22h22z" fill="var(--mid)" /><path d="M240 146h46a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-46a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z" fill="var(--cat)" /><text x="268" y="123">3</text></g>
+  <g class="p2"><path d="M110 14h100v72a14 14 0 1 1 0 20v60H110v-60a14 14 0 1 0 0-20z" fill="var(--cat)" /><path d="M130 28h58a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-58a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4zM130 42h34a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-34a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z" fill="var(--mid)" /><text x="170" y="123">2</text></g>
+  <g class="p1"><path d="M16 14h94v72a14 14 0 1 1 0 20v60H16z" fill="var(--paper)" /><path d="M34 28h58a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-58a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4zM34 42h42a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-42a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4zM34 146h46a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-46a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z" fill="var(--pale)" /><text class="n1" x="62" y="123">1</text></g>
+</svg>
+<style is:global>
+  .a-merge text { font: 700 80px var(--display); text-anchor: middle; fill: var(--paper); }
+  .a-merge .n1 { fill: var(--cat); }
+  .a-merge .p1 { --x: -36px; }
+  .a-merge .p3 { --x: 36px; }
+  .art.playing .a-merge :is(.p1, .p3) { animation: a-merge-in 0.8s 0.15s cubic-bezier(0.3, 1.25, 0.5, 1) backwards; }
+  @keyframes a-merge-in { from { transform: translateX(var(--x)); } }
+</style>

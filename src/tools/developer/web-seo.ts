@@ -92,10 +92,10 @@ const og = inspectTool({
     if (title.length > 70) list.push(issue('warn', `The title has ${title.length} characters and will probably be cut.`));
     if (desc.length > 200) list.push(issue('warn', `The description has ${desc.length} characters; most apps show fewer than 200.`));
     if (!list.length) list.push(issue('ok', 'All the important tags are there.'));
-    const pic = (ratio: string, w = '100%') => h('div', { style: `aspect-ratio:${ratio};width:${w};flex:none;background:var(--surface-3);display:grid;place-items:center;overflow:hidden;color:var(--text-3);font-size:13px;text-align:center` },
+    const pic = (ratio: string, w = '100%') => h('div', { style: `aspect-ratio:${ratio};width:${w};flex:none;background:var(--surface-3);display:grid;place-items:center;overflow:hidden;color:var(--text-3);font-size:14px;text-align:center` },
       o.load && imgOk ? h('img', { src: img, alt: 'Preview image', referrerpolicy: 'no-referrer', style: 'width:100%;height:100%;object-fit:cover' }) : img ? 'Image not loaded' : 'No image');
     const box = 'border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);max-width:520px';
-    const body = (lines: number) => h('div', { style: 'padding:10px 12px;min-width:0' }, h('div', { class: 'tk-hint' }, host || 'your-site.com'), h('div', { style: 'font-weight:650;overflow-wrap:anywhere' }, title || '(no title)'), h('div', { style: `font-size:13.5px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:${lines};-webkit-box-orient:vertical;overflow:hidden` }, desc));
+    const body = (lines: number) => h('div', { style: 'padding:10px 12px;min-width:0' }, h('div', { class: 'tk-hint' }, host || 'your-site.com'), h('div', { style: 'font-weight:650;overflow-wrap:anywhere' }, title || '(no title)'), h('div', { style: `font-size:14.5px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:${lines};-webkit-box-orient:vertical;overflow:hidden` }, desc));
     return [
       grid2(panel('Large card', h('div', { style: box }, pic('1.91 / 1'), body(2))), panel('Compact card (chat apps)', h('div', { style: box + ';display:flex' }, pic('1 / 1', '110px'), body(3)))),
       panel('Checks', issueList(list)),
@@ -138,9 +138,9 @@ const serp = (root: HTMLElement) => {
     const room = L.desc - pxWidth(prefix, 14);
     setChildren(box,
       panel('Preview', h('div', { style: `max-width:${mode === 'desktop' ? 652 : 390}px;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--surface)` },
-        h('div', { style: 'display:flex;gap:10px;align-items:center' }, h('span', { style: 'width:28px;height:28px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:13px;color:var(--text-2);flex:none' }, (site.value.trim()[0] ?? 'S').toUpperCase()),
-          h('div', { style: 'min-width:0' }, h('div', { style: 'font-size:14px' }, site.value.trim() || host.replace(/^https?:\/\//, '')), h('div', { style: 'font-size:12px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, [host, ...path].join(' › ')))),
-        h('div', { style: `font-size:${L.size}px;line-height:1.3;color:var(--accent);margin:8px 0 4px;overflow-wrap:anywhere` }, title ? fitPx(title, L.size, L.title) : '(no title)'),
+        h('div', { style: 'display:flex;gap:10px;align-items:center' }, h('span', { style: 'width:28px;height:28px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:14px;color:var(--text-2);flex:none' }, (site.value.trim()[0] ?? 'S').toUpperCase()),
+          h('div', { style: 'min-width:0' }, h('div', { style: 'font-size:14px' }, site.value.trim() || host.replace(/^https?:\/\//, '')), h('div', { style: 'font-size:13.5px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, [host, ...path].join(' › ')))),
+        h('div', { style: `font-size:${L.size}px;line-height:1.3;color:var(--ink);margin:8px 0 4px;overflow-wrap:anywhere` }, title ? fitPx(title, L.size, L.title) : '(no title)'),
         h('div', { style: 'font-size:14px;line-height:1.58;color:var(--text-2);overflow-wrap:anywhere' }, prefix ? h('span', { style: 'color:var(--text-3)' }, prefix) : null, desc ? bold(fitPx(desc, 14, room)) : 'No description: the search engine will pick text from the page.'))),
       statGrid([
         { label: 'Title width', value: `${tw} / ${L.title} px`, hint: `${title.length} characters · ${status(tw, 285, L.title)}` },

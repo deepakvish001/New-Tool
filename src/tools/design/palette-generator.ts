@@ -10,7 +10,7 @@ const CSS = `
 .pg-col:hover{flex-grow:1.25}
 .pg-hex{font-family:var(--mono);font-weight:700;font-size:1.05rem;letter-spacing:.02em;cursor:pointer;border:0;background:none;color:inherit;padding:2px 6px;border-radius:6px}
 .pg-hex:hover{background:rgba(127,127,127,.18)}
-.pg-name{font-size:.74rem;opacity:.75;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.pg-name{font-size:.86rem;opacity:.75;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
 .pg-tools{display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .15s;margin-bottom:auto;margin-top:4px}
 .pg-col:hover .pg-tools,.pg-col:focus-within .pg-tools,.pg-col.locked .pg-tools{opacity:1}
 .pg-tools button,.pg-tools label{position:relative;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:0;background:transparent;color:inherit;cursor:pointer}
@@ -59,7 +59,7 @@ const mount: ToolMount = (root, ctx) => {
     { value: mode, onChange: (v) => ((mode = v as Mode), shuffle()) },
   );
   const base = colorField({
-    value: slots[0]?.hex ?? '#6d5efc',
+    value: slots[0]?.hex ?? '#0a7a5a',
     onInput: (c) => {
       pushHistory();
       if (!slots.length) slots = [{ hex: toHex(c), locked: true }];
@@ -276,7 +276,7 @@ const mount: ToolMount = (root, ctx) => {
   if (slots.length) render();
   else {
     slots = Array.from({ length: 5 }, (_, i) => ({ hex: '#000000', locked: i === 0 }));
-    slots[0].hex = '#6d5efc';
+    slots[0].hex = '#0a7a5a';
     mode = 'analogous';
     modeSel.value = mode;
     generate();

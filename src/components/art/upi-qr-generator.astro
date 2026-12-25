@@ -1,0 +1,17 @@
+---
+// A counter card: the QR carries the UPI ID and the amount.
+---
+<svg viewBox="0 0 320 180" class="a-upi-qr">
+  <path d="M120 26h174l14 14v114H120z" fill="var(--cat)" />
+  <path d="M21 12h138a9 9 0 0 1 9 9v138a9 9 0 0 1 -9 9h-138a9 9 0 0 1 -9 -9v-138a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <path transform="translate(23 23) scale(7.05)" d="M0 0h7v1h-7zM8 0h1v1h-1zM12 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h1v1h-1zM18 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM12 2h1v1h-1zM14 2h3v1h-3zM18 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h3v1h-3zM18 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM18 5h1v1h-1zM0 6h7v1h-7zM12 6h7v1h-7zM2 8h2v1h-2zM5 8h1v1h-1zM13 8h5v1h-5zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h2v1h-2zM17 9h2v1h-2zM0 10h2v1h-2zM3 10h1v1h-1zM5 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM0 12h7v1h-7zM13 12h2v1h-2zM17 12h2v1h-2zM0 13h1v1h-1zM6 13h1v1h-1zM8 13h2v1h-2zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h3v1h-3zM13 14h1v1h-1zM15 14h2v1h-2zM0 15h1v1h-1zM2 15h3v1h-3zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM13 15h4v1h-4zM18 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h2v1h-2zM0 17h1v1h-1zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM16 17h3v1h-3zM0 18h7v1h-7zM9 18h1v1h-1zM11 18h1v1h-1zM14 18h2v1h-2zM17 18h2v1h-2z" fill="var(--deep)" />
+  <path d="M75 69h30a6 6 0 0 1 6 6v30a6 6 0 0 1 -6 6h-30a6 6 0 0 1 -6 -6v-30a6 6 0 0 1 6 -6z" fill="var(--cat)" />
+  <text x="90" y="102" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="36" fill="var(--paper)">₹</text>
+  <path class="scan" d="M10 84h160a6 6 0 0 1 6 6v0a6 6 0 0 1 -6 6h-160a6 6 0 0 1 -6 -6v0a6 6 0 0 1 6 -6z" fill="var(--cat)" opacity="0" />
+  <path d="M187 48h112a9 9 0 0 1 9 9v44a9 9 0 0 1 -9 9h-112a9 9 0 0 1 -9 -9v-44a9 9 0 0 1 9 -9z" fill="var(--paper)" /><text x="243" y="96" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="50" fill="var(--deep)">₹250</text>
+  <text x="243" y="138" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="22" fill="var(--paper)">asha@upi</text>
+</svg>
+<style is:global>
+  .art.playing .a-upi-qr .scan { animation: a-upi-scan 1.3s ease-in-out 1; }
+  @keyframes a-upi-scan { 0% { opacity: 0; transform: translateY(-78px); } 12%, 88% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(78px); } }
+</style>

@@ -47,7 +47,7 @@ function script(ch: string): string {
 
 const mount: ToolMount = (root) => {
   ensureStyles();
-  injectStyle('dv-uni', `.dv-uni-ch{font-size:20px;min-width:36px;display:inline-block;text-align:center;cursor:pointer}.dv-uni-ch.ctl{font-size:11px;font-family:var(--mono);color:var(--warning)}tr.dv-sus td{background:var(--warning-soft)}`);
+  injectStyle('dv-uni', `.dv-uni-ch{font-size:20px;min-width:36px;display:inline-block;text-align:center;cursor:pointer}.dv-uni-ch.ctl{font-size:12.5px;font-family:var(--mono);color:var(--warning)}tr.dv-sus td{background:var(--warning-soft)}`);
   const inp = textarea({ rows: 4, value: 'Café 👩🏽‍💻 ₹500 “quotes”​ and a hidden zero-width space · नमस्ते', attrs: { 'aria-label': 'Text to inspect' } });
   const onlySus = checkbox('Show only invisible / unusual characters', { onChange: () => run() });
   const stats = statGrid();

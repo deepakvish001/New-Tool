@@ -442,7 +442,7 @@ const simple = calcTool({
         { label: 'Simple interest', value: cur(I, c) },
         { label: 'Interest per year', value: cur((v.principal * v.rate) / 100, c) },
         { label: 'Time in years', value: fmt(t, 4) },
-        { label: 'Compound (yearly) would give', value: cur(compoundA, c), hint: `${cur(compoundA - v.principal - I, c)} more` },
+        { label: 'Compound (yearly) would give', value: cur(compoundA, c), hint: Math.abs(compoundA - v.principal - I) < 0.005 ? 'the same' : `${cur(Math.abs(compoundA - v.principal - I), c)} ${compoundA - v.principal > I ? 'more' : 'less'}` },
       ],
       element: dataTable(['Years', 'Interest', 'Amount (simple)', 'Amount (compound yearly)'], rows, { title: 'Growth over time', csvName: 'simple-interest.csv' }),
       note: `Simple interest I = P × R × T / 100 = ${fmt(v.principal)} × ${fmt(v.rate)} × ${fmt(t, 4)} / 100.${v.unit === 'd' ? ' Days use a 365-day year.' : ''}`,

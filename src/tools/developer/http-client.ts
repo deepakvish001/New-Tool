@@ -70,10 +70,10 @@ const mount: ToolMount = (root, ctx) => {
 .dv-status.s4{background:var(--warning-soft);color:var(--warning)}
 .dv-status.s5,.dv-status.s0{background:var(--danger-soft);color:var(--danger)}
 .dv-hist{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
-.dv-hist button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--text);font-size:13px}
-.dv-hist button:hover{border-color:var(--accent)}
-.dv-hist .m{font-family:var(--mono);font-weight:700;font-size:11.5px;min-width:56px;color:var(--accent)}
-.dv-hist .u{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}`,
+.dv-hist button{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid transparent;background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--text);font-size:14px}
+.dv-hist button:hover{border-color:var(--cat)}
+.dv-hist .m{font-family:var(--mono);font-weight:700;font-size:13px;min-width:56px;color:var(--ink)}
+.dv-hist .u{font-family:var(--mono);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}`,
   );
   const history = persisted<HistoryItem[]>('http-client-history', []);
   let state = initialState();
@@ -128,7 +128,7 @@ const mount: ToolMount = (root, ctx) => {
               },
               h('span', { class: 'm' }, it.method),
               h('span', { class: 'u' }, it.url),
-              h('span', { class: `dv-status s${Math.floor(it.status / 100)}`, style: 'font-size:11px;padding:1px 6px' }, it.status ? String(it.status) : 'ERR'),
+              h('span', { class: `dv-status s${Math.floor(it.status / 100)}`, style: 'font-size:12.5px;padding:1px 6px' }, it.status ? String(it.status) : 'ERR'),
             ),
           )
         : [h('div', { class: 'tk-hint' }, 'Requests you send appear here (secrets and files are not saved).')],

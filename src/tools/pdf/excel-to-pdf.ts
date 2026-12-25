@@ -1,7 +1,9 @@
 /** Excel / CSV to PDF: each sheet becomes a paginated table with repeating headers. */
 import type { ToolMount } from '../types';
 import { h, stack, panel, dropzone, button, setChildren, select, segmented, checkbox, busy, formatBytes, icon, baseName } from '../../lib/ui';
+import { readBook, sheetRows } from '../data/_xlsx';
 import { useUnicodeFont, needsUnicode } from './_typeset';
+import { pictureText } from './_textpic';
 import { openPdfjs, renderPage } from './_pdfjs';
 import { resultPanel, showError, group, plural, PAPER } from './_ui';
 
@@ -36,10 +38,8 @@ const mount: ToolMount = (root, ctx) => {
     setChildren(out);
     setChildren(work, h('div', { class: 'tk-row' }, h('div', { class: 'pdfx-spin' }), h('span', { class: 'tk-hint' }, 'Reading spreadsheet…')));
     try {
-      const XLSX: any = await import('xlsx');
-      const isText = /\.(csv|tsv)$/i.test(f.name);
-      const wb = isText ? XLSX.read(await f.text(), { type: 'string', raw: false }) : XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array', cellDates: true });
-      sheets = wb.SheetNames.map((n: string) => ({ name: n, rows: trim(XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: '', blankrows: false }) as string[][]) })).filter((s: Sheet) => s.rows.length);
+      const wb = await readBook(f);
+      sheets = (await Promise.all(wb.SheetNames.map(async (n) => ({ name: n, rows: trim((await sheetRows(wb, n, true)) as string[][]) })))).filter((s) => s.rows.length);
       if (!sheets.length) throw new Error('The spreadsheet is empty.');
       fileName = baseName(f.name);
       drop.classList.add('compact');
@@ -78,8 +78,9 @@ const mount: ToolMount = (root, ctx) => {
             let [W, H] = PAPER[size.value];
             if (landscape) [W, H] = [H, W];
             const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: landscape ? 'landscape' : 'portrait', compress: true });
-            const all = chosen.map((s) => s.rows.flat().join(' ')).join(' ');
+            const all = [fileName, ...chosen.map((s) => `${s.name} ${s.rows.flat().join(' ')}`)].join(' ');
             const font = needsUnicode(all) ? await useUnicodeFont(doc) : 'helvetica';
+            await pictureText(doc, all);
             doc.setProperties({ title: fileName });
             const M = 30;
             chosen.forEach((s, si) => {

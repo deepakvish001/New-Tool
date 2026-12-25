@@ -99,7 +99,7 @@ function frameStudio(cfg: StudioCfg): ToolMount {
         { value: 'blur', label: 'Blurred screenshot' },
         { value: 'transparent', label: 'Transparent' },
       ] },
-      { key: 'c1', label: 'From', type: 'color', default: '#6d5efc', showIf: (v) => v.bgType === 'custom' },
+      { key: 'c1', label: 'From', type: 'color', default: '#0a7a5a', showIf: (v) => v.bgType === 'custom' },
       { key: 'c2', label: 'To', type: 'color', default: '#ff7eb3', showIf: (v) => v.bgType === 'custom' },
       { key: 'angle', label: 'Angle', type: 'range', min: 0, max: 360, default: 135, unit: '°', showIf: (v) => v.bgType === 'custom' },
       { key: 'solid', label: 'Colour', type: 'color', default: '#f1f1f5', showIf: (v) => v.bgType === 'solid' },
@@ -129,7 +129,7 @@ function frameStudio(cfg: StudioCfg): ToolMount {
 
     // gradient swatches
     const swatchBtns: HTMLButtonElement[] = [];
-    const swatches = h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:10px' });
+    const swatches = h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:10px' });
     for (const p of BG_PRESETS) {
       const b = h('button', {
         type: 'button',

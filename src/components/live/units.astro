@@ -1,0 +1,97 @@
+---
+import { show } from '../../tools/converters/_conv-num';
+// k turns the second unit into the first; the same definitions as the converter pages.
+const PAIRS = [
+  { id: 'kg', k: 0.45359237, a: ['kg', 'Kilograms', 'kg-to-lbs'], b: ['lb', 'Pounds', 'lbs-to-kg'] },
+  { id: 'cm', k: 2.54, a: ['cm', 'Centimetres', 'cm-to-inches'], b: ['in', 'Inches', 'inches-to-cm'] },
+  { id: 'km', k: 1.609344, a: ['km', 'Kilometres', 'km-to-miles'], b: ['mi', 'Miles', 'miles-to-km'] },
+  { id: 'temp', k: 0, a: ['°C', 'Celsius', 'celsius-to-fahrenheit'], b: ['°F', 'Fahrenheit', 'fahrenheit-to-celsius'] },
+  { id: 'area', k: 0.09290304, a: ['m²', 'Square metres', 'sqm-to-sqft'], b: ['ft²', 'Square feet', 'sqft-to-sqm'] },
+];
+const start = show(70 / 0.45359237);
+---
+<div class="live lv-un" data-live-units data-pairs={JSON.stringify(PAIRS)}>
+  <h3>Convert a measurement</h3>
+  <fieldset class="lv-un-pairs">
+    <legend class="sr-only">Units</legend>
+    {PAIRS.map((p, i) => <label><input type="radio" name="lv-un-pair" value={p.id} checked={i === 0} aria-label={`${p.a[1]} and ${p.b[1].toLowerCase()}`} /><span aria-hidden="true">{p.a[0]} {p.b[0]}</span></label>)}
+  </fieldset>
+  <div class="lv-un-row">
+    <label><span data-from>Kilograms</span><input type="text" inputmode="decimal" autocomplete="off" value="70" data-value /></label>
+    <button type="button" class="lv-un-swap" aria-label="Swap the two units" data-swap><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></svg></button>
+    <div class="lv-un-res">
+      <span class="lv-un-to" data-to>Pounds</span>
+      <output class="live-out" style={`--n:${start.length}`} data-out>{start}</output>
+    </div>
+  </div>
+  <p class="live-note lv-un-note" data-note>70 kg = {start} lb</p>
+  <div class="live-foot"><a href="/tools/kg-to-lbs/?set=v%3A70" data-more>Open kilograms to pounds</a></div>
+</div>
+<style is:global>
+  .live.lv-un { container: lv-un / inline-size; }
+  .lv-un-pairs { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .lv-un-pairs label { position: relative; flex: 1 0 auto; display: grid; place-items: center; min-height: 40px; padding: 0 9px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 55%, transparent); white-space: nowrap; font-weight: 600; cursor: pointer; }
+  .live.lv-un .lv-un-pairs input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .lv-un-pairs label:has(:checked) { background: var(--ink); color: #fff; }
+  [data-theme='dark'] .lv-un-pairs label:has(:checked) { background: var(--cat); color: #0c1418; }
+  .lv-un-pairs label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .lv-un-row { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 12px 10px; align-items: end; }
+  .live.lv-un [data-value] { font: 600 1.5rem var(--display); height: 56px; margin-top: 3px; }
+  .lv-un-swap { width: 48px; height: 56px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; height: 48px; margin-bottom: 4px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .lv-un-swap:active { transform: scale(0.96); }
+  @container lv-un (max-width: 299px) { .lv-un-pairs { gap: 5px; } .lv-un-pairs label { padding: 0 4px; } }
+  .lv-un-res { grid-column: 1 / -1; min-width: 0; container: lv-un-res / inline-size; }
+  .lv-un-to { display: block; font-size: 0.88rem; font-weight: 600; }
+  /* The number shrinks to stay on one line, and its line keeps the same height. */
+  .lv-un-res .live-out { display: flex; align-items: center; height: 59px; white-space: nowrap; font-size: min(3.6rem, calc(100cqw / (var(--n) * 0.65))); }
+  .lv-un-note { height: 2.9em; line-height: 1.45; overflow: hidden; overflow-wrap: anywhere; }
+  @container lv-un (min-width: 300px) { .lv-un-note { height: 1.45em; } }
+  @container lv-un (min-width: 340px) {
+    .lv-un-row { grid-template-columns: minmax(0, 0.62fr) 48px minmax(0, 1fr); }
+    .lv-un-res { grid-column: auto; }
+  }
+</style>
+<script>
+  import { whenNear } from '../../lib/when-near';
+  import { presetQuery } from '../../lib/preset';
+  import { parseNum, show } from '../../tools/converters/_conv-num';
+  whenNear('[data-live-units]', (box) => {
+    const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+    const pairs: { id: string; k: number; a: string[]; b: string[] }[] = JSON.parse(box.dataset.pairs!);
+    const value = $<HTMLInputElement>('[data-value]');
+    const out = $('[data-out]');
+    const note = $('[data-note]');
+    let back = false;
+    const run = () => {
+      const p = pairs.find((x) => x.id === $<HTMLInputElement>('input:checked').value)!;
+      const [from, to] = back ? [p.b, p.a] : [p.a, p.b];
+      const raw = value.value.trim();
+      const v = parseNum(raw);
+      const heat = p.id === 'temp';
+      // Phone number pads have no minus sign, which only temperatures need.
+      value.inputMode = heat ? 'text' : 'decimal';
+      const r = heat ? (back ? ((v - 32) * 5) / 9 : (v * 9) / 5 + 32) : back ? v * p.k : v / p.k;
+      const bad = !raw ? 'Type a number.'
+        : !Number.isFinite(v) ? 'That is not a number. Try 12.5 or 1 1/2.'
+        : heat && v < (back ? -459.67 : -273.15) ? `Nothing is colder than ${back ? '-459.67 °F' : '-273.15 °C'}.`
+        : !heat && v < 0 ? 'Enter zero or more.'
+        : !Number.isFinite(r) ? 'That number is too large to convert.' : '';
+      const text = bad ? '–' : show(r);
+      $('[data-from]').textContent = from[1];
+      $('[data-to]').textContent = to[1];
+      out.textContent = text;
+      out.style.setProperty('--n', String(Math.max(3, text.length)));
+      note.textContent = bad || `${show(v, '10')} ${from[0]} = ${text} ${to[0]}`;
+      const more = $<HTMLAnchorElement>('[data-more]');
+      more.href = `/tools/${from[2]}/` + (bad ? '' : presetQuery({ v: raw }));
+      more.textContent = `Open ${from[1].toLowerCase().replace(/celsius|fahrenheit/, (w) => w[0].toUpperCase() + w.slice(1))} to ${heat ? to[1] : to[1].toLowerCase()}`;
+    };
+    value.addEventListener('input', run);
+    box.querySelectorAll('[type=radio]').forEach((r) => r.addEventListener('change', run));
+    $('[data-swap]').addEventListener('click', () => {
+      back = !back;
+      run();
+    });
+    run();
+  });
+</script>

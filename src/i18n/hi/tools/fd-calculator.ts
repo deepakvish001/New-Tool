@@ -53,8 +53,8 @@ export default {
     Deposit: 'जमा',
     'Y#: Deposit ₹#': 'साल #: जमा ₹#',
     'Y#: Interest ₹#': 'साल #: ब्याज ₹#',
-    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. FD interest is taxable at your slab rate. Banks deduct TDS when interest exceeds ₹# a year (₹# for senior citizens) unless you submit Form #G/#H.':
-      'ये अनुमान सिर्फ़ प्लानिंग के लिए हैं, इन्हें पैसों या टैक्स की सलाह न समझें। असली नतीजे आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करते हैं। FD के ब्याज पर आपके स्लैब के हिसाब से टैक्स लगता है। साल का ब्याज ₹# से ज़्यादा होने पर (सीनियर सिटीज़न के लिए ₹#) बैंक TDS काटते हैं, जब तक आप फ़ॉर्म #G/#H जमा न करें।',
+    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. FD interest is taxable at your slab rate. Banks deduct TDS when interest exceeds ₹# a year (₹# for senior citizens) unless you submit Form # (Form #G/#H before April #).':
+      'ये अनुमान सिर्फ़ प्लानिंग के लिए हैं, इन्हें पैसों या टैक्स की सलाह न समझें। असली नतीजे आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करते हैं। FD के ब्याज पर आपके स्लैब के हिसाब से टैक्स लगता है। साल का ब्याज ₹# से ज़्यादा होने पर (सीनियर सिटीज़न के लिए ₹#) बैंक TDS काटते हैं, जब तक आप फ़ॉर्म # जमा न करें (पुराना फ़ॉर्म #G/#H, अप्रैल # से पहले)।',
     'Year-wise growth': 'हर साल की बढ़त',
     Period: 'समय',
     'Opening balance': 'शुरुआती बैलेंस',

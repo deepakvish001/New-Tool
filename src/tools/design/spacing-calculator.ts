@@ -29,8 +29,8 @@ const mount: ToolMount = (root) => {
     id: 'spacing',
     css: `.sp-row{display:grid;grid-template-columns:72px 120px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
 .sp-row:last-child{border-bottom:0}
-.sp-name{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.8rem}
-.sp-val{font-family:var(--mono);font-size:.76rem;color:var(--text-3)}
+.sp-name{font-family:var(--mono);font-weight:700;color:var(--ink);font-size:.9rem}
+.sp-val{font-family:var(--mono);font-size:.86rem;color:var(--text-3)}
 .sp-bar{height:18px;border-radius:4px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#ec4899));min-width:2px}`,
   });
   const opts = renderOptions(

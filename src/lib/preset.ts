@@ -8,6 +8,9 @@ export function presets(): Record<string, string> {
   if (cache) return cache;
   cache = {};
   if (typeof location === 'undefined') return cache;
+  // A page made for one job ("compress to 20 KB") carries its settings; the address may override them.
+  const own = document.getElementById('tool-root')?.dataset.set;
+  if (own) Object.assign(cache, JSON.parse(own));
   const raw = new URLSearchParams(location.search).get('set') ?? '';
   for (const part of raw.split(',')) {
     const i = part.indexOf(':');

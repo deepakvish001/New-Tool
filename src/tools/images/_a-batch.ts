@@ -104,7 +104,7 @@ export interface BatchConfig {
   previewMax?: number;
   /** Process every file automatically when files/options change. */
   auto?: boolean;
-  keepSmaller?: boolean;
+  keepSmaller?: boolean | 'any-format';
   rename?: boolean;
   sideExtra?: (api: BatchApi) => Child;
   onChange?: (key: string, values: OptionValues, api: BatchApi) => void;
@@ -123,7 +123,9 @@ export interface BatchConfig {
 let nextId = 1;
 const sameFmt = (f: File): OutFmt => {
   const k = fmtOfFile(f);
-  return k === 'jpeg' || k === 'png' || k === 'webp' || k === 'avif' || k === 'bmp' ? k : 'png';
+  if (k === 'jpeg' || k === 'png' || k === 'webp' || k === 'avif' || k === 'bmp') return k;
+  // Browsers cannot write HEIC, and an iPhone photo as PNG would be huge.
+  return /\.(heic|heif|hif)$/i.test(f.name) || /hei[cf]/.test(f.type) ? 'jpeg' : 'png';
 };
 const safeName = (s: string) => s.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'image';
 
@@ -264,8 +266,10 @@ export function batchImageTool(cfg: BatchConfig): ToolMount {
           note = r.note;
         }
         let kept = false;
-        if (cfg.keepSmaller && ex.values.keep && fmtOfFile(it.file) === fmt && blob.size >= it.file.size && ow === it.dec.width && oh === it.dec.height) {
+        const origFmt = fmtOfFile(it.file);
+        if (cfg.keepSmaller && ex.values.keep && origFmt && (origFmt === fmt || cfg.keepSmaller === 'any-format') && blob.size >= it.file.size && ow === it.dec.width && oh === it.dec.height) {
           blob = it.file;
+          fmt = origFmt;
           kept = true;
           note = 'The original file is already smaller, so it is kept unchanged.';
         }

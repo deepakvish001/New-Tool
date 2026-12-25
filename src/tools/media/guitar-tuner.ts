@@ -136,7 +136,7 @@ const mount: ToolMount = (root, ctx) => {
     if (haveNote) {
       const a = ang(Math.max(-50, Math.min(50, shownCents)));
       const ok = Math.abs(shownCents) <= 5;
-      g.strokeStyle = ok ? themeColor('--success', '#15803d') : themeColor('--accent', '#6d5efc');
+      g.strokeStyle = ok ? themeColor('--success', '#15803d') : themeColor('--cat', '#6d5efc');
       g.lineWidth = 4 * dpr;
       g.beginPath();
       g.moveTo(cx, cy);

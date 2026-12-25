@@ -31,17 +31,17 @@ const CSS = `
 .ct-hero .ct-name{font-size:.9rem;opacity:.85}
 .ct-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ct-cmp>div{border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);font-weight:700}
-.ct-cmp small{font-weight:600;font-size:.78rem}
+.ct-cmp small{font-weight:600;font-size:.86rem}
 .ct-harm{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;align-items:center}
-.ct-harm>span{font-size:.8rem;font-weight:600;color:var(--text-2)}
+.ct-harm>span{font-size:.9rem;font-weight:600;color:var(--text-2)}
 @media (max-width:600px){.ct-harm{grid-template-columns:1fr}}
 `;
 
 const mount: ToolMount = (root) => {
   ensureStyles({ id: 'color-tools', css: CSS });
-  const last = persisted<string>('color-tools:last', '#6d5efc');
+  const last = persisted<string>('color-tools:last', '#0a7a5a');
   const recent = persisted<string[]>('color-tools:recent', []);
-  let color: RGBA = parseColor(last.get()) ?? parseColor('#6d5efc')!;
+  let color: RGBA = parseColor(last.get()) ?? parseColor('#0a7a5a')!;
 
   const picker = colorPicker({ value: color, alpha: true, onInput: (c) => setColor(c, 'picker') });
   const field = colorField({ value: toHex(color), onInput: (c) => setColor(c, 'field') });
@@ -100,7 +100,7 @@ const mount: ToolMount = (root) => {
     setChildren(
       hero,
       h('div', null, h('div', { class: 'ct-big' }, hx.toUpperCase()), h('div', { class: 'ct-name' }, named.distance < 0.003 ? named.name : `close to ${named.name}`)),
-      h('div', { class: 'tk-row' }, h('span', { style: 'font-size:.85rem;font-weight:600' }, fmtOklch(color))),
+      h('div', { class: 'tk-row' }, h('span', { style: 'font-size:.9rem;font-weight:600' }, fmtOklch(color))),
     );
     const rows: [string, string][] = [
       ['HEX', hx],

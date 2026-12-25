@@ -2,7 +2,7 @@ import type { ToolMount } from '../types';
 import { h, stack, panel, setChildren, notice, copyButton, table, kv, debounce } from '../../lib/ui';
 import { renderOptions, type OptionSpec } from '../../lib/options';
 import { textTool } from '../../lib/factories';
-import { intToWords, intToWordsIntl, parseAmount, groupIndian, groupIntl, rupeesInWords, toCase, HINDI_0_99 } from './_words';
+import { intToWords, intToWordsIntl, parseAmount, groupIndian, groupIntl, rupeesInWords, toPaise, toCase, HINDI_0_99 } from './_words';
 
 function copyRow(label: string, text: string, big = false) {
   return h(
@@ -101,8 +101,8 @@ const rupeeWords: ToolMount = (root) => {
       if (p && p.int.toString().length > 30) throw new Error('That amount is too large.');
       const en = toCase(rupeesInWords(String(v.amt), { style: v.style, only: v.only, arab: v.arab, hyphen: v.hyphen }), v.case);
       const hi = rupeesInWords(String(v.amt), { lang: 'hi', only: v.only, arab: v.arab });
-      const paise = (p!.frac + '00').slice(0, 2);
-      const figure = `₹ ${groupIndian(p!.int.toString())}${paise !== '00' ? '.' + paise : ''}/-`;
+      const { rupees, paise } = toPaise(p!);
+      const figure = `₹ ${groupIndian(rupees.toString())}${paise ? '.' + String(paise).padStart(2, '0') : ''}/-`;
       setChildren(
         out,
         copyRow('In words (English)', en, true),

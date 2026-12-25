@@ -161,7 +161,7 @@ const mount: ToolMount = (root, ctx) => {
         h('span', { class: 'tk-hint' }, String(i + 1)),
         h('span', { class: 'br-old', title: r.item.path }, r.oldName),
         h('span', { class: 'tk-hint' }, '→'),
-        h('span', { class: 'br-new', style: r.newName !== r.oldName ? 'color:var(--accent);font-weight:600' : '', title: r.newName }, r.newName),
+        h('span', { class: 'br-new', style: r.newName !== r.oldName ? 'color:var(--ink);font-weight:600' : '', title: r.newName }, r.newName),
         r.conflict ? badge('renamed to avoid clash', 'warn') : r.newName === r.oldName ? badge('unchanged') : h('span'),
       ),
   });
@@ -208,7 +208,7 @@ const mount: ToolMount = (root, ctx) => {
       }, 'Building ZIP…'),
   });
 
-  const style = h('style', null, `.br-row{display:grid;grid-template-columns:42px minmax(0,1fr) 18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:0 12px;border-bottom:1px solid var(--border);font-size:.86rem}.br-old,.br-new{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`);
+  const style = h('style', null, `.br-row{display:grid;grid-template-columns:42px minmax(0,1fr) 18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:0 12px;border-bottom:1px solid var(--border);font-size:.92rem}.br-old,.br-new{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`);
   const workspace = h(
     'div',
     { class: 'tk-col' },

@@ -1,0 +1,93 @@
+---
+// Saved and Recent: two lists that live in this browser only.
+import Base from '../layouts/Base.astro';
+import Art from './Art.astro';
+import Chip from './Chip.astro';
+import Icon from './Icon.astro';
+import PictureCard from './PictureCard.astro';
+import '../styles/category.css';
+import { pictureLine } from '../tools/category-pages';
+interface Props {
+  kind: 'saved' | 'recent';
+  title: string;
+  description: string;
+}
+const { kind, title, description } = Astro.props;
+const saved = kind === 'saved';
+const t = saved
+  ? { c: 'converters', icon: 'star', h1: 'Saved tools', line: 'Tools you chose to keep. The list stays in this browser.', clear: 'Clear all', none: 'Nothing saved yet', help: 'Open any tool and press Save. It will wait for you here, one press away.' }
+  : { c: 'business', icon: 'clock', h1: 'Recently used', line: 'The last 24 tools you opened. Only this browser knows them.', clear: 'Clear history', none: 'Nothing here yet', help: 'Open a tool and it appears here, so you can find your way back to it.' };
+const start = ['image-resizer-kb', 'pdf-merge', 'invoice-generator', 'percentage-calculator', 'resume-builder'];
+---
+<Base title={title} description={description} activeNav={saved ? 'favorites' : 'recent'} noindex>
+  {/* How many tools are kept is known before the first paint, so nothing jumps when they arrive. */}
+  <script is:inline define:vars={{ key: saved ? 'tn:favorites' : 'tn:recent' }}>
+    try {
+      window.mineCount = JSON.parse(localStorage.getItem(key) || '[]').length;
+    } catch (e) {
+      window.mineCount = 0;
+    }
+    document.documentElement.dataset.mine = window.mineCount;
+  </script>
+  <header class="mine-head" data-c={t.c}><span class="tile tile-xl"><Icon name={t.icon} /></span><div><h1>{t.h1}</h1><p>{t.line}</p></div></header>
+  <nav class="mine-tabs" aria-label="Your tools" data-c={t.c}>
+    <a href="/favorites/" aria-current={saved ? 'page' : undefined}><Icon name="star" />Saved</a>
+    <a href="/recent/" aria-current={saved ? undefined : 'page'}><Icon name="clock" />Recent</a>
+    <button class="btn" type="button" data-clear>{t.clear}</button>
+  </nav>
+  <div class="rows" data-grid></div>
+  <script is:inline>
+    document.querySelector('[data-grid]').innerHTML = '<div class="ghost"></div>'.repeat(window.mineCount);
+  </script>
+  <section class="nothing" data-c={t.c}>
+    <Art slug={saved ? 'saved-tools' : 'recent-tools'} />
+    <div>
+      <h2>{t.none}</h2>
+      <p>{t.help}</p>
+      <div class="chips"><Chip href="/all-tools/" icon="layout-grid">All tools</Chip><Chip href="/images/" icon="image">Images</Chip><Chip href="/pdf/" icon="file-text">PDF</Chip><Chip href="/utilities/" icon="calculator">Everyday</Chip></div>
+    </div>
+  </section>
+  {saved && <section class="start-with" data-lately hidden><h2>You opened these lately</h2><div class="rows" data-lately-grid></div></section>}
+  <section class="start-with"><h2>Good ones to start with</h2><div class="cat-pictures odd" style={`--n:${start.length}`}>{start.map((s) => <PictureCard slug={s} line={pictureLine(s)} />)}</div></section>
+  <template data-star><Icon name="star" /></template>
+</Base>
+<script>
+  import { loadIndex, toolRowHtml, type SearchIndex } from '../scripts/search';
+  import { clearFavorites, clearRecent, getFavorites, getRecent, isFavorite, toggleFavorite } from '../lib/storage';
+  const saved = location.pathname.startsWith('/favorites');
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const star = $<HTMLTemplateElement>('[data-star]').innerHTML;
+  const row = (idx: SearchIndex, slug: string) => {
+    const on = isFavorite(slug);
+    const name = idx.bySlug[slug].name.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    return `<div class="mine" data-slug="${slug}">${toolRowHtml(idx.bySlug[slug], idx.cats)}<button class="icon-btn" type="button" aria-pressed="${on}" aria-label="Keep ${name} in Saved" title="${on ? 'Saved' : 'Save'}">${star}</button></div>`;
+  };
+  async function render() {
+    const idx = await loadIndex();
+    const known = (s: string) => !!idx.bySlug[s];
+    const list = (saved ? getFavorites() : getRecent()).filter(known);
+    document.documentElement.dataset.mine = String(list.length);
+    $('[data-grid]').innerHTML = list.map((s) => row(idx, s)).join('');
+    if (!saved) return;
+    const lately = getRecent().filter((s) => known(s) && !list.includes(s)).slice(0, 6);
+    $('[data-lately]').hidden = !lately.length;
+    $('[data-lately-grid]').innerHTML = lately.map((s) => row(idx, s)).join('');
+  }
+  $('#main').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('.mine .icon-btn');
+    const box = b?.closest<HTMLElement>('.mine');
+    if (!b || !box) return;
+    const on = toggleFavorite(box.dataset.slug!);
+    b.setAttribute('aria-pressed', String(on));
+    if (!saved) return;
+    // On the Saved page the row leaves its list, then the lists are drawn again.
+    box.classList.add('going');
+    setTimeout(render, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 190);
+  });
+  $('[data-clear]').addEventListener('click', () => {
+    if (saved && !confirm('Remove all saved tools?')) return;
+    (saved ? clearFavorites : clearRecent)();
+    render();
+  });
+  render();
+</script>

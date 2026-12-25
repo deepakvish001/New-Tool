@@ -73,7 +73,7 @@ const mount: ToolMount = (root, ctx) => {
     [
       { key: 'name', label: 'Site / app name', type: 'text', default: 'My Website' },
       { key: 'shortName', label: 'Short name (home screen)', type: 'text', default: 'Website' },
-      { key: 'themeColor', label: 'Theme colour', type: 'color', default: '#6d5efc' },
+      { key: 'themeColor', label: 'Theme colour', type: 'color', default: '#0a7a5a' },
       { key: 'bgColor', label: 'Splash background', type: 'color', default: '#ffffff' },
       { key: 'prefix', label: 'Path on your site', type: 'text', default: '/', placeholder: '/', hint: 'Where you will upload the files, e.g. / or /assets/icons/' },
       { key: 'maskable', label: 'Include Android maskable icon', type: 'checkbox', default: true },

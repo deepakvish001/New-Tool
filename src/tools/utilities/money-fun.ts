@@ -1,6 +1,6 @@
 /** Chance, scoring and reaction tools. */
 import type { ToolMount } from '../types';
-import { fmt, h, stack, panel, notice, statGrid, setChildren, input, numberInput, textarea, segmented, select, field, persisted, button, copyButton, toast, checkbox, downloadButton } from '../../lib/ui';
+import { fmt, h, stack, panel, notice, statGrid, setChildren, input, numberInput, textarea, segmented, select, field, persisted, button, copyButton, toast, checkbox, downloadButton, toggleFullscreen } from '../../lib/ui';
 import { dataTable, todayISO, isoDate, parseISODate, injectStyle, PALETTE } from './_kit';
 import { daysBetween, pad } from './_time';
 import { randInt, num, svg } from './_money-ui';
@@ -8,25 +8,25 @@ import { randInt, num, svg } from './_money-ui';
 injectStyle(
   'money-fun',
   `
-.mf-coin{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#5b3d00;background:radial-gradient(circle at 35% 30%,#ffe9a3,#f0b429 60%,#c98a12);border:6px solid #d79a1c;box-shadow:var(--shadow);user-select:none;cursor:pointer}
+.mf-coin{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#5b3d00;background:radial-gradient(circle at 35% 30%,#ffe9a3,#f0b429 60%,#c98a12);border:6px solid #d79a1c;box-shadow:var(--shadow);-webkit-user-select:none;user-select:none;cursor:pointer}
 .mf-coin.t{color:#33384a;background:radial-gradient(circle at 35% 30%,#fff,#c9ced8 60%,#98a0ae);border-color:#a9b0bd}
 .mf-coin.spin{animation:mf-spin .7s ease-out}
 @keyframes mf-spin{0%{transform:rotateY(0)}50%{transform:rotateY(900deg) scale(1.15)}100%{transform:rotateY(1800deg)}}
-.mf-pad{width:100%;min-height:260px;border:0;border-radius:var(--radius-lg);font:inherit;font-weight:700;font-size:1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;color:#fff;background:#4b5bd6;padding:16px;text-align:center}
+.mf-pad{width:100%;min-height:260px;border:0;border-radius:var(--radius-lg);font:inherit;font-weight:700;font-size:1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;color:#fff;background:#4b5bd6;padding:16px;text-align:center}
 .mf-pad small{font-weight:500;font-size:.95rem;opacity:.95}
 .mf-pad.wait{background:#c43131}
 .mf-pad.go{background:#15803d}
 .mf-count{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--border);border-radius:var(--radius)}
 .mf-count .n{font-size:2.2rem;font-weight:800;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
-.mf-big{min-width:64px;height:56px;border-radius:14px;border:1px solid var(--border);background:var(--accent);color:var(--accent-ink);font-size:1.6rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.mf-big{min-width:64px;height:56px;border-radius:14px;border:1px solid var(--border);background:var(--pick);color:var(--pick-ink);font-size:1.6rem;font-weight:700;cursor:pointer;touch-action:manipulation}
 .mf-big.minus{background:var(--surface-2);color:var(--text)}
-.mf-score{flex:1 1 220px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface-2);padding:14px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.mf-score{flex:1 1 220px;border-radius:var(--radius-lg);border:1.5px solid transparent;background:var(--surface-2);padding:14px;text-align:center;display:flex;flex-direction:column;gap:10px}
 .mf-score .n{font-size:clamp(3.5rem,14vw,6.5rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .mf-chess{width:100%;min-height:150px;border-radius:var(--radius-lg);border:2px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
 .mf-chess .n{font-size:clamp(2.6rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.mf-chess.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mf-chess.on{background:var(--pick);color:var(--pick-ink);border-color:var(--cat)}
 .mf-chess.out{background:var(--danger);color:#fff;border-color:var(--danger)}
-.mf-ball{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:1.1rem;background:var(--accent);color:var(--accent-ink)}
+.mf-ball{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:1.1rem;background:var(--pick);color:var(--pick-ink)}
 .mf-ball.b{background:#f59e0b;color:#3b2500}
 @media (prefers-reduced-motion:reduce){.mf-coin.spin{animation:none}}
 `,
@@ -452,7 +452,7 @@ const scoreboard: ToolMount = (root) => {
       actions: [
         button('Undo', { size: 'sm', icon: 'undo-2', onClick: () => { const p = undo.pop(); if (p) { teams = JSON.parse(p); render(); } else toast('Nothing to undo'); } }),
         button('New game', { size: 'sm', variant: 'ghost', icon: 'rotate-ccw', onClick: () => act(() => teams.forEach((t) => { t.pts = 0; t.sets = 0; })) }),
-        button('Full screen', { size: 'sm', variant: 'ghost', icon: 'maximize', onClick: () => { if (document.fullscreenElement) void document.exitFullscreen(); else wrap.requestFullscreen?.().catch(() => toast('Full screen is not available', 'error')); } }),
+        button('Full screen', { size: 'sm', variant: 'ghost', icon: 'maximize', onClick: () => toggleFullscreen(wrap) }),
       ],
     },
     box,
@@ -534,6 +534,13 @@ const chess: ToolMount = (root, ctx) => {
   }
   function press(i: number) {
     if (over()) return;
+    // iPhones only allow sound that was made ready during a tap.
+    try {
+      ac ??= new AudioContext();
+      if (ac.state !== 'running') void ac.resume();
+    } catch {
+      /* no audio */
+    }
     if (turn === -1) {
       turn = 1 - i;
       running = true;

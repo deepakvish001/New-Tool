@@ -317,14 +317,14 @@ const mount: ToolMount = (root, ctx) => {
     .hx-inner{position:relative}
     .hx-view{position:sticky;top:0;overflow-x:visible;overflow-y:clip;width:max-content;min-width:100%;box-sizing:border-box;font-family:var(--mono);font-size:13px;line-height:${ROW_H}px;padding:0 12px;white-space:pre}
     .hx-row{display:flex;gap:18px;height:${ROW_H}px}
-    .hx-off{color:var(--text-3);user-select:none}
+    .hx-off{color:var(--text-3);-webkit-user-select:none;user-select:none}
     .hx-hex{display:grid;grid-template-columns:repeat(var(--bpr),2ch);column-gap:.6ch}
     .hx-hex .b:nth-child(8n+1):not(:first-child){margin-left:.6ch}
     .hx-asc{display:grid;grid-template-columns:repeat(var(--bpr),1ch);color:var(--text-2)}
     .hx-view .b{cursor:pointer;border-radius:3px}
     .hx-view .b:hover{background:var(--accent-soft)}
     .hx-view .b.z{color:var(--text-3)}
-    .hx-view .b.s{background:var(--accent);color:var(--accent-ink)}
+    .hx-view .b.s{background:var(--pick);color:var(--pick-ink)}
   `);
 
   const workspace = h(

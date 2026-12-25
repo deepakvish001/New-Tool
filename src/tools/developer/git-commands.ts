@@ -157,9 +157,9 @@ const mount: ToolMount = (root) => {
     'dv-gitcmd',
     `.dv-gc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .dv-gc:last-child{border-bottom:0}
-.dv-gc code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:3px 7px;word-break:break-word}
-.dv-gc .d{font-size:13.5px;color:var(--text-2)}
-.dv-gc .n{display:block;font-size:12px;color:var(--warning);margin-top:2px}
+.dv-gc code{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border:1.5px solid transparent;border-radius:6px;padding:3px 7px;word-break:break-word}
+.dv-gc .d{font-size:14.5px;color:var(--text-2)}
+.dv-gc .n{display:block;font-size:13.5px;color:var(--warning);margin-top:2px}
 @media (max-width:700px){.dv-gc{grid-template-columns:1fr auto}.dv-gc .d{grid-column:1/-1;grid-row:2}}`,
   );
   let cat = 'All';

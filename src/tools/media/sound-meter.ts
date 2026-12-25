@@ -70,7 +70,7 @@ const mount: ToolMount = (root, ctx) => {
   const unit = h('div', { style: 'font-weight:700;color:var(--text-3)' }, 'dB');
   const desc = h('div', { class: 'mx-sub' }, 'Click Start and allow microphone access.');
   const stats = statGrid([]);
-  const graph = h('canvas', { style: 'width:100%;height:160px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)' });
+  const graph = h('canvas', { style: 'width:100%;height:160px;display:block;border-radius:10px;background:var(--surface-2);border:1.5px solid transparent' });
   const err = h('div');
 
   function reset() {
@@ -149,7 +149,7 @@ const mount: ToolMount = (root, ctx) => {
       g.stroke();
       g.fillText(String(db), 4 * dpr, y(db) - 3 * dpr);
     }
-    g.strokeStyle = themeColor('--accent', '#6d5efc');
+    g.strokeStyle = themeColor('--cat', '#6d5efc');
     g.lineWidth = 2 * dpr;
     g.beginPath();
     const off = 600 - hist.length;

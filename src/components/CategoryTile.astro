@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { CATEGORY_MAP } from '../tools/categories';
+import type { CategoryId } from '../tools/types';
+interface Props {
+  id: CategoryId;
+  count: number;
+  line?: string;
+  name?: string;
+  href?: string;
+}
+const { id, count, line, name, href } = Astro.props;
+const c = CATEGORY_MAP[id];
+---
+<a class="cat-tile" href={href ?? `/${id}/`} data-c={id}><Icon name={c.icon} /><span>{count}</span><strong>{name ?? c.name}</strong>{line && <small>{line}</small>}</a>

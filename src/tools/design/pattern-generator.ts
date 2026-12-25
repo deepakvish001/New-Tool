@@ -69,14 +69,14 @@ function tileSvg(v: OptionValues): string {
   const bg = v.transparent ? '' : `<rect width="100%" height="100%" fill="${v.bg}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${f(t.w)}" height="${f(t.h)}" viewBox="0 0 ${f(t.w)} ${f(t.h)}">${bg}<g opacity="${n3(v.opacity / 100, 2)}">${t.body}</g></svg>`;
 }
-function fullSvg(v: OptionValues, w: number, hh: number): string {
+function fullSvg(v: OptionValues, w: number | string, hh: number | string): string {
   const t = tile(v);
   const bg = v.transparent ? '' : `<rect width="100%" height="100%" fill="${v.bg}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}"><defs><pattern id="p" width="${f(t.w)}" height="${f(t.h)}" patternUnits="userSpaceOnUse"${v.angle ? ` patternTransform="rotate(${v.angle})"` : ''}><g opacity="${n3(v.opacity / 100, 2)}">${t.body}</g></pattern></defs>${bg}<rect width="100%" height="100%" fill="url(#p)"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}"${typeof w === 'number' ? ` viewBox="0 0 ${w} ${hh}"` : ''}><defs><pattern id="p" width="${f(t.w)}" height="${f(t.h)}" patternUnits="userSpaceOnUse"${v.angle ? ` patternTransform="rotate(${v.angle})"` : ''}><g opacity="${n3(v.opacity / 100, 2)}">${t.body}</g></pattern></defs>${bg}<rect width="100%" height="100%" fill="url(#p)"/></svg>`;
 }
 
 const mount: ToolMount = (root) => {
-  ensureStyles({ id: 'pattern', css: `.pt-prev{display:grid;place-items:center;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker);padding:14px;min-height:300px}.pt-prev img{max-width:100%;max-height:60vh;box-shadow:0 2px 12px rgba(0,0,0,.15);border-radius:4px}` });
+  ensureStyles({ id: 'pattern', css: `.pt-prev{display:grid;place-items:center;border-radius:var(--radius);border:0;background:var(--checker);padding:14px;min-height:300px}.pt-prev img{max-width:100%;max-height:60vh;box-shadow:0 2px 12px rgba(0,0,0,.15);border-radius:4px}` });
   const opts = renderOptions(
     [
       {
@@ -101,7 +101,7 @@ const mount: ToolMount = (root) => {
         ],
         default: 'dots',
       },
-      { key: 'fg', label: 'Pattern color', type: 'color', default: '#6d5efc' },
+      { key: 'fg', label: 'Pattern color', type: 'color', default: '#0a7a5a' },
       { key: 'bg', label: 'Background', type: 'color', default: '#f4f2ff', showIf: (v) => !v.transparent },
       { key: 'transparent', label: 'Transparent background', type: 'checkbox', default: false },
       { key: 'size', label: 'Tile size', type: 'range', min: 8, max: 160, default: 48, unit: 'px' },
@@ -135,9 +135,11 @@ const mount: ToolMount = (root) => {
     setChildren(prev, img);
     info.textContent = `${s[0]} × ${s[1]} px`;
     const t = tile(v);
-    const css = `.pattern {\n  ${v.transparent ? '' : `background-color: ${v.bg};\n  `}background-image: url("${toDataUri(tileSvg({ ...v, transparent: true }))}");\n  background-size: ${f(t.w)}px ${f(t.h)}px;\n}`;
+    // A turned tile does not repeat, so with a rotation the SVG fills the element and repeats the pattern itself.
+    const bgSvg = v.angle ? fullSvg({ ...v, transparent: true }, '100%', '100%') : tileSvg({ ...v, transparent: true });
+    const css = `.pattern {\n  ${v.transparent ? '' : `background-color: ${v.bg};\n  `}background-image: url("${toDataUri(bgSvg)}");\n  background-size: ${v.angle ? '100% 100%' : `${f(t.w)}px ${f(t.h)}px`};\n}`;
     code.update([
-      { label: 'CSS', code: v.angle ? css + '\n/* Rotation applies to the SVG/PNG export only. */' : css, filename: 'pattern.css', wrap: true },
+      { label: 'CSS', code: css, filename: 'pattern.css', wrap: true },
       { label: 'SVG tile', code: tileSvg(v), filename: 'pattern-tile.svg', plain: true, wrap: true },
       { label: 'SVG (full size)', code: svg, filename: `pattern-${s[0]}x${s[1]}.svg`, plain: true, wrap: true },
     ]);

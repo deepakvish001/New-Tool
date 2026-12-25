@@ -1,0 +1,19 @@
+---
+// The pen finishes a signature on the last line of the page.
+---
+<svg viewBox="0 0 320 180" class="a-sign">
+  <path d="M26-200h268v344l-22 22H26z" fill="var(--paper)" /><path d="M294 144h-22v22z" fill="var(--mid)" />
+  <path d="M51 14h130a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-130a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM51 34h94a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-94a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--pale)" />
+  <path d="M49.5 136h199a3.5 3.5 0 0 1 3.5 3.5v0a3.5 3.5 0 0 1 -3.5 3.5h-199a3.5 3.5 0 0 1 -3.5 -3.5v0a3.5 3.5 0 0 1 3.5 -3.5z" fill="var(--mid)" />
+  <path d="M56 128C80 106 98 70 104 54c5 14 1 42 5 66M76 104c22-10 44-8 56-20 0 12 14 14 10 24-4 8-14 6-18 2 12 6 28-2 36-14 10-16 18-46 9-46s-13 40-11 68c4-20 18-32 22-18s4 20 14 14c4-14 14-22 26-14-14-8-26 2-24 12s20 4 26-12c-4 14 0 20 12 10" fill="none" stroke="var(--cat)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="c" d="M59 45h176a9 9 0 0 1 9 9v72a9 9 0 0 1 -9 9h-176a9 9 0 0 1 -9 -9v-72a9 9 0 0 1 9 -9z" fill="var(--paper)" />
+  <g class="n"><path d="M226 112l10-36 24 20z" fill="var(--mid)" /><path d="M236 76L404-124l24 20L260 96z" fill="var(--deep)" /></g>
+</svg>
+<style is:global>
+  .a-sign { overflow: visible; }
+  .a-sign .c { transform: scaleX(0); transform-origin: 244px 0; }
+  .art.playing .a-sign .c { animation: a-sign-c 1.2s ease-in-out 1; }
+  .art.playing .a-sign .n { animation: a-sign-n 1.2s ease-in-out 1; }
+  @keyframes a-sign-c { from { transform: none; } }
+  @keyframes a-sign-n { from { transform: translateX(-190px); } }
+</style>

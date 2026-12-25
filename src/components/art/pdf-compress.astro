@@ -1,0 +1,20 @@
+---
+// A heavy page beside a screw press that squeezes it into a thin fold of paper.
+---
+<svg viewBox="0 0 320 180" class="a-press">
+  <path d="M12 12h78l24 24v132H12z" fill="var(--paper)" /><path d="M90 12v24h24z" fill="var(--mid)" />
+  <path d="M31 30h38a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-38a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM31 50h64a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-64a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM31 124h64a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-64a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5zM31 144h36a5 5 0 0 1 5 5v0a5 5 0 0 1 -5 5h-36a5 5 0 0 1 -5 -5v0a5 5 0 0 1 5 -5z" fill="var(--pale)" />
+  <text x="63" y="104" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="36" fill="var(--cat)">8 MB</text>
+  <path d="M142 24h8a4 4 0 0 1 4 4v124a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-124a4 4 0 0 1 4 -4zM294 24h8a4 4 0 0 1 4 4v124a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-124a4 4 0 0 1 4 -4z" fill="var(--mid)" />
+  <g class="f"><path d="M170 94h104l10 14H160zM170 122h104l10 14H160z" fill="var(--paper)" /><path d="M160 108h124l-10 14H170zM160 136h124l-10 14H170z" fill="var(--mid)" /></g>
+  <g class="d"><path d="M212-40h20V66h-20z" fill="var(--mid)" /><path d="M166 58h112a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-112a6 6 0 0 1 -6 -6v-24a6 6 0 0 1 6 -6z" fill="var(--cat)" /><text x="222" y="86" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="30" fill="var(--paper)">1 MB</text></g>
+  <path d="M134 20h176a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-176a4 4 0 0 1 -4 -4v-14a4 4 0 0 1 4 -4zM134 150h176a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-176a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="var(--deep)" />
+</svg>
+<style is:global>
+  .a-press { overflow: visible; }
+  .a-press .f { transform-origin: 0 150px; }
+  .art.playing .a-press .d { animation: a-press-d 0.9s 0.15s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+  .art.playing .a-press .f { animation: a-press-f 0.9s 0.15s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+  @keyframes a-press-d { from { transform: translateY(-20px); } }
+  @keyframes a-press-f { from { transform: scaleY(1.36); } }
+</style>

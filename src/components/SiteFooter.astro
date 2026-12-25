@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../site.config';
+import { CATEGORY_MAP } from '../tools/categories';
+import { SECTIONS } from '../tools/sections';
+import { TOOLS } from '../tools/registry';
+import { HI_CATS, hiCategories } from '../i18n/hi/categories';
+import { SHELL } from '../i18n/shell';
+import type { Lang } from '../i18n/chrome';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = SHELL[lang];
+const hi = lang === 'hi';
+const groups = SECTIONS.map((s) => ({ name: t.groups[s.name], cats: s.cats.filter((id) => !hi || hiCategories.includes(id)) })).filter((g) => g.cats.length);
+const site = hi
+  ? [['/hi/guides/', t.guides], ['/all-tools/', t.all], ['/privacy/', t.privacy]]
+  : [['/all-tools/', t.all], ['/guides/', t.guides], ['/favorites/', t.saved], ['/recent/', t.recent], ['/about/', t.about], ['/privacy/', t.privacy], ['/settings/', t.settings]];
+---
+<footer class="foot cv" style="--hd:362px;--hm:1160px">
+  <div class="foot-in">
+    <div>
+      <a class="brand" href={`${t.root}/`} aria-label={`${SITE.name} ${t.home}`}><Logo /></a>
+      <p>{t.promise(TOOLS.length.toLocaleString('en-US'))}</p>
+      <button type="button" class="btn btn-soft" data-request-tool><Icon name="message-square-plus" /> {t.request}</button>
+    </div>
+    {groups.map((g) => (
+      <div>
+        <h2>{g.name}</h2>
+        <ul>{g.cats.map((id) => <li><a href={`${t.root}/${id}/`}>{hi ? HI_CATS[id] : CATEGORY_MAP[id].name}</a></li>)}</ul>
+      </div>
+    ))}
+    <div>
+      <h2>{SITE.name}</h2>
+      <ul>{site.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
+    </div>
+  </div>
+  <p class="foot-note">© {new Date().getFullYear()} {SITE.name}</p>
+</footer>

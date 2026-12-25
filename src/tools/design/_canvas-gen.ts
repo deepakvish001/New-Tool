@@ -42,7 +42,7 @@ export function canvasGenerator(cfg: CanvasGenConfig): ToolMount {
   return (root) => {
     ensureStyles({
       id: 'canvasgen',
-      css: `.cg-wrap{position:relative;display:grid;place-items:center;min-height:300px;padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--checker)}
+      css: `.cg-wrap{position:relative;display:grid;place-items:center;min-height:300px;padding:16px;border-radius:var(--radius);border:0;background:var(--checker)}
 .cg-wrap canvas{max-width:100%;max-height:62vh;height:auto;display:block;box-shadow:0 2px 14px rgba(0,0,0,.18);border-radius:4px}
 .cg-stage{position:relative;line-height:0}`,
     });

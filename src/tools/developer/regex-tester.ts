@@ -24,29 +24,31 @@ import { RegexRunner, explainRegex, FLAG_INFO, type RunResult } from './_regex';
 import { PATTERNS, REGEX_CATEGORIES } from './_regex-data';
 
 export const HL_CSS = `.dv-hl{position:relative;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface)}
-.dv-hl:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
+.dv-hl:focus-within{border-color:var(--cat);box-shadow:var(--ring)}
 .dv-hl-back,.dv-hl-ta{font-family:var(--mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;letter-spacing:0;tab-size:4;margin:0;border:0;box-sizing:border-box;font-variant-ligatures:none}
 .dv-hl-back{position:absolute;inset:0;color:transparent;pointer-events:none;overflow:hidden;border-radius:inherit}
 .dv-hl-ta{position:relative;display:block;width:100%;min-height:170px;background:transparent;color:var(--text);resize:none;outline:none;overflow:hidden;caret-color:var(--text)}
 .dv-hl-back mark{color:transparent;background:color-mix(in srgb,var(--accent) 30%,transparent);border-radius:3px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
 .dv-hl-back mark.alt{background:color-mix(in srgb,#0ea5e9 30%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,#0ea5e9 50%,transparent)}
 .dv-hl-back mark.zero{display:inline-block;width:2px;height:1.2em;vertical-align:text-bottom;margin-right:-2px;background:var(--danger);box-shadow:none}
+/* iPhones zoom the page when a smaller text box is tapped. Layers that must line up change together. */
+@supports (-webkit-touch-callout:none){.dv-hl-back,.dv-hl-ta{font-size:16px !important}}
 .dv-re-row{display:flex;align-items:center;gap:0;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);padding:0 10px}
-.dv-re-row:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
-.dv-re-row .slash{font-family:var(--mono);font-size:18px;color:var(--text-3);user-select:none}
+.dv-re-row:focus-within{border-color:var(--cat);box-shadow:var(--ring)}
+.dv-re-row .slash{font-family:var(--mono);font-size:18px;color:var(--text-3);-webkit-user-select:none;user-select:none}
 .dv-re-row input{border:0!important;box-shadow:none!important;background:transparent!important;font-family:var(--mono);font-size:16px;padding:11px 6px;flex:1;min-width:0;outline:none;color:var(--text)}
-.dv-re-row .fl{font-family:var(--mono);font-size:16px;color:var(--accent);min-width:1ch}
+.dv-re-row .fl{font-family:var(--mono);font-size:16px;color:var(--ink);min-width:1ch}
 .dv-flags{display:flex;flex-wrap:wrap;gap:6px}
 .dv-flags .dv-chip{font-family:var(--mono)}
 .dv-explain{display:flex;flex-direction:column;gap:2px}
 .dv-explain .it{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--border)}
 .dv-explain .it:last-child{border-bottom:0}
-.dv-explain code{font-family:var(--mono);font-size:12.5px;background:var(--surface-3);padding:1px 6px;border-radius:5px;white-space:pre-wrap;word-break:break-all;flex:0 0 auto;max-width:45%}
-.dv-explain .it.group code{background:var(--accent-soft);color:var(--accent)}
+.dv-explain code{font-family:var(--mono);font-size:13.5px;background:var(--surface-3);padding:1px 6px;border-radius:5px;white-space:pre-wrap;word-break:break-all;flex:0 0 auto;max-width:45%}
+.dv-explain .it.group code{background:var(--accent-soft);color:var(--ink)}
 .dv-explain .it.quant code{background:var(--warning-soft);color:var(--warning)}
 .dv-explain .it.anchor code,.dv-explain .it.escape code{background:var(--info-soft);color:var(--info)}
 .dv-explain .it.class code{background:var(--success-soft);color:var(--success)}
-.dv-explain .d{font-size:13.5px;color:var(--text-2)}`;
+.dv-explain .d{font-size:14.5px;color:var(--text-2)}`;
 
 /** Text editor with a highlight layer underneath. */
 export function highlightEditor(initial: string, onInput: () => void) {

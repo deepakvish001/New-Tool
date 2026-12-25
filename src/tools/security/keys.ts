@@ -179,7 +179,7 @@ const keyPair: ToolMount = (root) => {
         h('div', { class: 'tk-row' }, badge(ok ? 'Self-test passed (sign/verify or ECDH)' : 'Self-test failed', ok ? 'ok' : 'bad')),
         kv([
           ['Algorithm', a],
-          ['Public key SHA-256 fingerprint', h('code', { class: 'tk-mono', style: 'font-size:.8rem' }, await fingerprint(spki))],
+          ['Public key SHA-256 fingerprint', h('code', { class: 'tk-mono', style: 'font-size:.9rem' }, await fingerprint(spki))],
         ]),
         h('div', { class: 'tk-grid-2' }, outBox('Private key (PKCS#8 PEM)', pem('PRIVATE KEY', pk8), `${base}-private.pem`), outBox('Public key (SPKI PEM)', pem('PUBLIC KEY', spki), `${base}-public.pem`)),
         h('div', { class: 'tk-grid-2' }, outBox('Private key (JWK)', JSON.stringify(jwkPriv, null, 2), `${base}-private.jwk.json`), outBox('Public key (JWK)', JSON.stringify(jwkPub, null, 2), `${base}-public.jwk.json`)),
@@ -307,7 +307,7 @@ const rsaKey: ToolMount = (root) => {
         kv([
           ['Modulus', `${bits} bits`],
           ['Public exponent', '65537 (0x010001)'],
-          ['Public key SHA-256 fingerprint', h('code', { class: 'tk-mono', style: 'font-size:.8rem' }, await fingerprint(spki))],
+          ['Public key SHA-256 fingerprint', h('code', { class: 'tk-mono', style: 'font-size:.9rem' }, await fingerprint(spki))],
         ]),
         h('div', { class: 'tk-grid-2' }, outBox('Private key', priv, `rsa-${bits}-private.pem`), outBox('Public key', pub, `rsa-${bits}-public.pem`)),
         h('details', { class: 'tk-panel' }, h('summary', { style: 'cursor:pointer;font-weight:650' }, 'JWK format'), h('div', { style: 'margin-top:10px' }, outBox('Private key (JWK)', JSON.stringify({ ...jwk, alg: undefined, key_ops: undefined }, null, 2), `rsa-${bits}-private.jwk.json`))),

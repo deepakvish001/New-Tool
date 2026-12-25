@@ -1,11 +1,14 @@
 // dotenv (KEY=value) <-> JSON converter.
 import { textTool, type OptionValues } from '../../lib/factories';
+import { h, notice } from '../../lib/ui';
 import './_dev';
 
 export interface EnvEntry {
   key: string;
   value: string;
   line: number;
+  /** In single quotes, where ${NAME} is plain text. */
+  literal?: boolean;
 }
 
 /** Parse a dotenv file: comments, export prefix, single/double/backtick quotes, multi-line values, inline comments. */
@@ -41,7 +44,7 @@ export function parseDotenv(src: string): { entries: EnvEntry[]; warnings: strin
       }
       value = body.slice(0, end);
       if (q === '"') value = value.replace(/\\([nrt"\\$])/g, (_, c) => ({ n: '\n', r: '\r', t: '\t', '"': '"', '\\': '\\', $: '$' })[c as 'n']!);
-      entries.push({ key, value, line: startLine + 1 });
+      entries.push({ key, value, line: startLine + 1, literal: q === "'" });
       continue;
     }
     // Unquoted: strip inline comment (space + #)
@@ -66,7 +69,7 @@ function findClose(s: string, q: string) {
 function expand(entries: EnvEntry[]): EnvEntry[] {
   const vals: Record<string, string> = {};
   return entries.map((e) => {
-    const v = e.value.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (_, a, def, b) => vals[a ?? b] ?? def ?? '');
+    const v = e.literal ? e.value : e.value.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (_, a, def, b) => vals[a ?? b] ?? def ?? '');
     vals[e.key] = v;
     return { ...e, value: v };
   });
@@ -169,6 +172,10 @@ MULTILINE="line one
 line two"
 EMPTY=`,
   sample: '# Docker Compose style\nPOSTGRES_USER=app\nPOSTGRES_PASSWORD="s3cr3t pass"\nREDIS__HOST=localhost\nREDIS__PORT=6379\nFEATURE_FLAGS=search,uploads\nLOG_LEVEL=info',
+  extra: (_out, o, inp) => {
+    const { warnings } = o.dir === 'toJson' ? parseDotenv(inp) : { warnings: [] };
+    return warnings.length ? notice(h('div', null, ...warnings.slice(0, 10).map((w) => h('div', null, w)), warnings.length > 10 ? `and ${warnings.length - 10} more` : null), 'warn') : null;
+  },
   mono: true,
   swap: true,
   downloadName: (o) => (o.dir === 'toEnv' ? '.env' : 'env.json'),

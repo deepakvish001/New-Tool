@@ -297,7 +297,7 @@ export function regionTool(o: { modes: RegionMode[]; defaultMode: RegionMode; wh
       if (!list.length) toast('No areas selected yet: the image is saved unchanged.');
       applyRegions(c, list, 1, full.width, full.height, strength, colorPick.value);
       const f = fmtOfFile(file);
-      const fmt: OutFmt = fmtSel.value === 'same' ? (f === 'jpeg' || f === 'webp' ? f : 'png') : (fmtSel.value as OutFmt);
+      const fmt: OutFmt = fmtSel.value === 'same' ? (f === 'jpeg' || f === 'webp' ? f : /\.(heic|heif|hif)$/i.test(file.name) ? 'jpeg' : 'png') : (fmtSel.value as OutFmt);
       const enc = await encodeCanvas(c, fmt, 0.92);
       const name = `${baseName(file.name)}${o.suffix}.${FMT[enc.fmt].ext}`;
       downloadBlob(enc.blob, name);

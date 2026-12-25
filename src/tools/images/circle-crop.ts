@@ -30,7 +30,7 @@ const mount: ToolMount = (root, ctx) => {
         default: '512',
       },
       { key: 'ring', label: 'Ring width', type: 'range', min: 0, max: 15, step: 0.5, default: 0, unit: '%' },
-      { key: 'ringColor', label: 'Ring color', type: 'color', default: '#6d5efc', showIf: (v) => v.ring > 0 },
+      { key: 'ringColor', label: 'Ring color', type: 'color', default: '#0a7a5a', showIf: (v) => v.ring > 0 },
       { key: 'fill', label: 'Fill outside the circle', type: 'checkbox', default: false, hint: 'Off keeps the corners transparent.' },
       { key: 'bg', label: 'Outside color', type: 'color', default: '#ffffff', showIf: (v) => v.fill },
       {

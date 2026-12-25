@@ -11,7 +11,7 @@ injectStyle(
 .ub-video{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;max-width:560px;margin:0 auto;width:100%}
 .ub-video video{width:100%;display:block}
 .ub-video .ub-frame{position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
-.ub-decoded{font-family:var(--mono);font-size:.95rem;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.ub-decoded{font-family:var(--mono);font-size:.95rem;background:var(--surface-2);border:1.5px solid transparent;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
 `,
 );
 
@@ -141,7 +141,7 @@ const mount: ToolMount = (root, ctx) => {
             h(
               'div',
               { class: 'tk-col', style: 'gap:6px' },
-              history.slice(1, 10).map((t) => h('div', { class: 'tk-row', style: 'justify-content:space-between' }, h('span', { class: 'tk-mono', style: 'font-size:.82rem;overflow-wrap:anywhere;flex:1' }, t.slice(0, 200)), copyButton(() => t))),
+              history.slice(1, 10).map((t) => h('div', { class: 'tk-row', style: 'justify-content:space-between' }, h('span', { class: 'tk-mono', style: 'font-size:.9rem;overflow-wrap:anywhere;flex:1' }, t.slice(0, 200)), copyButton(() => t))),
             ),
           )
         : null,

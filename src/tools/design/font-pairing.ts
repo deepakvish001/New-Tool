@@ -71,14 +71,14 @@ const mount: ToolMount = (root, ctx) => {
   ensureStyles({
     id: 'fontpair',
     css: `.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.fp-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.fp-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1.5px solid transparent;border-radius:var(--radius-lg);background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--text);transition:border-color .15s,box-shadow .15s}
 .fp-card:hover{border-color:var(--border-strong)}
-.fp-card[aria-pressed=true]{border-color:var(--accent);box-shadow:var(--ring)}
+.fp-card[aria-pressed=true]{border-color:var(--cat);box-shadow:var(--ring)}
 .fp-h{line-height:1.15;overflow-wrap:anywhere}
 .fp-b{color:var(--text-2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.fp-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.75rem;color:var(--text-3);border-top:1px solid var(--border);padding-top:10px}
+.fp-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;color:var(--text-3);border-top:1px solid var(--border);padding-top:10px}
 .fp-meta b{color:var(--text-2);font-weight:650}
-.fp-big{padding:26px;border-radius:var(--radius-lg);background:var(--surface-2);border:1px solid var(--border)}`,
+.fp-big{padding:26px;border-radius:var(--radius-lg);background:var(--surface-2);border:1.5px solid transparent}`,
   });
   const allowGoogle = persisted<boolean>('fontpair:google', false);
   const headText = input({ value: 'Design is how it works' });

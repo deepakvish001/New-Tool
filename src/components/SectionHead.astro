@@ -1,0 +1,21 @@
+---
+// Heading of a section: title, one line, and a button or anything else (slot) on the right.
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  line?: string;
+  /** Makes the title a link and shows the button. */
+  href?: string;
+  more?: string;
+  /** Words added to the button for screen readers: "All 144" + " India tools". */
+  moreHidden?: string;
+  /** Icon in a large tile before the title, for sections about one category. */
+  icon?: string;
+}
+const { title, line, href, more, moreHidden, icon } = Astro.props;
+---
+<header class:list={['section-head', { 'with-tile': icon }]}>
+  {icon ? <><span class="tile tile-lg"><Icon name={icon} /></span><div><h2>{href ? <a href={href}>{title}</a> : title}</h2>{line && <p>{line}</p>}</div></> : <><h2>{title}</h2>{line && <p>{line}</p>}</>}
+  <slot />
+  {href && more && <a class:list={['btn', { 'btn-soft': icon }]} href={href}>{more}{moreHidden && <span class="sr-only"> {moreHidden}</span>}</a>}
+</header>

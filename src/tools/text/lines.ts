@@ -1,6 +1,7 @@
 // Line and whitespace tools built on textTool.
 import { textTool, tools } from '../../lib/factories';
 import { fmt } from '../../lib/ui';
+import { joinerNeeded } from './_text';
 
 const LIST = `banana
 Apple
@@ -118,9 +119,9 @@ export default tools({
     transform: (s, o) => {
       let t = s.replace(/\r\n?/g, '\n');
       if (o.html) t = stripHtml(t, { breaks: true, entities: true, links: false });
-      if (o.invisible) t = t.replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, '').replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, ' ');
+      if (o.invisible) t = t.replace(/[\u200b\u2060\ufeff\u00ad]/g, '').replace(/[\u200c\u200d]/g, (c, i, all) => (joinerNeeded(all, i) ? c : '')).replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, ' ');
       if (o.quotes) t = smartQuotes(t, { dashes: false, ellipsis: false, reverse: true });
-      if (o.emoji) t = t.replace(/\p{Extended_Pictographic}(\ufe0f|\u200d\p{Extended_Pictographic})*/gu, '').replace(/[\u{1F3FB}-\u{1F3FF}\ufe0f]/gu, '');
+      if (o.emoji) t = t.replace(/\p{Extended_Pictographic}(\ufe0f|\p{Emoji_Modifier}|\u200d\p{Extended_Pictographic})*/gu, '').replace(/[\u{1F3FB}-\u{1F3FF}\ufe0f]/gu, '');
       if (o.punct) t = t.replace(/[\p{P}\p{S}]/gu, (c) => (c === '\n' ? c : ''));
       if (o.digits) t = t.replace(/\p{N}/gu, '');
       if (o.ascii) t = t.replace(/[^\x00-\x7F]/g, '');

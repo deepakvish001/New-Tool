@@ -66,7 +66,7 @@ const fd = calcTool({
           { label: 'Interest', value: interest, color: COLORS.returns },
         ]),
         chart.length > 1 ? stackedBars(chart, { a: 'Deposit', b: 'Interest' }) : null,
-        disclaimer('FD interest is taxable at your slab rate. Banks deduct TDS when interest exceeds ₹50,000 a year (₹1,00,000 for senior citizens) unless you submit Form 15G/15H.'),
+        disclaimer('FD interest is taxable at your slab rate. Banks deduct TDS when interest exceeds ₹50,000 a year (₹1,00,000 for senior citizens) unless you submit Form 121 (Form 15G/15H before April 2026).'),
       ),
       table: { title: 'Year-wise growth', headers: ['Period', 'Opening balance', 'Interest', 'Closing balance'], rows, csvName: 'fd-schedule.csv' },
       note:
@@ -234,7 +234,7 @@ const nps = calcTool({
     { key: 'retire', label: 'Retirement age', type: 'number', default: 60, min: 40, max: 75 },
     { key: 'ret', label: 'Expected return (% per year)', type: 'number', default: 10, min: 0, max: 20, step: 0.1 },
     { key: 'step', label: 'Yearly increase in contribution (%)', type: 'number', default: 0, min: 0, max: 50 },
-    { key: 'ann', label: 'Annuity purchase (% of corpus)', type: 'number', default: 40, min: 0, max: 100, hint: 'Part of the corpus that must buy a pension (annuity). Check the current PFRDA minimum.' },
+    { key: 'ann', label: 'Annuity purchase (% of corpus)', type: 'number', default: 20, min: 0, max: 100, hint: 'Part of the corpus that must buy a pension. At least 20% for private and self-opened accounts, 40% for government staff.' },
     { key: 'annRate', label: 'Expected annuity rate (% per year)', type: 'number', default: 6, min: 0, max: 15, step: 0.1 },
   ],
   compute: (v) => {
@@ -297,10 +297,11 @@ const epf = calcTool({
       label: "Employer's EPF share",
       type: 'select',
       options: [
-        { value: 'std', label: '3.67% of basic (8.33% goes to EPS)' },
-        { value: 'cap', label: '12% minus EPS (EPS capped at ₹1,250/month)' },
+        { value: 'cap', label: '12% minus EPS (EPS up to ₹2,083/month)' },
+        { value: 'std', label: '3.67% of basic (8.33% of the full basic goes to EPS)' },
       ],
-      default: 'std',
+      default: 'cap',
+      hint: 'EPS is worked out on up to ₹25,000 of basic + DA since 17 September 2026 (₹15,000 before).',
     },
   ],
   compute: (v) => {
@@ -318,7 +319,7 @@ const epf = calcTool({
     const start = bal;
     for (let y = 1; y <= years; y++) {
       const emp = (basic * (v.emp || 0)) / 100;
-      const er = v.er === 'cap' ? basic * 0.12 - Math.min(basic * 0.0833, 1250) : basic * 0.0367;
+      const er = v.er === 'cap' ? basic * 0.12 - Math.min(basic, 25_000) * 0.0833 : basic * 0.0367;
       let interest = 0;
       for (let k = 0; k < 12; k++) {
         bal += emp + er;
@@ -350,7 +351,7 @@ const epf = calcTool({
         disclaimer('The EPF rate is declared every year by EPFO. Interest on your own contributions above ₹2.5 lakh a year is taxable. EPS (pension) contributions are not part of this balance.'),
       ),
       table: { title: 'Year-wise EPF balance', headers: ['Age', 'Monthly basic', 'Your contribution', 'Employer EPF share', 'Interest', 'Closing balance'], rows, csvName: 'epf-projection.csv' },
-      note: 'Each month 12% of basic (yours) and the employer’s EPF share are added; interest is calculated on the running monthly balance at rate ÷ 12 and credited at the end of each year. Salary rises once a year.',
+      note: `Each month ${v.emp || 0}% of basic (yours) and the employer’s EPF share are added; interest is calculated on the running monthly balance at rate ÷ 12 and credited at the end of each year. Salary rises once a year.`,
     };
   },
 });

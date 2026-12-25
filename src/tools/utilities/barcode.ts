@@ -34,7 +34,7 @@ injectStyle(
 .ub-bcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .ub-bcgrid > div{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ub-bcgrid svg{max-width:100%;height:auto}
-.ub-bcgrid .bad{color:#dc2626;font-size:.75rem;text-align:center}
+.ub-bcgrid .bad{color:#dc2626;font-size:.86rem;text-align:center}
 `,
 );
 
@@ -57,15 +57,15 @@ export const FORMATS = [
   { value: 'CODE128C', label: 'Code 128 C (digit pairs)' },
 ];
 const SAMPLES: Record<string, string> = {
-  CODE128: 'TULOZA-2026',
-  CODE128A: 'TULOZA',
-  CODE128B: 'Tuloza 2026',
+  CODE128: 'SAMPLE-2026',
+  CODE128A: 'SAMPLE',
+  CODE128B: 'Sample 2026',
   CODE128C: '12345678',
   EAN13: '590123412345',
   EAN8: '9638507',
   UPC: '03600029145',
-  UPCE: '0123456',
-  CODE39: 'TULOZA-39',
+  UPCE: '123456',
+  CODE39: 'SAMPLE-39',
   ITF14: '1054012345678',
   ITF: '123456',
   codabar: 'A40156B',

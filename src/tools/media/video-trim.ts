@@ -187,7 +187,7 @@ const mount: ToolMount = (root, ctx) => {
     h('div', { style: 'margin-top:12px' }, tl.el),
     h('div', { class: 'tk-row between', style: 'margin-top:12px' }, h('div', { class: 'mx-transport' }, selBtn, playBtn, loop), h('div', null, timeEl, durEl)),
     h('div', { class: 'tk-row', style: 'margin-top:6px' }, markStart, markEnd),
-    h('div', { class: 'tk-hint', style: 'margin-top:6px' }, 'Drag the purple handles to set the start and end. Click the timeline to jump; arrow keys move a focused handle (Shift = 1 s).'),
+    h('div', { class: 'tk-hint', style: 'margin-top:6px' }, 'Drag the handles to set the start and end. Click the timeline to jump; arrow keys move a focused handle (Shift = 1 s).'),
   );
   const selPanel = panel('Selection', h('div', { class: 'tk-col' }, h('div', { class: 'tk-grid-2' }, h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'Start'), startIn), h('label', { class: 'tk-field' }, h('span', { class: 'tk-label' }, 'End'), endIn)), h('div', null, h('div', { class: 'tk-label' }, 'Clip length'), lenEl), audio));
   const outPanel = panel('Output', h('div', { class: 'tk-col' }, mode, modeHint, ffHint, out.el, h('div', { class: 'tk-row' }, runBtn), runner.el, errHost));

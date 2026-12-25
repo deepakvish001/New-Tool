@@ -36,7 +36,7 @@ export default {
     'UTIITSL signature': 'UTIITSL सिग्नेचर',
     'Drop your protean photo here or click to choose': 'Protean के लिए फ़ोटो यहाँ छोड़ें या क्लिक करके चुनें',
     'Download protean photo': 'Protean फ़ोटो डाउनलोड करें',
-    'Sign in black ink inside the box area on white paper.': 'सफ़ेद काग़ज़ पर बॉक्स जितनी जगह के अंदर काली स्याही से सिग्नेचर करें।',
+    'Sign in black ink inside the box area on white paper.': 'सफ़ेद कागज़ पर बॉक्स जितनी जगह के अंदर काली स्याही से सिग्नेचर करें।',
     'Drop your protean signature here or click to choose': 'Protean के लिए सिग्नेचर यहाँ छोड़ें या क्लिक करके चुनें',
     'Download protean signature': 'Protean सिग्नेचर डाउनलोड करें',
     'Drop your utiitsl photo here or click to choose': 'UTIITSL के लिए फ़ोटो यहाँ छोड़ें या क्लिक करके चुनें',

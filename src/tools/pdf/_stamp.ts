@@ -7,7 +7,7 @@ import { h, stack, panel, dropzone, button, setChildren, formatBytes, icon, busy
 import { renderOptions, type OptionSpec, type OptionValues } from '../../lib/options';
 import { PdfSource, PDFDocument, PL, saveLib, pdfBlob } from './_doc';
 import { openPdfjs, renderPage } from './_pdfjs';
-import { extractPages, drawUpright, winAnsiSafe } from './_build';
+import { extractPages, drawUpright, winAnsiSafe, needsShaping } from './_build';
 import { PDF_ACCEPT, resultPanel, showError, plural, outName, parsePages, injectCss, type OutFile } from './_ui';
 
 export interface StampCtx {
@@ -102,7 +102,10 @@ export async function embedFont(doc: PDFDocument, name: string) {
   return doc.embedFont(map[name] ?? PL.StandardFonts.Helvetica);
 }
 
-export const safe = winAnsiSafe;
+export function safe(s: string): string {
+  if (needsShaping(s)) throw new Error('Hindi and other Indian scripts cannot be printed here yet. Please type this text in English letters.');
+  return winAnsiSafe(s);
+}
 
 /** Stamp one document. */
 async function stampDoc(doc: PDFDocument, cfg: StampConfig, o: OptionValues, extra: any, meta: { fileName: string; startNumber: number; only?: number; total?: number; indexOffset?: number }) {

@@ -1,4 +1,5 @@
 /** Text, Markdown, HTML and Word (.docx) to PDF. */
+import { needsShaping } from './_build';
 import type { ToolMount, ToolContext } from '../types';
 import { h, stack, panel, button, setChildren, textarea, select, segmented, checkbox, busy, debounce, notice, dropzone, readText, baseName, formatBytes, toast, type Child } from '../../lib/ui';
 import { typeset, htmlToBlocks, printHtml, docCss, needsUnicode, type Block, type TypesetOptions } from './_typeset';
@@ -211,6 +212,7 @@ function docTool(cfg: DocToolConfig): ToolMount {
             holder.innerHTML = lastHtml;
             const blocks = await htmlToBlocks(holder);
             if (!blocks.length) throw new Error('There is no content to convert.');
+            if (needsShaping(holder.textContent ?? '')) throw new Error('This document has Hindi or another script that this button cannot draw. Use "Print / Save as PDF" instead: it keeps every letter.');
             const blob = await typeset(blocks, { ...opts.get(), title: src.name() });
             const prev = h('div', { class: 'pdfx-pdfprev', style: 'min-height:0' });
             setChildren(out, resultPanel({ files: [{ name: `${src.name()}.pdf`, blob }], message: 'PDF created with selectable text.', extra: h('details', null, h('summary', { class: 'tk-hint', style: 'cursor:pointer' }, 'Preview first page'), prev) }));

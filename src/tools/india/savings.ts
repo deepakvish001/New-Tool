@@ -37,6 +37,7 @@ const fd = calcTool({
     if (!(v.r >= 0)) return { error: 'Enter the interest rate.' };
     const years = (Number(v.y) || 0) + (Number(v.m) || 0) / 12 + (Number(v.d) || 0) / 365;
     if (!(years > 0)) return { error: 'Enter a tenure of at least 1 day.' };
+    if (years > 100) return { error: 'Enter a tenure of 100 years or less.' };
     const rate = v.r + (v.senior ? Number(v.extra) || 0 : 0);
     const n = FREQ[v.freq] ?? 4;
     const value = (t: number) => (v.freq === 'simple' ? v.p * (1 + (rate / 100) * t) : v.p * Math.pow(1 + rate / (100 * n), n * t));
@@ -240,6 +241,7 @@ const nps = calcTool({
     if (!pos(v.monthly)) return { error: 'Enter your monthly contribution.' };
     const years = Math.round(v.retire - v.age);
     if (!(years > 0)) return { error: 'Retirement age must be greater than your current age.' };
+    if (years > 80) return { error: 'Enter a realistic age.' };
     const i = v.ret / 1200;
     let bal = 0;
     let invested = 0;
@@ -305,6 +307,7 @@ const epf = calcTool({
     if (!pos(v.basic)) return { error: 'Enter your monthly basic salary.' };
     const years = Math.round(v.retire - v.age);
     if (!(years > 0)) return { error: 'Retirement age must be greater than your current age.' };
+    if (years > 80) return { error: 'Enter a realistic age.' };
     let basic = v.basic;
     let bal = Number(v.bal) || 0;
     let totalEmp = 0;

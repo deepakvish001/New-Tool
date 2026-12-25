@@ -29,7 +29,7 @@ export default {
   ui: {
     ...EXAM_FORM_UI,
     'Sign in running handwriting in black ink on white paper, not in block letters.':
-      'सफ़ेद काग़ज़ पर काली स्याही से, मिलाकर लिखने वाली (running) लिखावट में सिग्नेचर करें, अलग-अलग बड़े अक्षरों में नहीं।',
+      'सफ़ेद कागज़ पर काली स्याही से, मिलाकर लिखने वाली (running) लिखावट में सिग्नेचर करें, अलग-अलग बड़े अक्षरों में नहीं।',
     'The # RRB notices capture the photo live. Use this tab for a notice that still asks for a file.':
       '# के RRB नोटिस में फ़ोटो लाइव ली जाती है। यह टैब उस नोटिस के लिए है जिसमें अब भी फ़ोटो की फ़ाइल माँगी जाती है।',
     '# × # mm box, at least # × # px': '# × # mm का बॉक्स, कम से कम # × # px',

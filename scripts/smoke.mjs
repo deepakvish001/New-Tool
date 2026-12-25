@@ -22,6 +22,7 @@ const timeout = Number(args.timeout || 25000);
 const shotDir = args.screenshots;
 if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
 
+const prefix = args.prefix || '/tools/'; // e.g. --prefix /hi/tools/ with --slugs
 const index = await fetch(`${base}/search-index.json`).then((r) => r.json());
 let slugs = index.tools.map((t) => ({ slug: t[0], cat: t[3] }));
 if (args.category) {
@@ -60,7 +61,7 @@ async function worker() {
     const t0 = Date.now();
     let status = 'ok';
     try {
-      const resp = await page.goto(`${base}/tools/${slug}/`, { waitUntil: 'domcontentloaded', timeout });
+      const resp = await page.goto(`${base}${prefix}${slug}/`, { waitUntil: 'domcontentloaded', timeout });
       if (!resp || resp.status() >= 400) throw new Error(`HTTP ${resp?.status()}`);
       await page.waitForSelector('#tool-root[data-ready="1"], [data-tool-error]', { timeout });
       const err = await page.$('[data-tool-error]');

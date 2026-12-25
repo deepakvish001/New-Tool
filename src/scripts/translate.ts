@@ -8,20 +8,38 @@ export function translateInside(root: HTMLElement, dict: Record<string, string>)
   for (const [k, v] of Object.entries(dict)) loose.set(k.trim(), v);
   const done = new WeakMap<Node, string>();
 
-  const look = (text: string): string | null => {
+  // Keys with {x}: the changing part (a file name, a typed word) is carried over untouched.
+  const patterns = Object.entries(dict)
+    .filter(([k]) => k.includes('{x}'))
+    .map(([k, v]) => [new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{x\\\}/g, '(.+?)').replace(/#/g, '(\\d+(?:[.,]\\d+)*)') + '$'), v] as const);
+  const byPattern = (t: string): string | null => {
+    for (const [re, v] of patterns) {
+      const m = re.exec(t);
+      if (!m) continue;
+      let i = 1;
+      return v.replace(/\{x\}|#/g, () => m[i++] ?? '');
+    }
+    // "photo.jpg: Could not read this file"
+    const named = /^([^:]+\.\w{2,5}): (.+)$/s.exec(t);
+    const rest = named && look(named[2]);
+    return rest ? `${named![1]}: ${rest}` : null;
+  };
+
+  function look(text: string): string | null {
     const t = text.trim();
     if (!t || !/[A-Za-z]/.test(t)) return null;
     let out = loose.get(t);
     if (out === undefined) {
       const nums = t.match(num);
-      if (!nums) return null;
-      const shape = loose.get(t.replace(num, '#'));
-      if (shape === undefined) return null;
-      let i = 0;
-      out = shape.replace(/#/g, () => nums[i++] ?? '');
+      const shape = nums ? loose.get(t.replace(num, '#')) : undefined;
+      if (shape !== undefined) {
+        let i = 0;
+        out = shape.replace(/#/g, () => nums![i++] ?? '');
+      } else out = byPattern(t) ?? undefined;
+      if (out === undefined) return null;
     }
     return text.replace(t, () => out!);
-  };
+  }
   const skip = (el: Element | null) => !!el?.closest('textarea, script, style, [contenteditable], [data-no-translate], pre, code');
 
   function text(node: Text) {

@@ -60,7 +60,7 @@ export function askPassword(fileName: string, wrong = false): Promise<string | n
         },
       },
       h('h3', null, icon('lock'), ' Password required'),
-      h('p', null, `"${fileName}" is protected. Enter its password to open it. The password never leaves your device.`),
+      h('p', null, h('strong', null, fileName), h('br'), 'This file is protected. Enter its password to open it. The password never leaves your device.'),
       wrong ? notice('That password is not correct. Try again.', 'error') : null,
       pw,
       h('label', { class: 'tk-check' }, show, h('span', null, 'Show password')),

@@ -192,7 +192,6 @@ const jsonLd = {
   import { loadIndex, search, toolCardHtml, resultRowHtml } from '../scripts/search';
   import { getFavorites, getRecent, saveHandoff, takeHandoff } from '../lib/storage';
   import { kindOf } from '../lib/kinds';
-  import { understand } from '../lib/intent';
   import { presetQuery } from '../lib/preset';
 
   // Only fetch the tool index right away when there is something to show from it.
@@ -236,12 +235,14 @@ const jsonLd = {
     const idx = await loadIndex();
     if (find.value.trim() !== q) return;
     const list = search(idx, q, 8);
+    const { understand } = await import('../lib/intent');
+    if (find.value.trim() !== q) return;
     const jobs = understand(q).filter((j) => idx.bySlug[j.slug]).slice(0, 2);
-    if (jobs.length) list.unshift(...jobs.map((j) => idx.bySlug[j.slug]).filter((t) => !list.includes(t)));
-    light(new Set(list.map((t) => t.cat)));
+    const rows = list.filter((t) => !jobs.some((j) => j.slug === t.slug));
+    light(new Set([...jobs.map((j) => idx.bySlug[j.slug]), ...rows].map((t) => t.cat)));
     results.hidden = false;
-    if (list.length) {
-      results.innerHTML = list.slice(0, 8).map((t) => resultRowHtml(t, idx.cats)).join('');
+    if (rows.length || jobs.length) {
+      results.innerHTML = rows.slice(0, 7).map((t) => resultRowHtml(t, idx.cats)).join('');
       // "photo to 50 KB": a first row that opens the tool already set up.
       results.prepend(
         ...jobs.map((j) => {
@@ -340,9 +341,9 @@ const jsonLd = {
   });
 
   // Example searches type themselves until the box is used.
-  const examples = ['merge pdf', 'photo to 50 KB', 'kg to lbs', 'gst on 2500', 'remove background', 'resume', 'hindi typing'];
+  const examples = ['merge pdf', 'photo to 50 KB', 'kg to lbs', '18% gst on 2500', 'photo ko 20 kb karo', '10 lakh loan 8.5% 20 saal', 'ssc photo'];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  find.addEventListener('focus', () => loadIndex(), { once: true });
+  find.addEventListener('focus', () => (loadIndex(), import('../lib/intent')), { once: true });
   if (!still) {
     let w = 0;
     let n = examples[0].length;

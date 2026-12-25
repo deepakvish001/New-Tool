@@ -798,7 +798,7 @@ a.chip:hover, button.chip:hover { border-color: var(--text-3); color: var(--text
 }
 .tk-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(172px, 100%), 1fr));
   gap: 10px;
 }
 .tk-stat {
@@ -814,10 +814,10 @@ a.chip:hover, button.chip:hover { border-color: var(--text-3); color: var(--text
   font-weight: 600;
 }
 .tk-stat .tk-stat-value {
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   color: var(--text);
 }
 .tk-stat .tk-stat-hint {

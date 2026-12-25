@@ -11,8 +11,8 @@ injectCss(
 );
 
 const SAMPLES: Record<string, string> = {
-  en: 'Welcome to Tuloza. This text is spoken by your device, so nothing is sent to any server. Try changing the voice, speed and pitch.',
-  hi: 'टूलनेस्ट में आपका स्वागत है। यह आवाज़ आपके डिवाइस पर ही बनती है, इसलिए कोई डेटा कहीं नहीं भेजा जाता।',
+  en: 'Welcome to Tuloza. This text is being read aloud by your device. Try changing the voice, speed and pitch.',
+  hi: 'तुलोज़ा में आपका स्वागत है। यह लिखा हुआ आपका डिवाइस पढ़कर सुना रहा है। आवाज़, रफ़्तार और पिच बदलकर देखिए।',
 };
 
 const mount: ToolMount = (root, ctx) => {

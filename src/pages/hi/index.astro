@@ -11,7 +11,7 @@ const GROUPS: [string, string[]][] = [
   ['दुकान, GST और टैक्स', ['shop-kit', 'gst-calculator', 'gst-invoice-generator', 'invoice-generator', 'upi-qr-generator', 'qr-generator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'rupees-in-words']],
   ['लोन और बचत', ['emi-calculator', 'home-loan-emi', 'car-loan-emi', 'personal-loan-emi', 'emi-prepayment-calculator', 'sip-calculator', 'lumpsum-calculator', 'fd-calculator', 'rd-calculator', 'ppf-calculator', 'sukanya-samriddhi-calculator', 'epf-calculator', 'gold-price-calculator', 'simple-interest', 'compound-interest']],
   ['हिन्दी और टेक्स्ट', ['hindi-typing', 'krutidev-to-unicode', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test']],
-  ['नौकरी, शादी और काग़ज़ात', ['job-application-kit', 'resume-builder', 'cover-letter-builder', 'marriage-biodata-maker', 'wedding-invitation-maker', 'certificate-maker']],
+  ['नौकरी, शादी और कागज़ात', ['job-application-kit', 'resume-builder', 'cover-letter-builder', 'marriage-biodata-maker', 'wedding-invitation-maker', 'certificate-maker']],
   ['ज़मीन, हिसाब और रोज़ के काम', ['land-area-converter-india', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'age-calculator', 'percentage-calculator', 'discount-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'number-to-words', 'bike-mileage-calculator', 'password-generator']],
   ['पढ़ाई और सेहत', ['attendance-calculator', 'marks-percentage-calculator', 'cgpa-to-percentage', 'bmi-calculator', 'bmr-calculator', 'water-intake-calculator', 'pregnancy-due-date']],
   ['ऑडियो और वीडियो', ['voice-recorder', 'audio-trimmer', 'video-to-mp3', 'video-compress', 'screen-recorder', 'ai-speech-to-text']],
@@ -84,11 +84,12 @@ const pageUrl = new URL('/hi/', Astro.site).toString();
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s)
       .slice(0, 7);
-    const list = understand(q).map((j) => {
+    const jobs = understand(q);
+    const list = jobs.map((j) => {
       const known = rows.find((r) => r[0] === j.slug);
-      return row(`${known ? '/hi' : ''}/tools/${j.slug}/${presetQuery(j.set)}`, known ? known[1] : j.title, known ? Object.values(j.set).join(' · ') || known[2] : '', true);
+      return row(`${known ? '/hi' : ''}/tools/${j.slug}/${presetQuery(j.set)}`, known ? known[1] : j.title, known ? j.title : '', true);
     });
-    list.push(...hits.map(({ r }) => row(`/hi/tools/${r[0]}/`, r[1], r[2])));
+    list.push(...hits.filter(({ r }) => !jobs.some((j) => j.slug === r[0])).map(({ r }) => row(`/hi/tools/${r[0]}/`, r[1], r[2])));
     if (!list.length) {
       const p = document.createElement('p');
       p.className = 'note';

@@ -64,7 +64,7 @@ export default {
     'Price per sq ft': 'हर sq ft की कीमत',
     'Price per acre': 'हर एकड़ की कीमत',
     '# bigha = # sq ft = # acre. Bigha, katha and biswa differ between states and even between districts. These are commonly used sizes. For a sale, registry or court matter, use the figure in your land record or ask the local revenue office.':
-      '# बीघा = # sq ft = # एकड़। बीघा, कट्ठा और बिस्वा का नाप हर राज्य में, यहाँ तक कि हर ज़िले में भी अलग हो सकता है। यहाँ आम तौर पर चलने वाले नाप दिए गए हैं। खरीद-बिक्री, रजिस्ट्री या कोर्ट के काम के लिए ज़मीन के काग़ज़ में लिखा नाप ही मानें या अपने यहाँ के राजस्व दफ़्तर से पूछें।',
+      '# बीघा = # sq ft = # एकड़। बीघा, कट्ठा और बिस्वा का नाप हर राज्य में, यहाँ तक कि हर ज़िले में भी अलग हो सकता है। यहाँ आम तौर पर चलने वाले नाप दिए गए हैं। खरीद-बिक्री, रजिस्ट्री या कोर्ट के काम के लिए ज़मीन के कागज़ में लिखा नाप ही मानें या अपने यहाँ के राजस्व दफ़्तर से पूछें।',
     'Quick reference': 'एक नज़र में',
     Bigha: 'बीघा',
     Acre: 'एकड़',

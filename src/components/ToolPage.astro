@@ -36,6 +36,10 @@ const kindNames: Record<FileKind, string> = {
   xlsx: 'Excel',
   any: '',
 };
+const HI_KIND: Partial<Record<FileKind, string>> = { image: 'फ़ोटो', text: 'टेक्स्ट', audio: 'ऑडियो', video: 'वीडियो', font: 'फ़ॉन्ट' };
+if (lang === 'hi') Object.assign(kindNames, HI_KIND);
+const HI_CAT: Record<string, string> = { images: 'फ़ोटो', pdf: 'PDF', data: 'डेटा', developer: 'डेवलपर', text: 'टेक्स्ट', design: 'डिज़ाइन', files: 'फ़ाइलें', utilities: 'रोज़ के काम', business: 'बिज़नेस', social: 'सोशल', security: 'सुरक्षा', media: 'ऑडियो-वीडियो', india: 'भारत', ai: 'AI', education: 'पढ़ाई', health: 'सेहत', documents: 'कागज़ात', converters: 'कन्वर्टर' };
+const catName = lang === 'hi' ? HI_CAT[cat.id] : cat.name;
 const kindLabel = accepts.filter((k) => k !== 'any').map((k) => kindNames[k]).join(', ');
 const steps =
   tool.steps ??
@@ -105,7 +109,7 @@ const jsonLd = [
 <Base lang={lang} alternate={hasHindi(tool.slug) ? { en: `/tools/${tool.slug}/`, hi: `/hi/tools/${tool.slug}/` } : undefined} title={title} description={tool.description} activeCategory={tool.category} jsonLd={jsonLd}>
   <div class="container" style={`--cat:${cat.color}`}>
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href={lang === 'hi' ? '/hi/' : '/'}>{t.home}</a><span>/</span><a href={`/${cat.id}/`}>{cat.name}</a><span>/</span><span>{tool.name}</span>
+      <a href={lang === 'hi' ? '/hi/' : '/'}>{t.home}</a><span>/</span><a href={`/${cat.id}/`}>{catName}</a><span>/</span><span>{tool.name}</span>
     </nav>
     <div class="page-head tool-head">
       <div class="ph-icon"><Icon name={tool.icon ?? cat.icon} /></div>
@@ -120,8 +124,8 @@ const jsonLd = [
         </ul>
       </div>
       <div class="ph-actions">
-        <button class="icon-btn" type="button" data-fav={tool.slug} aria-pressed="false" title="Add to favorites" aria-label="Add to favorites"><Icon name="star" /></button>
-        <button class="icon-btn" type="button" data-share title="Copy link" aria-label="Copy link to this tool"><Icon name="link" /></button>
+        <button class="icon-btn" type="button" data-fav={tool.slug} aria-pressed="false" title={t.save} aria-label={t.save}><Icon name="star" /></button>
+        <button class="icon-btn" type="button" data-share title={t.copyLink} aria-label={t.copyLink}><Icon name="link" /></button>
       </div>
     </div>
 
@@ -181,8 +185,9 @@ const jsonLd = [
   if ('prerendering' in document && document.prerendering) document.addEventListener('prerenderingchange', () => pushRecent(slug), { once: true });
   else pushRecent(slug);
   const dict = document.getElementById('tool-dict');
-  if (dict) import('../scripts/translate').then((m) => m.translateInside(root, JSON.parse(dict.textContent!)));
-  mountTool(root);
+  // On a translated page the translator watches first, so English never flashes by.
+  if (dict) import('../scripts/translate').then((m) => m.translateInside(root, JSON.parse(dict.textContent!))).finally(() => mountTool(root));
+  else mountTool(root);
   const next = document.querySelector<HTMLElement>('[data-next]')!;
   watchOutput(next, slug, next.dataset.prefix);
 
@@ -191,7 +196,7 @@ const jsonLd = [
     const sync = () => {
       const on = isFavorite(slug);
       fav.setAttribute('aria-pressed', String(on));
-      fav.title = on ? 'Remove from favorites' : 'Add to favorites';
+      if (document.documentElement.lang === 'en') fav.title = on ? 'Remove from favorites' : 'Add to favorites';
     };
     sync();
     fav.addEventListener('click', () => {

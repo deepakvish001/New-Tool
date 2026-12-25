@@ -31,8 +31,8 @@ export default {
     'Left thumb': 'बायाँ अंगूठा',
     Declaration: 'डिक्लेरेशन',
     'Sign in black ink on white paper. Signatures in capital letters are normally rejected.':
-      'सफ़ेद काग़ज़ पर काली स्याही से सिग्नेचर करें। कैपिटल लेटर में किए गए सिग्नेचर आम तौर पर रिजेक्ट हो जाते हैं।',
-    'Use a clear left thumb impression in black or blue ink on white paper.': 'सफ़ेद काग़ज़ पर काली या नीली स्याही से बाएँ अंगूठे का साफ़ निशान लगाएँ।',
+      'सफ़ेद कागज़ पर काली स्याही से सिग्नेचर करें। कैपिटल लेटर में किए गए सिग्नेचर आम तौर पर रिजेक्ट हो जाते हैं।',
+    'Use a clear left thumb impression in black or blue ink on white paper.': 'सफ़ेद कागज़ पर काली या नीली स्याही से बाएँ अंगूठे का साफ़ निशान लगाएँ।',
     'Drop your left thumb here or click to choose': 'बाएँ अंगूठे का निशान यहाँ छोड़ें या क्लिक करके चुनें',
     'Download left thumb': 'अंगूठे का निशान डाउनलोड करें',
     'Left thumb preview': 'अंगूठे के निशान का प्रीव्यू',

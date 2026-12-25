@@ -11,7 +11,12 @@ export function presets(): Record<string, string> {
   const raw = new URLSearchParams(location.search).get('set') ?? '';
   for (const part of raw.split(',')) {
     const i = part.indexOf(':');
-    if (i > 0) cache[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1)).slice(0, 200);
+    if (i <= 0) continue;
+    try {
+      cache[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1)).slice(0, 200);
+    } catch {
+      /* a damaged address: ignore this setting */
+    }
   }
   return cache;
 }

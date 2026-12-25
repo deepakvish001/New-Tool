@@ -546,7 +546,7 @@ function preview(v: Variant, co: Company, d: Draft): HTMLElement {
   if (d.terms.trim()) sections.push(['Terms & conditions', d.terms.trim()]);
   return h(
     'div',
-    { class: 'ub-paper' },
+    { class: 'ub-paper', 'data-no-translate': '1' },
     v.stamp ? h('div', { class: 'stamp' }, v.stamp) : null,
     h(
       'div',

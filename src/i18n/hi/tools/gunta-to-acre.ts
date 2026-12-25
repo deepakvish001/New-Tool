@@ -51,7 +51,7 @@ export default {
     'Price per sq ft': 'हर sq ft की कीमत',
     'Price per acre': 'हर एकड़ की कीमत',
     '# gunta = # sq ft = # acre. # gunta make # acre. Records often write # acres # gunta as #-#.':
-      '# गुंठा = # sq ft = # एकड़। # गुंठे का # एकड़ होता है। ज़मीन के काग़ज़ों में # एकड़ # गुंठे को अक्सर #-# लिखा जाता है।',
+      '# गुंठा = # sq ft = # एकड़। # गुंठे का # एकड़ होता है। ज़मीन के कागज़ों में # एकड़ # गुंठे को अक्सर #-# लिखा जाता है।',
     'Quick reference': 'एक नज़र में',
     Gunta: 'गुंठा',
     Acre: 'एकड़',

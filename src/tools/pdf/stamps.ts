@@ -206,7 +206,7 @@ function fillTokens(s: string, c: { index: number; total: number; fileName: stri
   return s
     .replace(/\{page\}/g, String(c.index + 1))
     .replace(/\{total\}/g, String(c.total))
-    .replace(/\{date\}/g, d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }))
+    .replace(/\{date\}/g, d.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }))
     .replace(/\{time\}/g, now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }))
     .replace(/\{filename\}/g, c.fileName)
     .replace(/\{title\}/g, c.title);

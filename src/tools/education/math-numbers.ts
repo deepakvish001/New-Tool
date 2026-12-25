@@ -387,7 +387,8 @@ const ENG: Record<number, string> = { 30: 'quetta (Q)', 27: 'ronna (R)', 24: 'yo
 const scientific = calcTool({
   fields: [{ key: 'n', label: 'Number', type: 'text', default: '0.000452', mono: true, hint: 'Examples: 93000000, 4.5e-4, 6.022 × 10^23' }, { key: 'r', label: 'Round to significant figures', type: 'checkbox', default: false }, { key: 'k', label: 'Significant figures', type: 'range', min: 1, max: 15, default: 3, showIf: (v) => v.r }],
   compute: (v): CalcResult => {
-    let d = parseDec(v.n);
+    // Commas between groups of digits, Indian or international: 1,40,00,00,000 or 1,400,000,000.
+    let d = parseDec(/^\s*[-+−]?\d{1,3}(,\d{2,3})*,\d{3}(?!\d)/.test(v.n) ? v.n.replace(/(\d),(?=\d)/g, '$1') : v.n);
     if (v.r) d = roundSig(d, v.k);
     const s = sci(d, !v.r), e3 = Math.floor(s.e / 3) * 3, shift = s.e - e3, g = (v.r ? d.digits : d.digits.replace(/0+$/, '') || '0').padEnd(shift + 1, '0');
     const eng = `${d.neg ? '−' : ''}${g.slice(0, shift + 1)}${g.length > shift + 1 ? '.' + g.slice(shift + 1) : ''}`;
@@ -631,7 +632,7 @@ const cbrtTable = calcTool({
     if (b < a) throw new Error('The end of the table must not be smaller than the start.');
     if (b - a > 1999) throw new Error('Show at most 2,000 rows at a time.');
     const res: Stat[] = [];
-    if (Number.isFinite(v.x)) { const r = Math.cbrt(v.x), k = Math.round(r); const nx = v.x < 0 ? `(${num(v.x)})` : num(v.x); res.push({ label: `∛${nx}`, value: k ** 3 === v.x ? num(k) : num(r, 12), big: true, hint: k ** 3 === v.x ? 'Perfect cube' : `Between ${Math.floor(r)} and ${Math.floor(r) + 1}` }, { label: `${nx}³`, value: num(v.x ** 3, 14) }); }
+    if (Number.isFinite(v.x)) { const r = Math.cbrt(v.x), k = Math.round(r); const nx = v.x < 0 ? `(${num(v.x)})` : num(v.x); res.push({ label: `∛${nx}`, value: k ** 3 === v.x ? num(k) : num(r, 12), big: true, hint: k ** 3 === v.x ? 'Perfect cube' : `Between ${Math.floor(r)} and ${Math.floor(r) + 1}` }, { label: `${nx}³`, value: Number.isSafeInteger(v.x) ? `${v.x < 0 ? '−' : ''}${group(String(BigInt(Math.abs(v.x)) ** 3n))}` : num(v.x ** 3, 14) }); }
     return { results: res, table: { headers: ['n', 'Cube root ∛n', 'Square root √n', 'Cube n³'], rows: Array.from({ length: b - a + 1 }, (_, i) => { const n = a + i, c = Math.round(Math.cbrt(n)); return [n, c ** 3 === n ? `${c} (exact)` : Math.cbrt(n).toFixed(v.d), Math.sqrt(n).toFixed(v.d), group(String(BigInt(n) ** 3n))]; }), title: `Cube roots from ${a} to ${b}`, csvName: 'cube-root-table.csv' } };
   },
 });

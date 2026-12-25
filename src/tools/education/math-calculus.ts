@@ -448,7 +448,8 @@ const derivative = calcTool({
         const x = parseValue(o.at, `${v}`);
         if (!Number.isFinite(x)) throw new Error('Evaluate at a finite number.');
         const hh = 1e-4 * Math.max(1, Math.abs(x));
-        stats.push({ label: `f(${num(x, 6)})`, value: num(f(x), 10) }, { label: `f${mark[order]}(${num(x, 6)})`, value: num(d(x), 10), hint: order === 1 ? `Numeric check: ${num((f(x + hh) - f(x - hh)) / (2 * hh), 7)}` : undefined });
+        const at = (n: number) => (Number.isFinite(n) ? num(n, 10) : 'No finite value here');
+        stats.push({ label: `f(${num(x, 6)})`, value: at(f(x)) }, { label: `f${mark[order]}(${num(x, 6)})`, value: at(d(x)), hint: order === 1 && Number.isFinite(d(x)) && Number.isFinite(f(x + hh) - f(x - hh)) ? `Numeric check: ${num((f(x + hh) - f(x - hh)) / (2 * hh), 7)}` : undefined });
       }
       const [ymin, ymax] = autoY([f, d], -6, 6);
       const p = createPlot({ height: 320, label: 'Function and derivative', filename: 'derivative-graph' });
@@ -675,7 +676,7 @@ const limit = calcTool({
     const p = createPlot({ height: 300, label: 'Graph near the limit point', filename: 'limit-graph' });
     const fin = [L, R].find((l) => l?.kind === 'value') as Extract<Lim, { kind: 'value' }> | undefined;
     p.set({ curves: [{ fn: f }], vlines: inf ? [] : [{ x: a }], points: !inf && fin && L && R && L.kind === 'value' && R.kind === 'value' ? [{ x: a, y: R.v, label: num(R.v, 5) }] : [] }, { xmin: c - w, xmax: c + w, ymin, ymax });
-    return { results: stats, note, element: p.el, table: { headers: inf ? ['x', 'f(x)'] : ['x (left)', 'f(x)', 'x (right)', 'f(x)'], rows, title: 'Values close to the point', csvName: 'limit-table.csv' } };
+    return { infinite: true, results: stats, note, element: p.el, table: { headers: inf ? ['x', 'f(x)'] : ['x (left)', 'f(x)', 'x (right)', 'f(x)'], rows, title: 'Values close to the point', csvName: 'limit-table.csv' } };
   },
 });
 

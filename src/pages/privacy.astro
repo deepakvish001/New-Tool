@@ -6,7 +6,7 @@ import { SITE } from '../site.config';
 import { crumbsLd } from '../lib/seo';
 const parts = [['your-files-stay-on-your-device', 'Your files stay on your device'], ['what-is-stored', 'What is stored'], ['network-requests', 'Network requests'], ['visit-counts', 'Visit counts'], ['android-app', 'The Android app'], ['chrome-extension', 'The Chrome extension'], ['no-accounts', 'No accounts']];
 ---
-<Base title="Privacy" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['Privacy', '/privacy/']])} description={`How ${SITE.name} handles your files and data: everything stays on your device.`}>
+<Base title={`Privacy: Your Files Stay on Your Device | ${SITE.name}`} rawTitle jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['Privacy', '/privacy/']])} description={`How ${SITE.name} handles your files and data: nothing is uploaded, there is no account, and settings stay in your browser. Which helpers are downloaded, and why.`}>
   <header class="page-head"><span class="tile tile-xl" data-c="security"><Icon name="shield-check" /></span><div><h1>Privacy</h1><p>Short version: your files never leave your device.</p></div></header>
   <div class="facts words">
     <div data-c="security"><Icon name="hard-drive" /><strong>Files stay here</strong><span>They are opened and changed by your own device.</span></div>

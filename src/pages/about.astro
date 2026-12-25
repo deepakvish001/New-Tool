@@ -35,7 +35,7 @@ const keys = [
   { k: ['Ctrl', 'V'], what: 'Paste a file or a picture into the open tool' },
 ];
 ---
-<Base activeNav="about" title="About" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['About', '/about/']])} description={`${SITE.name} is a free collection of ${TOOLS.length}+ browser-based tools.`}>
+<Base activeNav="about" title={`About ${SITE.name}: ${n(TOOLS.length)} Free Browser Tools`} rawTitle jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['About', '/about/']])} description={`${SITE.name} is a free collection of ${n(TOOLS.length)} tools for photos, PDFs, forms, money and text. How they work on your own device, and how to install it.`}>
   <header class="guide-hero" data-c="ai">
     <div class="guide-hero-text">
       <h1>About {SITE.name}</h1>

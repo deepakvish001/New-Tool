@@ -11,7 +11,7 @@ const cats = SECTIONS.flatMap((s) => s.cats).map((id) => ({ c: CATEGORY_MAP[id],
 /** Height of a list before it is laid out: three columns of names on a computer, two on a phone. */
 const height = (n: number) => `--hd:${Math.max(170, Math.ceil(n / 3) * 32 + 28)}px;--hm:${Math.ceil(n / 2) * 45 + 78}px`;
 ---
-<Base title={`All ${total} Free Online Tools`} description={`Every one of our ${total} free browser tools, listed by category. No uploads, no sign-up.`} activeNav="all" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['All tools', '/all-tools/']])}>
+<Base title={`All ${total} Free Online Tools`} description={`Every one of our ${total} free browser tools on one page, by category or from A to Z: photos, PDFs, forms, money, text, code. No uploads, no sign-up.`} activeNav="all" jsonLd={crumbsLd(Astro.site, [['Home', '/'], ['All tools', '/all-tools/']])}>
   <header class="all-head">
     <div class="all-head-top">
       <div><h1>All {total} tools</h1><p>Every tool once, under its main category.</p></div>

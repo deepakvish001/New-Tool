@@ -29,24 +29,6 @@ export function categoryCounts(): Record<CategoryId, number> {
   return out;
 }
 
-/** Related tools: same category first, sharing keywords, then popular. */
-export function relatedTools(t: ToolMeta, n = 8): ToolMeta[] {
-  const words = new Set([...(t.keywords ?? []), ...t.name.toLowerCase().split(/\W+/)].filter((w) => w.length > 2));
-  const scored = TOOLS.filter((x) => x.slug !== t.slug).map((x) => {
-    let s = 0;
-    if (x.category === t.category) s += 3;
-    if (x.also?.includes(t.category) || t.also?.includes(x.category)) s += 1;
-    for (const w of x.name.toLowerCase().split(/\W+/)) if (words.has(w)) s += 2;
-    for (const k of x.keywords ?? []) if (words.has(k)) s += 1;
-    if (x.popular) s += 0.5;
-    return { x, s };
-  });
-  return scored
-    .sort((a, b) => b.s - a.s || a.x.name.localeCompare(b.x.name))
-    .slice(0, n)
-    .map((v) => v.x);
-}
-
 /** Hand-picked order for the home page; other tools flagged popular follow. */
 const HOME_POPULAR = [
   'image-compress', 'pdf-merge', 'image-resize', 'qr-generator', 'pdf-compress', 'json-formatter',

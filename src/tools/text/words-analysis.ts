@@ -366,14 +366,15 @@ export default tools({
       const norm = (s: string) => (o.ignore ? lettersOnly(s) : s);
       const items = (o.whole ? [t.replace(/\s*\n\s*/g, ' ')] : linesOf(t)).filter((l) => l.trim()).slice(0, 500);
       const rows = items.map((l) => {
-        const c = [...norm(l)];
+        // Hindi and other Indian scripts: compare whole letters with their vowel signs, not the consonants alone.
+        const c = /[\u0900-\u0DFF]/.test(l) ? [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(o.ignore ? l.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '') : l)].map((x) => x.segment) : [...norm(l)];
         const ok = c.length > 0 && c.every((x, i) => x === c[c.length - 1 - i]);
         const short = c.slice(0, 3000);
         const [s, e] = longestPalindrome(short);
         const mis = ok ? -1 : c.findIndex((x, i) => x !== c[c.length - 1 - i]);
         return { l, ok, best: short.slice(s, e).join(''), why: ok ? `${c.length} characters` : c.length ? `"${c[mis]}" does not match "${c[c.length - 1 - mis]}" (position ${mis + 1} from each end)` : 'No letters or digits' };
       });
-      const wordsFound = [...new Set(words(t).map((w) => lettersOnly(w)).filter((w) => [...w].length > 2 && w === [...w].reverse().join('')))];
+      const wordsFound = [...new Set(words(t).filter((w) => !/[\u0900-\u0DFF]/.test(w)).map((w) => lettersOnly(w)).filter((w) => [...w].length > 2 && w === [...w].reverse().join('')))];
       return [
         rows.length === 1 ? notice(rows[0].ok ? 'Yes, this is a palindrome. It reads the same in both directions.' : `Not a palindrome: ${rows[0].why}.`, rows[0].ok ? 'success' : 'error') : statGrid([{ label: 'Palindromes', value: `${rows.filter((r) => r.ok).length} of ${rows.length}`, big: true }]),
         table(['Text', 'Palindrome?', 'Detail', 'Longest palindrome inside'], rows.map((r) => [r.l.length > 120 ? r.l.slice(0, 120) + '…' : r.l, badge(r.ok ? 'Yes' : 'No', r.ok ? 'ok' : 'bad'), r.why, r.best.length > 1 ? (r.best.length > 60 ? r.best.slice(0, 60) + '…' : r.best) : '—'])),

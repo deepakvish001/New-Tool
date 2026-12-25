@@ -14,4 +14,9 @@ for (const t of TASKS) {
   if (t.text.hi && !hasHindi(t.tool)) throw new Error(`Task page ${key}: the tool has no Hindi page`);
   seen.add(key);
 }
-export const tasksOf = (tool: string, lang: Lang) => TASKS.filter((t) => t.tool === tool && t.text[lang]);
+/** "50kb" and "1mb" as a number, so that sizes stand in order whichever file they come from. */
+const size = (id: string) => {
+  const m = /^([\d.]+)(kb|mb|-lakh|-per-month|-percent)$/.exec(id);
+  return m ? Number(m[1]) * (m[2] === 'mb' ? 1000 : 1) : NaN;
+};
+export const tasksOf = (tool: string, lang: Lang) => TASKS.filter((t) => t.tool === tool && t.text[lang]).sort((a, b) => size(a.id) - size(b.id) || 0);

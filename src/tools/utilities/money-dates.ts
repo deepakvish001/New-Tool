@@ -648,6 +648,9 @@ function lunarYear(d: Date): { y: number; exact: boolean } {
     zh ??= new Intl.DateTimeFormat('en-u-ca-chinese', { year: 'numeric', month: 'numeric', day: 'numeric' });
     const p = zh.formatToParts(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12)).find((x) => (x.type as string) === 'relatedYear');
     const n = Number(p?.value);
+    // The calendar built into browsers is a day off in these two years, where the new moon falls close to midnight in Beijing.
+    const start = { 2027: 6, 2030: 3 }[d.getFullYear() as 2027 | 2030];
+    if (start && d.getMonth() === 1) return { y: d.getFullYear() - Number(d.getDate() < start), exact: true };
     if (Number.isFinite(n) && Math.abs(n - d.getFullYear()) <= 1) return { y: n, exact: true };
   } catch {
     /* fall through */

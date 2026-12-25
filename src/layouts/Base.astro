@@ -9,6 +9,7 @@ import TopLine, { type Crumb } from '../components/TopLine.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BottomBar from '../components/BottomBar.astro';
 import { SITE } from '../site.config';
+import { siteLd } from '../lib/seo';
 import { SHELL } from '../i18n/shell';
 import { SECTIONS } from '../tools/sections';
 
@@ -36,7 +37,10 @@ const { title, description = SITE.description, rawTitle, activeCategory, activeN
 const fullTitle = rawTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image && ogImages.includes(image) ? `/og/${image}.png` : '/og.png', Astro.site).toString();
-const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// One graph: the page's own entries, each part of the site and from its publisher.
+const [org, site] = siteLd(Astro.site);
+const own = (jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []).map(({ '@context': _, ...d }) => (/^(BreadcrumbList|FAQPage)$/.test(String(d['@type'])) ? d : { ...d, isPartOf: { '@id': site['@id'] }, publisher: { '@id': org['@id'] } }));
+const ld = { '@context': 'https://schema.org', '@graph': [org, site, ...own] };
 ---
 <!doctype html>
 <html lang={lang} data-theme="light">
@@ -53,13 +57,14 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {alternate && <link rel="alternate" hreflang="en" href={new URL(alternate.en, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="hi" href={new URL(alternate.hi, Astro.site).toString()} />}
     {alternate && <link rel="alternate" hreflang="x-default" href={new URL(alternate.en, Astro.site).toString()} />}
-    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    {alternate && <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -71,7 +76,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:card" content="summary_large_image" />
     {SITE.verify.google && <meta name="google-site-verification" content={SITE.verify.google} />}
     {SITE.verify.bing && <meta name="msvalidate.01" content={SITE.verify.bing} />}
-    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
     {/* Fetch the next page while the pointer rests on its link, so it opens at once. */}
     <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }] }, eagerness: 'moderate' }] })} />
     {/* Before the first paint: theme, narrow menu, and whether the menu has already made its entrance. */}

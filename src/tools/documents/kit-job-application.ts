@@ -845,11 +845,11 @@ const mount: ToolMount = async (root, ctx) => {
       };
       const chip = (w: (typeof list)[number]) =>
         h('span', { class: 'jk-chip no' },
-          h('button', { type: 'button', title: 'Add to my skills', 'aria-label': `Add ${w.text} to my skills`, onClick: () => add(w.text) }, icon('plus'), w.text),
+          h('button', { type: 'button', title: 'Add to my skills', 'aria-label': `Add ${w.text} to my skills`, onClick: () => add(w.text) }, icon('plus'), h('span', { dataset: { noTranslate: '1' } }, w.text)),
           h('button', { type: 'button', title: 'Not relevant, hide it', 'aria-label': `Hide ${w.text}`, onClick: () => ((k.ignored = [...k.ignored, w.key]), save(), paintWords()) }, icon('x')));
       setChildren(words,
         !list.length ? h('p', { class: 'tk-hint' }, 'No distinctive words were found. Paste the full text of the advertisement.') : null,
-        yes.length ? h('div', null, h('h4', null, `In your resume (${yes.length})`), h('div', { class: 'jk-chips' }, yes.map((w) => h('span', { class: 'jk-chip yes' }, icon('check'), w.text)))) : null,
+        yes.length ? h('div', null, h('h4', null, `In your resume (${yes.length})`), h('div', { class: 'jk-chips' }, yes.map((w) => h('span', { class: 'jk-chip yes' }, icon('check'), h('span', { dataset: { noTranslate: '1' } }, w.text))))) : null,
         letter.length ? h('div', null, h('h4', null, `Only in your letter (${letter.length})`), h('div', { class: 'jk-chips' }, letter.map(chip))) : null,
         no.length ? h('div', null, h('h4', null, `Not in your resume or letter (${no.length})`), h('div', { class: 'jk-chips' }, no.map(chip)),
           h('p', { class: 'tk-hint' }, 'Press + to add a word to your skills, but only if it is true for you. Press × to hide one that does not matter.')) : null,

@@ -261,6 +261,13 @@ export const COMMON: Record<string, string> = {
   'Adding {x}': '{x} जोड़ी जा रही है',
   'This file is protected. Enter its password to open it. The password never leaves your device.': 'इस फ़ाइल पर पासवर्ड लगा है। खोलने के लिए पासवर्ड डालें। पासवर्ड आपके डिवाइस से बाहर नहीं जाता।',
   '"{x}" is password protected. Enter its password to continue.': '"{x}" पर पासवर्ड लगा है। आगे बढ़ने के लिए पासवर्ड डालें।',
+  // Browser question boxes.
+  'Replace what you have typed with a sample?': 'आपने जो लिखा है उसकी जगह नमूना डाल दें?',
+  'Replace your summary?': '“अपने बारे में” वाला हिस्सा बदल दें?',
+  'Clear all details, letters and files from this page?': 'इस पेज से सारी जानकारी, लेटर और फ़ाइलें हटा दें?',
+  'Start a new document? Your business details are kept; the client and items are cleared.': 'नया डॉक्यूमेंट शुरू करें? आपके बिज़नेस की जानकारी बनी रहेगी, ग्राहक और आइटम हट जाएँगे।',
+  'Delete this page and everything you added to it?': 'यह पेज और इस पर जोड़ी गई हर चीज़ हटा दें?',
+  'Clear your saved draft and start again from the sample?': 'सेव किया हुआ ड्राफ़्ट हटाकर नमूने से फिर शुरू करें?',
   'Fill in every number with a sensible value to see the result.': 'नतीजा देखने के लिए हर खाने में सही संख्या भरें।',
   'Added to favorites': 'पसंदीदा में जोड़ा गया',
   'Removed from favorites': 'पसंदीदा से हटाया गया',

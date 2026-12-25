@@ -31,7 +31,7 @@ export const khataView: View = (app, arg) => {
     if (!hits.length) return setChildren(listBox, empty('user', all.length ? 'No customer matches that search.' : 'No customers yet. Add one here, or choose Udhaar when you make a bill.'));
     setChildren(
       listBox,
-      hits.slice(0, 300).map(({ c, b }) => h('button', { type: 'button', class: 'sk-pick', 'aria-pressed': String(c.id === current), onClick: () => open(c.id) }, h('span', null, h('b', null, c.name), h('br'), h('small', null, c.phone || 'No mobile number')), h('span', { class: `sk-num ${b > 0 ? 'due' : ''}` }, b < 0 ? `${rupees(-b)} advance` : b ? rupees(b) : 'Settled'))),
+      hits.slice(0, 300).map(({ c, b }) => h('button', { type: 'button', class: 'sk-pick', 'aria-pressed': String(c.id === current), onClick: () => open(c.id) }, h('span', null, h('b', { dataset: { noTranslate: '1' } }, c.name), h('br'), h('small', null, c.phone || 'No mobile number')), h('span', { class: `sk-num ${b > 0 ? 'due' : ''}` }, b < 0 ? `${rupees(-b)} advance` : b ? rupees(b) : 'Settled'))),
     );
   }
   function open(id: string) {
@@ -54,7 +54,7 @@ export const khataView: View = (app, arg) => {
       detail,
       panel(
         null,
-        h('div', { class: 'tk-row between', style: 'align-items:flex-start' }, h('div', null, h('h3', { style: 'font-size:1.1rem' }, c.name), h('div', { class: 'tk-hint' }, c.phone || 'No mobile number')), h('div', { class: 'tk-row' }, button('Edit', { size: 'sm', variant: 'ghost', icon: 'pen', onClick: () => editCustomer(c) }), pdf)),
+        h('div', { class: 'tk-row between', style: 'align-items:flex-start' }, h('div', null, h('h3', { style: 'font-size:1.1rem', dataset: { noTranslate: '1' } }, c.name), h('div', { class: 'tk-hint' }, c.phone || 'No mobile number')), h('div', { class: 'tk-row' }, button('Edit', { size: 'sm', variant: 'ghost', icon: 'pen', onClick: () => editCustomer(c) }), pdf)),
         h('div', null, h('div', { class: 'tk-hint' }, bal < 0 ? 'Advance with you' : 'Balance to get'), h('div', { class: 'sk-big' }, rupees(Math.abs(bal)))),
         entryForm(c, bal),
       ),
@@ -69,7 +69,7 @@ export const khataView: View = (app, arg) => {
                 h(
                   'div',
                   { class: 'sk-item', style: 'border-top:1px solid var(--border)' },
-                  h('div', null, h('b', null, e.note || (e.kind === 'credit' ? 'Udhaar given' : `Paid by ${PAY_LABEL[e.mode]}`)), h('small', null, `${niceDate(e.date)}, balance ${rupees(run)}`)),
+                  h('div', null, h('b', e.note && !e.billId ? { dataset: { noTranslate: '1' } } : null, e.note || (e.kind === 'credit' ? 'Udhaar given' : `Paid by ${PAY_LABEL[e.mode]}`)), h('small', null, `${niceDate(e.date)}, balance ${rupees(run)}`)),
                   h('div', { class: `sk-num ${e.kind === 'credit' ? 'due' : 'got'}` }, `${e.kind === 'credit' ? '+' : '-'}${rupees(e.amount)}`),
                   e.billId
                     ? button('Bill', { size: 'sm', variant: 'ghost', onClick: () => app.go('bill', e.billId) })

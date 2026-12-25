@@ -91,7 +91,7 @@ export const billView: View = (app, arg) => {
     const exact = hits.some((i) => i.name.toLowerCase() === q.toLowerCase());
     setChildren(
       tiles,
-      hits.map((i) => h('button', { type: 'button', class: 'sk-tile', onClick: () => add(toLine(i)) }, h('b', null, i.name), h('span', null, `${rupees(i.price)} / ${i.unit}`))),
+      hits.map((i) => h('button', { type: 'button', class: 'sk-tile', onClick: () => add(toLine(i)) }, h('b', { dataset: { noTranslate: '1' } }, i.name), h('span', null, `${rupees(i.price)} / ${i.unit}`))),
       code
         ? h('button', { type: 'button', class: 'sk-tile new', onClick: () => app.go('items', `code:${q}`) }, h('b', null, 'New barcode'), h('span', null, 'Save it as an item'))
         : null,

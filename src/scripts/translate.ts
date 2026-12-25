@@ -72,6 +72,9 @@ export function translateInside(root: HTMLElement, dict: Record<string, string>)
     }).observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
   };
   watch(root);
+  // Browser question boxes.
+  const ask = window.confirm.bind(window);
+  window.confirm = (m) => ask((m && look(String(m))) || m);
   // Messages and dialogs are added to <body>.
   new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && !(n as Element).closest('.palette-backdrop') && watch(n)))).observe(document.body, { childList: true });
 }

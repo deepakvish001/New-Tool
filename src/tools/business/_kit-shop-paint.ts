@@ -309,7 +309,7 @@ export async function receipt(b: Bill, paper: Exclude<Paper, 'a4'>, prof: Pick<P
   const tax = b.gst ? taxByRate(b.lines).filter((t) => t.gst) : [];
   return h(
     'div',
-    { class: 'sk-rcpt', dataset: { paper } },
+    { class: 'sk-rcpt', dataset: { paper, noTranslate: '1' } },
     prof.logo ? h('img', { class: 'logo', src: prof.logo, alt: '' }) : null,
     h('div', { class: 'c shop' }, b.shop.name || 'My shop'),
     b.shop.address ? h('div', { class: 'c pre' }, b.shop.address) : null,

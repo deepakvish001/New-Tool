@@ -275,7 +275,7 @@ export const itemsView: View = (app, arg) => {
         h(
           'div',
           { class: 'sk-item' },
-          h('div', null, h('b', null, i.name), h('small', null, [gstShop ? `GST ${i.gst / 100}% ${i.gst ? (i.incl ? 'included' : 'extra') : ''}`.trim() : '', i.barcode].filter(Boolean).join(', ') || 'No barcode')),
+          h('div', null, h('b', { dataset: { noTranslate: '1' } }, i.name), h('small', null, [gstShop ? `GST ${i.gst / 100}% ${i.gst ? (i.incl ? 'included' : 'extra') : ''}`.trim() : '', i.barcode].filter(Boolean).join(', ') || 'No barcode')),
           h('div', { class: 'sk-num' }, `${rupees(i.price)} / ${i.unit}`),
           h('div', { class: 'tk-row', style: 'gap:2px;flex-wrap:nowrap' }, button('', { icon: 'pen', size: 'sm', variant: 'ghost', title: `Edit ${i.name}`, onClick: () => form(i) }), sureButton('', 'Delete?', async () => {
             await store.deleteItem(i.id);

@@ -95,7 +95,18 @@ export function limitProblem(s: SlotCfg): string {
 /** Wording from the single tools talks about tabs; the kit has cards. */
 export const reword = (t: string) => t.replace(/photo tab/g, 'photo card').replace(/\btab\b/g, 'card');
 
+/** Exam names typed in Hindi. Other Hindi words (फ़ोटो, साइज़, परीक्षा) are ignored. */
+const HINDI_WORDS: [RegExp, string][] = [
+  [/एसएससी|कर्मचारी चयन/g, ' ssc '], [/सीजीएल/g, ' cgl '], [/सीएचएसएल/g, ' chsl '], [/जीडी/g, ' gd '],
+  [/रेलवे|रेल|आरआरबी/g, ' rrb '], [/एनटीपीसी/g, ' ntpc '], [/बैंक|आईबीपीएस/g, ' bank '], [/पीओ/g, ' po '], [/क्लर्क/g, ' clerk '], [/एसबीआई/g, ' sbi '],
+  [/यूपीएससी|संघ लोक सेवा/g, ' upsc '], [/एनडीए/g, ' nda '], [/नीट/g, ' neet '], [/जेईई/g, ' jee '], [/सीटीईटी|सीटेट|शिक्षक/g, ' ctet '], [/गेट/g, ' gate '],
+  [/सीयूईटी|क्यूट/g, ' cuet '], [/यूजीसी/g, ' ugc '], [/नेट/g, ' net '], [/सीडीएस/g, ' cds '],
+];
 export function searchExams(q: string): Exam[] {
+  const hindi = /[\u0900-\u097f]+/g;
+  for (const [re, w] of HINDI_WORDS) q = q.replace(re, w);
+  if (hindi.test(q) && !q.replace(hindi, '').trim()) return []; // only words we do not know
+  q = q.replace(hindi, ' ');
   const parts = q.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
   if (!parts.length) return EXAMS;
   return EXAMS.filter((e) => {

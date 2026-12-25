@@ -3,6 +3,7 @@ import type { ToolMount } from '../types';
 import { h, stack, panel, tabs, select, setSelectOptions, button, setChildren, copyText, toast, persisted, input } from '../../lib/ui';
 import { CATEGORIES, toBase, fromBase, findUnit, type UnitCategory, type UnitX } from './_units';
 import { injectStyle } from './_kit';
+import { presets } from '../../lib/preset';
 
 injectStyle(
   'uconv',
@@ -236,7 +237,17 @@ const mount: ToolMount = (root) => {
     ),
   );
   sigSel.style.width = 'auto';
-  setCategory(cat);
+  // ?set=cat:energy,v:5,from:kwh,to:mj fills the converter from a "do it" search result.
+  const given = presets();
+  const wanted = CATEGORIES.find((c) => c.id === given.cat);
+  if (wanted) {
+    tabBar.value = wanted.id;
+    if (given.v && Number.isFinite(Number(given.v))) a.value = given.v;
+    setCategory(wanted, !!a.value);
+    if (wanted.units.some((x) => x.id === given.from)) fromSel.value = given.from;
+    if (wanted.units.some((x) => x.id === given.to)) toSel.value = given.to;
+    recalc('a');
+  } else setCategory(cat);
 };
 
 function tempFormula(f: string, t: string): string {

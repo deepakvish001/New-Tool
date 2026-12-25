@@ -4,6 +4,7 @@ import { calcTool, tools } from '../../lib/factories';
 import { stack, panel, h, numberInput, select, setSelectOptions, setChildren, button, table, notice, fmt, downloadButton } from '../../lib/ui';
 import { inr } from './_fin';
 import { num } from './_indiafin-ui';
+import { presets } from '../../lib/preset';
 
 const ACRE = 43560;
 const SQM = 10.763910416709722; // sq ft in one sq m
@@ -74,9 +75,14 @@ const land: ToolMount = (root) => {
     return [{ id: 'bigha', label: `Bigha (${fmt(s.bigha, 0, 'en-IN')} sq ft)`, f: s.bigha }, ...s.sub, ...COMMON];
   };
   const opts = (u: Unit[]) => u.map((x) => ({ value: x.id, label: x.label }));
-  const val = numberInput({ value: 1, min: 0, onInput: () => update() });
+  // ?set=state:bihar,v:2,from:katha,to:acre fills the form from a "do it" search result.
+  const given = presets();
+  const local = (id?: string) => STATES.find((s) => s.sub.some((u) => u.id === id))?.id;
+  const st0 = STATES.some((s) => s.id === given.state) ? given.state : (local(given.from) ?? local(given.to) ?? 'up');
+  const unit0 = (id: string | undefined, fallback: string) => (id && unitsFor(st0).some((u) => u.id === id) ? id : fallback);
+  const val = numberInput({ value: given.v && Number(given.v) >= 0 ? Number(given.v) : 1, min: 0, onInput: () => update() });
   const state = select(STATE_OPTS, {
-    value: 'up',
+    value: st0,
     onChange: () => {
       const u = unitsFor(state.value);
       for (const el of [from, to]) {
@@ -87,8 +93,8 @@ const land: ToolMount = (root) => {
       update();
     },
   });
-  const from = select(opts(unitsFor('up')), { value: 'bigha', onChange: () => update() });
-  const to = select(opts(unitsFor('up')), { value: 'acre', onChange: () => update() });
+  const from = select(opts(unitsFor(st0)), { value: unit0(given.from, 'bigha'), onChange: () => update() });
+  const to = select(opts(unitsFor(st0)), { value: unit0(given.to, 'acre'), onChange: () => update() });
   const swap = button('', {
     icon: 'arrow-left-right',
     title: 'Swap units',

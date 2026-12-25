@@ -1,0 +1,77 @@
+import type { ToolText } from '../../types';
+
+export default {
+  name: 'चक्रवृद्धि ब्याज कैलकुलेटर',
+  description: 'देखें कि चक्रवृद्धि ब्याज से बचत कैसे बढ़ती है। ब्याज कब-कब जुड़े, यह चुनें और हर महीने की जमा रकम भी जोड़ें।',
+  steps: [
+    'करेंसी चुनें, फिर शुरुआती रकम और सालाना ब्याज दर भरें।',
+    'कितने साल का हिसाब है, यह लिखें और चुनें कि ब्याज कितने समय में जुड़ता है।',
+    'हर महीने कुछ जमा करते हैं, तो वह रकम और जमा का समय भी भरें।',
+    'आगे बनने वाली रकम, कुल ब्याज, चार्ट और हर साल की टेबल देखें।',
+  ],
+  about:
+    'चक्रवृद्धि ब्याज में मूलधन के साथ पहले जुड़े ब्याज पर भी ब्याज मिलता है। यह कैलकुलेटर दिखाता है कि आपकी शुरुआती रकम और हर महीने की जमा समय के साथ कितनी बढ़ेगी। ब्याज सालाना, छमाही, तिमाही, मासिक, साप्ताहिक, रोज़ाना या लगातार जुड़े, हर विकल्प मौजूद है। साथ में असली सालाना दर (APY) भी दिखती है।',
+  faq: [
+    {
+      q: 'ब्याज कितनी बार जुड़ता है, इससे क्या फ़र्क पड़ता है?',
+      a: 'ब्याज जितनी जल्दी-जल्दी जुड़ता है, उस पर ब्याज भी उतनी जल्दी मिलने लगता है। 7% ब्याज हर महीने जुड़े, तो असली सालाना दर (APY) करीब 7.23% हो जाती है, जबकि साल में एक बार जुड़ने पर वह 7% ही रहती है।',
+    },
+    {
+      q: 'क्या मेरी बचत की जानकारी कहीं भेजी जाती है?',
+      a: 'नहीं। सारा हिसाब आपके फ़ोन या कंप्यूटर पर ही होता है और आपकी भरी हुई रकम कहीं नहीं जाती।',
+    },
+  ],
+  keywords: [
+    'चक्रवृद्धि ब्याज',
+    'चक्रवृद्धि ब्याज का सूत्र',
+    'कंपाउंड इंटरेस्ट कैलकुलेटर',
+    'ब्याज पर ब्याज',
+    'बचत कितनी बढ़ेगी',
+    'chakravriddhi byaj calculator',
+    'compound interest hindi',
+    'byaj par byaj kaise nikale',
+    'compound interest kaise nikale',
+    'paisa kitna badhega',
+  ],
+  ui: {
+    'Initial amount': 'शुरुआती रकम',
+    'Annual interest rate (%)': 'सालाना ब्याज दर (%)',
+    Compounding: 'ब्याज कब जुड़ता है',
+    Yearly: 'हर साल',
+    'Half-yearly': 'हर छह महीने',
+    Quarterly: 'हर तिमाही',
+    Monthly: 'हर महीने',
+    Weekly: 'हर हफ़्ते',
+    Daily: 'हर दिन',
+    Continuously: 'लगातार',
+    'Monthly contribution': 'हर महीने की जमा रकम',
+    'Contributions at': 'जमा कब करेंगे',
+    'End of month': 'महीने के आखिर में',
+    'Start of month': 'महीने की शुरुआत में',
+    'Future value after # years': '# साल बाद बनने वाली रकम',
+    'Total deposits': 'कुल जमा',
+    'Interest earned': 'मिलने वाला ब्याज',
+    'Effective annual rate (APY)': 'असली सालाना दर (APY)',
+    'Growth multiple': 'पैसा कितने गुना हुआ',
+    'A = P(# + r/n)^(nt) with n = # compounding periods per year; monthly contributions grow at the equivalent monthly rate of #%.':
+      'A = P(# + r/n)^(nt), जहाँ n = # यानी साल में इतनी बार ब्याज जुड़ता है। हर महीने की जमा रकम उसी के बराबर महीने की दर #% से बढ़ती है।',
+    'A = P(# + r/n)^(nt) with n = # compounding periods per year; monthly contributions grow at the equivalent monthly rate of -#%.':
+      'A = P(# + r/n)^(nt), जहाँ n = # यानी साल में इतनी बार ब्याज जुड़ता है। हर महीने की जमा रकम उसी के बराबर महीने की दर -#% से बढ़ती है।',
+    'Continuous compounding: A = P·e^(rt). Monthly contributions grow at the equivalent monthly rate.':
+      'लगातार जुड़ने वाला ब्याज: A = P·e^(rt)। हर महीने की जमा रकम उसी के बराबर महीने की दर से बढ़ती है।',
+    'Balance growth': 'बैलेंस कैसे बढ़ा',
+    Deposits: 'जमा',
+    '# · Deposits: #': '# · जमा: #',
+    '# · Interest: #': '# · ब्याज: #',
+    '# · Interest: -#': '# · ब्याज: -#',
+    'Year-by-year growth': 'हर साल की बढ़त',
+    'Start balance': 'शुरुआती बैलेंस',
+    'End balance': 'आखिरी बैलेंस',
+    'Chart not available for values this large.': 'इतनी बड़ी रकम के लिए चार्ट नहीं बन सकता।',
+    'Chart not available for these values.': 'इन नंबरों के लिए चार्ट नहीं बन सकता।',
+    'Amounts cannot be negative.': 'रकम माइनस में नहीं हो सकती।',
+    'Enter an initial amount or a monthly contribution.': 'शुरुआती रकम या हर महीने की जमा रकम भरें।',
+    'Enter a valid interest rate.': 'सही ब्याज दर भरें।',
+    'Enter a number of years between # and #.': 'साल # से # के बीच भरें।',
+  },
+} satisfies ToolText;

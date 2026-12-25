@@ -6,7 +6,7 @@ import {
   type Surf, type Flow, type Font, type Txt, flowText, paginate, drawFlow, space, tw, lineH, wrap, pack, packFit, wordFit, tint, shade, mix, on, PT,
 } from './_docs-draw';
 
-const THEMES: [string, string, string, string][] = [
+export const THEMES: [string, string, string, string][] = [
   ['Ink', '#1f2a44', '#c08a3e', '#f4f1ec'],
   ['Forest', '#1f4d3f', '#b98b4a', '#eff4f0'],
   ['Plum', '#54264f', '#c2708a', '#f7f0f5'],
@@ -136,7 +136,7 @@ function bars(list: string[], w: number, st: St, track: string): Flow[] {
   );
 }
 
-function resume(v: V, c: RenderCtx) {
+export function resume(v: V, c: RenderCtx) {
   const [W, H] = paperOf(v);
   const z = Number.isFinite(v.size) ? v.size : 10;
   const t = c.t;
@@ -380,7 +380,7 @@ function letterFlow(v: V, w: number, o: Txt, t: Theme): Flow[] {
 }
 const dateItem: FormItem = { key: 'date', label: 'Date', type: 'date', default: isoToday() };
 
-function cover(v: V, c: RenderCtx) {
+export function cover(v: V, c: RenderCtx) {
   const [W, H] = paperOf(v);
   const t = c.t;
   const contacts = [v.phone, v.email, v.city, v.link].filter((x: string) => x?.trim());

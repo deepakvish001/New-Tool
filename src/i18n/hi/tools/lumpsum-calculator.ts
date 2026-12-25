@@ -1,0 +1,63 @@
+import type { ToolText } from '../../types';
+
+export default {
+  name: 'लम्पसम कैलकुलेटर',
+  description: 'म्यूचुअल फ़ंड में एक बार लगाया पैसा समय के साथ कितना बढ़ सकता है, इसका अनुमान लगाएँ। महँगाई का असर भी देखें।',
+  steps: [
+    'एक बार में जितना पैसा लगाना है, वह रकम भरें।',
+    'सालाना कितने % रिटर्न की उम्मीद है, यह लिखें और कितने साल के लिए निवेश है, यह चुनें।',
+    'आज के हिसाब से असली कीमत जाननी हो, तो महँगाई वाला विकल्प चालू करें।',
+    'आगे बनने वाली रकम और हर साल की बढ़त देखें।',
+  ],
+  about:
+    'अगर आप म्यूचुअल फ़ंड में एक साथ बड़ी रकम लगाने की सोच रहे हैं, तो यह कैलकुलेटर दिखाता है कि आपके बताए रिटर्न पर वह कुछ साल में कितनी हो सकती है। महँगाई की दर भरने पर यह भी पता चलता है कि उस रकम की कीमत आज के पैसों में कितनी होगी। यह सिर्फ़ अनुमान है। म्यूचुअल फ़ंड का रिटर्न बाज़ार पर निर्भर करता है और उसकी गारंटी नहीं होती।',
+  faq: [
+    {
+      q: 'क्या मेरे निवेश की रकम कहीं भेजी जाती है?',
+      a: 'नहीं। पूरा हिसाब आपके डिवाइस पर ही होता है, इसलिए आपकी भरी हुई जानकारी आपके पास ही रहती है।',
+    },
+  ],
+  keywords: [
+    'लम्पसम कैलकुलेटर',
+    'एकमुश्त निवेश कैलकुलेटर',
+    'म्यूचुअल फ़ंड रिटर्न',
+    'एक बार निवेश',
+    'पैसा कितना बढ़ेगा',
+    'lumpsum calculator hindi',
+    'ek baar me nivesh kitna banega',
+    'mutual fund lumpsum return',
+    'ekmusht nivesh calculator',
+    '1 lakh 10 saal me kitna hoga',
+  ],
+  ui: {
+    'One-time investment (₹)': 'एकमुश्त निवेश (₹)',
+    'Expected return (% per year)': 'अनुमानित रिटर्न (% सालाना)',
+    'Time period': 'कितने समय के लिए',
+    'Show value in today’s money (inflation)': 'आज के पैसों में कीमत दिखाएँ (महँगाई)',
+    'Inflation (% per year)': 'महँगाई (% सालाना)',
+    'Future value': 'आगे बनने वाली रकम',
+    Invested: 'निवेश',
+    'Estimated returns': 'अनुमानित रिटर्न',
+    '#× your money': 'आपके पैसे का # गुना',
+    'Worth in today’s money': 'आज के पैसों में कीमत',
+    'at #% inflation': '#% महँगाई पर',
+    'at -#% inflation': '-#% महँगाई पर',
+    'In today’s money': 'आज के पैसों में',
+    'Future value = P × (# + r)^t, compounded yearly.': 'आगे की रकम = P × (# + r)^t, रिटर्न हर साल जुड़ता है।',
+    Returns: 'रिटर्न',
+    'Y#: Invested ₹#': 'साल #: निवेश ₹#',
+    'Y#: Returns ₹#': 'साल #: रिटर्न ₹#',
+    'Y#: Returns -₹#': 'साल #: रिटर्न -₹#',
+    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. Mutual fund returns are market-linked and not guaranteed; past returns do not predict future ones. Equity gains above ₹# lakh a year are taxed as LTCG.':
+      'ये अनुमान सिर्फ़ प्लानिंग के लिए हैं, इन्हें पैसों या टैक्स की सलाह न समझें। असली नतीजे आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करते हैं। म्यूचुअल फ़ंड का रिटर्न बाज़ार पर निर्भर करता है और उसकी गारंटी नहीं होती। पुराने रिटर्न से आगे का रिटर्न तय नहीं होता। साल में ₹# लाख से ज़्यादा के इक्विटी मुनाफ़े पर LTCG टैक्स लगता है।',
+    'Year-wise growth': 'हर साल की बढ़त',
+    'Start value': 'साल की शुरुआत में',
+    Growth: 'बढ़त',
+    'End value': 'साल के आखिर में',
+    'Enter the amount you will invest.': 'जितना निवेश करेंगे, वह रकम भरें।',
+    '₹#K': '₹# हज़ार',
+    '₹#L': '₹# लाख',
+    '₹#Cr': '₹# करोड़',
+    'Y#': '#',
+  },
+} satisfies ToolText;

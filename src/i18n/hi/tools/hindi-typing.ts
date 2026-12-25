@@ -1,0 +1,75 @@
+import type { ToolText } from '../../types';
+
+export default {
+  name: 'हिंदी टाइपिंग',
+  description: 'अंग्रेज़ी अक्षरों में लिखिए और साथ-साथ हिंदी पाइए: “namaste” लिखते ही नमस्ते बन जाता है। कोई कीबोर्ड लेआउट सीखने की ज़रूरत नहीं।',
+  steps: [
+    'हिंदी के शब्द अंग्रेज़ी अक्षरों में लिखें, जैसे “aap kaise hain”।',
+    'देवनागरी में टेक्स्ट तुरंत दिखने लगेगा। ख़ास अक्षरों के लिए नीचे दिया टाइपिंग चार्ट देखें।',
+    'चाहें तो “सीधे हिंदी में लिखें” चुनें, इसमें Space दबाते ही हर शब्द हिंदी में बदल जाता है।',
+    'अपना हिंदी टेक्स्ट कॉपी करें या डाउनलोड कर लें।',
+  ],
+  about:
+    'यह बोलचाल के हिसाब से हिंदी लिखने का मुफ़्त टूल है। आप रोमन यानी अंग्रेज़ी अक्षरों में लिखते हैं और टूल उसे देवनागरी में बदल देता है। इसके लिए यह साफ़ नियमों और आम शब्दों की एक छोटी डिक्शनरी का इस्तेमाल करता है। इससे आप InScript कीबोर्ड सीखे बिना हिंदी में ईमेल, पोस्ट और दस्तावेज़ लिख सकते हैं। सारा काम आपके ब्राउज़र में ही होता है।',
+  faq: [
+    {
+      q: 'ट, ड, ण या ष जैसे अक्षर कैसे लिखें?',
+      a: 'इनके लिए बड़े अक्षर (कैपिटल) लिखें: T → ट, D → ड, N → ण, Sh → ष। लंबी मात्राओं के लिए aa, ee, oo (या A, I, U) लिखें। सारे अक्षर नीचे टाइपिंग चार्ट में दिए हैं।',
+    },
+    {
+      q: 'किसी अंग्रेज़ी शब्द को वैसा ही कैसे रखें?',
+      a: 'उस शब्द को कर्ली ब्रैकेट में लिखें, जैसे {Google}।',
+    },
+    {
+      q: 'क्या मेरा लिखा हुआ टेक्स्ट कहीं भेजा जाता है?',
+      a: 'नहीं। टेक्स्ट आपके ब्राउज़र में ही हिंदी में बदलता है और आपके डिवाइस पर ही रहता है।',
+    },
+  ],
+  keywords: [
+    'हिंदी टाइपिंग',
+    'इंग्लिश से हिंदी टाइपिंग',
+    'हिंदी में लिखना',
+    'हिंदी टाइपिंग ऑनलाइन',
+    'hindi typing',
+    'hindi me type karna',
+    'hindi me kaise likhe',
+    'english se hindi typing',
+    'hinglish to hindi',
+    'hindi likhne wala tool',
+  ],
+  ui: {
+    'Smart word endings (ladki → लड़की, hain → हैं)': 'शब्दों का आख़िरी हिस्सा अपने-आप सही करें (ladki → लड़की, hain → हैं)',
+    'Common-word dictionary': 'आम शब्दों की डिक्शनरी',
+    'Ignore capital letters': 'बड़े और छोटे अक्षर में फ़र्क़ न करें',
+    'Off: T, D, N, Sh inside a word give ट ड ण ष (ITRANS style). A capital at the start of a word (Rahul) is just capitalisation.':
+      'बंद रखने पर शब्द के अंदर T, D, N, Sh से ट ड ण ष बनते हैं (ITRANS स्टाइल)। शब्द के शुरू का बड़ा अक्षर (Rahul) आम कैपिटल ही माना जाता है।',
+    'Full stop “.” → “।”': 'फ़ुल स्टॉप “.” → “।”',
+    'Devanagari digits (१२३)': 'देवनागरी अंक (१२३)',
+    'Roman → Hindi (live)': 'रोमन → हिंदी (साथ-साथ)',
+    'Type directly': 'सीधे हिंदी में लिखें',
+    'Type in Roman letters': 'अंग्रेज़ी अक्षरों में लिखें',
+    'हिंदी (Devanagari)': 'हिंदी (देवनागरी)',
+    'Type directly in Hindi': 'सीधे हिंदी में लिखें',
+    'हिंदी typing ON': 'हिंदी टाइपिंग चालू',
+    'English typing': 'अंग्रेज़ी टाइपिंग',
+    'Hindi ⇄ English (Ctrl+G)': 'हिंदी ⇄ अंग्रेज़ी (Ctrl+G)',
+    'Convert all': 'पूरा टेक्स्ट बदलें',
+    'Typing chart (what to type for each letter)': 'टाइपिंग चार्ट (किस अक्षर के लिए क्या लिखें)',
+    Type: 'यह लिखें',
+    Vowel: 'स्वर',
+    'With क': 'क के साथ',
+    Consonant: 'व्यंजन',
+    Gives: 'यह बनेगा',
+    'Two consonants together join: "namaste" → नमस्ते, "kya" → क्या.': 'दो व्यंजन साथ लिखने पर जुड़ जाते हैं: "namaste" → नमस्ते, "kya" → क्या।',
+    'Type the "a" to keep letters apart: "kamaraa" → कमरा.': 'अक्षरों को अलग रखने के लिए बीच में "a" लिखें: "kamaraa" → कमरा।',
+    'Long vowels: aa / ee / oo (or A / I / U).': 'लंबी मात्राएँ: aa / ee / oo (या A / I / U)।',
+    'Keep English words in {curly braces}: {Google} → Google.': 'अंग्रेज़ी शब्द वैसे ही रखने हों तो {कर्ली ब्रैकेट} में लिखें: {Google} → Google।',
+    'ऋ: RRi (kRRipaa → कृपा). ज्ञ: GY or jny. क्ष: x or ksh.': 'ऋ: RRi (kRRipaa → कृपा)। ज्ञ: GY या jny। क्ष: x या ksh।',
+    'Type in English letters, e.g. "namaste, aap kaise hain?"': 'अंग्रेज़ी अक्षरों में लिखें, जैसे "namaste, aap kaise hain?"',
+    'Type here: words turn into Hindi when you press space. Ctrl+G switches Hindi/English. Backspace right after a word undoes the conversion.':
+      'यहाँ लिखें: Space दबाते ही शब्द हिंदी में बदल जाएगा। हिंदी/अंग्रेज़ी बदलने के लिए Ctrl+G दबाएँ। शब्द बदलने के तुरंत बाद Backspace दबाने से वह वापस पहले जैसा हो जाता है।',
+    'Copied to clipboard': 'कॉपी हो गया',
+    'Nothing to copy': 'कॉपी करने के लिए कुछ नहीं है',
+    'Nothing to download': 'डाउनलोड करने के लिए कुछ नहीं है',
+  },
+} satisfies ToolText;

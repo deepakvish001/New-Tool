@@ -4,6 +4,7 @@ import {
   h, stack, panel, field, input, select, statGrid, table, setChildren, copyButton, button, downloadText, grid2, persisted,
   type Stat,
 } from '../../lib/ui';
+import { presets } from '../../lib/preset';
 import { clean, csv, factorText, parseFeet, parseNum, parsePi, show } from './_conv-num';
 
 export interface PUnit {
@@ -81,7 +82,7 @@ export function pairTool(slug: string, d: PairDef): ToolMount {
     const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     let last: 'a' | 'b' = 'a';
 
-    const inA = input({ value: show(d.start, '10', false), onInput: () => { last = 'a'; update(); }, attrs: { inputmode: mode(d.a), autocomplete: 'off', 'aria-label': cap(d.a.n) } });
+    const inA = input({ value: presets().v || show(d.start, '10', false), onInput: () => { last = 'a'; update(); }, attrs: { inputmode: mode(d.a), autocomplete: 'off', 'aria-label': cap(d.a.n) } });
     const inB = input({ onInput: () => { last = 'b'; update(); }, attrs: { inputmode: mode(d.b), autocomplete: 'off', 'aria-label': cap(d.b.n) } });
     for (const el of [inA, inB]) el.style.fontSize = '1.25rem';
 

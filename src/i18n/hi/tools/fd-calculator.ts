@@ -1,0 +1,72 @@
+import type { ToolText } from '../../types';
+
+export default {
+  name: 'FD कैलकुलेटर',
+  description: 'फ़िक्स्ड डिपॉज़िट पर मिलने वाला ब्याज और मैच्योरिटी की रकम निकालें। तिमाही, मासिक या सालाना ब्याज और सीनियर सिटीज़न दर भी।',
+  steps: [
+    'जितने पैसे की FD करनी है, वह रकम और बैंक की ब्याज दर भरें।',
+    'FD कितने साल, महीने और दिन की है, यह लिखें।',
+    'चुनें कि ब्याज कितने समय में जुड़ता है। सीनियर सिटीज़न हैं, तो वह विकल्प चालू करें।',
+    'मैच्योरिटी की रकम, कुल ब्याज और हर साल का हिसाब देखें।',
+  ],
+  about:
+    'यह कैलकुलेटर बताता है कि आपकी FD पूरी होने पर कितना पैसा मिलेगा और उसमें ब्याज कितना होगा। ज़्यादातर बैंक ब्याज हर तिमाही जोड़ते हैं, इसलिए वही विकल्प पहले से चुना रहता है। आप मासिक, छमाही, सालाना या साधारण ब्याज भी चुन सकते हैं। सीनियर सिटीज़न को मिलने वाली अतिरिक्त दर भी जोड़ सकते हैं। नीचे हर साल का हिसाब टेबल में मिलता है।',
+  faq: [
+    {
+      q: 'क्या मेरी FD की जानकारी कहीं भेजी जाती है?',
+      a: 'नहीं। हिसाब आपके फ़ोन या कंप्यूटर पर ही होता है। रकम और ब्याज दर किसी को नहीं भेजी जाती।',
+    },
+  ],
+  keywords: [
+    'FD कैलकुलेटर',
+    'एफडी कैलकुलेटर',
+    'फ़िक्स्ड डिपॉज़िट ब्याज',
+    'FD पर कितना ब्याज मिलेगा',
+    'सीनियर सिटीज़न FD',
+    'fd me kitna byaj milega',
+    'fd calculator hindi',
+    '1 lakh ki fd par kitna byaj',
+    'fd maturity amount kaise nikale',
+    'bank fd ka hisab',
+  ],
+  ui: {
+    'Deposit amount (₹)': 'जमा रकम (₹)',
+    'Extra months': 'साल के अलावा महीने',
+    'Extra days': 'साल के अलावा दिन',
+    Compounding: 'ब्याज कब जुड़ता है',
+    'Quarterly (most banks)': 'हर तिमाही (ज़्यादातर बैंक)',
+    Monthly: 'हर महीने',
+    'Half-yearly': 'हर छह महीने',
+    Yearly: 'हर साल',
+    'Simple interest (short FDs)': 'साधारण ब्याज (कम समय की FD)',
+    'Senior citizen (extra rate)': 'सीनियर सिटीज़न (अतिरिक्त दर)',
+    'Senior citizen extra rate (%)': 'सीनियर सिटीज़न की अतिरिक्त दर (%)',
+    'Maturity amount': 'मैच्योरिटी पर मिलने वाली रकम',
+    'Interest earned': 'मिलने वाला ब्याज',
+    'Rate applied': 'लागू ब्याज दर',
+    'simple interest': 'साधारण ब्याज',
+    'effective yield #% a year': 'असल में सालाना #% ब्याज',
+    'Maturity = P × (# + r/#)^(# × t), where r is the yearly rate and t the tenure in years (#).':
+      'मैच्योरिटी = P × (# + r/#)^(# × t)। यहाँ r सालाना ब्याज दर है और t साल में अवधि (#)।',
+    'Maturity = P × (# + r × t). Banks usually pay simple interest on deposits shorter than # months.':
+      'मैच्योरिटी = P × (# + r × t)। # महीने से कम की FD पर बैंक आम तौर पर साधारण ब्याज देते हैं।',
+    Deposit: 'जमा',
+    'Y#: Deposit ₹#': 'साल #: जमा ₹#',
+    'Y#: Interest ₹#': 'साल #: ब्याज ₹#',
+    'Estimates for planning only, not financial or tax advice. Actual results depend on your bank, scheme rules and the rates in force. FD interest is taxable at your slab rate. Banks deduct TDS when interest exceeds ₹# a year (₹# for senior citizens) unless you submit Form #G/#H.':
+      'ये अनुमान सिर्फ़ प्लानिंग के लिए हैं, इन्हें पैसों या टैक्स की सलाह न समझें। असली नतीजे आपके बैंक, स्कीम के नियमों और उस समय लागू दरों पर निर्भर करते हैं। FD के ब्याज पर आपके स्लैब के हिसाब से टैक्स लगता है। साल का ब्याज ₹# से ज़्यादा होने पर (सीनियर सिटीज़न के लिए ₹#) बैंक TDS काटते हैं, जब तक आप फ़ॉर्म #G/#H जमा न करें।',
+    'Year-wise growth': 'हर साल की बढ़त',
+    Period: 'समय',
+    'Opening balance': 'शुरुआती बैलेंस',
+    'Closing balance': 'आखिरी बैलेंस',
+    'Year #': 'साल #',
+    'Year # (part)': 'साल # (अधूरा)',
+    'Enter the deposit amount.': 'जमा रकम भरें।',
+    'Enter the interest rate.': 'ब्याज दर भरें।',
+    'Enter a tenure of at least # day.': 'कम से कम # दिन की अवधि भरें।',
+    '₹#K': '₹# हज़ार',
+    '₹#L': '₹# लाख',
+    '₹#Cr': '₹# करोड़',
+    'Y#': '#',
+  },
+} satisfies ToolText;

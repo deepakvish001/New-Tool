@@ -1,0 +1,85 @@
+import type { ToolText } from '../../types';
+
+/** What each format accepts; the tool shows it as a hint and again after an error. */
+const RULES: Record<string, string> = {
+  'Any ASCII text.': 'कोई भी ASCII टेक्स्ट (अंग्रेज़ी अक्षर, अंक और निशान)।',
+  '# digits (check digit added) or # digits.': '# अंक (चेक डिजिट अपने आप जुड़ेगा) या # अंक।',
+  '# digits, or # digits starting with # or #.': '# अंक, या # अंक जो # या # से शुरू हों।',
+  'Upper-case letters, digits and - . space $ / + %': 'अंग्रेज़ी के बड़े अक्षर, अंक और - . स्पेस $ / + %',
+  'An even number of digits.': 'अंकों की संख्या सम (even) होनी चाहिए।',
+  'Digits and - $ : / . + with A–D start/stop letters.': 'अंक और - $ : / . + , शुरू और आख़िर में A–D में से कोई अक्षर।',
+  'Digits only.': 'सिर्फ़ अंक।',
+  'A number from # to #.': '# से # तक की कोई संख्या।',
+  'Exactly # digits.': 'पूरे # अंक।',
+  'Upper-case letters, digits and control characters.': 'अंग्रेज़ी के बड़े अक्षर, अंक और कंट्रोल कैरेक्टर।',
+  'Any printable ASCII character.': 'प्रिंट होने वाला कोई भी ASCII अक्षर।',
+};
+
+export default {
+  name: 'बारकोड जनरेटर',
+  description: 'Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 और दूसरे बारकोड बनाएँ। PNG या SVG में डाउनलोड करें।',
+  steps: [
+    'बारकोड का फ़ॉर्मैट चुनें और नंबर या टेक्स्ट डालें; चेक डिजिट अपने आप जुड़ जाता है।',
+    'लाइनों की चौड़ाई, ऊँचाई, टेक्स्ट और रंग सेट करें।',
+    'PNG या SVG डाउनलोड करें, या एक साथ कई नंबर डालकर सारे बारकोड ZIP में पाएँ।',
+  ],
+  about:
+    'सभी आम लाइन वाले (linear) फ़ॉर्मैट में प्रिंट लायक साफ़ बारकोड बनाएँ। EAN और UPC कोड का चेक डिजिट अपने आप निकलता है, ग़लत नंबर डालने पर वजह बताई जाती है, और आप लाइनों की चौड़ाई, ऊँचाई, रंग, मार्जिन और नीचे लिखा टेक्स्ट सेट कर सकते हैं। SVG किसी भी साइज़ में साफ़ रहता है।',
+  faq: [
+    {
+      q: 'क्या मेरे बारकोड के नंबर कहीं अपलोड होते हैं?',
+      a: 'नहीं। बारकोड आपके ब्राउज़र में ही बनते हैं और आपके डाले हुए नंबर आपके डिवाइस पर ही रहते हैं।',
+    },
+  ],
+  keywords: ['बारकोड', 'barcode kaise banaye', 'बारकोड कैसे बनाएं', 'product barcode banana', 'barcode banane wala', 'ean 13 barcode', 'code 128', 'dukan ke liye barcode', 'barcode label print', 'barcode maker hindi'],
+  ui: {
+    Barcode: 'बारकोड',
+    'Code # (any text)': 'Code # (कोई भी टेक्स्ट)',
+    'ITF-# (cartons)': 'ITF-# (कार्टन के लिए)',
+    'EAN-# add-on': 'EAN-# ऐड-ऑन',
+    'Code # C (digit pairs)': 'Code # C (अंकों के जोड़े)',
+    Value: 'नंबर या टेक्स्ट',
+    'Value to encode': 'बारकोड में क्या डालना है',
+    'Custom text under the bars (optional)': 'लाइनों के नीचे अपना टेक्स्ट (ज़रूरी नहीं)',
+    ...Object.fromEntries(
+      Object.entries(RULES).flatMap(([en, hi]) => [
+        [en, hi],
+        [`This value is not valid for the chosen format. ${en}`, `यह नंबर या टेक्स्ट चुने हुए फ़ॉर्मैट के लिए सही नहीं है। ${hi}`],
+      ]),
+    ),
+    // Batch list: "<value>: <error>" can only be matched when the value is all digits.
+    '#: This value is not valid for the chosen format.': '#: यह नंबर चुने हुए फ़ॉर्मैट के लिए सही नहीं है।',
+    'Check digit': 'चेक डिजिट',
+    'Full code': 'पूरा कोड',
+    'Check digit # is correct.': 'चेक डिजिट # सही है।',
+    'Check digit should be #, not #. Correct code: #': 'चेक डिजिट # होना चाहिए, # नहीं। सही कोड: #',
+    'EAN# needs # or # digits (you entered #).': 'EAN# में # या # अंक चाहिए (आपने # डाले हैं)।',
+    'UPC-A needs # or # digits (you entered #).': 'UPC-A में # या # अंक चाहिए (आपने # डाले हैं)।',
+    'ITF# needs # or # digits (you entered #).': 'ITF# में # या # अंक चाहिए (आपने # डाले हैं)।',
+    'Enter a value': 'नंबर या टेक्स्ट डालें',
+    'No barcode': 'बारकोड नहीं बना',
+    'Fix the value first': 'पहले नंबर या टेक्स्ट ठीक करें',
+    Appearance: 'दिखावट',
+    'Bar width': 'लाइन की चौड़ाई',
+    'Show text': 'टेक्स्ट दिखाएँ',
+    'Font size': 'अक्षरों का साइज़',
+    'Text position': 'टेक्स्ट कहाँ हो',
+    Below: 'नीचे',
+    Above: 'ऊपर',
+    Bars: 'लाइनों का रंग',
+    'Transparent background': 'पारदर्शी बैकग्राउंड',
+    '#× (screen)': '#× (स्क्रीन के लिए)',
+    '#× (print)': '#× (प्रिंट के लिए)',
+    '#× (large print)': '#× (बड़े प्रिंट के लिए)',
+    'Copy SVG': 'SVG कॉपी करें',
+    'SVG copied': 'SVG कॉपी हो गया',
+    'Print barcodes at #% scale or larger and test-scan before printing labels in bulk.': 'बारकोड #% या उससे बड़े स्केल पर प्रिंट करें, और ढेर सारे लेबल छापने से पहले स्कैन करके देख लें।',
+    'Batch: many barcodes at once': 'एक साथ कई बारकोड',
+    'One value per line': 'हर लाइन में एक नंबर या टेक्स्ट',
+    'Generate all': 'सब बनाएँ',
+    'Enter some values, one per line': 'हर लाइन में एक-एक नंबर या टेक्स्ट डालें',
+    '# of # valid': '# सही, कुल # में से',
+    'Download SVGs (ZIP)': 'SVG डाउनलोड करें (ZIP)',
+    'Download PNGs (ZIP)': 'PNG डाउनलोड करें (ZIP)',
+  },
+} satisfies ToolText;

@@ -2,6 +2,7 @@
 import type { ToolMount } from '../types';
 import { h, stack, panel, button, setChildren, persisted, toast, copyText, downloadText, checkbox, numberInput, field, select, input, segmented } from '../../lib/ui';
 import { injectStyle, dataTable, todayISO } from './_kit';
+import { presets as fromAddress } from '../../lib/preset';
 
 injectStyle(
   'timers',
@@ -250,6 +251,12 @@ const stopwatch: ToolMount = (root, ctx) => {
 const timer: ToolMount = (root, ctx) => {
   const store = persisted('timer', { h: 0, m: 5, s: 0, sound: 'beep' as Sound, repeat: true, end: 0, remaining: 0, total: 0, label: '' });
   const st = store.get();
+  // ?set=h:0,m:10,s:0 sets the clock, unless a timer is already counting down.
+  const given = fromAddress();
+  if ((given.h || given.m || given.s) && !(st.end > Date.now())) {
+    const part = (v: string | undefined, max: number) => Math.min(max, Math.max(0, Math.floor(Number(v) || 0)));
+    Object.assign(st, { h: part(given.h, 99), m: part(given.m, 59), s: part(given.s, 59), end: 0, remaining: 0, total: 0 });
+  }
   const setTitle = titleKeeper(ctx);
   const hIn = numberInput({ value: st.h, min: 0, max: 99 });
   const mIn = numberInput({ value: st.m, min: 0, max: 59 });

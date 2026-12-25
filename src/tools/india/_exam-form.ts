@@ -62,11 +62,11 @@ export interface FormSpec {
 
 const sizeText = (s: { w: number; h: number; unit: LenUnit; dpi: number }) =>
   s.unit === 'px' ? `${s.w} × ${s.h} px` : `${s.w} × ${s.h} ${s.unit} (${toPx(s.w, s.unit, s.dpi)} × ${toPx(s.h, s.unit, s.dpi)} px at ${s.dpi} DPI)`;
-const rangeText = (r: NonNullable<SlotSpec['range']>) =>
+export const rangeText = (r: NonNullable<SlotSpec['range']>) =>
   r.maxW && r.maxH ? `${r.minW} × ${r.minH} to ${r.maxW} × ${r.maxH} px` : `at least ${r.minW} × ${r.minH} px`;
-const kbText = (a: number, b: number) => (a > 0 ? `${a}–${b} KB` : `up to ${b} KB`);
+export const kbText = (a: number, b: number) => (a > 0 ? `${a}–${b} KB` : `up to ${b} KB`);
 
-function headGuide(head: [number, number]): HTMLElement {
+export function headGuide(head: [number, number]): HTMLElement {
   const mid = (head[0] + head[1]) / 2;
   const top = (1 - mid) * 0.4 * 100;
   const hh = mid * 100;
@@ -348,8 +348,11 @@ function buildSlot(spec: SlotSpec, form: FormSpec, ctx: ToolContext, onResult: (
   return { el, show: () => crop.layout(), result: () => out };
 }
 
+/** The spec behind each mount, so the exam form kit can reuse the same presets. */
+export const formSpecs = new WeakMap<ToolMount, FormSpec>();
+
 export function formTool(form: FormSpec): ToolMount {
-  return (root, ctx) => {
+  const mount: ToolMount = (root, ctx) => {
     const zip = button('Download all as ZIP', {
       icon: 'download',
       onClick: () => busy(zip, async () => downloadZip(ready().map((r) => ({ name: r.name, data: r.blob })), `${form.prefix}-form-files.zip`)),
@@ -376,4 +379,6 @@ export function formTool(form: FormSpec): ToolMount {
         : null;
     root.append(stack(nav, ...slots.map((s) => s.el), h('div', { class: 'tk-row' }, zip), info));
   };
+  formSpecs.set(mount, form);
+  return mount;
 }

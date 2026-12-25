@@ -45,6 +45,7 @@ import {
   type Child,
 } from './ui';
 import { renderOptions, type OptionSpec, type OptionValues } from './options';
+import { presets } from './preset';
 
 export type { OptionSpec, OptionValues };
 
@@ -292,9 +293,12 @@ export function unitTool(cfg: { units: Unit[]; from?: string; to?: string; value
     const toBase = (u: Unit, v: number) => (u.toBase ? u.toBase(v) : v * (u.factor ?? 1));
     const fromBase = (u: Unit, v: number) => (u.fromBase ? u.fromBase(v) : v / (u.factor ?? 1));
     const opts = cfg.units.map((u) => ({ value: u.id, label: u.label }));
-    const val = numberInput({ value: cfg.value ?? 1, onInput: () => update() });
-    const from = select(opts, { value: cfg.from ?? cfg.units[0].id, onChange: () => update() });
-    const to = select(opts, { value: cfg.to ?? cfg.units[1]?.id ?? cfg.units[0].id, onChange: () => update() });
+    // ?set=v:5,from:kg,to:lb fills the converter from a "do it" search result.
+    const given = presets();
+    const pick = (id: string | undefined, fallback: string) => (id !== undefined && cfg.units.some((u) => u.id === id) ? id : fallback);
+    const val = numberInput({ value: given.v && Number.isFinite(Number(given.v)) ? Number(given.v) : (cfg.value ?? 1), onInput: () => update() });
+    const from = select(opts, { value: pick(given.from, cfg.from ?? cfg.units[0].id), onChange: () => update() });
+    const to = select(opts, { value: pick(given.to, cfg.to ?? cfg.units[1]?.id ?? cfg.units[0].id), onChange: () => update() });
     const swap = button('', {
       icon: 'arrow-left-right',
       title: 'Swap units',

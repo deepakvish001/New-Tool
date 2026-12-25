@@ -3,6 +3,7 @@ import type { ToolMount } from '../types';
 import {
   h, stack, panel, field, input, select, segmented, statGrid, table, setChildren, copyButton, button, downloadText, grid2, notice, badge, persisted, row,
 } from '../../lib/ui';
+import { presets } from '../../lib/preset';
 import { csv } from './_conv-num';
 import { ZONES, abbrOf, clock, dateText, dayDiff, durationText, nextChange, offset, offsetText, toUtc, wall, type Wall, type Zone } from './_conv-tz';
 
@@ -295,6 +296,12 @@ function zoneTool(slug: string, A: string, B: string): ToolMount {
       ),
     );
     render();
+    // ?set=ta:15:00 (or tb for the right-hand clock) opens the page with that time filled in.
+    for (const [side, el, t] of [['a', tA, presets().ta], ['b', tB, presets().tb]] as const) {
+      if (!t || !/^\d{2}:\d{2}$/.test(t)) continue;
+      el.value = t;
+      edit(side);
+    }
     const timer = setInterval(() => {
       const now = Math.floor(Date.now() / 60000) * 60000;
       if (live && now !== ts) {

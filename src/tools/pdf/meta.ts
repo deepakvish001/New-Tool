@@ -660,7 +660,7 @@ export default defineTools('pdf', [
     "faq": [
       {
         "q": "Why is the output empty?",
-        "a": "Scanned PDFs contain pictures of text, not real text. Run them through an OCR (text recognition) tool first."
+        "a": "Scanned PDFs contain pictures of text, not real text. Open them in Scanned PDF to Text first, it reads the letters on your device."
       }
     ]
   },

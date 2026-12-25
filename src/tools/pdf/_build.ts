@@ -20,6 +20,7 @@ import {
 } from '@cantoo/pdf-lib';
 import type { PageRef } from './_thumbs';
 import type { PdfSource } from './_doc';
+import { copyWhole, forgetPages } from './_whole';
 import { picCss, picture, type Pic, type PicFont } from './_textpic';
 
 export interface Box {
@@ -145,6 +146,8 @@ export function rearrange(doc: PDFDocument, entries: PageEntry[]) {
   const original = doc.getPages();
   const rotations = original.map((p) => p.getRotation().angle);
   const oldTree = doc.catalog.get(PDFName.of('Pages'));
+  const listed = new Set(entries.map((e) => e.index));
+  const dead = forgetPages(doc, original.filter((_, i) => !listed.has(i)));
   const tree = PDFPageTree.withContext(ctx);
   const treeRef = ctx.register(tree);
   const used = new Set<number>();
@@ -186,10 +189,6 @@ export function rearrange(doc: PDFDocument, entries: PageEntry[]) {
   const d = doc as any;
   d.pageCache.invalidate();
   d.pageCount = undefined;
-  const dead = new Set<string>();
-  original.forEach((p, i) => {
-    if (!used.has(i)) dead.add(p.ref.toString());
-  });
   if (oldTree instanceof PDFRef) dead.add(oldTree.toString());
   // Page labels no longer match a new order.
   doc.catalog.delete(PDFName.of('PageLabels'));
@@ -230,7 +229,7 @@ export async function assemble(pages: PageRef[], o: { onProgress?: (f: number) =
         indices.push(p.index);
       }
     });
-    const copied = await out.copyPages(doc, indices);
+    const copied = await copyWhole(out, doc, indices);
     copied.forEach((pg, j) => (slots[positions[j]] = pg));
     done++;
     o.onProgress?.(done / sources.length);
@@ -253,7 +252,7 @@ export async function assemble(pages: PageRef[], o: { onProgress?: (f: number) =
 export async function extractPages(src: PdfSource | PDFDocument, indices: number[], title?: string): Promise<PDFDocument> {
   const doc = src instanceof PDFDocument ? src : await src.lib();
   const out = await PDFDocument.create();
-  const pages = await out.copyPages(doc, indices);
+  const pages = await copyWhole(out, doc, indices);
   pages.forEach((p) => out.addPage(p));
   const t = doc.getTitle();
   if (title ?? t) out.setTitle(title ?? t!);

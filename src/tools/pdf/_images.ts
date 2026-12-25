@@ -94,6 +94,48 @@ function imgToCanvas(img: any, opaque: boolean): HTMLCanvasElement {
   return c;
 }
 
+type Matrix = [number, number, number, number];
+const times = (m: Matrix, n: number[]): Matrix => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3]];
+/**
+ * The longest side, in points, at which each image is drawn anywhere in the document, by "num gen". It can be far more
+ * than the page: a long screenshot is often one image that runs over ten pages.
+ */
+export async function drawnSizes(src: PdfSource, progress?: (f: number, label: string) => void): Promise<Map<string, number>> {
+  const doc = await src.pdfjs();
+  const OPS = pdfjs.OPS as Record<string, number>;
+  const out = new Map<string, number>();
+  for (let n = 1; n <= doc.numPages; n++) {
+    progress?.((n - 1) / doc.numPages, `Scanning page ${n} of ${doc.numPages}…`);
+    const page: any = await doc.getPage(n);
+    const { fnArray, argsArray } = await page.getOperatorList();
+    let m: Matrix = [1, 0, 0, 1];
+    const before: Matrix[] = [];
+    for (let k = 0; k < fnArray.length; k++) {
+      const f = fnArray[k];
+      const a = argsArray[k];
+      if (f === OPS.save) before.push(m);
+      else if (f === OPS.restore || f === OPS.paintFormXObjectEnd || f === OPS.endAnnotation) m = before.pop() ?? m;
+      else if (f === OPS.transform) m = times(m, a);
+      else if (f === OPS.paintFormXObjectBegin) {
+        before.push(m);
+        if (a[0]) m = times(m, a[0]);
+      } else if (f === OPS.beginAnnotation) {
+        before.push(m);
+        m = times(a[2], a[3]);
+      } else if ((f === OPS.paintImageXObject || f === OPS.paintImageXObjectRepeat) && typeof a[0] === 'string') {
+        const ref = parseRef((await getObj(page, a[0]))?.ref);
+        if (!ref) continue;
+        const [x, y] = f === OPS.paintImageXObjectRepeat ? [a[1], a[2]] : [1, 1];
+        const long = Math.max(Math.hypot(m[0], m[1]) * Math.abs(x), Math.hypot(m[2], m[3]) * Math.abs(y));
+        const key = `${ref.num} ${ref.gen}`;
+        out.set(key, Math.max(out.get(key) ?? 0, long));
+      }
+    }
+    page.cleanup?.();
+  }
+  return out;
+}
+
 /**
  * Visit every distinct image of the document (deduplicated by object reference).
  * `onImage` may return false to stop.

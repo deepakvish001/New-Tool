@@ -10,6 +10,8 @@ export const SITE = {
   twitter: '',
   themeColor: '#f0f5f8',
   locale: 'en',
+  // Store pages of the Android app and the Chrome extension. Empty: the site says that they are on their way.
+  stores: { play: '', chrome: '' },
   // Codes from Google Search Console and Bing Webmaster Tools (HTML tag method, only the content value).
   verify: { google: '', bing: '' },
 };

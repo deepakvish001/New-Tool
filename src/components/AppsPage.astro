@@ -1,0 +1,178 @@
+---
+// The Android app and the Chrome extension, in English and Hindi. Store buttons appear once SITE.stores has their addresses.
+import Base from '../layouts/Base.astro';
+import DataTable from './DataTable.astro';
+import Faq from './Faq.astro';
+import Icon from './Icon.astro';
+import '../styles/prose.css';
+import '../styles/apps.css';
+import phoneEn from '../assets/apps/phone-en.webp';
+import phoneHi from '../assets/apps/phone-hi.webp';
+import panelEn from '../assets/apps/panel-en.webp';
+import panelHi from '../assets/apps/panel-hi.webp';
+import { SITE } from '../site.config';
+import { TOOLS } from '../tools/registry';
+import { crumbsLd, faqLd } from '../lib/seo';
+
+interface Props {
+  lang: 'en' | 'hi';
+}
+const { lang } = Astro.props;
+const n = TOOLS.length.toLocaleString(lang === 'hi' ? 'en-IN' : 'en-US');
+const { play, chrome } = SITE.stores;
+const S = SITE.name;
+
+const text = {
+  en: {
+    title: `${S} for Android and Chrome`,
+    description: `The ${S} Android app opens photos and PDFs you share from your gallery or a chat. The Chrome extension brings pictures and PDFs under a KB limit next to the page you are on.`,
+    h1: `${S} on your phone and in Chrome`,
+    intro: 'The same free tools, one step closer to your files. The app takes photos and PDFs you share from your phone. The extension works next to the form you are filling in on a computer.',
+    toApp: 'Android app',
+    toExt: 'Chrome extension',
+    app: {
+      h: 'The Android app',
+      line: `All ${n} tools behind one icon, in English and Hindi.`,
+      points: [
+        ['share-2', 'Share a file straight to it', `Pick a photo or PDF in your gallery or a chat, tap Share and choose ${S}. It shows the tools that fit.`],
+        ['mouse-pointer-click', 'Press and hold the icon', 'Photo to 50 KB, Merge PDF, GST calculator and the exam form kit open directly.'],
+        ['wifi-off', 'Works without internet', 'Tools you have opened once keep working offline.'],
+        ['feather', 'Takes about 1 MB', 'It is small because it uses the Chrome that is already on your phone.'],
+      ],
+      soon: 'On its way to Google Play',
+      get: 'Get it on Google Play',
+      now: 'You can have it today',
+      steps: ['Open this site in Chrome on your phone.', 'Tap the three dots at the top right.', 'Tap Add to Home screen, then Install.'],
+      after: 'You get the same tools, icon and sharing.',
+      install: 'Install now',
+      alt: `The ${S} app on a phone, with the search field and tools for photos, GST and PDF`,
+    },
+    ext: {
+      h: 'The Chrome extension',
+      line: 'A panel next to the page. Drop a file in it and the tools for that file appear.',
+      table: { head: ['Your file', 'What you can do'], rows: [['Photo', 'Bring it under a KB limit, set width and height, save as JPG, PNG, WebP or PDF'], ['PDF', 'Bring it under a KB limit, join files, keep only some pages, turn pages into JPG'], ['Word, Excel, video, audio', 'Open the right tool on this website']] },
+      points: [
+        ['image-down', 'Right-click any picture', 'Save it under 20, 50, 100 or 200 KB, or as JPG, PNG or WebP.'],
+        ['shield-check', 'Reads a page only when you ask', 'It opens a file on a web page only after you right-click it. Nothing is uploaded.'],
+      ],
+      soon: 'On its way to the Chrome Web Store',
+      get: 'Add to Chrome',
+      alt: `The ${S} panel in Chrome: a PDF of 1.67 MB, with 300 KB chosen as the limit`,
+    },
+    which: 'Which one is for you?',
+    table: { head: ['', 'Best when', 'Where'], rows: [['Website', 'You need a tool once, or you are on a computer that is not yours', 'Any browser'], ['Android app', 'Your photos and papers are on your phone', 'Android 7 or newer'], ['Chrome extension', 'You fill in forms and send files on a computer', 'Chrome on a computer']] },
+    questions: 'Questions',
+    faq: [
+      { q: 'Are the app and the extension free?', a: 'Yes. There is no account, no paid version and no watermark.' },
+      { q: 'Do they upload my files?', a: 'No. As on the website, your phone or computer does the work itself. The privacy page has a section for each of them.' },
+      { q: 'Is there an app for iPhone?', a: 'Not in the App Store. On an iPhone, open this site in Safari, tap Share and then Add to Home Screen. It opens full screen like an app.' },
+      { q: 'Does the extension have all the tools?', a: `No. It does the photo and PDF jobs that come up with online forms. For everything else it links to the ${n} tools on this website.` },
+    ],
+    privacy: 'What the app and the extension can see',
+    home: 'Home',
+  },
+  hi: {
+    title: `Android और Chrome के लिए ${S}`,
+    description: `${S} का Android ऐप गैलरी या चैट से शेयर की गई फ़ोटो और PDF खोलता है। Chrome एक्सटेंशन पेज के बगल में ही फ़ोटो और PDF को KB लिमिट में ले आता है।`,
+    h1: `${S} आपके फ़ोन और Chrome में`,
+    intro: 'वही मुफ़्त टूल, आपकी फ़ाइलों के और पास। ऐप में फ़ोन से फ़ोटो और PDF सीधे शेयर करें। कंप्यूटर पर फ़ॉर्म भरते समय एक्सटेंशन उसी पेज के बगल में काम करता है।',
+    toApp: 'Android ऐप',
+    toExt: 'Chrome एक्सटेंशन',
+    app: {
+      h: 'Android ऐप',
+      line: `सभी ${n} टूल एक आइकन में। हिन्दी और अंग्रेज़ी, दोनों में चलता है।`,
+      points: [
+        ['share-2', 'फ़ाइल सीधे शेयर करें', `गैलरी या चैट में फ़ोटो या PDF चुनें, शेयर दबाएँ और ${S} चुनें। उस फ़ाइल के टूल सामने आ जाएँगे।`],
+        ['mouse-pointer-click', 'आइकन को दबाकर रखें', 'फ़ोटो 50 KB में, PDF जोड़ना, GST कैलकुलेटर और एग्ज़ाम फ़ॉर्म किट सीधे खुलेंगे।'],
+        ['wifi-off', 'बिना इंटरनेट के भी', 'जो टूल एक बार खोल चुके हैं, वे ऑफ़लाइन भी चलते हैं।'],
+        ['feather', 'करीब 1 MB जगह', 'ऐप छोटा है, क्योंकि यह फ़ोन में पहले से मौजूद Chrome से चलता है।'],
+      ],
+      soon: 'Google Play पर जल्द आ रहा है',
+      get: 'Google Play से लें',
+      now: 'आज ही इस्तेमाल करें',
+      steps: ['यह साइट फ़ोन के Chrome में खोलें।', 'ऊपर दाईं ओर तीन बिंदु दबाएँ।', '“होम स्क्रीन पर जोड़ें” और फिर “इंस्टॉल करें” दबाएँ।'],
+      after: 'टूल, आइकन और शेयर करने का तरीका वही रहेगा।',
+      install: 'अभी इंस्टॉल करें',
+      alt: `फ़ोन पर ${S} ऐप: खोज का बॉक्स और फ़ोटो, GST और PDF के टूल`,
+    },
+    ext: {
+      h: 'Chrome एक्सटेंशन',
+      line: 'पेज के बगल में एक पैनल। फ़ाइल डालें, उसी के टूल दिखेंगे।',
+      table: { head: ['आपकी फ़ाइल', 'क्या कर सकते हैं'], rows: [['फ़ोटो', 'KB लिमिट में लाएँ, चौड़ाई-ऊँचाई बदलें, JPG, PNG, WebP या PDF में सेव करें'], ['PDF', 'KB लिमिट में लाएँ, फ़ाइलें जोड़ें, सिर्फ़ चुने हुए पेज रखें, पेज से JPG बनाएँ'], ['Word, Excel, वीडियो, ऑडियो', 'इस वेबसाइट का सही टूल खोलें']] },
+      points: [
+        ['image-down', 'किसी भी फ़ोटो पर राइट क्लिक', '20, 50, 100 या 200 KB के अंदर, या JPG, PNG, WebP में सेव करें।'],
+        ['shield-check', 'आपके कहने पर ही पढ़ता है', 'वेब पेज की फ़ाइल तभी खुलती है जब आप उस पर राइट क्लिक करें। कुछ भी अपलोड नहीं होता।'],
+      ],
+      soon: 'Chrome Web Store पर जल्द आ रहा है',
+      get: 'Chrome में जोड़ें',
+      alt: `Chrome में ${S} का पैनल: 1.67 MB की PDF और 300 KB की लिमिट`,
+    },
+    which: 'आपके लिए कौन सा सही है?',
+    table: { head: ['', 'कब काम आएगा', 'कहाँ चलेगा'], rows: [['वेबसाइट', 'टूल एक बार चाहिए, या कंप्यूटर किसी और का है', 'किसी भी ब्राउज़र में'], ['Android ऐप', 'फ़ोटो और कागज़ आपके फ़ोन में हैं', 'Android 7 या नया'], ['Chrome एक्सटेंशन', 'कंप्यूटर पर फ़ॉर्म भरते और फ़ाइलें भेजते हैं', 'कंप्यूटर के Chrome में']] },
+    questions: 'सवाल',
+    faq: [
+      { q: 'क्या ऐप और एक्सटेंशन मुफ़्त हैं?', a: 'हाँ। न अकाउंट बनाना है, न पैसे देने हैं, न फ़ाइल पर वॉटरमार्क लगता है।' },
+      { q: 'क्या मेरी फ़ाइल कहीं अपलोड होती है?', a: 'नहीं। वेबसाइट की तरह यहाँ भी सारा काम आपका फ़ोन या कंप्यूटर ही करता है। प्राइवेसी पेज पर दोनों के बारे में अलग से लिखा है।' },
+      { q: 'क्या iPhone के लिए ऐप है?', a: 'App Store में नहीं है। iPhone पर यह साइट Safari में खोलें, शेयर दबाएँ और “होम स्क्रीन में जोड़ें” चुनें। यह ऐप की तरह पूरी स्क्रीन पर खुलेगी।' },
+      { q: 'क्या एक्सटेंशन में सारे टूल हैं?', a: `नहीं। उसमें फ़ोटो और PDF के वे काम हैं जो ऑनलाइन फ़ॉर्म में पड़ते हैं। बाकी के लिए वह इस वेबसाइट के ${n} टूल का लिंक देता है।` },
+    ],
+    privacy: 'ऐप और एक्सटेंशन क्या देख सकते हैं (अंग्रेज़ी में)',
+    home: 'होम',
+  },
+}[lang];
+const { app, ext } = text;
+const [phone, panel] = lang === 'hi' ? [phoneHi, panelHi] : [phoneEn, panelEn];
+const path = lang === 'hi' ? '/hi/apps/' : '/apps/';
+---
+<Base lang={lang} activeNav="apps" title={text.title} description={text.description} alternate={{ en: '/apps/', hi: '/hi/apps/' }} jsonLd={[crumbsLd(Astro.site, [[text.home, lang === 'hi' ? '/hi/' : '/'], [text.title, path]]), faqLd(text.faq)]}>
+  <header class="apps-head">
+    <h1>{text.h1}</h1>
+    <p class="guide-intro">{text.intro}</p>
+    <div class="chips"><a class="btn" href="#android"><Icon name="smartphone" /> {text.toApp}</a><a class="btn" href="#extension"><Icon name="puzzle" /> {text.toExt}</a></div>
+  </header>
+
+  <section class="app-band" id="android" data-c="ai">
+    <div class="app-words">
+      <h2>{app.h}</h2>
+      <p class="app-line">{app.line}</p>
+      <ul class="app-points">{app.points.map(([icon, h, p]) => <li><Icon name={icon} /><div><h3>{h}</h3><p>{p}</p></div></li>)}</ul>
+      {play ? (
+        <a class="btn btn-primary" href={play} target="_blank" rel="noopener"><Icon name="download" /> {app.get}</a>
+      ) : (
+        <div class="app-get">
+          <p class="app-soon"><Icon name="clock" /> {app.soon}</p>
+          <h3>{app.now}</h3>
+          <button class="btn btn-primary" type="button" data-install hidden><Icon name="download" /> {app.install}</button>
+          <ol>{app.steps.map((s) => <li>{s}</li>)}</ol>
+          <p>{app.after}</p>
+        </div>
+      )}
+    </div>
+    <div class="app-shot"><img class="phone" src={phone.src} width={phone.width} height={phone.height} alt={app.alt} /></div>
+  </section>
+
+  <section class="app-band flip" id="extension" data-c="images">
+    <div class="app-words">
+      <h2>{ext.h}</h2>
+      <p class="app-line">{ext.line}</p>
+      <DataTable table={ext.table} />
+      <ul class="app-points">{ext.points.map(([icon, h, p]) => <li><Icon name={icon} /><div><h3>{h}</h3><p>{p}</p></div></li>)}</ul>
+      {chrome ? <a class="btn btn-primary" href={chrome} target="_blank" rel="noopener"><Icon name="puzzle" /> {ext.get}</a> : <div class="app-get"><p class="app-soon"><Icon name="clock" /> {ext.soon}</p></div>}
+    </div>
+    <div class="app-shot"><img class="panel" src={panel.src} width={panel.width} height={panel.height} alt={ext.alt} loading="lazy" /></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>{text.which}</h2></div>
+    <DataTable table={text.table} />
+  </section>
+
+  <section class="section apps-faq">
+    <Faq title={text.questions} faq={text.faq} />
+    <p class="aside-note"><a href="/privacy/#android-app">{text.privacy}</a></p>
+  </section>
+</Base>
+<script>
+  import { installButton } from '../scripts/install';
+  installButton();
+</script>

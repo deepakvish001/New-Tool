@@ -12,9 +12,9 @@
 .tool-facts li { display: inline-flex; align-items: center; gap: 7px; }
 .tool-facts .icon { font-size: 1.1rem; }
 
-/* The top line scrolls away, so parts of a tool that stick may use the very top. */
+/* Parts of a tool that stick to the top start right under the top line. */
 /* Small print is a little darker here, because it can sit on the tint. Soft green of the site turns into the category's colour. */
-.tool-root { --header-h: 4px; --text-3: #4a5f69; --accent-soft: var(--tint); --accent-soft-2: var(--ground); --accent-text: var(--ink); min-height: 160px; padding: 12px; border-radius: 32px; background: var(--tint); }
+.tool-root { --header-h: calc(var(--top) + 4px); --text-3: #4a5f69; --accent-soft: var(--tint); --accent-soft-2: var(--ground); --accent-text: var(--ink); min-height: 160px; padding: 12px; border-radius: 32px; background: var(--tint); }
 /* Hold the space while a tool loads so nothing below it jumps. */
 .tool-root:not([data-ready]) { min-height: 90vh; }
 /* What follows is shown once the tool has its real height, so it never jumps. */

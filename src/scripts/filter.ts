@@ -78,7 +78,7 @@ export function wireFilter(selector: string) {
     empty.hidden = total > 0;
     away.forEach((x) => (x.hidden = q.length > 0));
     // With a field that stays at the top, a shorter list starts right under it.
-    if (list && bar && bar.getBoundingClientRect().top <= 1) scrollTo({ top: list.getBoundingClientRect().top + scrollY - bar.offsetHeight - 4, behavior: 'instant' });
+    if (list && bar && Math.abs(bar.getBoundingClientRect().top - (parseFloat(getComputedStyle(bar).top) || 0)) <= 1) scrollTo({ top: list.getBoundingClientRect().top + scrollY - bar.offsetHeight - (parseFloat(getComputedStyle(bar).top) || 0) - 4, behavior: 'instant' });
     if (status) status.textContent = q.length ? `${status.dataset.words}: ${total}` : '';
     mark(q);
   }
@@ -131,7 +131,7 @@ export function wireJump(): () => void {
         on = a;
         row.scrollTo({ left: a.offsetLeft - row.offsetLeft - 60, behavior: calm ? 'auto' : 'smooth' });
       }),
-    { rootMargin: '-12% 0px -80% 0px' },
+    { rootMargin: '-22% 0px -70% 0px' },
   );
   document.querySelectorAll('[data-group][id]').forEach((s) => io.observe(s));
   // Lists far away have an estimated height until they are drawn, so a jump is put right for a moment after it has arrived.

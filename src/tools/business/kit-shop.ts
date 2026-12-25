@@ -86,7 +86,7 @@ const mount: ToolMount = async (root, ctx) => {
       if (moved) remember('pushState');
       render();
       const y = root.getBoundingClientRect().top;
-      if (y < 0) root.scrollIntoView({ block: 'start' });
+      if (y < 60) root.scrollIntoView({ block: 'start' });
     },
     opened(a) {
       arg = a;

@@ -431,7 +431,7 @@ const mount: ToolMount = async (root, ctx) => {
       target.scrollIntoView({ block: 'center' });
       target.focus({ preventScroll: true });
     } else {
-      if (stepsEl.getBoundingClientRect().top < 70) scrollTo({ top: scrollY + stepsEl.getBoundingClientRect().top - 90 });
+      if (stepsEl.getBoundingClientRect().top < 70) scrollTo({ top: scrollY + stepsEl.getBoundingClientRect().top - 96 });
       title.focus({ preventScroll: true });
     }
   }

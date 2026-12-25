@@ -11,7 +11,12 @@ export type CategoryId =
   | 'social'
   | 'security'
   | 'media'
-  | 'india';
+  | 'india'
+  | 'ai'
+  | 'education'
+  | 'health'
+  | 'documents'
+  | 'converters';
 
 /** File kinds used by the universal drop box on the home page to suggest tools. */
 export type FileKind =

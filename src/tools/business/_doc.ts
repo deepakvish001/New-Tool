@@ -508,7 +508,7 @@ export async function buildPdf(v: Variant, co: Company, d: Draft): Promise<{ blo
     doc.text(`${v.title.charAt(0) + v.title.slice(1).toLowerCase()} ${d.number}`, M, H - 22);
     doc.text(`Page ${p} of ${pages}`, W - M, H - 22, { align: 'right' });
   }
-  doc.setProperties({ title: `${v.title} ${d.number}`, subject: v.title, creator: 'ToolNest', author: co.name || 'ToolNest' });
+  doc.setProperties({ title: `${v.title} ${d.number}`, subject: v.title, creator: 'Tuloza', author: co.name || 'Tuloza' });
   return { blob: doc.output('blob'), warn };
 }
 

@@ -54,6 +54,8 @@ export interface RenderedOptions {
   refresh(): void;
 }
 
+let uid = 0;
+
 export function defaultsOf(specs: OptionSpec[]): OptionValues {
   const v: OptionValues = {};
   for (const s of specs) {
@@ -218,6 +220,14 @@ export function renderOptions(
         control = c;
       }
     }
+    // Tie the visible label to its control for screen readers.
+    const native = control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement;
+    const id = `opt-${++uid}`;
+    if (native) control.id = id;
+    else if (s.type !== 'checkbox') {
+      control.setAttribute('role', 'group');
+      control.setAttribute('aria-labelledby', id);
+    }
     const widthCls = s.type === 'checkbox' ? 'is-check' : s.width ? 'w-' + s.width : '';
     const node =
       s.type === 'checkbox'
@@ -225,7 +235,7 @@ export function renderOptions(
         : h(
             'div',
             { class: 'tk-field ' + widthCls },
-            h('label', { class: 'tk-label' }, h('span', null, s.label), valueLabel),
+            h(native ? 'label' : 'div', { class: 'tk-label', ...(native ? { for: id } : { id }) }, h('span', null, s.label), valueLabel),
             control,
             s.hint ? h('span', { class: 'tk-hint' }, s.hint) : null,
           );

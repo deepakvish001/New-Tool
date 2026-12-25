@@ -4,7 +4,7 @@ import { parseJson, type JsonError } from './_json';
 import { toYaml, fromYaml, toXml, fromXml, toToml, fromToml } from './_convert';
 
 const SAMPLE_YAML = `# Service configuration
-name: toolnest-api
+name: tuloza-api
 version: 2.3.1
 enabled: true
 replicas: 3
@@ -38,7 +38,7 @@ const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
   </book>
 </library>`;
 const SAMPLE_TOML = `# App settings
-title = "ToolNest"
+title = "Tuloza"
 debug = false
 max_upload_mb = 250
 
@@ -60,7 +60,7 @@ name = "pdf"
 enabled = false
 `;
 const SAMPLE_JSON_CFG = `{
-  "title": "ToolNest",
+  "title": "Tuloza",
   "debug": false,
   "owner": { "name": "Asha Rao", "team": "Platform" },
   "database": { "host": "localhost", "ports": [5432, 5433], "timeout_s": 2.5 },

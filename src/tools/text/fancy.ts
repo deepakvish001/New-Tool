@@ -126,7 +126,7 @@ const invisible: ToolMount = (root) => {
 };
 
 export default tools({
-  'fancy-text-generator': fancyTool({ styles: STYLES, sample: 'ToolNest Fancy Text 2025', groups: true }),
+  'fancy-text-generator': fancyTool({ styles: STYLES, sample: 'Tuloza Fancy Text 2025', groups: true }),
   'bold-text-generator': fancyTool({ styles: pick('bold', 'sansBold', 'boldItalic', 'sansBoldItalic', 'boldScript', 'boldFraktur', 'double', 'negSquared'), sample: 'Bold text for your bio' }),
   'italic-text-generator': fancyTool({ styles: pick('italic', 'sansItalic', 'boldItalic', 'sansBoldItalic', 'script'), sample: 'Italic text anywhere' }),
   'cursive-text-generator': fancyTool({ styles: pick('script', 'boldScript', 'fraktur', 'boldFraktur', 'wings', 'stars', 'italic'), sample: 'Beautiful cursive text' }),

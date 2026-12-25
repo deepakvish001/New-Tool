@@ -56,7 +56,7 @@ function makeTool(defaultMode: 'encode' | 'decode'): ToolMount {
     const asDataUrl = checkbox('Output as data URL', { onChange: () => encode() });
     const mimeInput = input({ value: 'text/plain;charset=utf-8', mono: true, onInput: () => encode() });
     const mimeField = field('Data URL MIME type', mimeInput);
-    const encIn = textarea({ rows: 10, placeholder: 'Type or paste text to encode', value: 'Hello, ToolNest! Ünïcödé text works too: ✓ 😀' });
+    const encIn = textarea({ rows: 10, placeholder: 'Type or paste text to encode', value: 'Hello, Tuloza! Ünïcödé text works too: ✓ 😀' });
     const encOut = textarea({ rows: 10, readonly: true, mono: true, placeholder: 'Base64 appears here' });
     const encStats = statGrid();
     let fileBytes: Uint8Array | null = null;

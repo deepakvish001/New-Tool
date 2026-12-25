@@ -110,7 +110,7 @@ export default defineTools('security', [
   {
     slug: 'decrypt-file',
     name: 'Decrypt File',
-    description: 'Open a .enc file encrypted with ToolNest’s Encrypt File tool using your password, right in your browser.',
+    description: 'Open a .enc file encrypted with Tuloza’s Encrypt File tool using your password, right in your browser.',
     icon: 'file-key',
     module: 'encrypt',
     also: ['files'],

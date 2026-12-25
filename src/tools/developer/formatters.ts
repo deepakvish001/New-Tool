@@ -42,7 +42,7 @@ const yamlMain = textTool({
     return docs.map((d) => (d === undefined ? '' : yaml.dump(d, opts).trimEnd())).join('\n---\n') + '\n';
   },
   initial: `# Service configuration
-name:   toolnest-api
+name:   tuloza-api
 version: "2.4"
 replicas: 3
 env: {NODE_ENV: production, LOG_LEVEL: info}

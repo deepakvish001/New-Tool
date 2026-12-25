@@ -50,7 +50,7 @@ const MENTION_RE = () => /(^|[^\p{L}\p{N}_.@/])@([A-Za-z0-9_](?:[A-Za-z0-9_.]{0,
 const PHONE_RE = () => /(?:(?:\+|00)\d{1,3}[\s.-]?)?(?:\(\d{1,4}\)[\s.-]?)?\d[\d\s.-]{5,14}\d/g;
 
 const SAMPLE_TEXT = `Contact Asha at asha.rao@example.com or +91 98200 12345, and Liam at LIAM.SMITH@example.co.uk / (020) 7946 0958.
-Read https://example.com/docs?page=2 and www.toolnest.example/blog (posted by @asha_rao and @liam).
+Read https://example.com/docs?page=2 and www.tuloza.example/blog (posted by @asha_rao and @liam).
 Follow #DataTools #csv #DataTools for updates! Prices: ₹1,499.50, $20, -3.5%, 2.5e3 units; order #1234.
 See the [guide](https://example.com/guide "Guide") and https://en.wikipedia.org/wiki/JSON_(disambiguation).`;
 
@@ -182,7 +182,7 @@ export default tools({
       { key: 'unique', label: 'Remove duplicate URLs', type: 'checkbox', default: false },
     ],
     transform: (s, o) => (s.trim() ? mdLinks(s, o) : ''),
-    sample: `# Resources\n\nRead the [Getting started guide](https://example.com/start "Start here") and the [API docs][api].\n\n![Logo](./images/logo.png)\n\nAuto link: <https://toolnest.example>\nBare: https://example.org/page\n\n\`\`\`\n[not a link](http://ignored.example)\n\`\`\`\n\n[api]: https://example.com/api`,
+    sample: `# Resources\n\nRead the [Getting started guide](https://example.com/start "Start here") and the [API docs][api].\n\n![Logo](./images/logo.png)\n\nAuto link: <https://tuloza.example>\nBare: https://example.org/page\n\n\`\`\`\n[not a link](http://ignored.example)\n\`\`\`\n\n[api]: https://example.com/api`,
     downloadName: (o) => (o.format === 'json' ? 'links.json' : o.format === 'csv' ? 'links.csv' : o.format === 'md' ? 'links.md' : 'links.txt'),
     mono: true,
   }),

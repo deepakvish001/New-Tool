@@ -359,7 +359,7 @@ export default tools({
       { key: 'images', label: 'Keep images', type: 'checkbox', default: true },
     ],
     transform: (s, o) => (s.trim() ? htmlToMd(s, o) : ''),
-    sample: `<h1>Release notes</h1>\n<p>Version <strong>2.0</strong> is <em>out</em>. Read the <a href="https://example.com/blog">announcement</a>.</p>\n<h2>What's new</h2>\n<ul>\n  <li>Faster CSV parsing</li>\n  <li><del>Old importer</del> removed</li>\n</ul>\n<table><tr><th>Feature</th><th>Status</th></tr><tr><td>Charts</td><td>Done</td></tr><tr><td>Export</td><td>Beta</td></tr></table>\n<pre><code>npm install toolnest</code></pre>\n<blockquote>Everything runs locally.</blockquote>`,
+    sample: `<h1>Release notes</h1>\n<p>Version <strong>2.0</strong> is <em>out</em>. Read the <a href="https://example.com/blog">announcement</a>.</p>\n<h2>What's new</h2>\n<ul>\n  <li>Faster CSV parsing</li>\n  <li><del>Old importer</del> removed</li>\n</ul>\n<table><tr><th>Feature</th><th>Status</th></tr><tr><td>Charts</td><td>Done</td></tr><tr><td>Export</td><td>Beta</td></tr></table>\n<pre><code>npm install tuloza</code></pre>\n<blockquote>Everything runs locally.</blockquote>`,
     mono: true,
     swap: true,
     downloadName: 'converted.md',

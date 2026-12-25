@@ -672,7 +672,7 @@ export const preview = (v: unknown, max = 80) => {
 };
 
 export const SAMPLE_JSON = `{
-  "store": "ToolNest Books",
+  "store": "Tuloza Books",
   "open": true,
   "rating": 4.7,
   "address": { "city": "Bengaluru", "pin": "560001", "geo": { "lat": 12.9716, "lng": 77.5946 } },

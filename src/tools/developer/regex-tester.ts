@@ -110,7 +110,7 @@ const mount: ToolMount = (root, ctx) => {
   const store = persisted('regex-tester', {
     src: '(?<user>[\\w.+-]+)@(?<domain>[\\w-]+(?:\\.[\\w-]+)+)',
     flags: 'gi',
-    text: 'Contact us at hello@toolnest.dev or sales@example.co.in.\nInvalid: john@ and @nobody.com\nSupport: Support.Team+help@Example.org',
+    text: 'Contact us at hello@tuloza.dev or sales@example.co.in.\nInvalid: john@ and @nobody.com\nSupport: Support.Team+help@Example.org',
     repl: '$<user> [at] $<domain>',
   });
   let state = { ...store.get() };

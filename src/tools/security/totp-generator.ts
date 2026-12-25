@@ -182,7 +182,7 @@ const mount: ToolMount = async (root, ctx) => {
 
   // New secret + QR
   const QR = (await import('qrcode')).default;
-  const issuer = input({ value: 'ToolNest', placeholder: 'Service name' });
+  const issuer = input({ value: 'Tuloza', placeholder: 'Service name' });
   const account = input({ value: 'you@example.com', placeholder: 'Account / email' });
   const bits = select([{ value: '20', label: '160-bit (standard)' }, { value: '32', label: '256-bit' }, { value: '10', label: '80-bit (legacy)' }], { value: '20' });
   const newOut = h('div', { class: 'tk-col' });

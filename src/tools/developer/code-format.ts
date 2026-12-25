@@ -158,7 +158,7 @@ const htmlMinifier = textTool({
     <script type="text/javascript">
       // greet the user
       function greet(name) { const message = "Hello, " + name; console.log(message); }
-      greet("ToolNest");
+      greet("Tuloza");
     </script>
   </body>
 </html>`,

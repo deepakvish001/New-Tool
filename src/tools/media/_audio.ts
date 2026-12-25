@@ -566,7 +566,7 @@ export async function encodeOpus(input: AudioBuffer, kbps = 128, api: EncodeApi 
   head[9] = nch;
   new DataView(head.buffer).setUint16(10, preSkip, true);
   new DataView(head.buffer).setUint32(12, input.sampleRate, true);
-  const vendor = new TextEncoder().encode('ToolNest');
+  const vendor = new TextEncoder().encode('Tuloza');
   const tags = new Uint8Array(8 + 4 + vendor.length + 4);
   tags.set(new TextEncoder().encode('OpusTags'), 0);
   new DataView(tags.buffer).setUint32(8, vendor.length, true);

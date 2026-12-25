@@ -11,7 +11,7 @@ injectCss(
 );
 
 const SAMPLES: Record<string, string> = {
-  en: 'Welcome to ToolNest. This text is spoken by your device, so nothing is sent to any server. Try changing the voice, speed and pitch.',
+  en: 'Welcome to Tuloza. This text is spoken by your device, so nothing is sent to any server. Try changing the voice, speed and pitch.',
   hi: 'टूलनेस्ट में आपका स्वागत है। यह आवाज़ आपके डिवाइस पर ही बनती है, इसलिए कोई डेटा कहीं नहीं भेजा जाता।',
 };
 

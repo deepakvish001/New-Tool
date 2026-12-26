@@ -28,12 +28,12 @@ export const GET: APIRoute = () =>
           title: 'title',
           text: 'text',
           url: 'url',
-          files: [{ name: 'files', accept: ['image/*', 'application/pdf', 'audio/*', 'video/*', 'text/*', 'application/json', 'application/zip', '.csv', '.docx', '.xlsx', '.pptx', '.heic'] }],
+          files: [{ name: 'files', accept: ['image/*', 'application/pdf', 'audio/*', 'video/*', 'text/*', 'application/json', 'application/zip', 'application/vnd.rar', 'application/x-rar-compressed', 'application/x-7z-compressed', 'application/epub+zip', 'application/vnd.ms-excel', '.rar', '.7z', '.epub', '.vcf', '.psd', '.xls', '.csv', '.docx', '.xlsx', '.pptx', '.heic'] }],
         },
       },
       // Desktop: "Open with Tuloza".
       file_handlers: [
-        { action: '/', accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.heic'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'], 'application/json': ['.json'] } },
+        { action: '/', accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.heic'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'], 'application/vnd.rar': ['.rar'], 'application/x-7z-compressed': ['.7z'], 'application/epub+zip': ['.epub'], 'text/vcard': ['.vcf'], 'application/json': ['.json'] } },
       ],
       // Long press on the app icon. The Android app (android/) has the same four.
       shortcuts: [

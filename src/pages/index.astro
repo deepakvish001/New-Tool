@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Mosaic from '../components/home/Mosaic.astro';
 import Art from '../components/Art.astro';
 import CategorySection from '../components/CategorySection.astro';
+import FreshTools from '../components/FreshTools.astro';
 import CategoryTile from '../components/CategoryTile.astro';
 import Faq from '../components/Faq.astro';
 import GuideRow from '../components/GuideRow.astro';
@@ -97,6 +98,8 @@ const jsonLd = [faqLd(faq)];
       </div>
     </section>
   )}
+
+  <FreshTools />
 
   <section class="section cv" style="--hd:436px;--hm:1057px">
     <SectionHead title="Finish the whole job" line="A kit does every step in one place and hands you the finished files." />

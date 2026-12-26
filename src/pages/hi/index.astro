@@ -1,4 +1,5 @@
 ---
+import FreshTools from '../../components/FreshTools.astro';
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import CategoryTile from '../../components/CategoryTile.astro';
@@ -144,6 +145,8 @@ const jsonLd = [{ '@type': 'CollectionPage', name: `${SITE.name} हिन्द
       <div class="chips more-limits">{moreTasks.map((t) => <Chip href={`/hi/tools/${t.tool}/${t.id}/`}>{t.text.hi!.h1}</Chip>)}</div>
     </section>
   )}
+
+  <FreshTools lang="hi" />
 
   <section class="section cv" style="--hd:423px;--hm:1017px">
     <SectionHead title="पूरा काम एक ही जगह" line="किट में हर स्टेप एक पेज पर है और आखिर में तैयार फ़ाइलें मिलती हैं।" />

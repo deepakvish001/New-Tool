@@ -1,5 +1,5 @@
 import { decode, EXT } from './engine.js';
-import { known, toolsFor } from './others.js';
+import { known, linksTo, MORE, toolsFor } from './others.js';
 import { helper } from './rpc.js';
 
 const { ask: work } = helper('worker.js');
@@ -113,6 +113,18 @@ function show() {
   $('go-hint').textContent = need && t(need);
   $('all').hidden = job !== '' || items.length < 2;
   $('all').textContent = t('downloadAll', items.length);
+  const kind = hasPdf ? 'pdf' : 'pic';
+  $('more').hidden = !items.length;
+  if ($('more').dataset.kind !== kind) {
+    $('more').dataset.kind = kind;
+    $('more-links').replaceChildren(...linksTo(MORE[kind]).map(outside));
+  }
+}
+/** A link to a tool on the website. */
+function outside({ text, href }) {
+  const a = el('a', '', text);
+  Object.assign(a, { href, target: '_blank', rel: 'noopener' });
+  return a;
 }
 
 // ---- Files on the list ---------------------------------------------------------
@@ -162,7 +174,7 @@ async function addPdf(blob, name) {
   const opened = await unlock(it);
   if (opened === false) {
     say(t('badPdf', name));
-    return null;
+    return other(name, linksTo(MORE.bad));
   }
   await put(it);
   return it;
@@ -609,14 +621,10 @@ async function add(blob, name) {
   if (known(name) || !(blob.type.startsWith('image/') || /\.(jpe?g|jfif|png|webp|gif|bmp|svg|avif|ico)$/i.test(name))) return other(name);
   return addPicture(blob, name);
 }
-function other(name) {
+function other(name, tools = toolsFor(name)) {
   const card = el('article', 'other');
   const links = el('div', 'links');
-  for (const { text, href } of toolsFor(name)) {
-    const a = el('a', '', text);
-    Object.assign(a, { href, target: '_blank', rel: 'noopener' });
-    links.append(a);
-  }
+  links.append(...tools.map(outside));
   card.append(el('p', 'name', name), el('p', 'sub', t('onSite')), links, named(btn('x', '×', () => card.remove()), `${t('remove')}: ${name}`));
   $('others').prepend(card);
   return null;

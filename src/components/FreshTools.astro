@@ -1,0 +1,34 @@
+---
+// The newest tools on the home page: eight with a picture, the others as links.
+import Chip from './Chip.astro';
+import PictureCard from './PictureCard.astro';
+import SectionHead from './SectionHead.astro';
+import { HI } from '../i18n/hi';
+import type { Lang } from '../i18n/chrome';
+import { TOOL_MAP } from '../tools/registry';
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const hi = lang === 'hi';
+const pictures: [slug: string, en: string, hindi: string, name?: string][] = [
+  ['report-card-maker', 'Marks from Excel, cards for the whole class.', 'Excel से नंबर, पूरी क्लास के कार्ड।'],
+  ['object-remover', 'Paint over it and it is gone from the photo.', 'उँगली से रंगें, फ़ोटो से गायब।'],
+  ['excel-merge', 'Many Excel files in one sheet.', 'कई Excel फ़ाइलें एक शीट में।'],
+  ['choghadiya', 'Today\'s hours, worked out for your town.', 'आज का समय, आपके शहर के हिसाब से।'],
+  ['omr-sheet-maker', 'Print the sheet, check it from a photo.', 'शीट छापें, फ़ोटो से जाँचें।'],
+  ['house-construction-cost', 'Cement, steel and labour, stage by stage.', 'सीमेंट, सरिया और मज़दूरी का हिसाब।'],
+  ['rar-extractor', 'Open RAR and 7Z on a phone, no app.', 'RAR और 7Z फ़ोन पर, बिना ऐप के।'],
+  ['staff-attendance-salary', 'One tap a day, the pay works itself out.', 'रोज़ एक टैप, सैलरी अपने आप।'],
+];
+const links = ['question-paper-maker', 'student-id-card-maker', 'fees-receipt-maker', 'attendance-register', 'hindi-typing-test', 'suspicious-link-checker', 'grammar-checker', 'vcf-to-excel', 'pivot-table-maker', 'bulk-qr-barcode', 'product-catalogue-maker', 'group-expense-splitter', 'steel-weight-calculator', 'fertilizer-calculator', 'vaccination-schedule', 'pdf-repair', 'flowchart-maker', 'online-compass'].filter((s) => TOOL_MAP[s] && (!hi || HI[s]));
+const name = (s: string) => (hi ? HI[s].name : TOOL_MAP[s].name.replace(/ (Calculator|and Checker)$/, ''));
+const href = (s: string) => `${hi ? '/hi' : ''}/tools/${s}/`;
+---
+<section class="section cv fresh" style={hi ? '--hd:801px;--hm:1031px' : '--hd:801px;--hm:1008px'}>
+  <SectionHead title={hi ? 'नए टूल' : 'New tools'} line={hi ? 'स्कूल, दुकान, घर और दफ़्तर के लिए अभी जोड़े गए।' : 'Just added, for school, shop, home and office.'} />
+  <div class="cat-body fresh-body">
+    {pictures.filter(([s]) => TOOL_MAP[s] && (!hi || HI[s])).map(([slug, en, hindi]) => <PictureCard slug={slug} name={name(slug)} line={hi ? hindi : en} href={href(slug)} />)}
+  </div>
+  <div class="chips more-limits">{links.map((s) => <Chip href={href(s)}>{name(s)}</Chip>)}</div>
+</section>

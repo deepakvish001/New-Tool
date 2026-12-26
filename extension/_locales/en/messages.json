@@ -124,7 +124,7 @@
     "message": "Files are changed on your computer. Nothing is uploaded."
   },
   "more": {
-    "message": "1,390 more free tools on Tuloza"
+    "message": "More than 1,400 free tools on Tuloza"
   },
   "menuPdf": {
     "message": "Open this PDF in Tuloza"
@@ -142,7 +142,7 @@
     "message": "Under a KB limit, join files, keep only some pages, pages to JPG."
   },
   "introOther": {
-    "message": "Word, Excel, video, audio: links to the right tool on our website."
+    "message": "Word, Excel, RAR, contacts, video, audio: links to the right tool on our website."
   },
   "task": {
     "message": "What do you need?"
@@ -311,5 +311,8 @@
         "content": "$1"
       }
     }
+  },
+  "moreJobs": {
+    "message": "More for this file on our website. Choose the file again there."
   }
 }

@@ -275,6 +275,8 @@ a.living:hover { transform: scale(1.014); }
 .lay-band .section-head .tile { background: var(--cat); color: var(--deep); }
 .lay-band .btn-soft { background: var(--surface); color: var(--text); }
 .lay-band .cat-body { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* The newest tools: two rows of four, on a phone two in a row. */
+.fresh-body { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .lay-band.three .cat-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lay-band.three .art { min-height: 200px; }
 .lay-band .link-row { color: inherit; }
@@ -337,6 +339,7 @@ a.living:hover { transform: scale(1.014); }
   .lay-lead .cat-body { grid-template-columns: 1fr 1fr; }
   .lay-lead .xl { grid-row: auto; grid-column: 1 / -1; }
   .lay-band .cat-body { grid-template-columns: 1fr 1fr; }
+  .fresh-body { grid-template-columns: 1fr 1fr; }
   .lay-wide .cat-body { grid-template-columns: 1fr; }
   .lay-wide .live { grid-row: auto; }
   .lay-half .link-rows { grid-template-columns: 1fr; }
@@ -370,6 +373,7 @@ a.living:hover { transform: scale(1.014); }
   .cat-body .picture-card.xl .art { height: 262px; }
   .lay-band { margin-inline: -6px; padding: 14px; border-radius: 26px; }
   .lay-band .cat-body { gap: 8px; }
+  .fresh-body { gap: 8px; }
   /* Three pictures and the names go sideways, so these sections stay short. */
   :is(.lay-strip, .lay-band.three) .cat-body { position: relative; display: flex; gap: 10px; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 14px; scrollbar-width: none; }
   :is(.lay-strip, .lay-band.three) .cat-body::-webkit-scrollbar { display: none; }

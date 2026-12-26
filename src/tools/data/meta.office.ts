@@ -1,0 +1,176 @@
+import { defineTools } from '../define';
+
+export default defineTools('data', [
+  {
+    slug: 'vcf-to-excel',
+    name: 'VCF to Excel Converter',
+    title: 'VCF to Excel: Contacts to XLSX, CSV and Google CSV',
+    description: 'Turn phone contacts from .vcf files into an Excel sheet or CSV, remove repeated numbers and split the list. Nothing is uploaded.',
+    icon: 'book-user',
+    accepts: ['vcf'],
+    also: ['files'],
+    isNew: true,
+    keywords: [
+      'vcf to excel', 'vcf to xlsx', 'vcf to csv', 'vcard to excel', 'contacts to excel', 'phone contacts to excel', 'vcf file open', 'vcf reader', 'google contacts csv', 'remove duplicate contacts', 'split vcf file', 'whatsapp contacts excel',
+      'contact ko excel me kaise laye', 'phone number excel me', 'vcf file kaise khole', 'contacts ki list', 'फोन के कॉन्टैक्ट एक्सेल में', 'वीसीएफ से एक्सेल', 'कॉन्टैक्ट लिस्ट', 'डुप्लीकेट नंबर हटाना',
+    ],
+    steps: [
+      'Export the contacts on your phone as a .vcf file and choose it here. Several files work too.',
+      'Look through the list, search it, and join contacts that have the same number if you like.',
+      'Choose how numbers are written: as in the file, with +91, or only the 10 digits.',
+      'Download Excel, CSV, a CSV for Google Contacts or a cleaned .vcf file.',
+    ],
+    about:
+      'A .vcf file holds contacts as vCards. This tool reads versions 2.1, 3.0 and 4.0, from Android, iPhone, Google and old keypad phones, with Hindi names, emoji and coded text. Each contact becomes a row with its numbers and emails and their labels, company, job title, address, birthday, website, notes and groups. Numbers are stored as text, so Excel does not turn them into 9.87E+09 and does not drop a + or 0. For finding doubles, +91, 0091, a 0 in front, spaces and dashes are ignored, so 098765 00001 and +91 98765 00001 count as one number. Photos are counted but not put into the sheet; the .vcf download keeps them. The files are read by your browser and stay on your device.',
+    faq: [
+      { q: 'How do I get a VCF file from my phone?', a: 'In the Google Contacts app on Android, open "Fix & manage" or "Organise" and choose "Export to file". On an iPhone, open a list in Contacts, touch and hold it and choose "Export", or export a vCard from iCloud.com. Menu names differ a little between phones.' },
+      { q: 'Why does Excel show my numbers as 9.87E+09?', a: 'Excel does that when it opens a CSV file, because it takes a long number for an amount. Use the .xlsx download: there every phone number is saved as text. The numbers in the CSV file itself are complete, but Excel changes them while opening.' },
+      { q: 'How are repeated contacts joined?', a: 'Contacts that share a phone number become one. The one with the most details stays and gets the other numbers, emails and addresses. Names that differ are kept in the column "Also saved as". You can limit this to contacts with the same name, or keep all.' },
+      { q: 'Can I import the list into Google Contacts?', a: 'Yes, with the Google Contacts CSV. It uses the column names of Google\'s own export. Google asks for no more than 3,000 contacts at once, so set "Contacts per file" to 3000 for a longer list.' },
+      { q: 'Are my contacts uploaded?', a: 'No. The file is read inside your browser and never sent anywhere. The page keeps no copy after you close it.' },
+    ],
+  },
+  {
+    slug: 'excel-to-vcf',
+    name: 'Excel to VCF Converter',
+    title: 'Excel to VCF: Save a List as Phone Contacts',
+    description: 'Turn an Excel sheet, CSV or pasted list into a .vcf file for Android or iPhone, with +91 added, a word before each name and wrong numbers listed.',
+    icon: 'smartphone',
+    accepts: ['xlsx', 'csv'],
+    also: ['files'],
+    isNew: true,
+    keywords: [
+      'excel to vcf', 'xlsx to vcf', 'csv to vcf', 'excel to contacts', 'excel to vcard', 'import contacts from excel', 'bulk contacts save', 'save numbers in bulk', 'contact list to phone', 'google sheet to contacts', 'whatsapp group contacts', 'school contacts',
+      'excel se contact kaise save kare', 'ek sath number save kaise kare', 'excel number phone me save', 'एक्सेल से कॉन्टैक्ट', 'एक साथ नंबर सेव करना', 'एक्सेल से वीसीएफ', 'कॉन्टैक्ट इम्पोर्ट',
+    ],
+    steps: [
+      'Choose your Excel or CSV list, or paste the rows.',
+      'Check what each column is. Names, numbers and emails are found by themselves.',
+      'Add +91, a word before the names such as "School 10A", and look at the numbers that seem wrong.',
+      'Download the .vcf file and open it on your phone. The steps for Android and iPhone are below.',
+    ],
+    about:
+      'Saving a class, a customer list or a housing society by hand takes hours; a phone can take them all from one .vcf file. The tool finds the columns by their names in English, Hindi and Hinglish, and you can change each one. Spaces, dashes, a 0 or 91 in front are cleaned, and +91 is added to 10-digit Indian numbers when you want it. Indian mobile numbers have 10 digits and start with 6, 7, 8 or 9; other lengths are listed with their row so you can correct them. Two numbers in one cell become two numbers of the contact. The file is a vCard of version 3.0, or 2.1 for old keypad phones. The tool cannot save the contacts on the phone by itself; you open the file there. It also cannot tell whether a number is in use.',
+    faq: [
+      { q: 'How do I save many numbers from Excel to my phone at once?', a: 'Make a .vcf file from the list, send it to the phone and import it in the Contacts app. In the Google Contacts app the way is "Fix & manage" or "Organise", then "Import from file". On other phones look for "Import" in the menu of the Contacts app.' },
+      { q: 'What must my Excel sheet look like?', a: 'One contact in each row, with at least a column for the number, best also one for the name. Column names in the first row help but are not needed. A title above the table does no harm; you can choose the row with the names.' },
+      { q: 'Can I add a word so that I find the contacts later?', a: 'Yes. Type it in "Before every name", for example "School 10A". Then all of them stand together in the contact list, and you can search that word to delete them again. A column such as the class can also go before the name.' },
+      { q: 'Why are some numbers listed as wrong?', a: 'They have too few or too many digits, letters in them, or were cut short by Excel to something like 9.87E+09. Digits lost that way cannot be brought back; take the number from the original list. You can leave such numbers out or take them as they are.' },
+      { q: 'Does it work on an iPhone?', a: 'Yes. Mail the file to yourself, tap it and add all contacts. If only some arrive, import the file under Contacts on iCloud.com with a computer. The iPhone gets them from there.' },
+    ],
+  },
+  {
+    slug: 'excel-merge',
+    name: 'Excel Merger',
+    title: 'Merge Excel Files Into One Sheet or Workbook',
+    description: 'Combine many Excel or CSV files, or all sheets of one, into one sheet with matching columns, or bring columns over by a key like VLOOKUP.',
+    icon: 'combine',
+    accepts: ['xlsx', 'csv'],
+    isNew: true,
+    keywords: [
+      'merge excel files', 'combine excel files', 'merge excel sheets', 'combine sheets into one', 'join excel files', 'excel merger', 'consolidate excel', 'append excel sheets', 'vlookup online', 'vlookup two files', 'xlookup', 'match two excel files',
+      'excel file ko kaise jode', 'do excel file ek karna', 'excel sheet merge kaise kare', 'एक्सेल फाइल जोड़ना', 'एक्सेल शीट मर्ज', 'वीलुकअप', 'दो एक्सेल फाइल मिलाना',
+    ],
+    steps: [
+      'Choose what you need: one long sheet, one workbook with many sheets, or columns brought over from a second list.',
+      'Add the files and tick the sheets. The row with the column names is found by itself and can be changed.',
+      'Set the options, such as a column with the file name, and press Merge.',
+      'Check the preview and download Excel or CSV.',
+    ],
+    about:
+      'In "One long sheet" the rows of all files come one below the other. Columns are matched by name, so a different order does not matter; capitals, spaces and signs in the names are ignored, and a column that a file lacks stays empty. "One workbook, many sheets" keeps every sheet apart. "Bring columns over" looks up each row of the first list in the second, as VLOOKUP does, and tells you what was not found and which keys stand twice. Leading zeros, long numbers, dates and number formats are kept. Formulas become their last saved values, because they would point to the wrong cells after merging. Colours, pictures, charts and macros are not carried over. An Excel sheet holds at most 1,048,576 rows. The files are worked on in your browser and are not uploaded.',
+    faq: [
+      { q: 'How do I merge several Excel files into one sheet?', a: 'Choose all files at once under "One long sheet", tick the sheets you want and press Merge. The columns are put together by their names. Turn on "Add a column with the file name" to see later where each row came from.' },
+      { q: 'Can I merge all sheets of one workbook?', a: 'Yes. Choose just that one file. Every sheet is listed with a tick box, and hidden sheets are not ticked at first.' },
+      { q: 'What happens to formulas?', a: 'They are replaced by the value that was last saved with them. If a file was made by another program and never saved in Excel, formulas may have no value; the tool then tells you, and opening and saving the file once in Excel helps.' },
+      { q: 'How can I do a VLOOKUP between two files without a formula?', a: 'Open "Bring columns over (VLOOKUP)", choose both files, pick the column both have in common, such as a code or roll number, and tick the columns you want. Unlike VLOOKUP, the key does not have to be the first column.' },
+      { q: 'Does it work with password protected files?', a: 'No. Remove the password in Excel first with Save As, then choose the file again.' },
+    ],
+  },
+  {
+    slug: 'excel-compare',
+    name: 'Excel Compare',
+    title: 'Compare Two Excel Files and Mark the Changes',
+    description: 'Compare two Excel or CSV files by a key column or row by row. See added, removed and changed rows and save them as Excel with colours.',
+    icon: 'file-diff',
+    accepts: ['xlsx', 'csv'],
+    isNew: true,
+    keywords: [
+      'compare excel files', 'compare two excel sheets', 'excel difference', 'excel diff', 'find changes in excel', 'compare csv files', 'csv diff', 'match two lists', 'excel compare online', 'spreadsheet compare', 'price list compare', 'stock compare',
+      'do excel file compare kaise kare', 'excel me antar kaise dekhe', 'excel sheet milana', 'एक्सेल फाइल की तुलना', 'दो एक्सेल शीट में अंतर', 'दो लिस्ट मिलाना',
+    ],
+    steps: [
+      'Choose the old file on the left and the new file on the right. Pick the sheets if there are several.',
+      'Choose the column that tells rows apart, such as a code or roll number, or let the tool pair the rows.',
+      'Decide what does not count: extra spaces, capitals or small number differences.',
+      'Press Compare, look at the marked cells and download the Excel file with colours.',
+    ],
+    about:
+      'Green rows were added, red rows were removed, and yellow cells have a new value. With a key column the order of the rows does not matter; a second column can be added when one alone repeats. Without a key, the tool finds equal rows first and then pairs the rows between them that are mostly alike, so one inserted row does not mark everything after it. Columns are matched by name. Numbers are compared by value, so 99 and 99.00 are the same, and you can allow a small difference such as 0.01. The downloaded workbook has a sheet with all rows, a sheet that lists every changed cell with its old and new value, and a summary. Only values are compared: colours, comments and the formulas themselves are not. The work runs in the background in your browser, and lists of 20,000 rows are no problem on most devices.',
+    faq: [
+      { q: 'How do I compare two Excel files and see what changed?', a: 'Choose both files, pick a column with a code or number that stands once for each row, and press Compare. Changed cells are yellow and show the old value next to the new one.' },
+      { q: 'What if my lists have no code or number column?', a: 'Choose "Find by itself". The tool pairs equal rows first and then rows that are alike in at least 40 percent of their columns, in their order. If a list was sorted differently, a key column gives a better result.' },
+      { q: 'Can it find rows that are in one list but not in the other?', a: 'Yes. Rows only in the new file are shown as added, rows only in the old file as removed. Untick the other kinds to see only these.' },
+      { q: 'Are formulas compared?', a: 'Only their results. If a formula was rewritten but still gives the same value, the cell counts as the same.' },
+      { q: 'Are my files uploaded?', a: 'No. Both files are read by your browser on your own device and are never sent anywhere.' },
+    ],
+  },
+  {
+    slug: 'pivot-table-maker',
+    name: 'Pivot Table Maker',
+    title: 'Pivot Table Maker Online for Excel and CSV',
+    description: 'Make a pivot table from Excel or CSV by tapping: sums, counts and averages by group, month or financial year, with chart and Excel download.',
+    icon: 'table-properties',
+    accepts: ['xlsx', 'csv'],
+    also: ['business'],
+    isNew: true,
+    keywords: [
+      'pivot table', 'pivot table online', 'pivot table maker', 'pivot table from csv', 'excel summary', 'group by', 'sum by category', 'month wise sales', 'financial year report', 'quarter wise report', 'cross tab', 'sales report',
+      'pivot table kaise banaye', 'pivot table in hindi', 'mahine ke hisab se bikri', 'पिवट टेबल', 'पिवट टेबल कैसे बनाएं', 'महीने के हिसाब से बिक्री', 'एक्सेल रिपोर्ट',
+    ],
+    steps: [
+      'Choose an Excel or CSV file or paste rows. A first table appears at once.',
+      'Tap a column and put it in Rows, Columns, Values or Filters. With a mouse you can drag it.',
+      'Choose sum, count, average, smallest, largest or different values, and group dates by month, quarter or financial year.',
+      'Download the table as Excel or CSV and the chart as a picture.',
+    ],
+    about:
+      'A pivot table turns a long list into a summary, for example the sales of each shop for each month. Put what you want one line for in Rows, what you want side by side in Columns, and the amount in Values. Dates can be grouped by day, month, quarter, calendar year or the Indian financial year, which runs from 1 April to 31 March; its first quarter is April to June. Values can also be shown as a percentage of everything, of the row or of the column. Dates written as text are read with the day first, so 05-04-2025 is 5 April. Amounts such as ₹1,20,500 count as numbers. "Pune" and "pune" are one group. The Excel file holds plain numbers with formats, not a live pivot table that can be changed in Excel. Everything runs in your browser.',
+    faq: [
+      { q: 'What is a pivot table?', a: 'It is a summary of a list, grouped by one or more columns. From 5,000 bills it can show the total for each shop and month in a few lines, without a formula.' },
+      { q: 'How do I group sales by financial year?', a: 'Put the date column in Rows or Columns and choose "Financial year (Apr to Mar)" in its box. FY 2025-26 then holds 1 April 2025 to 31 March 2026. Quarters of the financial year are there too.' },
+      { q: 'Can I make a pivot table on a phone?', a: 'Yes. Tap a column name and then the place where it should go. You need no mouse and no Excel app.' },
+      { q: 'Why is my sum smaller than I expected?', a: 'Some cells are probably text, not numbers, for example "120 kg" or "N/A". The tool tells you how many rows this concerns. Correct them in the file and choose it again.' },
+      { q: 'Can I change the pivot table later in Excel?', a: 'No. The download has finished numbers, with formats and frozen titles. To change the grouping, choose the list here again.' },
+    ],
+  },
+  {
+    slug: 'bulk-qr-barcode',
+    name: 'Bulk QR Code and Barcode Maker',
+    title: 'Bulk Barcode and QR Code Generator from Excel',
+    description: 'Make hundreds of QR codes or barcodes from an Excel list or running numbers, with text, on A4 label sheets as PDF or as PNG and SVG files.',
+    icon: 'scan-barcode',
+    accepts: ['xlsx', 'csv'],
+    also: ['utilities', 'business'],
+    isNew: true,
+    keywords: [
+      'bulk qr code generator', 'bulk barcode generator', 'barcode from excel', 'qr code from excel', 'multiple qr codes', 'barcode label sheet', 'barcode sticker', 'a4 label 65', 'a4 label 24', 'a4 label 40', 'ean 13 bulk', 'code 128', 'serial number labels', 'upi qr bulk', 'price tag barcode', 'asset tag',
+      'barcode kaise banaye', 'ek sath qr code banaye', 'barcode sticker print', 'बारकोड कैसे बनाएं', 'एक साथ क्यूआर कोड', 'बारकोड स्टिकर', 'एक्सेल से बारकोड',
+    ],
+    steps: [
+      'Choose an Excel or CSV list, paste values, or set running numbers such as A001 to A500.',
+      'Choose QR code or a barcode, what goes into it and which text stands under it.',
+      'Pick the label sheet, for example 24, 40 or 65 labels on A4, or type your own size in mm.',
+      'Download the PDF and print it at 100%, or save every code as its own PNG or SVG file.',
+    ],
+    about:
+      'The tool makes up to 10,000 codes at once: QR, Code 128, EAN-13, EAN-8, UPC-A, Code 39 and ITF-14. A check digit is added to EAN, UPC and ITF-14 numbers when it is missing, and wrong ones are listed with the correct digit. Column names in braces build links and texts, for example a UPI payment link with the amount of each row. Label sheets with 8, 14, 21, 24, 40, 48 and 65 labels on A4 are ready, and any other size can be typed in. You can start in the middle of a used sheet, and print more copies of a label from a column with numbers. The codes in the PDF are lines, not pixels, so they stay sharp. The tool cannot give you official EAN numbers: for goods sold in shops you get those from GS1 India. Your list stays in the browser.',
+    faq: [
+      { q: 'How do I make barcodes for a whole Excel list?', a: 'Choose the file, pick the kind of barcode and put the column with the codes into "Into the code". Every row becomes one label. Then download the A4 sheet as PDF or all barcodes as a ZIP of pictures.' },
+      { q: 'Which label sheet do I need for 24, 40 or 65 labels?', a: '65 labels are 38.1 × 21.2 mm, 40 are 52.5 × 29.7 mm and 24 are 63.5 × 33.9 mm. The size stands on the packet. If yours is a little different, open "Own size in mm" and type what the packet says.' },
+      { q: 'Why do the codes not sit on the labels when I print?', a: 'The printer has probably made the page smaller. Choose "Actual size" or 100% in the print window. If all codes are shifted by the same amount, change "From the left edge" or "From the top edge".' },
+      { q: 'Can I make up my own EAN-13 number?', a: 'Not for goods in shops or on marketplaces: those need a number bought from GS1. For stock in your own shop or office use Code 128, which takes any letters and digits.' },
+      { q: 'Which code should I choose, QR or barcode?', a: 'A QR code holds links and long text and every phone camera reads it. A barcode suits laser scanners at a counter and short numbers. On very small labels a QR code with a short value usually reads better.' },
+    ],
+  },
+]);

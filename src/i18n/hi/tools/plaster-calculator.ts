@@ -1,0 +1,46 @@
+import type { ToolText } from '../../types';
+import { KIT_HI } from '../../../tools/utilities/_ghar-hi';
+
+export default {
+  name: 'प्लास्टर कैलकुलेटर',
+  description: 'दीवार और छत के प्लास्टर में कितनी बोरी सीमेंट और कितनी रेत लगेगी, दरवाज़े-खिड़की घटाकर निकालें। मोटाई, मसाला, खर्च, पुट्टी और पेंट भी।',
+  steps: [
+    'हर कमरे, दीवार या छत का नाप फुट-इंच या मीटर में भरें।',
+    'दरवाज़े और खिड़कियाँ लिखें, ताकि वे घट जाएँ।',
+    'मोटाई और मसाला चुनें, और सीमेंट और रेत की अपनी कीमत भरें।',
+    'सीमेंट की बोरी और रेत देखें, और लिस्ट दुकान या मिस्त्री को भेजें।',
+  ],
+  about:
+    'गीला मसाला यानी क्षेत्रफल गुणा मोटाई। सूखा सीमेंट और रेत गीले मसाले से ज़्यादा जगह लेते हैं, इसलिए इसे 1.33 से गुणा किया जाता है। जोड़, गड्ढों और गिरने वाले मसाले के लिए 20% और जुड़ता है; केंद्रीय लोक निर्माण विभाग की रेट एनालिसिस भी 12 mm प्लास्टर के 10 वर्ग मीटर पर करीब 0.144 घन मीटर मसाला गिनती है, जो सीधे हिसाब से 20% ज़्यादा है। दोनों संख्याएँ बदली जा सकती हैं। सीमेंट की एक बोरी 50 किलो की है, खुला सीमेंट 1440 किलो प्रति घन मीटर होता है, और 1 ब्रास रेत यानी 100 घन फुट। आम तौर पर ईंट की दीवार की समतल तरफ़ 12 mm, खुरदरी तरफ़ 15 mm और कंक्रीट की छत पर 6 mm प्लास्टर होता है। टूल को नहीं पता कि आपकी दीवार कितनी टेढ़ी है, इसलिए आख़िरी बोरियाँ तब ख़रीदें जब दिख जाए कि पहली कितनी चलीं।',
+  faq: [
+    { q: '100 वर्ग फुट प्लास्टर में कितनी बोरी सीमेंट लगती है?', a: '1:6 मसाले और 12 mm मोटाई में करीब पौन बोरी, 20% एक्स्ट्रा मिलाकर, और करीब 5.4 घन फुट रेत। 1:4 मसाले में 1 बोरी से थोड़ा ज़्यादा।' },
+    { q: 'प्लास्टर के लिए कौन सा मसाला सही है?', a: 'अंदर की दीवारों पर 1:6, बाहर की दीवारों पर 1:4 और छत और गीली जगहों पर 1:3 या 1:4 आम है। पहली संख्या सीमेंट, दूसरी रेत है, दोनों एक ही डिब्बे से नापें। नक्शा या इंजीनियर हो तो उसकी बात मानें।' },
+    { q: 'प्लास्टर कितना मोटा होना चाहिए?', a: 'आम तौर पर ईंट की दीवार की चिकनी तरफ़ 12 mm, खुरदरी तरफ़ 15 mm और कंक्रीट की छत पर 6 mm। बाहर की दीवारों पर 20 mm दो परत में किया जाता है।' },
+    { q: 'क्या मिस्त्री के बिल में दरवाज़े-खिड़की घटते हैं?', a: 'यह आपकी बातचीत पर है। IS 1200 भाग 12 के 1976 वाले नियम में 0.5 वर्ग मीटर तक कुछ नहीं घटता, दोनों तरफ़ प्लास्टर हो तो 3 वर्ग मीटर तक एक तरफ़ से घटता है, और उससे बड़े पर दोनों तरफ़ से। इसे "वेस्टेज, सूखी मात्रा और मज़दूरी" में चुनें। नया संस्करण आ चुका है, इसलिए ठेके में देख लें।' },
+    { q: 'पुट्टी और पेंट कितना लगेगा?', a: 'दो कोट पुट्टी में 1 किलो करीब 15 वर्ग फुट चलती है, और साधारण इमल्शन के दो कोट में 1 लीटर करीब 140 वर्ग फुट। खुरदरी दीवार पर ज़्यादा लगता है। बोरी और डिब्बे पर कवरेज लिखा होता है, वही संख्या भरें।' },
+  ],
+  keywords: ['प्लास्टर कैलकुलेटर', 'प्लास्टर में कितना सीमेंट लगेगा', 'प्लास्टर का हिसाब', 'प्लास्टर में रेत', '100 फुट प्लास्टर में सीमेंट', 'दीवार का प्लास्टर', 'छत का प्लास्टर', 'पुट्टी कितनी लगेगी', 'पेंट कितना लगेगा', 'प्लास्टर का मसाला', 'प्लास्टर का रेट', 'plaster me kitna cement lagega', 'plaster ka hisab', 'plaster ka masala', 'plaster me kitni ret', 'putty kitni lagegi', 'plaster rate per sq ft'],
+  ui: {
+    ...KIT_HI,
+    'Enter how many there are, at least 1.': 'कितने हैं, लिखें (कम से कम 1)।', 'Enter the area.': 'क्षेत्रफल लिखें।', 'Wall area': 'दीवार का क्षेत्रफल', 'Enter the length.': 'लंबाई लिखें।', 'Enter the width.': 'चौड़ाई लिखें।', 'Enter the height.': 'ऊँचाई लिखें।', 'Room walls': 'कमरे की दीवारें', Wall: 'दीवार', Ceiling: 'छत',
+    'Enter how many openings of this size there are.': 'इस साइज़ के कितने दरवाज़े या खिड़कियाँ हैं, लिखें।', 'Enter the width of the door or window.': 'दरवाज़े या खिड़की की चौड़ाई लिखें।', 'Enter the height of the door or window.': 'दरवाज़े या खिड़की की ऊँचाई लिखें।',
+    'The doors and windows are larger than the walls. Check the sizes.': 'दरवाज़े-खिड़की दीवारों से भी बड़े हैं। नाप जाँचें।', 'Walls, first side': 'दीवारें, पहली तरफ़', Walls: 'दीवारें', 'Walls, other side': 'दीवारें, दूसरी तरफ़',
+    'Enter the dry volume factor, for example 1.33.': 'सूखी मात्रा का गुणक लिखें, जैसे 1.33।', 'The dry volume factor is usually between 1.2 and 1.4.': 'सूखी मात्रा का गुणक आम तौर पर 1.2 से 1.4 के बीच होता है।', 'The extra is too large. Enter for example 20.': 'एक्स्ट्रा बहुत ज़्यादा है। जैसे 20 लिखें।',
+    'Enter the price of cement, or leave it empty.': 'सीमेंट की कीमत लिखें, या खाली छोड़ दें।', 'Enter the price of sand, or leave it empty.': 'रेत की कीमत लिखें, या खाली छोड़ दें।', 'Enter how much area 1 kg of putty covers.': '1 किलो पुट्टी कितने वर्ग फुट चलती है, लिखें।', 'Enter how much area 1 litre of paint covers.': '1 लीटर पेंट कितने वर्ग फुट चलता है, लिखें।',
+    'Enter the price of putty, or leave it empty.': 'पुट्टी की कीमत लिखें, या खाली छोड़ दें।', 'Enter the price of paint, or leave it empty.': 'पेंट की कीमत लिखें, या खाली छोड़ दें।', 'Enter the weight of 1 cubic metre of sand.': '1 घन मीटर रेत का वजन लिखें।',
+    'Drawing of the first wall': 'पहली दीवार का चित्र', 'What gets plaster?': 'प्लास्टर कहाँ होगा?', 'Measured in': 'नाप किसमें', 'Add a room, wall or ceiling': 'कमरा, दीवार या छत जोड़ें', 'Room, all four walls': 'कमरा, चारों दीवारें', 'One wall': 'एक दीवार', 'Only a ceiling': 'सिर्फ़ छत', 'I know the wall area': 'दीवार का क्षेत्रफल पता है', Area: 'क्षेत्रफल', 'How many': 'कितने', 'Also the ceiling': 'छत पर भी',
+    'Plaster on the walls': 'दीवारों पर प्लास्टर', 'One side': 'एक तरफ़', 'Both sides': 'दोनों तरफ़', 'Doors and windows to take off': 'घटाने वाले दरवाज़े और खिड़कियाँ', 'Add a door or window': 'दरवाज़ा या खिड़की जोड़ें', 'How many of this size': 'इस साइज़ के कितने',
+    'Thickness and mix': 'मोटाई और मसाला', 'Thickness on the walls': 'दीवारों पर मोटाई', Other: 'दूसरी', 'Other thickness': 'दूसरी मोटाई', 'Mix for the walls': 'दीवारों का मसाला', 'Cement to sand': 'सीमेंट और रेत', 'Thickness on the ceiling': 'छत पर मोटाई', 'Mix for the ceiling': 'छत का मसाला', 'Price of 1 bag of cement': '1 बोरी सीमेंट की कीमत', 'Price of 1 cubic foot of sand': '1 घन फुट रेत की कीमत',
+    'Waste, dry volume and labour': 'वेस्टेज, सूखी मात्रा और मज़दूरी', 'Extra for joints and waste': 'जोड़ और वेस्टेज के लिए एक्स्ट्रा', 'Fills the joints and hollows of the wall and what falls down.': 'दीवार के जोड़ और गड्ढे भरने और गिरने वाले मसाले के लिए।', 'Dry volume factor': 'सूखी मात्रा का गुणक', 'Dry cement and sand shrink when water is added.': 'पानी मिलाने पर सूखा सीमेंट और रेत सिकुड़ते हैं।',
+    'Weight of 1 cubic metre of sand': '1 घन मीटर रेत का वजन', 'Labour for 1 square foot': '1 वर्ग फुट की मज़दूरी', 'Taking off doors and windows': 'दरवाज़े-खिड़की कैसे घटाएँ', 'Their full size': 'पूरा नाप', 'As in IS 1200': 'IS 1200 के हिसाब से',
+    'Full size is right for buying material. The IS 1200 way is how a mason or contractor may measure for the bill: nothing off up to 0.5 sq m, one side off up to 3 sq m, both sides above that.': 'सामान ख़रीदने के लिए पूरा नाप सही है। IS 1200 वह तरीका है जिससे मिस्त्री या ठेकेदार बिल के लिए नाप सकता है: 0.5 वर्ग मीटर तक कुछ नहीं घटता, 3 वर्ग मीटर तक एक तरफ़ से, उससे ऊपर दोनों तरफ़ से।',
+    'Also putty and paint for the inside': 'अंदर की पुट्टी और पेंट भी', '1 kg of putty covers': '1 किलो पुट्टी चलती है', 'Two coats. Read the bag.': 'दो कोट। बोरी पर पढ़ लें।', 'Price of a 40 kg bag of putty': '40 किलो पुट्टी की बोरी की कीमत', '1 litre of paint covers': '1 लीटर पेंट चलता है', 'Two coats. Read the tin.': 'दो कोट। डिब्बे पर पढ़ लें।', 'Price of 1 litre of paint': '1 लीटर पेंट की कीमत',
+    'Prices are only examples. They differ by place and date.': 'कीमतें सिर्फ़ उदाहरण हैं। ये जगह और समय के साथ बदलती हैं।',
+    '# bags of 50 kg by the sum': 'हिसाब से 50 किलो की # बोरी', '# cubic feet': '# घन फुट', '# brass': '# ब्रास', 'Area to plaster': 'प्लास्टर का क्षेत्रफल', Putty: 'पुट्टी', '# bags of 40 kg': '40 किलो की # बोरी', Paint: 'पेंट', '# litre': '# लीटर', 'for # of inside walls and ceiling': 'अंदर की दीवारों और छत के # के लिए', Where: 'कहाँ',
+    'How it adds up': 'हिसाब कैसे बना', Step: 'हिसाब', Value: 'कितना', 'Walls before doors and windows, one side': 'दरवाज़े-खिड़की घटाने से पहले दीवारें, एक तरफ़', 'Doors and windows': 'दरवाज़े और खिड़कियाँ', 'Taken off': 'घटाया गया', 'Wet mortar: area × thickness': 'गीला मसाला: क्षेत्रफल × मोटाई', '# m³': '# घन मी', 'With #% extra': '#% एक्स्ट्रा के साथ', 'Dry volume: × #': 'सूखी मात्रा: × #',
+    'Cement = dry volume ÷ (1 + sand parts) × 1440 kg, in bags of 50 kg. Sand is the rest of the dry volume. 1 brass = 100 cubic feet.': 'सीमेंट = सूखी मात्रा ÷ (1 + रेत के हिस्से) × 1440 किलो, 50 किलो की बोरी में। बाकी सूखी मात्रा रेत है। 1 ब्रास = 100 घन फुट।',
+    'With plaster on one side only, openings above 0.5 sq m are taken off here. The code lets some of them stay when the edge of the opening is as wide on the plastered side, so agree on it with the contractor.': 'सिर्फ़ एक तरफ़ प्लास्टर हो तो यहाँ 0.5 वर्ग मीटर से बड़े दरवाज़े-खिड़की घटा दिए जाते हैं। प्लास्टर वाली तरफ़ किनारा उतना ही चौड़ा हो तो नियम कुछ को न घटाने की छूट देता है, इसलिए ठेकेदार से पहले तय कर लें।',
+    'For openings above 3 sq m, add the edges (jambs) that also get plaster as a wall of their own.': '3 वर्ग मीटर से बड़े दरवाज़े-खिड़की के जिन किनारों पर भी प्लास्टर होगा, उन्हें अलग दीवार की तरह जोड़ें।',
+    'For brickwork and concrete:': 'चिनाई और कंक्रीट के लिए:', 'Plaster material': 'प्लास्टर का सामान', Work: 'काम', 'To buy': 'ख़रीदना है', '#% extra for joints and waste is included.': 'जोड़ और वेस्टेज के लिए #% एक्स्ट्रा जुड़ा है।',
+  },
+} satisfies ToolText;

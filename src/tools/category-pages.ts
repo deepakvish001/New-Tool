@@ -50,9 +50,9 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
   },
   education: {
     heading: 'Study tools',
-    intro: 'Graphs, equations and geometry, physics and chemistry, marks and attendance, and sheets to print for class.',
+    intro: 'Graphs, equations and geometry, physics and chemistry, marks and attendance, question papers, OMR sheets and typing tests.',
     pictures: ['graphing-calculator', 'periodic-table', 'flashcards-maker'],
-    chips: [{ label: 'Often used', list: ['equation-solver|Equations', 'attendance-calculator|Attendance', 'sgpa-calculator|SGPA', 'citation-generator|Citations', 'long-division|Long division'] }],
+    chips: [{ label: 'Often used', list: ['question-paper-maker|Question paper', 'omr-sheet-maker|OMR sheet', 'hindi-typing-test|Hindi typing test', 'equation-solver|Equations', 'attendance-calculator|Attendance', 'sgpa-calculator|SGPA', 'citation-generator|Citations'] }],
   },
   pdf: {
     heading: 'PDF tools',
@@ -74,9 +74,9 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
   },
   documents: {
     heading: 'Document makers',
-    intro: 'Resumes, biodata, invitations, certificates, menus and planners. Pick a layout, fill it in and save a PDF or picture.',
+    intro: 'Resumes, biodata, school papers, invitations, certificates, menus and planners. Pick a layout, fill it in and save a PDF or picture.',
     pictures: ['marriage-biodata-maker', 'resume-builder', 'certificate-maker', 'job-application-kit', 'wedding-invitation-maker', 'calendar-maker'],
-    chips: [{ label: 'Often used', list: ['application-writer|Application', 'rent-agreement-maker|Rent agreement', 'salary-slip-maker|Salary slip', 'cover-letter-builder|Cover letter', 'poster-maker|Poster', 'business-card-maker|Business card', 'restaurant-menu-maker|Menu', 'daily-planner-maker|Daily planner'] }],
+    chips: [{ label: 'Often used', list: ['application-writer|Application', 'student-id-card-maker|ID cards', 'report-card-maker|Report card', 'fees-receipt-maker|Fees receipt', 'rent-agreement-maker|Rent agreement', 'salary-slip-maker|Salary slip', 'cover-letter-builder|Cover letter', 'poster-maker|Poster', 'restaurant-menu-maker|Menu'] }],
   },
   files: {
     heading: 'File tools',
@@ -88,7 +88,7 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
     heading: 'Business tools',
     intro: 'Bills, quotes and receipts as PDF. Margins, break-even and cash flow. Ad results, project plans and price tags.',
     pictures: ['shop-kit', 'invoice-generator', 'gst-invoice-generator', 'profit-margin', 'gantt-chart-maker', 'price-tag-maker'],
-    chips: [{ label: 'Often used', list: ['quote-generator|Quotation', 'receipt-generator|Receipt', 'salary-slip-maker|Salary slip', 'break-even-calculator|Break-even', 'gst-calculator|GST', 'logo-maker|Logo'] }],
+    chips: [{ label: 'Often used', list: ['quote-generator|Quotation', 'receipt-generator|Receipt', 'staff-attendance-salary|Staff attendance', 'product-catalogue-maker|Catalogue', 'salary-slip-maker|Salary slip', 'break-even-calculator|Break-even', 'gst-calculator|GST', 'logo-maker|Logo'] }],
   },
   data: {
     heading: 'Data tools',
@@ -234,5 +234,6 @@ export const HI_GROUPS: Record<string, string> = {
   'Exam and form photos': 'एग्ज़ाम और फ़ॉर्म की फ़ोटो', 'Tax and GST': 'टैक्स और GST', 'Loans and EMI': 'लोन और EMI', 'Savings and investing': 'बचत और निवेश', 'Land and measures': 'ज़मीन और नाप', 'Hindi and Indian languages': 'हिन्दी लिखना और बदलना', 'ID and code checks': 'नंबर की जाँच', 'Documents and payments': 'कागज़ात और पेमेंट', 'Time in India and abroad': 'भारत और विदेश का समय',
   'Edit and fix': 'सुधारना और काटना', 'Compress and resize': 'साइज़ कम करना', Convert: 'फ़ॉर्मैट बदलना', 'Remove and extract': 'हटाना और निकालना', 'Combine and lay out': 'कई फ़ोटो एक साथ', 'Icons, stickers and graphics': 'स्टिकर और पासपोर्ट फ़ोटो',
   'Edit and sign': 'सिग्नेचर और पेज नंबर', 'Organise pages': 'पेज जोड़ना और अलग करना', 'Convert to PDF': 'PDF बनाना', 'Convert from PDF': 'PDF से Word, Excel और फ़ोटो', Compress: 'साइज़ कम करना', 'Protect and unlock': 'पासवर्ड लगाना और हटाना',
+  'Home, farm and family': 'घर, खेती और परिवार', 'House and farm': 'घर बनाना और खेती', 'Your phone as an instrument': 'फ़ोन से नाप-जोख', 'For schools': 'स्कूल और कोचिंग', 'Marks and attendance': 'नंबर और अटेंडेंस', Printables: 'छापने के लिए', 'Practice and games': 'अभ्यास', 'Excel and contacts': 'Excel और कॉन्टैक्ट', 'Pregnancy, cycle and baby': 'गर्भावस्था और बच्चा',
   'Applications and agreements': 'एप्लिकेशन और एग्रीमेंट', 'Loans and savings': 'लोन और बचत', 'Everyday money': 'रोज़ का हिसाब', 'Units and numbers': 'यूनिट और नंबर', 'Date and time': 'तारीख और उम्र', 'QR and barcodes': 'QR और बारकोड', 'Invoices and documents': 'बिल और कागज़ात', 'Profit and pricing': 'कीमत और मुनाफ़ा',
 };

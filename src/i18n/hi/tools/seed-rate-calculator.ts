@@ -1,0 +1,37 @@
+import type { ToolText } from '../../types';
+import { FARM_HI, KIT_HI } from '../../../tools/utilities/_ghar-hi';
+
+export default {
+  name: 'बीज की मात्रा कैलकुलेटर',
+  description: 'किसानों के लिए: आपकी ज़मीन में कितना बीज लगेगा, फ़सल के हिसाब से या दूरी, दाने के वजन और अंकुरण से। पौधे, नर्सरी और खर्च भी।',
+  steps: [
+    'अपनी ज़मीन एकड़, बीघा, कट्ठा या हेक्टेयर में लिखें और फ़सल चुनें।',
+    'आम बीज दर से हिसाब करें, या पौधों की दूरी और दाने के वजन से।',
+    'अंकुरण बोरी के लेबल से या अपनी जाँच से भरें।',
+    'बीज, पौधे, धान या प्याज़ की नर्सरी और खर्च देखें, और लिस्ट सेव करें।',
+  ],
+  about:
+    'बीज निकालने के दो तरीके हैं। आम बीज दर एक हेक्टेयर के लिए किलो में होती है, जैसे गेहूँ 100 किलो या बाजरा 4 किलो। सटीक तरीका पौधों से शुरू होता है: एक वर्ग मीटर के पौधे गुणा 1000 दानों का वजन, भाग अंकुरण और बचने वाले पौधे। 225 पौधे, 40 ग्राम का दाना, 85% अंकुरण और 90% बचत पर गेहूँ का बीज 118 किलो प्रति हेक्टेयर आता है। टूल दोनों साथ दिखाता है। पौधों की गिनती यानी ज़मीन भाग कतार की दूरी गुणा पौधे की दूरी। रोपाई वाले धान की नर्सरी खेत का करीब दसवाँ हिस्सा होती है, SRI (श्री) विधि में करीब सौवाँ। सभी शुरुआती संख्याएँ आम हैं; किस्म, देर की बुवाई, सूखी ज़मीन और दाने का साइज़ इन्हें बदल देते हैं।',
+  faq: [
+    { q: '1 एकड़ में गेहूँ का कितना बीज लगता है?', a: 'समय पर बुवाई में करीब 40 किलो, यानी 100 किलो प्रति हेक्टेयर। देर से बुवाई या मोटे दाने में किसान 45 से 50 किलो लेते हैं।' },
+    { q: '1 एकड़ धान के लिए कितना बीज और कितनी नर्सरी चाहिए?', a: 'रोपाई के लिए करीब 16 किलो साधारण बीज और करीब 400 वर्ग मीटर की नर्सरी। हाइब्रिड बीज करीब 6 किलो, और SRI (श्री) विधि में करीब 3 किलो बीज और 40 वर्ग मीटर की नर्सरी।' },
+    { q: 'घर पर अंकुरण की जाँच कैसे करें?', a: '100 दाने गीले कपड़े या कागज़ में रखें, उसे नम और गर्म रखें, और करीब 7 दिन बाद अंकुर गिनें। 80 दाने उगें तो अंकुरण 80% है।' },
+    { q: '1000 दानों का वजन क्या है और कैसे निकालें?', a: 'इससे पता चलता है कि दाना कितना मोटा है। 100 अच्छे दाने गिनें, छोटे काँटे पर तौलें और 10 से गुणा करें। गेहूँ करीब 40 ग्राम, धान करीब 25 ग्राम और मक्का करीब 250 ग्राम होता है।' },
+    { q: '1 एकड़ में कितने पौधे आते हैं?', a: '4,047 वर्ग मीटर को कतार की दूरी गुणा पौधे की दूरी (मीटर में) से भाग दें। 60 × 25 सेमी पर मक्का के एक एकड़ में करीब 27,000 पौधे आते हैं।' },
+  ],
+  keywords: ['बीज की मात्रा', 'बीज दर', 'एक एकड़ में कितना बीज', 'गेहूं का बीज प्रति बीघा', '1 बीघा में गेहूं का बीज', 'धान का बीज प्रति एकड़', 'धान की नर्सरी', 'मक्का का बीज', 'सरसों का बीज प्रति बीघा', 'पौधों की संख्या', 'अंकुरण प्रतिशत', 'कतार से कतार की दूरी', 'आलू का बीज प्रति एकड़', 'beej ki matra', '1 bigha me gehu ka beej', 'gehu ka beej per acre', 'dhan ka beej kitna', 'beej dar', 'sarson ka beej per bigha'],
+  ui: {
+    ...KIT_HI,
+    ...FARM_HI,
+    'Paddy, transplanted (ropai)': 'धान, रोपाई वाला', 'Paddy, hybrid': 'धान, हाइब्रिड', 'Paddy, SRI way': 'धान, SRI (श्री) विधि', 'Paddy, direct sown': 'धान, सीधी बुवाई', 'Groundnut kernels (moongfali)': 'मूँगफली के दाने', Moong: 'मूँग', Urad: 'उड़द', 'Cotton, hybrid (kapas)': 'कपास, हाइब्रिड', 'Sunflower, hybrid': 'सूरजमुखी, हाइब्रिड', 'Sugarcane, setts with 3 buds': 'गन्ना, 3 आँख के टुकड़े', 'Onion (pyaz), from a nursery': 'प्याज़, नर्सरी से',
+    'Enter how many plants stand in one square metre.': 'एक वर्ग मीटर में कितने पौधे हैं, लिखें।', 'Enter the distance between two rows in cm.': 'दो कतारों की दूरी सेमी में लिखें।', 'Enter the distance between two plants in cm.': 'दो पौधों की दूरी सेमी में लिखें।', 'Check the distances. They are in cm.': 'दूरियाँ जाँचें। ये सेमी में हैं।', 'Enter how many seeds go in one place.': 'एक जगह कितने बीज डालते हैं, लिखें।', 'Enter the weight of 1000 seeds in grams.': '1000 दानों का वजन ग्राम में लिखें।', 'Germination can not be more than 100%.': 'अंकुरण 100% से ज़्यादा नहीं हो सकता।', 'Enter the germination in percent.': 'अंकुरण प्रतिशत में लिखें।', 'Enter how many seedlings survive, in percent.': 'कितने प्रतिशत पौधे बचते हैं, लिखें।', 'Enter the seed rate in kg.': 'बीज दर किलो में लिखें।', 'Enter the size of the nursery in percent, or leave it empty.': 'नर्सरी का साइज़ प्रतिशत में लिखें, या खाली छोड़ दें।', 'Enter the price of 1 kg of seed, or leave it empty.': '1 किलो बीज की कीमत लिखें, या खाली छोड़ दें।',
+    '# gram': '# ग्राम', '# cm': '# सेमी', 'Weight of 1000 seed potatoes': '1000 बीज आलू का वजन', 'Weight of 1000 cloves': '1000 कलियों का वजन', 'Weight of 1000 setts': '1000 टुकड़ों का वजन', 'Weight of 1000 seeds': '1000 दानों का वजन', 'Drawing of the rows and plants': 'कतारों और पौधों का चित्र',
+    Seed: 'बीज', 'Work it out by': 'हिसाब किससे', 'Usual seed rate': 'आम बीज दर', 'Plants and seed weight': 'पौधे और दाने का वजन', 'Seed rate': 'बीज दर', For: 'कितने के लिए', 'A common rate to start from. The seed bag or your agriculture office gives the right one for the variety.': 'शुरुआत के लिए आम दर भरी है। आपकी किस्म की सही दर बीज की बोरी या कृषि कार्यालय बताता है।',
+    'Plants in the field': 'खेत में पौधे', 'By distance': 'दूरी से', 'In 1 square metre': '1 वर्ग मीटर में', 'Between two rows': 'दो कतारों के बीच', 'Between two plants': 'दो पौधों के बीच', 'Seedlings in one place': 'एक जगह कितने पौधे', 'Seeds in one place': 'एक जगह कितने बीज', 'Plants in 1 square metre': '1 वर्ग मीटर में पौधे', 'Weigh 100 and multiply by 10.': '100 तौलें और 10 से गुणा करें।', Germination: 'अंकुरण', 'Printed on the label of the seed bag.': 'बीज की बोरी के लेबल पर छपा होता है।',
+    'Losses, nursery and price': 'नुकसान, नर्सरी और कीमत', 'Seedlings that survive': 'बचने वाले पौधे', 'Birds, insects and dry soil take some.': 'कुछ पक्षी, कीड़े और सूखी मिट्टी ले जाते हैं।', 'Nursery, share of the field': 'नर्सरी, खेत का हिस्सा', 'Price of 1 kg of seed': '1 किलो बीज की कीमत', 'Seed for your land': 'आपकी ज़मीन के लिए बीज', 'Plants on your land': 'आपकी ज़मीन पर पौधे', '# in 1 square metre': '1 वर्ग मीटर में #', Nursery: 'नर्सरी', 'Cost of the seed': 'बीज का खर्च', 'Rows, all together': 'सब कतारें मिलाकर', '# metres': '# मीटर', '# g of seed for 10 metres of row': '10 मीटर कतार में # ग्राम बीज',
+    'Both ways compared': 'दोनों तरीकों की तुलना', Way: 'तरीका', 'For 1 acre': '1 एकड़ के लिए', 'For 1 hectare': '1 हेक्टेयर के लिए', 'For your land': 'आपकी ज़मीन के लिए', 'The two are far apart. The usual rate often has a reserve for thinning, weak seed or late sowing. Check the seed weight, the distances and the germination.': 'दोनों में बहुत फ़र्क है। आम दर में अक्सर छँटाई, कमज़ोर बीज या देर की बुवाई के लिए ज़्यादा बीज रखा जाता है। दाने का वजन, दूरी और अंकुरण जाँच लें।',
+    'Seed in kg for 1 hectare = plants in 1 square metre × weight of 1000 seeds in g ÷ germination % ÷ survival % × 100': '1 हेक्टेयर का बीज (किलो) = 1 वर्ग मीटर में पौधे × 1000 दानों का वजन (ग्राम) ÷ अंकुरण % ÷ बचत % × 100', 'With your numbers about # of 100 seeds become a plant.': 'आपकी संख्याओं से 100 में से करीब # बीज पौधा बनते हैं।',
+    'Sow the nursery first. Seedlings of paddy are usually moved after 20 to 25 days, in the SRI way after 8 to 14 days, and onion after 6 to 8 weeks.': 'पहले नर्सरी डालें। धान की पौध आम तौर पर 20 से 25 दिन में, SRI (श्री) विधि में 8 से 14 दिन में और प्याज़ की 6 से 8 हफ़्ते में रोपी जाती है।',
+    'Fertiliser bags': 'खाद की बोरियाँ', 'Seed for the field': 'खेत का बीज', 'Seed for 1 hectare': '1 हेक्टेयर का बीज', 'Seed for 1 acre': '1 एकड़ का बीज', 'Usual values. The right rate depends on the variety, the time of sowing and the soil.': 'ये आम संख्याएँ हैं। सही दर किस्म, बुवाई के समय और मिट्टी पर निर्भर है।',
+  },
+} satisfies ToolText;

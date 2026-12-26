@@ -77,26 +77,26 @@ const money: HindiGroup = {
 const shop: HindiGroup = {
   id: 'business', icon: 'store', title: 'दुकान, GST और टैक्स', line: 'बिल बनाएँ, QR लगाएँ और टैक्स का हिसाब रखें।', layout: 'band', ...all('business'),
   art: [['gst-invoice-generator', 'GSTIN और HSN कोड के साथ।'], ['upi-qr-generator', 'UPI ID और रकम वाला पेमेंट QR।'], ['invoice-generator', 'आपके लोगो वाला सादा बिल।'], ['qr-generator', 'लिंक, Wi-Fi या मेन्यू के लिए।']],
-  links: ['salary-slip-maker', 'gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
+  links: ['staff-attendance-salary', 'product-catalogue-maker', 'salary-slip-maker', 'gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
 };
 const words: HindiGroup = {
   id: 'text', icon: 'languages', title: 'हिन्दी और टेक्स्ट', line: 'टाइप करें, फ़ॉन्ट बदलें और शब्द गिनें।', layout: 'half', ...all('text'),
   art: [['krutidev-to-unicode', 'पुराने फ़ॉन्ट की हिन्दी अब फ़ोन और वेबसाइट पर भी दिखेगी।']],
-  links: ['hindi-typing', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test'],
+  links: ['hindi-typing', 'unicode-to-krutidev', 'hindi-to-roman', 'hindi-typing-test', 'steno-dictation', 'hindi-word-counter', 'hindi-text-to-image', 'word-counter', 'text-to-speech', 'typing-speed-test'],
 };
 const papers: HindiGroup = {
   id: 'documents', icon: 'scroll-text', title: 'नौकरी और शादी', line: 'जानकारी भरें, तैयार पेज डाउनलोड करें।', layout: 'half', ...all('documents'),
   art: [['marriage-biodata-maker', 'हिन्दी या अंग्रेज़ी में, फ़ोटो और बॉर्डर के साथ।']],
-  links: ['application-writer', 'rent-agreement-maker', 'resume-builder', 'cover-letter-builder', 'wedding-invitation-maker', 'certificate-maker'],
+  links: ['application-writer', 'student-id-card-maker', 'report-card-maker', 'fees-receipt-maker', 'question-paper-maker', 'rent-agreement-maker', 'resume-builder', 'cover-letter-builder', 'wedding-invitation-maker', 'certificate-maker'],
 };
 const daily: HindiGroup = {
   id: 'india', icon: 'calculator', title: 'ज़मीन, बिल और रोज़ का हिसाब', line: 'बीघा, तोला, बिजली का बिल और रोज़ के सवाल।', layout: 'live', live: 'rupees',
   art: [['land-area-converter-india', 'बीघा, कट्ठा और गुंठा से एकड़ और वर्ग फ़ुट।'], ['percentage-calculator', 'छूट, बढ़त और प्रतिशत एक जगह।']],
-  links: ['daily-supply-tracker', 'whatsapp-chat-to-pdf', 'age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
+  links: ['choghadiya', 'group-expense-splitter', 'house-construction-cost', 'steel-weight-calculator', 'fertilizer-calculator', 'seed-rate-calculator', 'daily-supply-tracker', 'whatsapp-chat-to-pdf', 'age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
 };
 const shelf: HindiGroup[] = [
-  { id: 'education', icon: 'graduation-cap', title: 'पढ़ाई', line: 'नंबर, अटेंडेंस और CGPA।', layout: 'shelf', live: 'marks', ...all('education'), art: [], links: ['attendance-calculator', 'cgpa-to-percentage', 'marks-percentage-calculator'] },
-  { id: 'health', icon: 'heart-pulse', title: 'सेहत', line: 'शरीर और खानपान के नंबर।', layout: 'shelf', art: [['water-intake-calculator', 'दिन भर में कितना पानी पीना चाहिए।']], links: ['bmi-calculator', 'bmr-calculator', 'pregnancy-due-date'] },
+  { id: 'education', icon: 'graduation-cap', title: 'पढ़ाई', line: 'नंबर, अटेंडेंस और CGPA।', layout: 'shelf', live: 'marks', ...all('education'), art: [], links: ['attendance-register', 'omr-sheet-maker', 'attendance-calculator', 'cgpa-to-percentage', 'marks-percentage-calculator'] },
+  { id: 'health', icon: 'heart-pulse', title: 'सेहत', line: 'शरीर और खानपान के नंबर।', layout: 'shelf', art: [['water-intake-calculator', 'दिन भर में कितना पानी पीना चाहिए।']], links: ['vaccination-schedule', 'bmi-calculator', 'bmr-calculator', 'pregnancy-due-date'] },
   { id: 'media', icon: 'clapperboard', title: 'ऑडियो और वीडियो', line: 'काटें, रिकॉर्ड करें और बदलें।', layout: 'shelf', ...all('media'), art: [['audio-trimmer', 'गाने से रिंगटोन काट लें।']], links: ['voice-recorder', 'video-to-mp3', 'video-compress', 'screen-recorder', 'video-status-splitter', 'ai-speech-to-text'] },
 ];
 // A Hindi tool that has no place yet goes to the everyday list, so that this page always links to all of them.

@@ -6,6 +6,8 @@
  */
 import type { jsPDF } from 'jspdf';
 import caveat from '@fontsource/caveat/files/caveat-latin-700-normal.woff2?url';
+import mukta from '../../assets/fonts/mukta-devanagari-400.woff2?url';
+import muktaBold from '../../assets/fonts/mukta-devanagari-600.woff2?url';
 import kalam from '@fontsource/kalam/files/kalam-devanagari-400-normal.woff2?url';
 import kalamBold from '@fontsource/kalam/files/kalam-devanagari-700-normal.woff2?url';
 
@@ -40,8 +42,8 @@ export interface Txt {
 }
 
 export const PT = 25.4 / 72;
-// Upright system faces first; the bundled Kalam (a handwritten style) is the fallback everywhere.
-const DEVA = '"Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari MT", "Mangal", "TL Deva"';
+// Upright system faces first; then the bundled Mukta, for devices without a Hindi font. Kalam is the handwritten style.
+const DEVA = '"Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari MT", "Mangal", "TL Upright", "TL Deva"';
 const FAMILY: Record<Font, string> = {
   sans: `Helvetica, Arial, "Liberation Sans", ${DEVA}, sans-serif`,
   serif: `"Times New Roman", Times, "Liberation Serif", "Noto Serif Devanagari", ${DEVA}, serif`,
@@ -55,6 +57,8 @@ export function loadFonts(): Promise<void> {
   fontsReady ??= (async () => {
     const range = 'U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FB';
     const faces = [
+      new FontFace('TL Upright', `url(${mukta}) format('woff2')`, { unicodeRange: range, weight: '400' }),
+      new FontFace('TL Upright', `url(${muktaBold}) format('woff2')`, { unicodeRange: range, weight: '700' }),
       new FontFace('TL Script', `url(${caveat}) format('woff2')`),
       new FontFace('TL Deva', `url(${kalam}) format('woff2')`, { unicodeRange: range, weight: '400' }),
       new FontFace('TL Deva', `url(${kalamBold}) format('woff2')`, { unicodeRange: range, weight: '700' }),

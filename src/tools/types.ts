@@ -20,6 +20,13 @@ export type CategoryId =
 
 /** File kinds used by the universal drop box on the home page to suggest tools. */
 export type FileKind =
+  /** RAR, 7Z, TAR and the like; ZIP has its own kind. */
+  | 'archive'
+  | 'ebook'
+  | 'psd'
+  | 'database'
+  /** Contacts, .vcf */
+  | 'vcf'
   | 'image'
   | 'pdf'
   | 'csv'

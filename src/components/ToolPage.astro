@@ -52,6 +52,11 @@ const kindNames: Record<FileKind, string> = {
   font: 'font',
   docx: 'Word',
   xlsx: 'Excel',
+  archive: 'RAR, 7Z, TAR',
+  ebook: 'EPUB',
+  psd: 'PSD',
+  database: 'SQLite',
+  vcf: 'VCF',
   any: '',
 };
 const HI_KIND: Partial<Record<FileKind, string>> = { image: 'फ़ोटो', text: 'टेक्स्ट', audio: 'ऑडियो', video: 'वीडियो', font: 'फ़ॉन्ट' };
@@ -162,7 +167,7 @@ const FETCHES = new Set(['video-edit', 'video-trim', 'image-to-text']);
     <ul class="tool-facts">
       {kindLabel && <li><Icon name="file" /> {t.opens} {kindLabel}</li>}
       <li><Icon name="shield-check" /> {t.device}</li>
-      <li><Icon name="cloud-off" /> {tool.category === 'ai' ? t.model : tool.downloads || FETCHES.has(tool.module ?? tool.slug) ? t.engine : t.offline}</li>
+      <li><Icon name="cloud-off" /> {tool.category === 'ai' && tool.slug !== 'grammar-checker' ? t.model : tool.downloads || FETCHES.has(tool.module ?? tool.slug) ? t.engine : t.offline}</li>
       {tool.requires && <li><Icon name="info" /> {t.needs}: {tool.requires}</li>}
     </ul>
 

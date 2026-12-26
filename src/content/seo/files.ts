@@ -43,7 +43,7 @@ export default {
   'zip-browser': {
     title: 'ZIP File Viewer: See Contents, No Extracting',
     about:
-      'DOCX, XLSX, EPUB, JAR and APK files are ZIP archives under another name. This tool opens any of them as a folder tree and shows, for every entry, the real size, the packed size, the space saved, the method and the date. Click a file to preview text, images or the first bytes. Only the file list is read at first, so a big archive opens quickly. It also warns about encrypted entries and unsafe paths. RAR and 7z archives are different formats and will not open.',
+      'DOCX, XLSX, EPUB, JAR and APK files are ZIP archives under another name. This tool opens any of them as a folder tree and shows, for every entry, the real size, the packed size, the space saved, the method and the date. Click a file to preview text, images or the first bytes. Only the file list is read at first, so a big archive opens quickly. It also warns about encrypted entries and unsafe paths. RAR and 7Z archives are different formats: use the RAR extractor for those.',
     steps: [
       'Drop a ZIP, JAR, APK, DOCX or EPUB file.',
       'Open folders in the tree, type in "Filter by name", or sort by size or compression.',

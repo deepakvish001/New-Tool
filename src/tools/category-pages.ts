@@ -80,9 +80,9 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
   },
   files: {
     heading: 'File tools',
-    intro: 'Open and make ZIP files, rename and split files, find duplicates, compare versions and check downloads.',
+    intro: 'Open RAR and 7Z, make ZIP files, rename and split files, find duplicates, compare versions and check downloads.',
     pictures: ['zip-create', 'zip-tool', 'batch-rename', 'duplicate-files', 'encrypt-file'],
-    chips: [{ label: 'Often used', list: ['file-compare|Compare files', 'file-splitter|Split a file', 'file-type-detector|File type', 'file-hash|Checksum'] }],
+    chips: [{ label: 'Often used', list: ['rar-extractor|Open RAR', 'file-compare|Compare files', 'file-splitter|Split a file', 'file-type-detector|File type', 'file-hash|Checksum'] }],
   },
   business: {
     heading: 'Business tools',
@@ -94,25 +94,25 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
     heading: 'Data tools',
     intro: 'Open and clean CSV and Excel files, read and check JSON, move data between formats and work out statistics.',
     pictures: ['csv-studio', 'json-formatter', 'excel-viewer', 'statistics-calculator'],
-    chips: [{ label: 'Often used', list: ['csv-to-json|CSV to JSON', 'json-to-csv|JSON to CSV', 'excel-to-csv|Excel to CSV', 'csv-cleaner|Clean a CSV', 'json-validator|Check JSON'] }],
+    chips: [{ label: 'Often used', list: ['excel-merge|Merge Excel', 'excel-compare|Compare Excel', 'pivot-table-maker|Pivot table', 'vcf-to-excel|Contacts to Excel', 'csv-to-json|CSV to JSON', 'json-to-csv|JSON to CSV', 'excel-to-csv|Excel to CSV', 'csv-cleaner|Clean a CSV', 'json-validator|Check JSON'] }],
   },
   developer: {
     heading: 'Developer tools',
     intro: 'Test patterns, compare files, decode tokens, format code, build commands and config files, and look things up.',
     pictures: ['regex-tester', 'diff-checker', 'jwt-decoder'],
-    chips: [{ label: 'Often used', list: ['base64|Base64', 'uuid-generator|UUID', 'hash-generator|Hashes', 'curl-converter|cURL', 'timestamp-converter|Timestamps', 'sql-formatter|SQL'] }],
+    chips: [{ label: 'Often used', list: ['base64|Base64', 'uuid-generator|UUID', 'hash-generator|Hashes', 'curl-converter|cURL', 'timestamp-converter|Timestamps', 'sql-formatter|SQL', 'sqlite-viewer|SQLite'] }],
   },
   design: {
     heading: 'Design tools',
     intro: 'Colours, palettes and gradients, shadows and other CSS, type and spacing, SVG, icons, mockups and backgrounds.',
     pictures: ['gradient-generator', 'palette-generator', 'contrast-checker'],
-    chips: [{ label: 'Often used', list: ['color-tools|Colour codes', 'css-shadow|Shadows', 'px-to-rem|PX to REM', 'flexbox-playground|Flexbox', 'screenshot-studio|Screenshots'] }],
+    chips: [{ label: 'Often used', list: ['flowchart-maker|Flowchart', 'color-tools|Colour codes', 'css-shadow|Shadows', 'px-to-rem|PX to REM', 'flexbox-playground|Flexbox', 'screenshot-studio|Screenshots'] }],
   },
   ai: {
     heading: 'AI tools on your device',
     intro: 'The model is downloaded once and runs in your browser. Your photos, recordings and words are not sent anywhere.',
     pictures: ['ai-background-remover', 'ai-image-upscaler', 'ai-face-blur', 'ai-speech-to-text', 'ai-translator', 'ai-text-summarizer'],
-    chips: [{ label: 'Often used', list: ['ai-subtitle-generator|Subtitles', 'ai-image-captioner|Alt text', 'ai-question-answer|Ask a text'] }],
+    chips: [{ label: 'Often used', list: ['object-remover|Remove an object', 'grammar-checker|Grammar', 'ai-subtitle-generator|Subtitles', 'ai-image-captioner|Alt text', 'ai-question-answer|Ask a text'] }],
   },
   text: {
     heading: 'Text tools',
@@ -130,7 +130,7 @@ export const LOOKS: Record<CategoryId, CategoryLook> = {
     heading: 'Security tools',
     intro: 'Make and check passwords, lock files, create two-factor codes, remove hidden data from photos and test keys.',
     pictures: ['password-strength-checker', 'encrypt-file', 'totp-generator'],
-    chips: [{ label: 'Often used', list: ['passphrase-generator|Passphrase', 'hash-generator|Hashes', 'remove-metadata|Photo metadata', 'image-redact|Hide details'] }],
+    chips: [{ label: 'Often used', list: ['suspicious-link-checker|Check a link', 'passphrase-generator|Passphrase', 'hash-generator|Hashes', 'remove-metadata|Photo metadata', 'image-redact|Hide details'] }],
   },
 };
 

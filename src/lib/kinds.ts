@@ -14,6 +14,11 @@ export function kindOf(f: File): string[] {
   if (/\.(ttf|otf|woff2?)$/.test(n)) k.push('font');
   if (n.endsWith('.docx')) k.push('docx');
   if (/\.(xlsx|xls|ods)$/.test(n)) k.push('xlsx');
+  if (/\.(rar|7z|tar|gz|tgz|bz2|xz|iso|cab|cpio)$/.test(n)) k.push('archive');
+  if (n.endsWith('.epub')) k.splice(0, k.length, 'ebook');
+  if (/\.(psd|psb)$/.test(n)) k.splice(0, k.length, 'psd');
+  if (/\.(sqlite3?|db3?)$/.test(n)) k.push('database');
+  if (n.endsWith('.vcf')) k.push('vcf');
   if (!k.length && (t.startsWith('text/') || /\.(txt|md|html?|css|js|ts|xml|ya?ml|log|sql|ini|env)$/.test(n))) k.push('text');
   k.push('any');
   return k;

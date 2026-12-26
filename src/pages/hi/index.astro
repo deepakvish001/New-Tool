@@ -62,12 +62,12 @@ const forms: HindiGroup = {
 const photos: HindiGroup = {
   id: 'images', icon: 'image', title: 'फ़ोटो', line: 'छोटी करें, काटें, बदलें और साफ़ करें।', layout: 'band', ...all('images'),
   art: [['image-resizer-kb', 'फ़ॉर्म की KB लिमिट में लाएँ।'], ['image-crop', 'बॉक्स खिसकाकर फ़ालतू हिस्सा काटें।'], ['heic-to-jpg', 'iPhone की फ़ोटो हर जगह खुलेगी।'], ['document-scanner', 'कागज़ की फ़ोटो से साफ़ स्कैन।']],
-  links: ['passport-photo-maker', 'image-compress', 'image-resize', 'image-convert', 'ai-background-remover', 'image-to-text', 'photo-grid-printer', 'whatsapp-sticker-maker', 'jpg-to-png', 'png-to-jpg'],
+  links: ['passport-photo-maker', 'image-compress', 'image-resize', 'image-convert', 'ai-background-remover', 'object-remover', 'image-to-text', 'photo-grid-printer', 'whatsapp-sticker-maker', 'jpg-to-png', 'png-to-jpg'],
 };
 const pdf: HindiGroup = {
   id: 'pdf', icon: 'file-text', title: 'PDF', line: 'जोड़ें, बाँटें, साइन करें और साइज़ घटाएँ।', layout: 'lead', ...all('pdf'),
   art: [['pdf-merge', 'कई PDF अपने क्रम में लगाएँ और एक फ़ाइल सेव करें।'], ['pdf-sign', 'सिग्नेचर बनाएँ और सही जगह लगाएँ।'], ['pdf-compress', 'ईमेल और फ़ॉर्म के लिए छोटी फ़ाइल।'], ['pdf-to-jpg', 'हर पेज एक फ़ोटो बन जाता है।'], ['images-to-pdf', 'कई फ़ोटो से एक PDF।']],
-  links: ['pdf-to-word', 'pdf-to-excel', 'pdf-ocr', 'pdf-size-for-forms', 'pdf-split', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'jpg-to-pdf', 'docx-to-pdf'],
+  links: ['pdf-to-word', 'pdf-to-excel', 'pdf-ocr', 'pdf-repair', 'pdf-size-for-forms', 'pdf-split', 'pdf-protect', 'pdf-unlock', 'pdf-page-numbers', 'pdf-rotate', 'pdf-delete-pages', 'jpg-to-pdf', 'docx-to-pdf'],
 };
 const money: HindiGroup = {
   id: 'utilities', icon: 'hand-coins', title: 'लोन और बचत', line: 'लोन लेने या पैसा लगाने से पहले पूरा हिसाब देखें।', layout: 'flip', live: 'emi',
@@ -77,7 +77,7 @@ const money: HindiGroup = {
 const shop: HindiGroup = {
   id: 'business', icon: 'store', title: 'दुकान, GST और टैक्स', line: 'बिल बनाएँ, QR लगाएँ और टैक्स का हिसाब रखें।', layout: 'band', ...all('business'),
   art: [['gst-invoice-generator', 'GSTIN और HSN कोड के साथ।'], ['upi-qr-generator', 'UPI ID और रकम वाला पेमेंट QR।'], ['invoice-generator', 'आपके लोगो वाला सादा बिल।'], ['qr-generator', 'लिंक, Wi-Fi या मेन्यू के लिए।']],
-  links: ['staff-attendance-salary', 'product-catalogue-maker', 'salary-slip-maker', 'gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
+  links: ['excel-merge', 'vcf-to-excel', 'bulk-qr-barcode', 'staff-attendance-salary', 'product-catalogue-maker', 'salary-slip-maker', 'gst-calculator', 'barcode-generator', 'income-tax-calculator', 'tds-calculator', 'hra-calculator', 'rent-receipt-generator', 'salary-in-hand-calculator', 'discount-calculator'],
 };
 const words: HindiGroup = {
   id: 'text', icon: 'languages', title: 'हिन्दी और टेक्स्ट', line: 'टाइप करें, फ़ॉन्ट बदलें और शब्द गिनें।', layout: 'half', ...all('text'),
@@ -92,7 +92,7 @@ const papers: HindiGroup = {
 const daily: HindiGroup = {
   id: 'india', icon: 'calculator', title: 'ज़मीन, बिल और रोज़ का हिसाब', line: 'बीघा, तोला, बिजली का बिल और रोज़ के सवाल।', layout: 'live', live: 'rupees',
   art: [['land-area-converter-india', 'बीघा, कट्ठा और गुंठा से एकड़ और वर्ग फ़ुट।'], ['percentage-calculator', 'छूट, बढ़त और प्रतिशत एक जगह।']],
-  links: ['choghadiya', 'group-expense-splitter', 'house-construction-cost', 'steel-weight-calculator', 'fertilizer-calculator', 'seed-rate-calculator', 'daily-supply-tracker', 'whatsapp-chat-to-pdf', 'age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
+  links: ['suspicious-link-checker', 'rar-extractor', 'choghadiya', 'group-expense-splitter', 'house-construction-cost', 'steel-weight-calculator', 'fertilizer-calculator', 'seed-rate-calculator', 'daily-supply-tracker', 'whatsapp-chat-to-pdf', 'age-calculator', 'date-difference', 'unit-converter', 'scientific-calculator', 'bigha-to-acre', 'gunta-to-acre', 'tola-gram-converter', 'stamp-duty-calculator', 'electricity-bill-india', 'bike-mileage-calculator', 'number-to-words', 'password-generator'],
 };
 const shelf: HindiGroup[] = [
   { id: 'education', icon: 'graduation-cap', title: 'पढ़ाई', line: 'नंबर, अटेंडेंस और CGPA।', layout: 'shelf', live: 'marks', ...all('education'), art: [], links: ['attendance-register', 'omr-sheet-maker', 'attendance-calculator', 'cgpa-to-percentage', 'marks-percentage-calculator'] },

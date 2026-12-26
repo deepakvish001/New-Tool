@@ -242,8 +242,8 @@
   .tk-tabs { flex-wrap: nowrap; }
   .tk-seg button, .tk-tabs button { min-height: 44px; }
   .tk-seg button { padding-inline: 11px; }
-  .tk-btn.sm { height: 42px; }
-  .tk-btn.sm.icon-only { width: 42px; }
+  .tk-btn.sm { height: 44px; }
+  .tk-btn.sm.icon-only { width: 44px; }
   .tk-btn.sm.ghost:not(.icon-only) { padding-inline: 9px; }
   .tk > .tk-btn.primary, .tk > .tk-row > .tk-btn.primary:not(.sm) { flex: 1 1 100%; height: 52px; border-radius: 17px; font-size: 1.08rem; }
   .tk-stat { flex-basis: 134px; padding: 11px 13px; }
@@ -255,7 +255,7 @@
   /* Room for a finger: rows of small fields and buttons that tools make tighter on a computer. */
   #tool-root :is(.tk-select, .tk-input:not([type='color'])) { height: 44px; min-height: 42px; }
   #tool-root :is(summary, .zt-name) { min-height: 44px; align-content: center; }
-  #tool-root :is(.pdfx-tool, .mde-b, .tk-btn.icon-only) { min-width: 42px; height: 42px; }
+  #tool-root :is(.pdfx-tool, .mde-b, .tk-btn.icon-only) { min-width: 44px; height: 44px; }
   #tool-root :is(.ds-theme, .jk-col, .em-tone, .se-gp button, .ci-bg, .sci-band, .fx-bg) { width: 42px !important; height: 42px !important; }
   #tool-root :is(.pdfx-acts, .pdfx-iacts) button { width: 36px; height: 40px; font-size: 17px; }
   #tool-root .tk-range { min-height: 40px; }
